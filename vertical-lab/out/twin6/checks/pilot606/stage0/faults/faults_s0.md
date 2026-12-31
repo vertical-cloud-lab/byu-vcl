@@ -46,7 +46,13 @@ another id is found and a composition one grid step away is not; a design chosen
 stream dropped its result is found too (the review's case; this test fails without the second fix); round 6's ids are
 unchanged.
 
-**Check runs** (this session, seed 0, fresh, with the diagnostic log; `fault1/`). Automated lab to day 240: 56 new aluminum alloys tested (41 with true utility above 0, the best 0.729), against none before the fix; lots were offered for printing in 221 of its 275 decisions (up to 9 at once). One lot was never offered from day 123.2 on (232 decisions): the gap the review found, fixed since; see the rerun below. For scale, `bofn7`'s stage-0 run of the same seed tested 37 by day 240. Conventional lab to day 365: 59 new aluminum alloys tested (37 with true utility above 0, the best 0.770), against none before; lots offered in 127 of 133 decisions, and no lot without a result. `bofn7`'s stage-0 run of the same seed tested 46 (best 0.810). One seed each, so this shows the arm works again, nothing about how good it is. Their CPU (0.45 and 0.66 CPU-h, with the diagnostic log on a shared runner) is in the stage-2 price's basis (`../../plan/costs_s0.md`).
+**Check runs** (this session, seed 0, fresh, with the diagnostic log; `fault1/`). Automated lab to day 240, with the first fix only (`fault1/runs_first_fix/`): 56 new aluminum alloys tested (41 with true utility above 0, the best 0.729), against none before the fix; lots were offered for printing in 221 of its 275 decisions (up to 9 at once). One lot was never offered from day 123.2 on (232 decisions): the gap the review found, fixed since. For scale, `bofn7`'s stage-0 run of the same seed tested 37 by day 240. Conventional lab to day 365: 59 new aluminum alloys tested (37 with true utility above 0, the best 0.770), against none before; lots offered in 127 of 133 decisions, and no lot without a result. `bofn7`'s stage-0 run of the same seed tested 46 (best 0.810). One seed each, so this shows the arm works again, nothing about how good it is. **Rerun with both fixes** (automated lab, seed 0, to day 240; its files replace the first check run's in
+`fault1/runs/`, which moved to `fault1/runs_first_fix/`; `fault1/pkfix2_v_cands.jsonl`, summarized by `cands_s0.py`):
+lots offered for printing in 215 of 264 decisions (up to 19 at once), and no decision passed a lot over for lacking a
+result (232 did in the first check run). 55 new aluminum alloys tested, 41 with true utility above 0, the best 0.709,
+none over the cap. The conventional check run never had a lot without a result, so the second fix leaves it as it
+was. Their CPU (0.40 and 0.66 CPU-h, with the diagnostic log on a shared runner) is in the stage-2 price's basis
+(`../../plan/costs_s0.md`).
 
 ## Fault 2: `random_filtered` in the conventional lab
 
@@ -99,7 +105,15 @@ its region. The first is the one that catches a missing fix; the other two check
 variants), and the pilot's 16 `random_filtered` and 16 `random_uniform` rows. The MS&T level's feasible-only random
 is other code (the talk's benchmark) and is not affected.
 
-**Check run** (this session; seed 0, both noise variants, with the cap): running at the time of this commit; the next commit records it.
+**Check run** (this session; seed 0, conventional lab, a year, both noise variants, with the cap; `fault2/runs/`,
+scored by `overcap_s0.py` into `fault2/capped_s0.json`, the uncapped rows into `fault2/uncapped_s0.json`). Each tested
+25 new alloys, none over the cap, against 23 of 32 and 11 of 32 in seed 0's uncapped stage-0 rows. New noise
+handling: B 0.688, R 0.651, 8 alloys with utility above 0 (uncapped: B 0, R 0). Old: B 0.731, R 0.731, 7 above 0
+(uncapped: 0.681 and 0.608). Neither reached T90 in the year. One seed each, so this shows that the cap works and the
+new variant's seed 0 no longer ends at zero; it says nothing about how far apart the variants are. CPU 0.77 and 0.73
+CPU-h. Counted this way (each tested alloy's own `mbs` in the row, the made alloy's), the uncapped rows over all 8
+seeds have 121 of 267 and 72 of 243 over the cap, against 124 and 75 from the planners' traces above; borderline
+alloys can differ.
 
 ## Fault 3: `NotPSDError` in `bofn7`
 
@@ -148,7 +162,11 @@ constant parent column, so every refit's bounds, and every finished stage-0 `bof
 Only the crashed run changes. The pilot's `bofn7` rows were not checked; their checkpoints are not here.
 
 **Rerun** of `conventional_bofn7_pn_s2` with the fix, from its day-315 checkpoint (the fix changes nothing before:
-copper had no rows and no aluminum node refit on a constant column): running at the time of this commit (past day 330 with no error); the next commit records it.
+copper had no rows and no aluminum node refit on a constant column) reached day 365 with no error: B 0.741, R 0.717,
+47 new aluminum alloys tested, T90 not reached; copper tested 1, none above 0. From day 315 on, the factorizations
+needed jitter 246 times, the worst eigenvalue -2.3e-11, round-off (`fault3/chol_jitter_after.json`; before the fix,
+`chol_jitter_before.json`). Its row is in `fault3/runs/`, and the paired table now uses it, so conventional `bofn7`
+has 8 pairs: new minus old noise handling, B -0.031 [-0.125, +0.063] (it was -0.047 over 7 pairs).
 
 ## Fault 4: the replay test on another CPU
 
@@ -187,3 +205,10 @@ fell back to BoTorch's own path, 8 candidates a call instead of the 256 `bo7.Acq
 stage-0 CPU times are high, by about 16 % in the one pair measured. Their B and R come from BoTorch's path either
 way, but the fallback scored 8 candidates a call instead of 256, which can move the last bits and so, rarely, a pick:
 the one pair checked had the same picks.
+
+## Tests
+
+After all five fixes, this session ran the eight test files that cover them and the arms (`test_faults_s0`,
+`test_fast606`, `test_arms_s0`, `test_bofn7`, `test_noisefix606`, `test_proxy_s0`, `test_mbs606`, `test_arms606`): 127
+passed ([`tests_s0.txt`](tests_s0.txt)). The new tests each fail with their fix removed: fault 1's second fix and fault
+3's were checked by reverting them, the speed cut's wiring by dropping `has_ensemble`.

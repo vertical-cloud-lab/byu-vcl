@@ -178,10 +178,10 @@
   },
   "vertical|pkgfn3_ga": {
    "h": 16.83105142500835,
-   "lo": 5.791173426775473,
+   "lo": 5.139413936106361,
    "hi": 50.333052676434576,
    "run_hi": 88.1142852609061,
-   "basis": "`bofn7`'s price: fault 1's check run reached day 240 in 0.45 CPU-h, x0.76 `bofn7`'s, and round 6f put pKGFN at 1.4-1.5x BOFN late in the year; range x0.76 `bofn7`'s low to x2 its high",
+   "basis": "`bofn7`'s price: fault 1's check run reached day 240 in 0.40 CPU-h, x0.67 `bofn7`'s, and round 6f put pKGFN at 1.4-1.5x BOFN late in the year; range x0.67 `bofn7`'s low to x2 its high",
    "where": "ORC"
   },
   "conventional|pkgfn3_ga": {
@@ -199,7 +199,7 @@
     "stage": "2. twin, year 1, both labs (the authors' pKGFN in the conventional lab only)",
     "runs": 384,
     "h": 1362.4742666632403,
-    "lo": 702.5926088219625,
+    "lo": 692.1644569712566,
     "hi": 2775.0663208717315,
     "longest_hi": 88.1142852609061,
     "hosted": 135.94105028062543,
@@ -263,7 +263,7 @@
   "Full": {
    "runs": 640,
    "h": 1737.3454597564255,
-   "lo": 906.6731591242736,
+   "lo": 896.2450072735678,
    "hi": 3329.415157437749,
    "longest_hi": 88.1142852609061
   },

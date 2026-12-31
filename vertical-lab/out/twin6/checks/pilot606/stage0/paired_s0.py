@@ -121,11 +121,21 @@ def main(argv):
     dirs = sorted(p for p in root.iterdir() if p.is_dir())
     runs = [r for r in (load_run(d) for d in dirs) if r]
     other = [d.name for d in dirs if parse(d.name) is None]
+    rerun = HERE / "faults" / "fault3" / "runs"        # a rerun with fault 3's fix replaces a run that raised
+    if not argv and rerun.exists():
+        for d in sorted(p for p in rerun.iterdir() if p.is_dir()):
+            r = load_run(d)
+            raised = [x for x in runs if r and x["name"] == r["name"] and x["status"] == "none"]
+            if r and r["status"] == "done" and raised:
+                runs = [x for x in runs if x["name"] != r["name"]] + [dict(r, rerun_of=raised[0].get("mem_day"))]
     by = {(r["lab"], r["arm"], r["seed"], float(r.get("H") or r["hz"] or 365), r["screen"], r["variant"]): r
           for r in runs}
     groups = sorted({k[:2] + (k[3],) for k in by if k[5] == "fixed" and k[4] == "pilot"})
     res, flags = [], []
     for r in runs:
+        if r.get("rerun_of") is not None:
+            flags.append(f"`{r['name']}`: raised on day {r['rerun_of']:g} of its hosted run (fault 3); rerun with the "
+                         f"fix from its day-315 checkpoint (`faults/fault3/runs/`), which this table uses")
         if r["status"] != "done":
             if r["status"] == "none":                     # no status file: it raised (the console log has why)
                 last = r.get("mem_day")

@@ -2,11 +2,11 @@
 
 Written by `paired_s0.py`. Each row pairs the same lab, planner, seed and horizon run twice under stage 0's job script and part 2's recommendation rule, with the planners' noise handling new (`noise=fixed`: V1 + V2 + V3) and the pilot's (`noise=pilot`). A test for faults, not a verdict on the methods. Differences are new minus old with 90 % paired t-intervals. B: the best new alloy's true utility by the horizon. Days and dollars to T90 (90 % of the seed's oracle; misses count at the horizon and the lab's cap). R: the true utility of part 2's recommendation at the horizon. Fail: the share of tested new alloys whose true utility is 0. Everything is simulated.
 
-176 runs read from `/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/stage0/results/runs`; 175 finished. Not in this table: 4 runs whose names are not a pair's (`vertical_gpbo7_cal_s0_d240_cf`, `vertical_gpbo7_cal_s0_d240_nf`, `vertical_gpbo7_s0_cf`, `vertical_gpbo7_s0_nf`; the speed cut's check is `cutcheck_s0.md`).
+176 runs read from `/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/stage0/results/runs`; 176 finished. Not in this table: 4 runs whose names are not a pair's (`vertical_gpbo7_cal_s0_d240_cf`, `vertical_gpbo7_cal_s0_d240_nf`, `vertical_gpbo7_s0_cf`, `vertical_gpbo7_s0_nf`; the speed cut's check is `cutcheck_s0.md`).
 
 | Lab | Planner | Day | Seeds | B: new / old / diff [90 %] | Days to T90: diff [90 %] | $k to T90: diff [90 %] | R: diff [90 %] | Fail share: new / old | Reached T90: new / old | CPU-h a run: new / old |
 |---|---|---|---|---|---|---|---|---|---|---|
-| conventional | `bofn7` | 365 | 7 | 0.736 / 0.783 / -0.047 [-0.153, +0.059] | -1 [-67, +65] | -5 [-71, +61] | -0.094 [-0.335, +0.148] | 0.50 / 0.56 | 3 / 3 of 7 | 0.58 / 0.59 |
+| conventional | `bofn7` | 365 | 8 | 0.747 / 0.778 / -0.031 [-0.125, +0.063] | -17 [-81, +46] | -21 [-85, +42] | -0.071 [-0.280, +0.137] | 0.49 / 0.56 | 4 / 3 of 8 | 0.60 / 0.65 |
 | conventional | `gpbo7` | 365 | 8 | 0.790 / 0.779 / +0.011 [-0.010, +0.032] | -3 [-20, +15] | -10 [-30, +10] | +0.003 [-0.028, +0.034] | 0.47 / 0.55 | 3 / 2 of 8 | 0.40 / 0.40 |
 | conventional | `gpbo7_cal` | 365 | 8 | 0.777 / 0.798 / -0.021 [-0.063, +0.020] | +36 [-1, +73] | +50 [+0, +100] | +0.022 [-0.259, +0.304] | 0.52 / 0.44 | 1 / 4 of 8 | 0.43 / 0.43 |
 | conventional | `gpbo7_ei` | 365 | 8 | 0.753 / 0.651 / +0.102 [-0.066, +0.270] | -10 [-25, +6] | -14 [-39, +10] | +0.328 [+0.081, +0.575] | 0.62 / 0.78 | 2 / 1 of 8 | 0.29 / 0.29 |
@@ -22,6 +22,6 @@ Written by `paired_s0.py`. Each row pairs the same lab, planner, seed and horizo
 
 **Flags** (a reason to look, not a finding):
 
-- `conventional_bofn7_pn_s2`: raised before finishing (its last memory record: day 322); see stage0/faults/faults_s0.md
+- `conventional_bofn7_pn_s2`: raised on day 322 of its hosted run (fault 3); rerun with the fix from its day-315 checkpoint (`faults/fault3/runs/`), which this table uses
 - conventional `gpbo7_cal` (day 365): new minus old usd +5e+04 [+249, +9.97e+04], on the worse side
 - conventional `random_filtered` (day 365): new minus old fail +0.124 [+0.0577, +0.19], on the worse side

@@ -444,8 +444,9 @@ class RandomUniform(_Opt, P3.GPBO3):
     propose, while the money allows. No model and no reference seeds; every step after the powder is GP-BO's.
 
     **Aluminum's mineral-burden cap** (``MBS_CAP``, stage 0 of PR 606, 2026-12-31): the region now has it, as the
-    model-based planners' has since round 8 (``bo7._BO7.MBS_CAP``, ``arms_s0.planner_domain``; plan606.md section 5,
-    the same search limits for every method). ``_Opt``'s domain had copper's liquidus cap but not aluminum's limit, so
+    ``bo7`` planners' has since round 8 (``bo7._BO7.MBS_CAP``, ``arms_s0.planner_domain``; ``pkgfn3_ga``'s GA region
+    has no cap but its screen turns over-cap alloys away; plan606.md section 5, the same search limits for every
+    method). ``_Opt``'s domain had copper's liquidus cap but not aluminum's limit, so
     both random arms drew designs that score 0 by a rule computed from the composition alone; in stage 0 that was 31 %
     of ``random_filtered``'s tested new alloys in the conventional lab with the pilot's noise handling and 46 % with the
     new (stage0/faults/faults_s0.md, fault 2). Added at a planner's first setup only, so a run carried on from an older

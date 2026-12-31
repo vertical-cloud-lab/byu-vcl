@@ -8,7 +8,7 @@ From `../paired_s0.json`: each pair is one lab, planner and seed run twice under
 
 | Lab | Planner | Day | Pairs | B: new / old, diff [90 %] | Days to T90, diff [90 %] | $k to T90, diff [90 %] | R, diff [90 %] | Fail share: new / old | What the faults mean for this row |
 |---|---|---|---|---|---|---|---|---|---|
-| conventional | `bofn7` | 365 | 7 | 0.736 / 0.783, -0.047 [-0.153, +0.059] | -1 [-67, +65] | -5 [-71, +61] | -0.094 [-0.335, +0.148] | 0.50 / 0.56 | fault 3: the old-noise run of seed 2 raised at day 322, so 7 pairs |
+| conventional | `bofn7` | 365 | 8 | 0.747 / 0.778, -0.031 [-0.125, +0.063] | -17 [-81, +46] | -21 [-85, +42] | -0.071 [-0.280, +0.137] | 0.49 / 0.56 | fault 3: the old-noise run of seed 2 raised at day 322; its rerun with the fix, from day 315, completes the 8th pair |
 | conventional | `gpbo7` | 365 | 8 | 0.790 / 0.779, +0.011 [-0.010, +0.032] | -3 [-20, +15] | -10 [-30, +10] | +0.003 [-0.028, +0.034] | 0.47 / 0.55 | fault 5: CPU high, by 16 % in the one pair measured (the cut's fallback); B and R from BoTorch's path either way |
 | conventional | `gpbo7_cal` | 365 | 8 | 0.777 / 0.798, -0.021 [-0.063, +0.020] | +36 [-1, +73] | +50 [+0, +100] | +0.022 [-0.259, +0.304] | 0.52 / 0.44 |  |
 | conventional | `gpbo7_ei` | 365 | 8 | 0.753 / 0.651, +0.102 [-0.066, +0.270] | -10 [-25, +6] | -14 [-39, +10] | +0.328 [+0.081, +0.575] | 0.62 / 0.78 |  |

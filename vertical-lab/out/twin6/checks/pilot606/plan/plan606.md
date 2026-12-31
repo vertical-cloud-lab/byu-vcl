@@ -23,7 +23,7 @@ ORC job starts. Everything is simulated.
 >
 > 6. **Stage 0's faults fixed and stage 2 re-priced, 2026-12-31, after stage 0 and the MS&T level ran** (section 9,
 >    *Re-priced from stage 0*; [`../stage0/faults/faults_s0.md`](../stage0/faults/faults_s0.md)). Stage 2 is now about
->    1,737 CPU-h in full (907 to 3,329) or 1,055 cheaper (530 to 1,662), from stage 0's measured CPU, with the
+>    1,737 CPU-h in full (896 to 3,329) or 1,055 cheaper (530 to 1,662), from stage 0's measured CPU, with the
 >    authors' pKGFN on a line of its own; most of it is extrapolated past day 240. About 170 of the 285 approved
 >    CPU-hours are used counting the runs' CPU, about 185 counting the hosted runners' time.
 >
@@ -720,7 +720,7 @@ after the independent review):
 | SAASBO | 22.6 (10.2 to 40.6), *estimated* | 0.68 | automated: 1.6 to 2 times `gpbo7_cal` |
 | BOFN with powder reuse | 16.8 (7.6 to 25.2), *extrapolated* | 0.60 | automated: stage 0 to day 240, then the pilot's late days times stage 0's ratio to day 240 (0.71; its runs 0.31 to 1.08) |
 | BOFN without reuse | 9.0 (7.4 to 24.9), *extrapolated* | 0.37 | one run each; automated with BOFN's range |
-| pKGFN, the twin's own | 16.8 (5.8 to 50.3), *estimated* | 0.66, *one check run* | stage 0's runs printed nothing (fault 1); fault 1's check runs: conventional measured, automated as BOFN (its day-240 CPU 0.76 times BOFN's, round 6f's laws 1.4 to 1.5 times late) |
+| pKGFN, the twin's own | 16.8 (5.1 to 50.3), *estimated* | 0.66, *one check run* | stage 0's runs printed nothing (fault 1); fault 1's check runs: conventional measured, automated as BOFN (its day-240 CPU 0.67 times BOFN's in the check run with both of fault 1's fixes, round 6f's laws 1.4 to 1.5 times late) |
 | score only, EI | 0.67, 0.86 | 0.21, 0.29 | stage 0 |
 | feasible-only, uniform random | 0.58, 0.18 | 0.24, 0.15 | stage 0; uniform from the pilot |
 | tiered, researcher-led | 0.18, 0.17 | 0.17, 0.16 | stage 0, one run each |
@@ -741,7 +741,7 @@ both random searches in every lab):
 
 | Version | What | Runs | CPU-h | Range | Hosted / ORC (runs over 20 CPU-h at their high end on ORC) | Wall time |
 |---|---|---|---|---|---|---|
-| **Full** | 2, 2b and 2c as in *Stages* above: every method but the authors' pKGFN in both labs, 16 seeds; 32 in the conventional lab and 32 for the four main methods in the automated lab | 640 | **1,737** | 907 to 3,329 | 242 / 1,496 | hosted only: about 5 to 8 days (the longest run, an automated pKGFN at its high end, 88 CPU-h, is 18 chained 5-hour jobs); split: about 1 day hosted, and on ORC the longest run, about 88 h (3.7 days), plus the queue |
+| **Full** | 2, 2b and 2c as in *Stages* above: every method but the authors' pKGFN in both labs, 16 seeds; 32 in the conventional lab and 32 for the four main methods in the automated lab | 640 | **1,737** | 896 to 3,329 | 242 / 1,496 | hosted only: about 5 to 8 days (the longest run, an automated pKGFN at its high end, 88 CPU-h, is 18 chained 5-hour jobs); split: about 1 day hosted, and on ORC the longest run, about 88 h (3.7 days), plus the queue |
 | **Cheaper** | the core methods (both random searches, tiered, researcher-led, standard BO, SAASBO, BOFN with reuse), the same seeds | 400 | **1,055** | 530 to 1,662 | 154 / 901 | hosted only: about 4 to 6 days (longest: automated SAASBO at its high end, 68 CPU-h, 14 links); split: about 1 day hosted, and about 68 h (2.8 days) on ORC plus the queue |
 
 Before stage 0, stage 2 was priced at 4,076 CPU-h with the authors' pKGFN (about 3,670 without it; the cheaper
@@ -780,7 +780,7 @@ were approved on 2026-12-30):
    planners.
 4. Which version: recommended (about 19,100 CPU-h, mostly ORC) or cheaper (about 3,800). Stage 2 alone is about
    4,100. **Re-priced from stage 0 on 2026-12-31** (section 9, *Re-priced from stage 0*): stage 2 is about
-   1,737 CPU-h in full (907 to 3,329) or 1,055 cheaper (530 to 1,662), most of it extrapolated past day 240,
+   1,737 CPU-h in full (896 to 3,329) or 1,055 cheaper (530 to 1,662), most of it extrapolated past day 240,
    without the authors' pKGFN, which is priced on its own line; stages 3 to 5 are still at the pilot's prices.
 5. **New:** the pin for stage 2 and later. Unpinned, a run's rows depend on its runner's CPU model but each
    comparison is across seeds anyway; pinned, every row repeats on any CPU, at about 3 times the automated lab's CPU

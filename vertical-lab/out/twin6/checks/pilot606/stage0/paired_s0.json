@@ -73,18 +73,6 @@
    "decisions": 103
   },
   {
-   "name": "conventional_bofn7_pn_s2",
-   "lab": "conventional",
-   "arm": "bofn7",
-   "variant": "pilot",
-   "seed": 2,
-   "hz": null,
-   "screen": "pilot",
-   "status": "none",
-   "day": null,
-   "mem_day": 322.0
-  },
-  {
    "name": "conventional_bofn7_pn_s3",
    "lab": "conventional",
    "arm": "bofn7",
@@ -4211,6 +4199,31 @@
    "cpu_h": 0.21758333333333332,
    "mem_day": 365.0,
    "decisions": null
+  },
+  {
+   "name": "conventional_bofn7_pn_s2",
+   "lab": "conventional",
+   "arm": "bofn7",
+   "variant": "pilot",
+   "seed": 2,
+   "hz": null,
+   "screen": "pilot",
+   "status": "done",
+   "day": 365,
+   "H": 365.0,
+   "B": 0.7412,
+   "n_new": 47,
+   "fail": 0.5254237288135594,
+   "T90": 0.7947000000000001,
+   "reached": false,
+   "days": 365.0,
+   "usd": 300000.0,
+   "spent": 225480.69,
+   "R": 0.7169,
+   "cpu_h": 1.0593333333333332,
+   "mem_day": 365.0,
+   "decisions": 114,
+   "rerun_of": 322.0
   }
  ],
  "groups": [
@@ -4221,6 +4234,7 @@
    "seeds": [
     0,
     1,
+    2,
     3,
     4,
     5,
@@ -4229,54 +4243,54 @@
    ],
    "measures": {
     "B": {
-     "new": 0.7362142857142858,
-     "old": 0.7831285714285714,
-     "diff": -0.04691428571428569,
-     "lo": -0.15272224635869713,
-     "hi": 0.05889367493012574,
-     "n": 7
+     "new": 0.746625,
+     "old": 0.7778875000000001,
+     "diff": -0.03126249999999998,
+     "lo": -0.12539571458130422,
+     "hi": 0.06287071458130425,
+     "n": 8
     },
     "days": {
-     "new": 314.90357142857147,
-     "old": 316.21309523809526,
-     "diff": -1.3095238095238082,
-     "lo": -67.43744863485172,
-     "hi": 64.8184010158041,
-     "n": 7
+     "new": 304.9760416666667,
+     "old": 322.31145833333335,
+     "diff": -17.335416666666664,
+     "lo": -80.89279171541305,
+     "hi": 46.22195838207972,
+     "n": 8
     },
     "usd": {
-     "new": 246496.61994285713,
-     "old": 251504.66644285712,
-     "diff": -5008.046499999997,
-     "lo": -71083.10406870277,
-     "hi": 61067.01106870278,
-     "n": 7
+     "new": 236178.0134625,
+     "old": 257566.58313749998,
+     "diff": -21388.569675,
+     "lo": -85230.62264947675,
+     "hi": 42453.48329947676,
+     "n": 8
     },
     "R": {
-     "new": 0.6042,
-     "old": 0.6979142857142857,
-     "diff": -0.09371428571428571,
-     "lo": -0.33517356380186586,
-     "hi": 0.14774499237329441,
-     "n": 7
+     "new": 0.6288,
+     "old": 0.7002875,
+     "diff": -0.07148749999999998,
+     "lo": -0.27967066964447757,
+     "hi": 0.1366956696444776,
+     "n": 8
     },
     "fail": {
-     "new": 0.4984792790929416,
-     "old": 0.563054825497488,
-     "diff": -0.06457554640454642,
-     "lo": -0.15302537812516892,
-     "hi": 0.02387428531607609,
-     "n": 7
+     "new": 0.4885887240450336,
+     "old": 0.5583509384119969,
+     "diff": -0.06976221436696337,
+     "lo": -0.14508983768972855,
+     "hi": 0.0055654089558018205,
+     "n": 8
     }
    },
    "reached": {
-    "new": 3,
+    "new": 4,
     "old": 3,
-    "n": 7
+    "n": 8
    },
    "cpu_h": {
-    "new": 0.5785833333333333,
-    "old": 0.5862857142857143
+    "new": 0.5971736111111112,
+    "old": 0.6454166666666666
    }
   },
   {
@@ -5049,7 +5063,7 @@
   }
  ],
  "flags": [
-  "`conventional_bofn7_pn_s2`: raised before finishing (its last memory record: day 322); see stage0/faults/faults_s0.md",
+  "`conventional_bofn7_pn_s2`: raised on day 322 of its hosted run (fault 3); rerun with the fix from its day-315 checkpoint (`faults/fault3/runs/`), which this table uses",
   "conventional `gpbo7_cal` (day 365): new minus old usd +5e+04 [+249, +9.97e+04], on the worse side",
   "conventional `random_filtered` (day 365): new minus old fail +0.124 [+0.0577, +0.19], on the worse side"
  ]
