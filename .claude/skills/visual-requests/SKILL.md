@@ -1,92 +1,98 @@
 ---
 name: visual-requests
-description: How to ask an agent for a render, animation or other visual so that the first draft is the kind you meant. Written from one real pair of prompts for the same atomizer step, sent three hours apart. The first got a 2-D matplotlib diagram with a stick figure whose arm stretched across the machine. The second got a CadQuery model rendered in 3-D. Use it when writing or reviewing a request for a visual, or when one came back in the wrong medium. It also lists the short follow-up prompts that worked in the same threads.
+description: Turns a vague request for a figure, diagram, render, animation or video into a spec with a purpose, a medium, a reference and conditions someone can check, and turns a reaction to a draft ("not what I had in mind", "wrong kind of figure") into feedback the maker can act on. Works from either side, a person writing or reviewing the request or an agent deciding what to ask and what to assume before drawing anything. Use when a visual is requested with little detail, when someone wants help phrasing such a request, or when a draft came back as the wrong kind of visual. Not for producing the visual itself (charts, CAD renders, slides have their own skills).
 ---
 
-# Asking for a visual
+# Visual requests
 
-The same step of an atomizer run (loading the furnace) was asked for twice, three hours apart.
-Both prompts are quoted here; the full texts, run records and sources are in [record.md](record.md).
+A visual goes wrong in one of four ways: it serves the wrong purpose, it comes in the wrong medium, nobody
+showed what good looks like, or nobody can tell when it's done. A wrong medium costs a full redo; a wrong detail
+costs an edit. So settle the four parts below before anything is drawn, and check drafts against them.
 
-![The furnace-loading step from the first request (left: matplotlib, operator figure) and the second (right: CadQuery and PyVista, cut away)](img/furnace_load_before_after.png)
+## The four parts
 
-## The first prompt: a diagram
+| Part | What it answers | Weak | Usable |
+| --- | --- | --- | --- |
+| **Purpose** | Who looks at it, where, and what they should be able to do or know afterwards | "visualizations for the key steps" | "one clip per step, for operators who have never run the machine, so they know what goes where and in what order" |
+| **Medium and format** | The kind of visual and its limits: size, length, resolution, file size, where it's posted | "similar to what you made before" | "a CAD-based 3-D render, an MP4 I can pause, labels on every part" |
+| **Reference** | The source of truth for the content, and an example of the look, with what to take from each | "like the ones in those two earlier threads" | "geometry from the maker's drawing; motion like the assembly GIF at [link] (parts move along their real paths); section like [link] (cut faces tinted)" |
+| **Checks** | Conditions someone can verify by looking at the result | "not cringey", "clear" | "nobody's arm reaches across the machine; nothing passes through anything; the cutaway opens only when the action goes inside" |
 
-Posted 2026-10-02, 21:35 MDT, on the atomizer installation issue, now
-[digital-alloy-lab#142](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/142#issuecomment-6353376613).
-The visual part, verbatim, from a 368-word prompt that asked for about seven things:
+"Similar to X" and "a visual of Y" leave the medium open, and a maker will often meet them with the cheapest
+medium that fits the words. Name the medium.
 
-> In tandem with that, similar to what you've done with GIFs and visualizations in #234 and #245, I want you to divy up core steps and create similar visualizations for core or key steps involved with the atomization process. For at least one, test out having a sort of human-style operator doing motions vs. just showing things moving on their own (if it's not entirely cringey and is visually meaningful/helpful, I'd lean towards the human-style operator videos, but probably where the operator is semi-transparent so that it's easier to see what's happening).
+**Keep it short enough to act on in one pass.** Must-haves first; attach source material (SOP text, data,
+photos) instead of pasting it, and state each fact once. A first request rarely needs more than a screen
+(about 150 to 300 words). A correction, when the files are already shared, is often one to three sentences.
+Every extra paragraph is one more thing to miss. In the threads this skill was drawn from, the short
+follow-ups all worked, and the one long request with seven deliverables lost its visual.
 
-The run committed eight step GIFs and an operator variant 42 minutes in, drawn with matplotlib
-("matplotlib, no CAD"), and never came back to them
-([`atomizer_steps.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/3803f3b/atomizer-training/viz/atomizer_steps.py)).
-Its README judged that the stick figure "reads as a diagram rather than cringe". In the code, the elbow
-is solved for an arm 22 units long, but the forearm is drawn to the hand target, 40–60 units from the shoulder.
+## When you are the agent receiving a request
 
-## The second prompt: a CAD render
+1. **Fill in the four parts from what you were given.** The source documents usually answer more than the
+   request does. Mark each part as given, inferred or missing.
+2. **Ask only what would change the medium or force a redo if guessed wrong.** That is usually the audience or
+   where it will be shown. Ask at most three questions, each with your default ("I'll assume X unless you say
+   otherwise"), so a one-word reply unblocks you.
+3. **Assume everything else and write the assumptions down**, next to the spec, so a reviewer can overrule
+   one in a line.
+4. **Send the spec with the cheapest preview that tests your riskiest guess**: a storyboard, a contact sheet of
+   key frames, or one still. Not the finished video. Make it reviewable: number the panels, frames or steps
+   so feedback can point at them.
+5. **Before sending a draft, check it against the checks yourself** and say which pass, which fail and which
+   you couldn't check. Say what in it is measured, what is estimated and what is only illustrative.
+6. **If the visual is one item in a long list of deliverables**, give it its own checkpoint. Bundled with six
+   other tasks, a visual tends to be done first and never revisited (seen once, in the example below).
 
-The first comment on [byu-vcl#255](https://github.com/vertical-cloud-lab/byu-vcl/pull/255#issuecomment-5966425543),
-2026-10-03, 00:38 MDT. The visual part, verbatim:
+Spec template, short enough to paste into a reply:
 
-> Oh man, that animation previewed in the issue is hilariously bad. I don't think the users of the atomizer will have Elastigirl / Mr. Fantastic powers.
->
-> I was picturing a nice, CAD-based render in 3D. What you showed looks terrible in comparison to the assembly GIF in https://github.com/vertical-cloud-lab/byu-vcl/issues/239#issuecomment-5851017470, the static 3D cross section render in https://github.com/vertical-cloud-lab/byu-vcl/pull/232#issuecomment-5844257111, and the assembly GIFs in https://github.com/vertical-cloud-lab/byu-vcl/pull/234#issuecomment-5965199346
+```markdown
+**Purpose:** <audience>, <where they'll see it>, so that they can <do or know what>.
+**Medium:** <kind of visual>, <format, size, length, file limits>.
+**Content source:** <SOP, drawing, data, photos>. Where these don't say, I'll <assume and mark it>.
+**Look:** like <specific image or figure>, taking <what about it>.
+**Checks:** 1. ... 2. ... 3. ... (things you can verify by looking)
+**Assumed (overrule any):** ...
+**Questions (defaults in brackets):** ...
+**Next:** <cheapest preview> by <when>, then the full version after your OK.
+```
 
-(The first link's thread has since moved to [robot-arms#4](https://github.com/vertical-cloud-lab/robot-arms/issues/4#issuecomment-6089392991).)
-The next run had a CadQuery model of the machine 44 minutes in, and ten step animations with cutaways
-by 77 minutes ([`viz3d/` at `9cddf3c`](https://github.com/vertical-cloud-lab/byu-vcl/tree/9cddf3c/atomizer-training/viz3d)).
-How those were built is the `cad-renders` skill.
+## When you are the person asking
 
-## What the second prompt did that the first didn't
+Write the same four parts, in about a screen. Also:
 
-1. **It named the medium**: "a nice, CAD-based render in 3D". The first asked for visualizations
-   "similar to" earlier ones, and a matplotlib GIF meets that literally. The first run's README
-   even called its output "in the spirit of" the 3-D clips it was meant to match.
-2. **It linked the bar as three specific comments and said what each showed**: "the assembly GIF",
-   "the static 3D cross section render", "the assembly GIFs". The first named two whole PRs, and the
-   run went on to cite a different one (#232 for #234).
-3. **It said what was wrong in terms anyone can check**: no one's arm reaches across the machine.
-   The next run dropped the figure: "hands are implied by the parts moving".
-4. **It set a comparison**: "looks terrible in comparison to". The reply had to beat named images.
+- **Link the specific image you mean**, not a whole folder, thread or paper, and say what to copy from it
+  (the angle, the cutaway, the labeling, the pacing).
+- **Say what must be physically true** when the visual shows a procedure: what a person can reach, the order
+  of steps, what may never pass through what, when an inside view should appear.
+- **One visual per request**, or at least its own checkpoint, as in step 6 above.
+- **Say what the maker should do with gaps**: "where there's no drawing, take proportions from the video
+  frames and say on screen that the model isn't measured" stops both stalling and invention.
 
-What it left open came back as the next correction: when to show the cutaway ("the cut-out should be
-introduced at the appropriate time").
+## Feedback on a draft
 
-## Don't credit the wording alone
+1. **First decide: wrong kind of visual, or right kind with wrong details?** Say which, first. If the medium
+   is wrong, restate the purpose and the medium you want, keep only the content errors that would carry over
+   to a new draft (wrong order, wrong numbers, impossible motion) as checks, and skip cosmetic fixes; that
+   draft will be replaced, not edited.
+2. **Point at a location** for every problem: the panel, frame, timestamp or label.
+3. **Say what is wrong and what should be true instead**, in checkable terms: "the crucible passes through
+   the side arm above the furnace; it should go around it, so check the step order", not "looks off". Use the
+   source's numbers.
+4. **Say what to keep**, so the next draft doesn't lose it.
+5. **Show the target** when words aren't enough: a sketch, an example figure, a photo.
+6. **Put must-fix items first and stop at about seven.** The verdict, the numbered fixes, the target and
+   what to keep fit on a screen. Put each number a check depends on into that check, once, and attach the
+   full source rather than pasting it.
+7. **Mark a change of mind as a decision** ("drop the operator figure"), and repeat it in later requests
+   that touch the same visual. A preference said once tends to come back in reused material.
 
-Much else changed between the two runs, and the record can't separate their effects:
+Short follow-ups that worked when the context was already there: "Show what you mean, visually (e.g. with
+a GIF)."; "the cutaway should appear only when the action goes inside"; "parts pass through each other like
+ghosts: check the order of the steps too"; "make it an MP4 I can pause to see which part goes where".
 
-| | First run | Second run |
-| --- | --- | --- |
-| Model | Fable 5.1 (`@claude+fable`), effort max | Opus 5.5 (`@claude`), effort max |
-| Branch | new, from `main`: the reference code was only on other branches | the PR branch, holding the first run's diagram to replace |
-| Context | the issue thread, with 22 installation photos | the PR description, the changed-file list and the comment |
-| Scope | about seven deliverables, including transcribing about 11 h of video | four fixes |
-| Feedback | none | a failed draft, and what was wrong with it |
+## Example
 
-No transcript survives, so it isn't known why the first run chose 2-D, or whether either run opened the
-linked images. Both used the same Claude Code version.
-
-## Checklist
-
-From these two prompts and the follow-ups that worked in the same threads ([record.md §3](record.md#3-short-follow-ups-that-worked)):
-
-- **Name the medium**, and the method if you have one in mind: "CAD-based render in 3D", "an mp4 that i
-  can pause", "register the model to frames".
-- **Link the bar** as comments or images, not whole PRs, with a few words on what each one shows.
-- **Say what it's for**: "see exactly which parts go where" got labels on every part, chapters and held frames.
-- **Say what's wrong, or what must be true, in checkable terms**: reach, order, what passes through
-  what, when something appears.
-- **Give the visual room.** Asked for as one of seven deliverables, it was done in the first 42 minutes
-  and never revisited.
-- **Repeat a change of direction** in each request it affects. On the vertical lab, removing a rail took
-  three prompts (`vertical-lab-design` skill).
-- If your setup routes requests by tag, **keep other tags out of the text**: a correction on #255 that
-  mentioned another workflow's tag went to that workflow instead.
-
-## Files here
-
-- [record.md](record.md): both prompts in full, both runs (model, time, cost, branch, context, commits),
-  what the record can't show, and the short follow-ups that worked, with links.
-- [img/furnace_load_before_after.png](img/furnace_load_before_after.png): the same step from each run.
+[example.md](example.md): one before-and-after pair, a 2-D diagram with a stick-figure operator and then a
+3-D CAD render of the same machine step, with what the second request did differently and why the wording
+can't take all the credit.
