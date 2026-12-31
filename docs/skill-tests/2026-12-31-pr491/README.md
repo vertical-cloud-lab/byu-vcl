@@ -32,11 +32,12 @@ hardware or topics, so a skill that only helps with the lab's own projects shoul
 | --- | --- | --- | --- | --- |
 | visual-requests | [`versions/visual-requests-v1.md`](versions/visual-requests-v1.md) | [`versions/visual-requests-v2.md`](versions/visual-requests-v2.md) | [`versions/visual-requests-v3.md`](versions/visual-requests-v3.md) | `58dcb6b`: v3 plus two wording changes and one untested sentence on feedback when the medium is wrong |
 | facility-design | [`versions/facility-design-v1.md`](versions/facility-design-v1.md) | `bf89f12` exactly | | `5d9cd81` was v1 plus one sentence; `bf89f12` is v2 |
-| cad-renders | `d8f3df6` exactly | [`versions/cad-renders-v2.md`](versions/cad-renders-v2.md) | | `d8f3df6` is v1 |
+| cad-renders | `d8f3df6` exactly | `6ffd5c7` exactly | | `6ffd5c7` is v2 |
 
 ## Method
 
-- **Runs.** One fresh subagent (Claude Opus 5.5) per task and condition, in its own folder. With a skill, the task
+- **Runs.** One fresh subagent (Claude Opus 5.5) per task and condition, in its own folder, plus second
+  runs on vr1 and vr3 (see Results). With a skill, the task
   opened with the skill's name, description and folder path, as an installed skill appears, and the agent chose
   whether to read it. Runs were asked to keep the final reply under 120 words. Two heavy runs shared the 4-core
   machine at a time.
@@ -65,6 +66,17 @@ Totals out of 7 per task. Where a run was graded twice, both grades are shown (f
 | vr2 | 7 | 6.5 | 6.5 | 7 | |
 | vr3 | 6.0 | 6.0 | 6.5 (grade 2) | 6.5 | 7.0 |
 | Total, latest version per task | 19 | 17.5 | | 21 (v3, v2, v3) | |
+
+**Second runs.** To test the exact committed text (`58dcb6b`, which v3 had not been) and to see how much a
+no-skill run varies, vr3 got one more run of each and a new blind grade of all four vr3 folders
+([`results/vr3-grade4.md`](results/vr3-grade4.md)):
+
+| vr3, grade 4 | No skill, run 1 | No skill, run 2 | v3 | Committed text |
+| --- | --- | --- | --- | --- |
+| Total | 6.5 | 6.0 | 7 | 7 |
+| Words | 1,140 | 1,013 | 457 | 363 |
+
+vr1 is being re-run the same way.
 
 Where no skill lost points: on vr1 it asked four questions (the criteria allow three) and its "things to check"
 were questions about the SOP, not conditions a reviewer could verify; on vr3 its feedback ran to 1,140 words and
@@ -96,11 +108,17 @@ meeting, change only what was asked" brought fd1 and fd3 back down, but not fd2.
 
 | Task | No skill | v0 | v1 | v2 |
 | --- | --- | --- | --- | --- |
-| cr1 | 6.0 → pending | 6.5 → pending | 6.5 → pending | pending |
+| cr1 | 6.0 → 6.0 | 6.5 → 6.5 | 6.5 → 6.0 | 6.5 |
 | cr2 | 6.5 → 6.5 | 7 → 6.5 | 7 → 7 | 7 |
-| Total | 12.5 | 13.5 | 13.5 | |
+| Total | 12.5 → 12.5 | 13.5 → 13.0 | 13.5 → 13.0 | 13.5 |
 
-The second grade of cr1 is still running.
+Where no skill lost points, in both grades: the coin-cell run never checked that no part passes through another
+(nothing visibly did), and the flow-cell run said it had measured the template's scale in the PDF but left no code
+or record of the check. Every version
+got PARTIAL for "looked before finishing" in both grades: v2's line asking the agent to look at frames of the
+finished files and say so changed nothing. v2 was committed for its other line, re-run the checks and the render
+after the last model edit: both graders found v1's coin-cell video older than its last model edit (and the second
+found v0's GIF older than its last script edit), while v2's check ran during its final render. One run each.
 
 **Triggering** (the descriptions now committed): 31/31 plain requests and 16/16 near misses. The v0 descriptions
 got 31/31 and 15/16, sending "the gripper goes through the tray at 1:12, fix the motion" to a machine-design
@@ -119,6 +137,8 @@ skill instead.
 - One run per task and condition, and the same run moved by up to 0.5 between graders. A difference of a point or
   less over three tasks is within that noise.
 - Most criteria were met by most conditions, so the rubric can't separate good from very good.
+- The criteria were written from the same principles as the skills, so they favor the skills' way of working. A tie
+  (facility-design) is the more telling result; a gain (the other two) may partly reflect the rubric.
 - Every task is one session. facility-design is meant for work spread over many sessions, where a decision has to
   survive lost context; fd2 and fd3 test that only inside one session, with all the files on hand.
 - Runs, graders and the skills' author were all the same model family.

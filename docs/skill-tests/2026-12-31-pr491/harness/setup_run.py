@@ -1,10 +1,10 @@
 """setup_run.py <task> <cond> -> creates /tmp/work/<id>/ with fixtures and TASK.md; prints the id.
-cond: none | v0 | v1 | v2 ...  (v0 -> /tmp/skill-a, v1 -> /tmp/skill-b, v2 -> /tmp/skill-c)"""
+cond: none | v0 | v1 | v2 | v3 | final  (folders of skill versions: v0 /tmp/skill-a, v1 /tmp/skill-b, v2 /tmp/skill-c, v3 /tmp/skill-d, final /tmp/skill-final)"""
 import json, os, re, secrets, shutil, sys
 task, cond = sys.argv[1], sys.argv[2]
 SKILL = {"vr": "visual-requests", "fd": "vertical-lab-design", "cr": "cad-renders"}
 NEWNAME = json.load(open("/tmp/evals-private/newnames.json")) if os.path.exists("/tmp/evals-private/newnames.json") else {}
-root = {"v0": "/tmp/skill-a", "v1": "/tmp/skill-b", "v2": "/tmp/skill-c", "v3": "/tmp/skill-d"}
+root = {"v0": "/tmp/skill-a", "v1": "/tmp/skill-b", "v2": "/tmp/skill-c", "v3": "/tmp/skill-d", "final": "/tmp/skill-final"}
 rid = secrets.token_hex(4)
 d = f"/tmp/work/{rid}"
 shutil.copytree(f"/tmp/evals/tasks/{task}/fixtures", d)
