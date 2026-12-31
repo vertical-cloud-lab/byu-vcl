@@ -138,7 +138,7 @@ Its README says how to load them at a fixed commit.
 **Still needs a person**
 
 - The open readings: the height (6.603 m as written; 1.603?), which faces the 460 and 205 were taped to, which side
-  the red switch is on, the 33.64 and 63 tapes on the couplings, the flange's OD, which point of the lid knob was taped,
+  the red switch is on, the 33.64, 63 and 20 mm tapes on the couplings (across or along), the flange's OD, which point of the lid knob was taped,
   what the door's 30 cm was measured to, the mat's edges, and the ceiling.
 - Readings that would close the listed disagreements: the cabinet's front at the furnace's height, the cabinet's
   sides (x), how far right the chamber's round end reaches, the handles' x, and whether (and which way) the cone
