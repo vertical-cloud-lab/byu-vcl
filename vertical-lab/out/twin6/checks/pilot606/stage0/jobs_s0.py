@@ -31,6 +31,9 @@ numpy, saving inside a simulated day, the kept checkpoints). The groups:
   ``vertical_gpbo7_s0`` and ``vertical_gpbo7_cal_s0_d240`` with the cuts (``_cf``, ``fast=1``) and without (``_nf``,
   ``fast=0``), each pair in one job so that both run on one CPU model, to compare decision by decision and to measure
   the saving on the late days.
+* ``fullyear`` (only when named; 2026-12-31): one automated ``gpbo7_cal`` and one ``bofn7`` over a whole year, seed 0,
+  from day 0 (a day-240 checkpoint can't be carried to another horizon), to measure the days 241-365 that most of
+  stage 2's price is extrapolated from.
 * ``finish`` (only when named; not needed: the session finished it on its own runner on 2026-12-31, stage0/finish/):
   the pilot's last run, ``vertical_gpbo7_cal_s6``, carried on from its day-358 checkpoint (the pilot's artifact
   ``pilot606-vertical_gpbo7_cal_s6`` in run 52771220842) exactly as the pilot ran it (``legacy=1``), with stage 0's
@@ -179,6 +182,8 @@ def all_jobs():
         j = _job("selftest", lab, pol, 0, 30, cpu=(0.02, 0.05))
         j["opts"].pop("keep", None)
         out.append(j)
+    for pol in ("gpbo7_cal", "bofn7"):
+        out.append(_job("fullyear", "vertical", pol, 0, 365))
     fin = _job("finish", "vertical", "gpbo7_cal", 6, 365, extra={"legacy": "1", "inday": "1", "fast": "1"},
                cpu=FINISH_CPU_H)
     fin["opts"].pop("keep", None)
@@ -188,8 +193,8 @@ def all_jobs():
     return out
 
 
-GROUPS = ("paired_conv", "paired_auto", "paired_auto_slow", "new_arms", "screen", "cutcheck", "finish", "selftest")
-DEFAULT = GROUPS[:-2]                                   # ``finish`` and ``selftest`` run only when named
+GROUPS = ("paired_conv", "paired_auto", "paired_auto_slow", "new_arms", "screen", "cutcheck", "fullyear", "finish", "selftest")
+DEFAULT = GROUPS[:-3]                    # ``fullyear``, ``finish`` and ``selftest`` run only when named
 
 
 def select(groups=None, only=None):
