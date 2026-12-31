@@ -1,0 +1,6 @@
+PASSED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[conventional_gpbo7_s0-365]
+PASSED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[conventional_bofn7_s2-240]
+PASSED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_gpbo7_score_s1-300]
+PASSED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_random_filtered_s3-180]
+PASSED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_bofn7_s5-365]
+5 passed, 14 warnings in 117.41s (0:01:57)

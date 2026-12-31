@@ -323,8 +323,18 @@ def test_part2_rule_reproduces_the_replays_picks(name, day):
     seed = int(name.rsplit("_s", 1)[1])
     sc, info = CF.rank("flaime_al", v, seed=seed, rule="part2")
     best = max(sc, key=lambda d: (sc[d]["mean"], -d))
-    assert best == want["design"]
-    # the numbers to round-off: the replay ran on another runner's CPU (its kernels; plan606 section 5)
-    assert sc[best]["mean"] == pytest.approx(want["mean"], abs=1e-4)
-    assert sc[best]["p_feas"] == pytest.approx(want["p_feas"], abs=1e-4)
+    assert best == want["design"]                       # the pick: exact, on every CPU
+    # The stated numbers to the spread of the GP fits across CPUs (stage 0, 2026-12-31; stage0/faults/faults_s0.md,
+    # fault 4). The fits' L-BFGS-B steps sum in the BLAS kernel the CPU gets (OpenBLAS picks it at load), so its
+    # round-off moves the fitted hyperparameters and the stated mean: stage 0's hosted test job (AMD EPYC 9V74) differed
+    # from the replay by 6.5e-4 and 1.4e-3 here, with the same picks, and on one machine forcing only OpenBLAS's kernel
+    # (OPENBLAS_CORETYPE=Prescott) moved this case's mean by 6.8e-4. 2e-3 covers that, and stays under half the gap to
+    # the nearest other configuration part 2 recorded with the same pick (2.9e-3, below). ``p_feas`` is a share of 512
+    # Monte Carlo draws, so one draw is 1/512: 3 draws
+    assert sc[best]["mean"] == pytest.approx(want["mean"], abs=2e-3)
+    assert sc[best]["p_feas"] == pytest.approx(want["p_feas"], abs=3 / 512)
+    # and the rule is part 2's: of every configuration the replay recorded with this pick, V23|obs's mean is the nearest
+    same = {k: r["mean"] for k, r in rec["recs"].items()
+            if isinstance(r, dict) and r.get("mean") is not None and r.get("design") == want["design"]}
+    assert min(same, key=lambda k: abs(same[k] - sc[best]["mean"])) == "V23|obs"
     assert info["rule"] == "part2"

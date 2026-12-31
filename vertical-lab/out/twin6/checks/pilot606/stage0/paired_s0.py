@@ -3,7 +3,7 @@
     cd vertical-lab
     python out/twin6/checks/pilot606/stage0/paired_s0.py [RUNS_DIR]     # -> paired_s0.json, paired_s0.md (here)
 
-``RUNS_DIR`` (default ``stage0/runs``) holds one directory a run, as ``ci/stage0_606.yml`` uploads them (the artifact
+``RUNS_DIR`` (default ``stage0/results/runs``, as ``results/fetch_s0.py`` commits them) holds one directory a run, as ``ci/stage0_606.yml`` uploads them (the artifact
 ``stage0-NAME`` unpacked into ``RUNS_DIR/NAME``). A pair is the same lab, planner, seed and horizon with
 ``noise=fixed`` (``NAME``) and ``noise=pilot`` (``NAME`` with ``_pn``); both ran under part 2's recommendation rule
 and stage 0's job script, so they differ only in the planners' noise handling.
@@ -87,8 +87,10 @@ def load_run(d: Path):
         out["R"] = float(r.get("true") or 0.0) if last else 0.0
         out["cpu_h"] = (R.get("cpu_run_s") or 0.0) / 3600.0
     mem = d / f"{name}.mem.jsonl"
-    if mem.exists():
-        lines = [json.loads(x) for x in mem.read_text().splitlines() if x.strip()]
+    memx = d / f"{name}.mem.jsonl.xz"                      # as committed (stage0/results/fetch_s0.py)
+    if mem.exists() or memx.exists():
+        txt = mem.read_text() if mem.exists() else lzma.open(memx, "rt").read()
+        lines = [json.loads(x) for x in txt.splitlines() if x.strip()]
         cnt = (lines[-1].get("counts") or {}).get(KEY, {}) if lines else {}
         out["decisions"] = cnt.get("decisions")
     return out
@@ -108,7 +110,7 @@ MEASURES = (("B", -1), ("days", +1), ("usd", +1), ("R", -1), ("fail", +1))
 
 
 def main(argv):
-    root = Path(argv[0]) if argv else HERE / "runs"
+    root = Path(argv[0]) if argv else HERE / "results" / "runs"
     runs = [r for r in (load_run(d) for d in sorted(p for p in root.iterdir() if p.is_dir())) if r]
     by = {(r["lab"], r["arm"], r["seed"], float(r.get("H") or r["hz"] or 365), r["screen"], r["variant"]): r
           for r in runs}

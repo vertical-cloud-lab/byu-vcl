@@ -1,0 +1,54 @@
+{
+ "env": {
+  "ATEN_CPU_CAPABILITY": null,
+  "OPENBLAS_CORETYPE": null,
+  "NPY_DISABLE_CPU_FEATURES": "AVX2,FMA3,AVX512F,AVX512CD,AVX512_SKX,F16C",
+  "MKL_ENABLE_INSTRUCTIONS": null,
+  "MKL_CBWR": null,
+  "TWIN_PIN": null
+ },
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "machine": "x86_64",
+ "cases": {
+  "conventional_gpbo7_s0-365": {
+   "pick": 207,
+   "want_pick": 207,
+   "mean": 0.6904629624379418,
+   "want_mean": 0.69046,
+   "p_feas": 0.802734375,
+   "want_p_feas": 0.80273
+  },
+  "conventional_bofn7_s2-240": {
+   "pick": 58,
+   "want_pick": 58,
+   "mean": 0.4849086774427091,
+   "want_mean": 0.48492,
+   "p_feas": 0.904296875,
+   "want_p_feas": 0.9043
+  },
+  "vertical_gpbo7_score_s1-300": {
+   "pick": 942,
+   "want_pick": 942,
+   "mean": 0.599603034741746,
+   "want_mean": 0.59958,
+   "p_feas": 0.853515625,
+   "want_p_feas": 0.85352
+  },
+  "vertical_random_filtered_s3-180": {
+   "pick": 118,
+   "want_pick": 118,
+   "mean": 0.29003564024258094,
+   "want_mean": 0.29004,
+   "p_feas": 0.765625,
+   "want_p_feas": 0.76562
+  },
+  "vertical_bofn7_s5-365": {
+   "pick": 1295,
+   "want_pick": 1295,
+   "mean": 0.650494612090397,
+   "want_mean": 0.65047,
+   "p_feas": 0.837890625,
+   "want_p_feas": 0.83789
+  }
+ }
+}
