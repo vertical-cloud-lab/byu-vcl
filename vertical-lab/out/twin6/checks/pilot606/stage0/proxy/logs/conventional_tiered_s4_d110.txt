@@ -1,0 +1,30 @@
+conventional_tiered_s4_d110: fresh; stop at 2.0 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'portable'}
+proxy_s0 flaime_al s4: day 49.458: 1 start designs read, no fit yet (needs 3)
+proxy_s0 flaime_al s4: day 63.417: 2 start designs read, no fit yet (needs 3)
+proxy_s0 flaime_al s4: day 70.583: 3 start designs read, fitted (alpha 1000, leave-one-out rmse 138.3 MPa) {"b0":217.595,"k":{"Mn":0.0072,"Cr":0.0041,"Zr":0.0578,"Mg":0.0008,"Si":0.0039},"designs":[0,1,5]}
+flaime_al best_new 0.0 tested 4
+onr_cu best_new 0.0 tested 0
+written conventional_tiered_s4_d110 cpu_run_s 280.2 hook 0.1 {'VmPeak_MB': 1767.0, 'VmSize_MB': 1703.0, 'VmHWM_MB': 1201.7, 'VmRSS_MB': 1138.1}
+	Command being timed: "python out/twin6/checks/pilot606/pilot606.py conventional tiered 4 110 /tmp/s0proxy/conventional_tiered_s4_d110 hours=2 fast=1 name=conventional_tiered_s4_d110"
+	User time (seconds): 517.56
+	System time (seconds): 1.15
+	Percent of CPU this job got: 84%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:14.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1230508
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 87
+	Minor (reclaiming a frame) page faults: 240122
+	Voluntary context switches: 873
+	Involuntary context switches: 120659
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2792
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,10 @@
+....                                                                     [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[tiered]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[pkgfn3_ga]
+PASSED twin/tests/test_no_truth.py::test_detects_the_old_funnel
+PASSED twin/tests/test_no_truth.py::test_proxy_probe
+4 passed, 18 deselected in 159.63s (0:02:39)
+CPU 154.54+0.77 s wall 161.80 s maxrss 813200 KB
+exit 0

@@ -1,0 +1,27 @@
+vertical_random_filtered_s0_d60: fresh; stop at 2.0 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'portable'}
+flaime_al best_new 0.0 tested 0
+onr_cu best_new 0.0 tested 0
+written vertical_random_filtered_s0_d60 cpu_run_s 154.8 hook 0.0 {'VmPeak_MB': 1441.7, 'VmSize_MB': 1377.7, 'VmHWM_MB': 914.1, 'VmRSS_MB': 850.5}
+	Command being timed: "python out/twin6/checks/pilot606/pilot606.py vertical random_filtered 0 60 /tmp/s0same/head/vertical_random_filtered_s0_d60 hours=2 fast=1 name=vertical_random_filtered_s0_d60"
+	User time (seconds): 186.20
+	System time (seconds): 0.73
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:13.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 936004
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 56
+	Minor (reclaiming a frame) page faults: 164591
+	Voluntary context switches: 553
+	Involuntary context switches: 35393
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 2664
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

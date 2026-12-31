@@ -1,0 +1,27 @@
+conventional_gpbo7_s0_d90: fresh; stop at 2.0 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'portable'}
+flaime_al best_new 0.0 tested 0
+onr_cu best_new 0.0 tested 0
+written conventional_gpbo7_s0_d90 cpu_run_s 206.3 hook 0.0 {'VmPeak_MB': 1429.2, 'VmSize_MB': 1365.2, 'VmHWM_MB': 883.1, 'VmRSS_MB': 819.4}
+	Command being timed: "python out/twin6/checks/pilot606/pilot606.py conventional gpbo7 0 90 /tmp/s0same/ac32eba/conventional_gpbo7_s0_d90 hours=2 fast=1 name=conventional_gpbo7_s0_d90"
+	User time (seconds): 227.99
+	System time (seconds): 0.71
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:53.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 904288
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 61
+	Minor (reclaiming a frame) page faults: 162821
+	Voluntary context switches: 637
+	Involuntary context switches: 37286
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 8408
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

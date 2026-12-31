@@ -1,0 +1,26 @@
+{
+ "conventional_gpbo7_s0_d90": {
+  "trace_campaigns_equal": true,
+  "n_designs": {
+   "flaime_al": 12306,
+   "onr_cu": 12291
+  },
+  "rec_differs_in": [
+   "cpu_run_s"
+  ],
+  "rec_equal": true,
+  "row_campaigns_equal": true
+ },
+ "vertical_random_filtered_s0_d60": {
+  "trace_campaigns_equal": true,
+  "n_designs": {
+   "flaime_al": 12294,
+   "onr_cu": 12288
+  },
+  "rec_differs_in": [
+   "cpu_run_s"
+  ],
+  "rec_equal": true,
+  "row_campaigns_equal": true
+ }
+}

@@ -655,6 +655,20 @@ def test_detects_an_unsealed_lazy_map():
     assert any("campaign" in w for _, w in Scan().walk(dict(designs=m), "view").hits)
 
 
+def test_proxies_follow_the_data():
+    """Check 4 (decision 10, 2026-12-31): a planner's proxy is built from the lab's data, not from the truth's
+    coefficients with or without noise. ``test_proxy_s0.follows_data`` plants strength readings that follow a made-up
+    law and then its reverse: the fitted arms follow both, and the truth's coefficients (``*_truthproxy``) and the same
+    times lognormal factors (``*_knowstruth``, which check 3 can't see) can't."""
+    from twin.tests.test_proxy_s0 import FITTED, FROM_TRUTH, follows_data
+    for key in ("flaime_al", "onr_cu"):
+        for s in (0, 3):
+            for name in FITTED:
+                assert min(follows_data(name, key, s)) >= 0.8, (name, key, s)
+            for name in FROM_TRUTH:
+                assert min(follows_data(name, key, s)) < 0.8, (name, key, s)
+
+
 def test_proxy_probe():
     """Check 3 on the proxies themselves: the old proxy is the truth's, and stage 0's first fix (the truth's
     coefficients times lognormal factors, now ``*_knowstruth``) passes it for seeds 0-15: the 1 % probe can't see

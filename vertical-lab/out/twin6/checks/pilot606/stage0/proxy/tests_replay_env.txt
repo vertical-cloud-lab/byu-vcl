@@ -1,0 +1,48 @@
+===== /tmp/nf_head_1t.txt (this commit, one thread)
+E         comparison failed
+E         Obtained: 0.28938629810120103
+E         Expected: 0.29004 ± 1.0e-04
+E         comparison failed
+E         Obtained: 0.6518297209530504
+E         Expected: 0.65047 ± 1.0e-04
+FAILED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_random_filtered_s3-180] - assert 0.28938629810120103 == 0.29004 ± 1.0e-04
+  comparison failed
+  Obtained: 0.28938629810120103
+  Expected: 0.29004 ± 1.0e-04
+FAILED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_bofn7_s5-365] - assert 0.6518297209530504 == 0.65047 ± 1.0e-04
+  comparison failed
+  Obtained: 0.6518297209530504
+  Expected: 0.65047 ± 1.0e-04
+2 failed, 15 deselected in 49.49s
+===== /tmp/nf_ac32_mt.txt (ac32eba, default threads)
+E         comparison failed
+E         Obtained: 0.28938629810120103
+E         Expected: 0.29004 ± 1.0e-04
+E         comparison failed
+E         Obtained: 0.6518297209530504
+E         Expected: 0.65047 ± 1.0e-04
+FAILED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_random_filtered_s3-180] - assert 0.28938629810120103 == 0.29004 ± 1.0e-04
+  comparison failed
+  Obtained: 0.28938629810120103
+  Expected: 0.29004 ± 1.0e-04
+FAILED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_bofn7_s5-365] - assert 0.6518297209530504 == 0.65047 ± 1.0e-04
+  comparison failed
+  Obtained: 0.6518297209530504
+  Expected: 0.65047 ± 1.0e-04
+2 failed, 15 deselected in 51.10s
+===== /tmp/nf_ac32_1t.txt (ac32eba, one thread)
+E         comparison failed
+E         Obtained: 0.28938629810120103
+E         Expected: 0.29004 ± 1.0e-04
+E         comparison failed
+E         Obtained: 0.6518297209530504
+E         Expected: 0.65047 ± 1.0e-04
+FAILED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_random_filtered_s3-180] - assert 0.28938629810120103 == 0.29004 ± 1.0e-04
+  comparison failed
+  Obtained: 0.28938629810120103
+  Expected: 0.29004 ± 1.0e-04
+FAILED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_bofn7_s5-365] - assert 0.6518297209530504 == 0.65047 ± 1.0e-04
+  comparison failed
+  Obtained: 0.6518297209530504
+  Expected: 0.65047 ± 1.0e-04
+2 failed, 15 deselected in 45.78s

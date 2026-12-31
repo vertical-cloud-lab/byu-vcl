@@ -17,6 +17,9 @@ ORC job starts. Everything is simulated.
 > 3. **Stage 0 and the MS&T level** (section 9, *Stage 0, 2026-12-31* and *The MS&T level, 2026-12-31*): what ran,
 >    what it cost, and what is left for hosted runners, with the workflow inputs.
 > 4. **New prices** (section 9, *Totals*): stage 2, and the recommended and cheaper versions.
+> 5. **Decision 10, decided by Sterling on 2026-12-31 before `new_arms` and `screen` ran** (sections 2, 4, 5, 9 and
+>    11). The funnel's proxy is fitted to the start data, and the default wrong screen is a milder one; the old wrong
+>    screen is now the extreme case.
 >
 > Before these changes, sections 6 and 7 were as in commit `633ce6f`.
 
@@ -85,7 +88,7 @@ one part of standard BO; it is reported apart from the methods.
 |---|---|---|---|---|---|
 | Uniform random | baseline | `random` | `random_uniform` | yes | |
 | Feasible-only random | baseline | random among the designs the CALPHAD screen passes (the only check before building; density also depends on laser settings the screen doesn't see) | `random_filtered` (draws kept only if the planner's own models give P(made), P(density bar) and P(crack-free) ≥ 0.5) | twin yes; MS&T new, a few lines | the two levels' versions differ, since only the twin has failures to filter |
-| Tiered CALPHAD screening | baseline | `tiered_lib.py` (PR 656) | `tiered` | needs a round 8 check | **fix first:** the plain funnel's copper proxy reads the truth's own coefficients (`twin/policies.py`, `TieredMis`'s docstring). Use a proxy not taken from the truth (`tiered_mis`'s lognormal error, or published coefficients). *2026-12-31:* stage 0 took the lognormal error, which is still centered on the truth (review 2; section 5's differences and decision 10) |
+| Tiered CALPHAD screening | baseline | `tiered_lib.py` (PR 656) | `tiered` | needs a round 8 check | **fix first:** the plain funnel's copper proxy reads the truth's own coefficients (`twin/policies.py`, `TieredMis`'s docstring). Use a proxy not taken from the truth (`tiered_mis`'s lognormal error, or published coefficients). *2026-12-31:* stage 0 took the lognormal error, which is still centered on the truth (review 2; section 5's differences and decision 10). *2026-12-31, decision 10 (Sterling):* fitted instead to the lab's own readings of the old start, which rarely support a fit ([`../stage0/proxy/proxy_s0.md`](../stage0/proxy/proxy_s0.md)); the lognormal version stays only as the labeled upper bound `tiered_knowstruth` |
 | Researcher-led campaign | baseline | new: one factor at a time from the best known alloy, with the screen (round 6g's rules without time) | `expert` (round 6g: known systems first, one factor at a time, the screen, batches at the weekly meeting, `decide_h` hours a composition) | needs a round 8 check | its decision time is the lab's; see section 3 |
 | Standard BO | **primary** | Ax (`ax_standard_bo.py`, PR 656) | `gpbo7` | yes | always kept |
 | Standard BO, calibrated | ablation | not applicable (no noise to calibrate) | `gpbo7_cal` (fully Bayesian porosity) | yes | |
@@ -184,16 +187,29 @@ Mock-up from the pilot (the AI-planned column only; the pilot ran no researcher-
 - **MS&T level:** κ = 0, 0.5 and 1 already make the screen right, half right and wrong (the truth's freezing range is
   f(1 − 0.85κ g/(g + 0.12)); the screen sees only f). At κ = 1 the best design the screen passes reaches 70.3 % of the
   optimum, and the tiered funnel's shortlist 63.5 % (this line said 63.5 % for the screen until review 2 corrected it
-  on 2026-12-31; `../msnt/analysis/screen_cap606.txt`). Every method, 20 seeds at each κ.
-- **Twin:** a new switch for the open CALPHAD node's gate quantities (Kou's index, liquidus, freezing range, β):
-  *right*, the truth's own values; *the pilot's node*, as now; *wrong*, a systematic error that fails the truly best
-  region. As built in stage 0 it fails far more than that: it passes none of the designs with positive true utility,
-  in all 16 seed × alloy cells (review 2), so `tiered` and `expert` can make nothing of value under it. That is an
-  extreme case, unlike the MS&T level's κ = 1, where the screen still passes designs at 70 % of the optimum; a milder
-  wrong screen is part of decision 10 in section 11, before stage 5 spends on it. Stage 0 measures what share of each seed's truly top-decile designs the pilot's node passes, which says
-  whether it is the "half right" case or needs one made. The screen drives `tiered` and `expert`, and copper's
-  liquidus cap in every planner, so the right and wrong cases run for `tiered`, `expert`, `gpbo7` and
-  `random_uniform` (the references).
+  on 2026-12-31; `../msnt/analysis/screen_cap606.txt`). Every method, 20 seeds at each κ. Measured the twin's way
+  (2026-12-31, [`../stage0/arms/wrong_s0.md`](../stage0/arms/wrong_s0.md)), the level's screen passes 37 %, 9 % and
+  0.1 % of the truly top-decile designs at κ = 0, 0.5 and 1: at κ = 1 it fails essentially all of them, not about
+  half as decision 10 below said.
+- **Twin:** a switch for the open CALPHAD node's gate quantities (Kou's index, liquidus, freezing range, β):
+  - *right*: the truth's own values;
+  - *the pilot's node*: as now. It passes 80 % of aluminum's truly top-decile designs and 95 % of copper's
+    (`screen_s0.md`), so it is close to right, not half right;
+  - *half*: made for that reason. The truth's crack-gate quantities times one factor per alloy, failing about half of
+    the truly best designs. It is wrong one way only: it overstates cracking;
+  - *wrong*, since decision 10 (2026-12-31): the open node's own errors in the crack-gate quantities times a factor
+    (aluminum × 2.71, copper × 15), a database that many times as wrong as the open one. The factor makes it fail
+    about half of the truly best designs: 50 % on average, 30–70 % a seed in aluminum and 36–62 % in copper. It was
+    chosen from samples of designs without running any planner. Unlike *half*, it is wrong both ways: of what it
+    passes, 17 % (aluminum) and 30 % (copper) truly crack;
+  - *wrong_extreme*: stage 0's first *wrong*, the truth's quantities reflected about the gate. It passes none of the
+    designs with a positive true utility, in all 16 seed × alloy cells (review 2), so `tiered` and `expert` can make
+    nothing of value under it. It is kept as the extreme case, and is harsher than the MS&T level's κ = 1 on what it
+    leaves: κ = 1 still passes designs at 69 % of the best.
+
+  The screen drives `tiered` and `expert`, and copper's liquidus cap in every planner, so the right and wrong cases
+  run for `tiered`, `expert`, `gpbo7` and `random_uniform` (the references). Stage 0's `screen` group runs `tiered`
+  under all four (one seed, both labs); stage 5 runs *wrong*, with *wrong_extreme* an unpriced extra.
 
 ## 5. Fairness
 
@@ -210,15 +226,20 @@ The same for every method:
 - **recommendation:** part 2's rule, for every method at every date;
 - **what nobody sees:** no planner reads the truth, the oracle or a hidden value. The truth is read only to score.
   Stage 0 adds a test that fails if a planner holds a truth field or calls the truth while deciding (section 9 lists
-  what it can't see), and gives `tiered`'s proxy its own error (below: still centered on the truth).
+  what it can't see), and, since decision 10, one that fails if a planner's proxy is built from the truth's
+  coefficients, with or without noise (`twin/tests/test_proxy_s0.py`). `tiered`'s and `pkgfn3_ga`'s proxy is fitted
+  to the start data (below).
 
 Differences that remain, stated in every report:
 
-- `tiered` and `pkgfn3_ga` rank designs by a hand-written strength proxy whose coefficients are the truth's own, each
-  off by a lognormal factor drawn per seed (σ 0.4): centered on the truth, it ranks random designs almost as the
-  truth's coefficients do (median Spearman 0.96; 20 to 22 of the top 24 the same; review 2, 2026-12-31). `pkgfn3_ga`
-  uses it at every decision to choose which designs its network scores. No other method gets this prior;
-- random search and the screen don't learn from the start data;
+- `tiered` and `pkgfn3_ga` rank designs by a strength proxy fitted to the lab's own readings of the old start's eight
+  designs, which they now make first like the model-based arms (decision 10, 2026-12-31;
+  [`../stage0/proxy/proxy_s0.md`](../stage0/proxy/proxy_s0.md)). The start data rarely support a fit: in the pilot's
+  `gpbo7` runs at most 3 of the 8 aluminum start designs were read, and only in 5 of 16 lab-seeds. Copper's third
+  reading came on day 199–349 in 9 of 16. So for most of the year they rank by the screen alone, in a random order.
+  Until decision 10 the proxy was the truth's coefficients times lognormal factors (σ 0.4, median Spearman 0.96 with
+  them), a prior no other method got. It is kept only as the labeled upper bound `*_knowstruth`, not scheduled;
+- random search doesn't learn from the start data, and the funnel learns only its strength proxy from it;
 - the researchers' time is office hours, the AI's is around the clock;
 - the authors' pKGFN searches with 2 restarts and 16 raw samples, against their 70 and 700;
 - the pilot ran on seven CPU models, and its runs are not bit-reproducible across them (the portable pin is applied
@@ -475,10 +496,10 @@ session did on its own runner, and what is left for [`ci/stage0_606.yml`](../../
 | The noise fixes inside the planners (change 1), the pilot's version kept as an ablation | done; smoke runs of `gpbo7` (both labs), `bofn7`, `random_filtered`, `gpbo7_cal` and `saasbo7` (conventional) ran clean, and each decision log shows the new noise handling | section 2; `twin/opt/noisefix606.py`; [`../stage0/smoke/`](../stage0/smoke/) |
 | The new models on the pilot's saved data, 30 days ahead, against the truth | done (below) | [`../stage0/models/models_s0.md`](../stage0/models/models_s0.md) |
 | The paired check of old against new | in the workflow: every model-based planner in the conventional lab, 8 seeds; the automated lab's `gpbo7`, `gpbo7_score`, `gpbo7_ei` and `random_filtered` for a year and `gpbo7_cal` and `bofn7` to day 240, 4 seeds | [`../stage0/jobs_s0.py`](../stage0/jobs_s0.py), [`../stage0/paired_s0.py`](../stage0/paired_s0.py) |
-| `tiered`'s copper proxy no longer from the truth, and a test that fails if any planner can read a truth field | **in part.** The proxy is no longer the truth's exact coefficients (the old one stays as `tiered_truthproxy`), but each coefficient is the truth's times a lognormal factor (σ 0.4, its own seed stream), so it is centered on the truth and ranks designs almost as the truth's coefficients do (median Spearman 0.96; review 2, [`proxy_corr_s0.txt`](../stage0/review/proxy_corr_s0.txt)). A proxy independent of the truth is decision 10. Planners see a sealed view. The test fails on the old code. On the new, it passes: every arm's six-day campaign in both alloys (13 arms) and the 5 checks that it catches the old leaks, 18 of 18 ([`no_truth_campaigns_after_review2.txt`](../stage0/arms/no_truth_campaigns_after_review2.txt)); and every model-based arm's decision on an informative aluminum view, 10 of 10: 7 on the code before review 2's fixes, and 3 after two faults were fixed (the test's scan crashed on JAX arrays; the pKGFN adapter divided by a $0 cost; [`no_truth_slow_first.txt`](../stage0/arms/no_truth_slow_first.txt), [`no_truth_slow_rerun.txt`](../stage0/arms/no_truth_slow_rerun.txt)). The workflow's tests job reruns all of it on the final code. It checks what a planner holds and which truth methods it calls while deciding. It can't see a planner read the hidden records' data directly while deciding, or module-level state imported on purpose (`arms_s0._LABS` reaches the campaign); no planner does either, checked by reading (review 2) | `twin/opt/arms_s0.py`, `twin/policies.py`, `twin/tests/test_no_truth.py`, [`../stage0/arms/`](../stage0/arms/) |
-| The new arms on round 8's engine, with short smoke runs | done: `tiered`, `expert`, `bofn7_noreuse`, `pkgfn3_ga`, 23 tests; short conventional smoke runs (their gates hold the planners back from a model decision in a short run); a year of each in the workflow's `new_arms` | `twin/opt/arms_s0.py`, `twin/tests/test_arms_s0.py` |
+| `tiered`'s copper proxy no longer from the truth, and a test that fails if any planner can read a truth field | **done (decision 10, 2026-12-31).** The proxy is fitted to the lab's readings of the old start ([`proxy_s0.md`](../stage0/proxy/proxy_s0.md)); `twin/tests/test_proxy_s0.py` fails any proxy built from the truth's coefficients, with or without noise, and passes the fitted one. Before decision 10 each coefficient was the truth's times a lognormal factor (σ 0.4), centered on the truth (median Spearman 0.96; review 2, [`proxy_corr_s0.txt`](../stage0/review/proxy_corr_s0.txt)); that version is the labeled upper bound `*_knowstruth`, and the truth's exact one stays as `*_truthproxy` for old rows. Planners see a sealed view. The test fails on the old code. On the new, it passes: every arm's six-day campaign in both alloys (13 arms) and the 5 checks that it catches the old leaks, 18 of 18 ([`no_truth_campaigns_after_review2.txt`](../stage0/arms/no_truth_campaigns_after_review2.txt)); and every model-based arm's decision on an informative aluminum view, 10 of 10: 7 on the code before review 2's fixes, and 3 after two faults were fixed (the test's scan crashed on JAX arrays; the pKGFN adapter divided by a $0 cost; [`no_truth_slow_first.txt`](../stage0/arms/no_truth_slow_first.txt), [`no_truth_slow_rerun.txt`](../stage0/arms/no_truth_slow_rerun.txt)). The workflow's tests job reruns all of it on the final code. It checks what a planner holds and which truth methods it calls while deciding. It can't see a planner read the hidden records' data directly while deciding, or module-level state imported on purpose (`arms_s0._LABS` reaches the campaign); no planner does either, checked by reading (review 2) | `twin/opt/arms_s0.py`, `twin/policies.py`, `twin/tests/test_no_truth.py`, [`../stage0/arms/`](../stage0/arms/) |
+| The new arms on round 8's engine, with short smoke runs | done: `tiered`, `expert`, `bofn7_noreuse`, `pkgfn3_ga`, 23 tests; short conventional smoke runs (their gates hold the planners back from a model decision in a short run); a year of each in the workflow's `new_arms`. *Decision 10 (2026-12-31):* `tiered` and `pkgfn3_ga` rebuilt on the fitted proxy, with 8 smoke runs in both labs, two of them past the first fit, and both wrong screens in a campaign ([`proxy_s0.md`](../stage0/proxy/proxy_s0.md)); `test_arms_s0.py` 26 tests, `test_proxy_s0.py` 23 | `twin/opt/arms_s0.py`, `twin/opt/proxy_s0.py`, `twin/tests/test_arms_s0.py`, `twin/tests/test_proxy_s0.py` |
 | The authors' pKGFN adapter, tested on a few decisions | done, on frozen decisions only; not campaign-ready (it raises unless `PKGFN_AUTHORS_TRY=1`) and not scheduled | `twin/opt/pkgfn_authors_s0.py`, `twin/opt/vendor_pkgfn/` (frazier-lab/partial_kgfn at `501924b`, MIT) |
-| The screen switch, and the share of the truly best designs the pilot's node passes | done: of the truly best tenth of designs, the pilot's node passes 80 % in aluminum (60–90 % over seeds) and 95 % in copper (86–100 %); right 100 % and 99 %; half 50 % and 50 % (by construction: its factor was fitted to give 50 % on these samples); wrong 0 %, and none of the designs with any positive true utility (an extreme case; section 4) | [`../stage0/arms/screen_s0.md`](../stage0/arms/screen_s0.md), [`half_s0.md`](../stage0/arms/half_s0.md) |
+| The screen switch, and the share of the truly best designs the pilot's node passes | done: of the truly best tenth of designs, the pilot's node passes 80 % in aluminum (60–90 % over seeds) and 95 % in copper (86–100 %); right 100 % and 99 %; half 50 % and 50 % (by construction: its factor was fitted to give 50 % on these samples); wrong 0 %, and none of the designs with any positive true utility (an extreme case; section 4). *Decision 10 (2026-12-31):* that one is now `wrong_extreme`, and `wrong` is a milder one, 50 % and 50 % by construction ([`wrong_s0.md`](../stage0/arms/wrong_s0.md)) | [`../stage0/arms/screen_s0.md`](../stage0/arms/screen_s0.md), [`half_s0.md`](../stage0/arms/half_s0.md), [`wrong_s0.md`](../stage0/arms/wrong_s0.md) |
 | The portable pin before numpy | done (not with `legacy=1`); its cost measured (above) | `pilot606.py`, [`../stage0/pin/`](../stage0/pin/) |
 | Checkpoints at days 120, 240 and 365; saves inside a day; an hourly save | done; a run stopped at day 112.5 and carried on, and one saved 13 times, each match the unbroken run bit for bit | `pilot606.py`, [`../stage0/cmp_inday_s0.txt`](../stage0/cmp_inday_s0.txt), [`../stage0/savetest/`](../stage0/savetest/) |
 | The slow planners' cost: profile, then the cuts that keep the picks | done (above) | [`../stage0/slow/`](../stage0/slow/), `twin/opt/fast606.py` |
@@ -507,9 +528,12 @@ V3 into them is a change to the method, not a fix. It is a stand-in for the auth
 `.github/workflows/stage0_606.yml`, then dispatch on branch `claude/issue-605-20261225-1556`:
 
 1. `groups=selftest` (a few minutes): two 30-day runs to try the machinery on hosted runners.
-2. All inputs at their defaults (`groups` empty, `pin=off`, `fast=1`, `hours=4.5`, `tests=true`): 178 runs in 89
-   jobs, two runs a job, plus the tests job. About 146 CPU-h from the pilot's CPU (266 if every run cost as much as
-   the pilot's costliest seed); the speed cut should bring it lower.
+2. All inputs at their defaults (`groups` empty, `pin=off`, `fast=1`, `hours=4.5`, `tests=true`): 180 runs in 90
+   jobs, two runs a job, plus the tests job. About 147 CPU-h from the pilot's CPU (267 if every run cost as much as
+   the pilot's costliest seed); the speed cut should bring it lower. (Decision 10 added `screen`'s two
+   `wrong_extreme` runs, 0.5 CPU-h; it was 178 runs and 146 CPU-h. As dispatched on 2026-12-31: the self-test, then
+   `paired_conv,paired_auto,cutcheck` and `paired_auto_slow` from `ac32eba`; `new_arms` and `screen` from the commit
+   that has decision 10, given in the PR thread.)
 3. Again with `resume_run_id` set to the previous dispatch's run id, until its summary says nothing is waiting.
 
 With this session's runner (17.2 busy CPU-h in all at 05:05 UTC, helpers included: about 7 for the MS&T level and
@@ -520,6 +544,12 @@ group but `paired_auto_slow` first (192.9 CPU-h at worst) alongside the MS&T wor
 total under 285 whatever happens (282); then `paired_auto_slow` (23.8 expected, 73.2 at worst) once the first jobs' CPU is
 known. `pin=portable` would make it about 320; I recommend unpinned for stage 0, since every compared
 pair shares a runner.
+
+*Updated 06:20 UTC, 2026-12-31 (decision 10).* That session's runner used about 1.5 CPU-h more
+([`../stage0/proxy/proxy_s0.md`](../stage0/proxy/proxy_s0.md)), and `screen` gained two `wrong_extreme` runs (0.5
+expected, 0.8 at worst). Expected: 17.2 + 1.5 + 146.9 + 48 = about 214. At worst, with the same order: every group
+but `paired_auto_slow` 193.6, the MS&T workflow 72.1 and the runner's 18.7 make 284.4, still under 285, then
+`paired_auto_slow`.
 
 ### The MS&T level, 2026-12-31
 
@@ -680,15 +710,19 @@ were approved on 2026-12-30):
 8. Whether a capped GP may be used past year 1 in the automated lab.
 9. Then each stage's launch, one at a time. This session launched nothing on GitHub: stage 0's and the MS&T level's
    remaining runs wait for their two workflow files to be installed and dispatched.
-10. **New (review 2, 2026-12-31):** two choices about the funnel before stage 1 or 5 counts on it.
-    - *Its strength proxy.* Stage 0's is the truth's own coefficients with lognormal error, so on average it knows the
-      truth, which no other method does. Keep it and state it (as now); or give it published coefficients, which
-      someone would have to choose; or fit it to the start data, a change to the method. Decided before stage 0's
-      workflow is dispatched, either costs nothing extra; after, it means re-running `tiered`'s and `pkgfn3_ga`'s
-      stage-0 runs (at most about 5 CPU-h).
-    - *The wrong screen.* As built it passes nothing of value, so `tiered` and `expert` can't make anything worth
-      having under it and stage 5 would mostly measure that. A milder one, failing about half of the truly best designs
-      as κ = 1 does at the MS&T level, would cost nothing extra to build: `half_s0.py` already finds such factors.
+10. **Decided (Sterling, 2026-12-31), both halves done before `new_arms` and `screen` ran:**
+    - *Its strength proxy:* fitted to the start data ([`../stage0/proxy/proxy_s0.md`](../stage0/proxy/proxy_s0.md)).
+      The start data rarely support a fit, so the funnel ranks by its screen alone for most of the year; nothing was
+      added to make up for it. The previous version (the truth's coefficients with lognormal error) is the labeled
+      upper bound `*_knowstruth`. The MS&T level's tiered method doesn't have the problem: it ranks by the CALPHAD node
+      outputs it pays for, which every method can query.
+    - *The wrong screen:* a milder one is the default `wrong`, failing about half of the truly best designs, and the
+      old one is `wrong_extreme` ([`../stage0/arms/wrong_s0.md`](../stage0/arms/wrong_s0.md)). The reason given for
+      it, "as κ = 1 does at the MS&T level", was wrong: κ = 1 fails essentially all of that level's top decile
+      (section 4).
+    - *Still open:* whether stage 1 or 5 should also run the upper bound `tiered_knowstruth`, and whether the funnel
+      should refit its proxy on all of its own readings rather than the start's alone. That would be a learning
+      funnel, a different method.
 
 ## 12. In plain language
 
