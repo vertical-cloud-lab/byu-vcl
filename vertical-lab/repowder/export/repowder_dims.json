@@ -1,7 +1,7 @@
 {
  "_about": "The AMAZEMET rePowder at BYU as PR 318's model draws it (vertical-lab/repowder/model.py), refined with Audrey Christiansen's Dec 29 2026 readings. Lengths in mm; positions in Mark A's frame: the floor (bare concrete) under the cone's axis, x to the operator's right, y back into the machine, z up. See README.md here.",
- "built_from_commit": "c0ca714",
- "model_sha1": "0a929f3f3942",
+ "built_from_commit": "33151d5",
+ "model_sha1": "4ca79e002043",
  "frames": {
   "mark_a": "origin: the floor under the cone's axis; x right, y back (away from the operator), z up; mm",
   "model": "repowder/model.py's own: origin on the floor under the furnace axis, the same axes; mm",
@@ -1325,7 +1325,7 @@
     -15.45,
     32.0,
     162.97,
-    311.26
+    331.26
    ]
   },
   "cone_hoses": {
@@ -1338,7 +1338,7 @@
    ],
    "opacity": 1.0,
    "box_mark_a": [
-    55.61,
+    56.31,
     193.77,
     -23.89,
     167.21,
@@ -2645,9 +2645,10 @@
    "source": "audrey_photos A1: the axis to the hose loop's far leg"
   },
   "couplings.stub_z": {
-   "value": 300.0,
-   "status": "assumed",
-   "source": "the jacket's stub and elbow, from photo A by eye; the fit to photo A checks it (notes/repowder_readings.md)"
+   "value": 320.0,
+   "status": "measured",
+   "source": "fitted to Audrey's photo A (check_fit.py: the elbow's height that fits the other nine picks best, 6.3 px RMS; was 300, assumed)",
+   "note": "a photo fit, not a tape: +-10 mm"
   },
   "couplings.second_hose": {
    "value": 1,

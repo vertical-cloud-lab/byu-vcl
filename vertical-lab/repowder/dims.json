@@ -41,7 +41,7 @@
   "couplings.fitting_d": {"value": 20.0, "status": "measured", "source": "audrey_photos B3"},
   "couplings.hose_d": {"value": 18.0, "status": "measured", "source": "audrey_photos B4"},
   "couplings.loop_far_r": {"value": 166.0, "status": "measured", "source": "audrey_photos A1: the axis to the hose loop's far leg"},
-  "couplings.stub_z": {"value": 300.0, "status": "assumed", "source": "the jacket's stub and elbow, from photo A by eye; the fit to photo A checks it (notes/repowder_readings.md)"},
+  "couplings.stub_z": {"value": 320.0, "status": "measured", "source": "fitted to Audrey's photo A (check_fit.py: the elbow's height that fits the other nine picks best, 6.3 px RMS; was 300, assumed)", "note": "a photo fit, not a tape: +-10 mm"},
   "couplings.second_hose": {"value": 1, "status": "assumed", "source": "audrey_photos: a second hose from a barbed fitting behind the elbow"},
 
   "chamber.front_y": {"value": -120.0, "status": "measured", "source": "audrey (item 11)"},
