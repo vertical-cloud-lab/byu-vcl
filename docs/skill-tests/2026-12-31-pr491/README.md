@@ -30,17 +30,16 @@ hardware or topics, so a skill that only helps with the lab's own projects shoul
 
 | Skill | v1 | v2 | v3 | Committed |
 | --- | --- | --- | --- | --- |
-| visual-requests | [`versions/visual-requests-v1.md`](versions/visual-requests-v1.md) | [`versions/visual-requests-v2.md`](versions/visual-requests-v2.md) | [`versions/visual-requests-v3.md`](versions/visual-requests-v3.md) | `58dcb6b`: v3 plus two wording changes and one untested sentence on feedback when the medium is wrong |
+| visual-requests | [`versions/visual-requests-v1.md`](versions/visual-requests-v1.md) | [`versions/visual-requests-v2.md`](versions/visual-requests-v2.md) | [`versions/visual-requests-v3.md`](versions/visual-requests-v3.md) | `58dcb6b`: v3 plus two wording changes and one sentence on feedback when the medium is wrong; tested separately as "committed text" |
 | facility-design | [`versions/facility-design-v1.md`](versions/facility-design-v1.md) | `bf89f12` exactly | | `5d9cd81` was v1 plus one sentence; `bf89f12` is v2 |
 | cad-renders | `d8f3df6` exactly | `6ffd5c7` exactly | | `6ffd5c7` is v2 |
 
 ## Method
 
-- **Runs.** One fresh subagent (Claude Opus 5.5) per task and condition, in its own folder, plus second
-  runs on vr1 and vr3 (see Results). With a skill, the task
-  opened with the skill's name, description and folder path, as an installed skill appears, and the agent chose
-  whether to read it. Runs were asked to keep the final reply under 120 words. Two heavy runs shared the 4-core
-  machine at a time.
+- **Runs.** One fresh subagent (Claude Opus 5.5) per task and condition, in its own folder, plus second runs on
+  vr1 and vr3 (see Results). With a skill, the task opened with the skill's name, description and folder path, as
+  an installed skill appears, and the agent chose whether to read it. Runs were asked to keep the final reply under
+  120 words. Two heavy runs shared the 4-core machine at a time.
 - **Blind grading.** A fresh grader per task saw lettered folders in random order, the prompt and the criteria,
   not the conditions. It scored each criterion PASS (1), PARTIAL (0.5) or FAIL (0) with evidence, and was told to
   compute numbers itself, open the images and pull frames from the videos. For fd2 and fd3 the packet also held an
@@ -68,15 +67,19 @@ Totals out of 7 per task. Where a run was graded twice, both grades are shown (f
 | Total, latest version per task | 19 | 17.5 | | 21 (v3, v2, v3) | |
 
 **Second runs.** To test the exact committed text (`58dcb6b`, which v3 had not been) and to see how much a
-no-skill run varies, vr3 got one more run of each and a new blind grade of all four vr3 folders
-([`results/vr3-grade4.md`](results/vr3-grade4.md)):
+no-skill run varies, vr1 and vr3 each got one more run of each, and a new grader scored each task's four folders
+blind together ([`results/vr1-grade2.md`](results/vr1-grade2.md), [`results/vr3-grade4.md`](results/vr3-grade4.md)):
 
-| vr3, grade 4 | No skill, run 1 | No skill, run 2 | v3 | Committed text |
+| | No skill, run 1 | No skill, run 2 | v3 | Committed text |
 | --- | --- | --- | --- | --- |
-| Total | 6.5 | 6.0 | 7 | 7 |
-| Words | 1,140 | 1,013 | 457 | 363 |
+| vr1 | 6.0 | 5.5 | 7 | 7 |
+| vr3 | 6.5 | 6.0 | 7 | 7 |
+| vr1 reply, words | 432 | 516 | 632 | 825 |
+| vr3 feedback, words | 1,140 | 1,013 | 457 | 363 |
 
-vr1 is being re-run the same way.
+The second no-skill vr1 run made a finished 2.5-minute video on six unconfirmed guesses and gave no checks to
+judge it by. The committed text's vr1 reply was the longest of the four, which the grader noted (vr1 has no
+length criterion).
 
 Where no skill lost points: on vr1 it asked four questions (the criteria allow three) and its "things to check"
 were questions about the SOP, not conditions a reviewer could verify; on vr3 its feedback ran to 1,140 words and
@@ -114,9 +117,8 @@ meeting, change only what was asked" brought fd1 and fd3 back down, but not fd2.
 
 Where no skill lost points, in both grades: the coin-cell run never checked that no part passes through another
 (nothing visibly did), and the flow-cell run said it had measured the template's scale in the PDF but left no code
-or record of the check. Every version
-got PARTIAL for "looked before finishing" in both grades: v2's line asking the agent to look at frames of the
-finished files and say so changed nothing. v2 was committed for its other line, re-run the checks and the render
+or record of the check. Every version got PARTIAL for "looked before finishing" in both grades: v2's line asking
+the agent to look at frames of the finished files and say so changed nothing. v2 was committed for its other line, re-run the checks and the render
 after the last model edit: both graders found v1's coin-cell video older than its last model edit (and the second
 found v0's GIF older than its last script edit), while v2's check ran during its final render. One run each.
 
@@ -132,9 +134,12 @@ skill instead.
 | fd1 / fd2 / fd3 | 66 / 58 / 28 | 95 / 62 / 36 | 82 / 73 / 46 | 55 / 47 / 45 | |
 | cr1 / cr2 | 95 / 52 | 77 / 56 | 92 / 48 | 66 / 37 | |
 
+Second runs: vr1, no skill 30 and the committed text 25; vr3, no skill 8 and the committed text 11.
+
 ## Limitations
 
-- One run per task and condition, and the same run moved by up to 0.5 between graders. A difference of a point or
+- One run per task and condition except the second runs on vr1 and vr3, and the same run moved by up to 0.5
+  between graders. A difference of a point or
   less over three tasks is within that noise.
 - Most criteria were met by most conditions, so the rubric can't separate good from very good.
 - The criteria were written from the same principles as the skills, so they favor the skills' way of working. A tie
@@ -148,6 +153,7 @@ skill instead.
 The harness assumes the paths it ran in (`/tmp/evals/tasks`, `/tmp/work/<run>`, `/tmp/grade/<task>`,
 `/tmp/evals-private`); edit them at the top of each script. `setup_run.py <task> <condition>` makes a run folder
 with a `TASK.md`. `build_packet.py <task> <conditions...>` (which calls `prep_grade.py`) makes the blind packet and
-writes the key separately. `grader_prompt.txt` is the grader prompt, `export_results.py` writes `results/`, and
-`deblind.py` prints the totals per condition. `fd3/fixtures/round1_topview.gif` is left out to save space:
+writes the key separately; `packet_runs.py` does the same for a hand-picked list of runs (the second runs).
+`grader_prompt.txt` is the grader prompt, `export_results.py` writes `results/`, and `deblind.py` prints the totals
+per condition. `fd3/fixtures/round1_topview.gif` is left out to save space:
 `python render_round1.py` in that folder makes it again.
