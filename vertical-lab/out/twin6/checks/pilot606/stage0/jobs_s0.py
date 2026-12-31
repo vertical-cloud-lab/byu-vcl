@@ -22,23 +22,40 @@ numpy, saving inside a simulated day, the kept checkpoints). The groups:
   CPU-h, and most of it is the last 65 days), seeds 0-3.
 * ``new_arms``: a one-seed smoke run of each of stage 0's new arms: a year in the conventional lab; in the automated
   lab a year for ``tiered`` and ``expert`` and day 240 for ``bofn7_noreuse`` and ``pkgfn3_ga``.
-* ``screen``: the screen switch's right and wrong cases (``screen=right|wrong``) for ``tiered``, one seed, both labs.
-* ``finish``: the pilot's last run, ``vertical_gpbo7_cal_s6``, carried on from its day-358 checkpoint (the pilot's
-  artifact ``pilot606-vertical_gpbo7_cal_s6`` in run 52771220842) exactly as the pilot ran it (``legacy=1``), with
-  stage 0's saving inside a day so that a long day can't lose a job.
+* ``screen``: the screen switch's right, half and wrong cases (``screen=right|half|wrong``) for ``tiered``, one seed,
+  both labs (the pilot's node is ``new_arms``' ``tiered`` run).
+* ``cutcheck``: fast606's cuts against BoTorch's own path over a long run, in the automated lab where they matter:
+  ``vertical_gpbo7_s0`` and ``vertical_gpbo7_cal_s0_d240`` with the cuts (``_cf``, ``fast=1``) and without (``_nf``,
+  ``fast=0``), each pair in one job so that both run on one CPU model, to compare decision by decision and to measure
+  the saving on the late days.
+* ``finish`` (only when named: the session is finishing it on its own runner, stage0/finish/):
+  the pilot's last run, ``vertical_gpbo7_cal_s6``, carried on from its day-358 checkpoint (the pilot's artifact
+  ``pilot606-vertical_gpbo7_cal_s6`` in run 52771220842) exactly as the pilot ran it (``legacy=1``), with stage 0's
+  saving inside a day and fast606's cuts (``inday=1 fast=1``, slow606.md: about 1 CPU-h instead of 12 to 30).
 * ``selftest`` (only when named): two 30-day runs, to try the workflow (restore, stop, carry on, skip) for pennies.
 
-**Packs.** A hosted runner has 4 CPUs and 16 GB and the pilot ran one single-threaded run on each, so a job here runs a
-pack: up to four runs at once, a fully Bayesian run (``gpbo7_cal``, ``saasbo7``) counting as two for memory (resident
-peaks in the pilot: 5.3 GB against 2.2 for the others). This cuts the jobs and the wall time, not the CPU-hours. Each
-run keeps its own artifact (``stage0-NAME``), so a later dispatch restores, skips or carries on each run whatever pack
-it lands in.
+**Switches every run gets from the dispatch.** ``fast=1`` (fast606's cuts: exact in algebra, picks kept, slow606.md)
+unless ``S0_FAST=0``; the ``cutcheck`` runs are always ``fast=0``. The pin comes from the environment (``TWIN_PIN``:
+the workflow's ``pin`` input, ``off`` by default, slow606.md section 6); run_pack.sh records it with each run and
+won't carry a run on under another.
+
+**Packs.** A hosted runner has 4 vCPUs on 2 physical cores (hyper-threading) and 16 GB, and the pilot ran one
+single-threaded run on each. A job here runs a pack of two runs, one per physical core: one pair (a seed's two noise
+variants, or the cut check's two), so that both runs of a pair share a CPU model (changed on 2026-12-31 from four runs
+a job: two runs sharing a core through hyper-threading each run at about 60 % of the speed, so each run's own CPU
+clock reads about 1.6 times the pilot's for the same work, the unit of this plan's CPU-hours; resident peaks in the
+pilot 5.3 GB for a fully Bayesian run, so two fit in 16 GB). Each run keeps its own artifact (``stage0-NAME``), so a
+later dispatch restores, skips or carries on each run whatever pack it lands in.
 
 **CPU-hours.** Each job's estimate is the pilot's measured CPU to that day for the same (lab, planner), mean and largest
 of 8 seeds (``PILOT_CPU_H``, from ``results/runs/*/NAME.mem.jsonl.xz``), with the noise fixes assumed to cost the same;
-the new arms' are the plan's estimates (``plan/costs606.md``).
+the new arms' are the plan's estimates (``plan/costs606.md``). The pilot's runs were unpinned in effect and uncut, so
+these are the estimates for ``pin=off``; fast606's cuts only lower them (by how much, the ``cutcheck`` runs measure).
+With ``pin=portable``, multiply by ``PIN_FACTOR`` (the conventional lab measured on this session's runner, stage0/pin/;
+the automated lab's from slow606.md's matrix products).
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -74,30 +91,41 @@ NEW_CPU_H = {
 }
 # the pilot's last run, carried on from day 358: days 359-365 of an automated gpbo7_cal year. Day 359 alone held 9+
 # re-plans of 2,300-4,000 CPU s; the pilot's other automated gpbo7_cal runs spent 2-6 CPU-h on their last 7 days
-FINISH_CPU_H = (12.0, 30.0)
+FINISH_CPU_H = (1.0, 2.0)        # with fast606's cuts (slow606.md section 5: 0.7 CPU-h of searches); 12 to 30 without
+# pin=portable against pin=off: a whole conventional run costs the same (stage0/pin/: 625 against 630 CPU s, side by
+# side); the automated lab's late decisions, which are large matrix products, up to 2-5 times (slow606.md section 6).
+# Priced as 1x for the conventional lab and 3x for the automated lab
+PIN_FACTOR = {"conventional": 1.0, "vertical": 3.0}
+FAST = os.environ.get("S0_FAST", "1") != "0"
 
 MAP_KB, FB_KB = 3500000, 8000000                  # jobs606.MEM_KB: the address-space cap of one run
-FB = ("gpbo7_cal", "saasbo7")                       # two slots of a pack (memory)
+FB = ("gpbo7_cal", "saasbo7")                       # fully Bayesian: 5.3 GB resident at the pilot's peak
 BIG_KB = ("gpbo7_cal", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
 PILOT_RUN, PILOT_ART = "52771220842", "pilot606-vertical_gpbo7_cal_s6"
-SLOTS = 4
+SLOTS = 2                                           # runs a job: one per physical core (2 on a hosted runner)
 
 
 def _keep(seed, days, variant):
     """Kept checkpoints: days 120, 240 and the run's end for seeds 0-1 (section 8's checks on saved states), the end
-    for the new variant's other seeds (a later stage carries them on), none for the ablation's other seeds."""
+    for the new variant's other seeds, none for the ablation's other seeds. Days 120 and 240 are resumable to this
+    run's horizon; the end is the finished twin (``final``), for checks on saved states only. A later stage that runs
+    past the horizon can't carry any of them on as they are: bench6.simulate refuses a checkpoint saved for another
+    number of days (review of 2026-12-31)."""
     if seed <= 1:
         return ",".join(str(d) for d in (120, 240, days) if d <= days)
     return str(days) if variant == "fixed" else ""
 
 
-def _job(group, lab, pol, seed, days, variant="fixed", screen="pilot", extra=None, cpu=None):
+def _job(group, lab, pol, seed, days, variant="fixed", screen="pilot", extra=None, cpu=None, cut=None):
     name = f"{lab}_{pol}" + ("_pn" if variant == "pilot" else "") + f"_s{seed}"
     if days != 365:
         name += f"_d{days}"
     if screen != "pilot":
         name += f"_scr{screen}"
-    opts = {"name": name}
+    if cut is not None:                                 # the cut check: fast606's cuts on (_cf) or off (_nf)
+        name += "_cf" if cut else "_nf"
+    fast = FAST if cut is None else cut
+    opts = {"name": name, "fast": "1" if fast else "0"}
     if variant == "pilot":
         opts["noise"] = "pilot"
     if screen != "pilot":
@@ -110,7 +138,7 @@ def _job(group, lab, pol, seed, days, variant="fixed", screen="pilot", extra=Non
         tab = PILOT_CPU_H.get((lab, pol)) or NEW_CPU_H.get((lab, pol)) or {}
         cpu = tab.get(days) or (None, None)
     return dict(name=name, group=group, lab=lab, policy=pol, seed=int(seed), days=int(days), variant=variant,
-                screen=screen, opts=opts, mem_kb=FB_KB if pol in BIG_KB else MAP_KB, slots=2 if pol in FB else 1,
+                screen=screen, opts=opts, mem_kb=FB_KB if pol in BIG_KB else MAP_KB, slots=1,
                 cpu_h=cpu[0], cpu_h_max=cpu[1])
 
 
@@ -134,14 +162,20 @@ def all_jobs():
             days = 240 if (lab == "vertical" and pol in ("bofn7_noreuse", "pkgfn3_ga")) else 365
             out.append(_job("new_arms", lab, pol, 0, days))
     for lab in ("conventional", "vertical"):
-        for scr in ("right", "wrong"):
+        for scr in ("right", "half", "wrong"):
             out.append(_job("screen", lab, "tiered", 0, 365, screen=scr,
                             cpu=NEW_CPU_H[(lab, "tiered")][365]))
+    for pol, days in (("gpbo7", 365), ("gpbo7_cal", 240)):
+        for cut in (True, False):
+            j = _job("cutcheck", "vertical", pol, 0, days, cut=cut)
+            j["opts"].pop("keep", None)
+            out.append(j)
     for lab, pol in (("conventional", "gpbo7"), ("vertical", "random_filtered")):
         j = _job("selftest", lab, pol, 0, 30, cpu=(0.02, 0.05))
         j["opts"].pop("keep", None)
         out.append(j)
-    fin = _job("finish", "vertical", "gpbo7_cal", 6, 365, extra={"legacy": "1", "inday": "1"}, cpu=FINISH_CPU_H)
+    fin = _job("finish", "vertical", "gpbo7_cal", 6, 365, extra={"legacy": "1", "inday": "1", "fast": "1"},
+               cpu=FINISH_CPU_H)
     fin["opts"].pop("keep", None)
     fin["opts"]["name"] = fin["name"] = "vertical_gpbo7_cal_s6"
     fin["seed_from"] = (PILOT_RUN, PILOT_ART)
@@ -149,8 +183,8 @@ def all_jobs():
     return out
 
 
-GROUPS = ("paired_conv", "paired_auto", "paired_auto_slow", "new_arms", "screen", "finish", "selftest")
-DEFAULT = GROUPS[:-1]                                   # ``selftest`` runs only when named
+GROUPS = ("paired_conv", "paired_auto", "paired_auto_slow", "new_arms", "screen", "cutcheck", "finish", "selftest")
+DEFAULT = GROUPS[:-2]                                   # ``finish`` and ``selftest`` run only when named
 
 
 def select(groups=None, only=None):
@@ -162,23 +196,27 @@ def select(groups=None, only=None):
 
 
 def packs(J):
-    """Runs packed four slots to a job, within a group: the costliest planner first, so a pack's runs end near
-    together, and a seed's two variants side by side, so they share a CPU model."""
+    """Runs packed ``SLOTS`` to a job, within a group: the costliest planner first, so a pack's runs end near
+    together, and the runs of one pair (a seed's two noise variants, or the cut check's with and without the cuts)
+    always in one pack, so that they share a CPU model."""
     out = []
     cost = {}
     for j in J:
         cost[(j["lab"], j["policy"])] = max(cost.get((j["lab"], j["policy"]), 0.0), j["cpu_h"] or 0.0)
     for g in GROUPS:
-        gj = sorted((j for j in J if j["group"] == g),
-                    key=lambda j: (-cost[(j["lab"], j["policy"])], j["lab"], j["policy"], j["seed"], j["days"],
-                                   j["variant"], j["name"]))
+        units = {}
+        for j in (j for j in J if j["group"] == g):
+            units.setdefault((j["lab"], j["policy"], j["seed"], j["days"], j["screen"]), []).append(j)
+        order = sorted(units, key=lambda k: (-cost[(k[0], k[1])], k))
         cur, used = [], 0
-        for j in gj:
-            if used + j["slots"] > SLOTS and cur:
+        for k in order:
+            members = sorted(units[k], key=lambda j: (j["variant"], j["name"]))
+            need = sum(j["slots"] for j in members)
+            if used + need > SLOTS and cur:
                 out.append((g, cur))
                 cur, used = [], 0
-            cur.append(j)
-            used += j["slots"]
+            cur.extend(members)
+            used += need
         if cur:
             out.append((g, cur))
     rows = []
@@ -186,7 +224,7 @@ def packs(J):
     for g, members in out:
         count[g] = count.get(g, 0) + 1
         r = dict(pack=f"{g}-{count[g]:02d}", members=" ".join(m["name"] for m in members))
-        for i in range(SLOTS):
+        for i in range(4):                              # the workflow's upload steps m1-m4
             r[f"m{i + 1}"] = members[i]["name"] if i < len(members) else ""
         rows.append(r)
     return rows
@@ -224,6 +262,7 @@ def main(argv):
         P = packs(J)
         print("| Group | Runs | Packs (hosted jobs) | CPU-h, from the pilot's mean | CPU-h, from its largest seed |")
         print("|---|---|---|---|---|")
+        # pin=off; with pin=portable about PIN_FACTOR times these (the table's footnote)
         tot = [0, 0, 0.0, 0.0]
         for g in GROUPS:
             gj = [j for j in J if j["group"] == g]
@@ -235,6 +274,11 @@ def main(argv):
             tot = [tot[0] + len(gj), tot[1] + n_p, tot[2] + a, tot[3] + b]
             print(f"| `{g}` | {len(gj)} | {n_p} | {a:.1f} | {b:.1f} |")
         print(f"| **all** | **{tot[0]}** | **{tot[1]}** | **{tot[2]:.1f}** | **{tot[3]:.1f}** |")
+        pa = sum((j["cpu_h"] or 0.0) * PIN_FACTOR[j["lab"]] for j in J)
+        pb = sum((j["cpu_h_max"] or 0.0) * PIN_FACTOR[j["lab"]] for j in J)
+        print(f"\nFor ``pin=off`` (the default), at the pilot's speed of one run a core; fast606's cuts only lower "
+              f"these. With ``pin=portable``, about {pa:.0f} to {pb:.0f} CPU-h (the automated lab's runs about "
+              f"{PIN_FACTOR['vertical']:g} times as costly, the conventional lab's the same).")
         if kv.get("runs"):
             print("\n| Run | Group | Lab | Planner | Seed | Days | Options | CPU-h (mean / largest) |\n|---|---|---|---|---|---|---|---|")
             for j in J:

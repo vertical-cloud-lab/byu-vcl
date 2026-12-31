@@ -173,7 +173,10 @@ class FixedNoiseFit(_fit_base()):
         """All rows with the last fit's hyperparameters (the fixed noise is the rows' own, so it is not copied)."""
         t0 = time.perf_counter()
         m = self._new(X, Y)
-        sd = {k: v for k, v in self.model.state_dict().items() if "noise_covar.noise" not in k or "second" in k}
+        # the outcome transform is the new rows' (the targets and the fixed noise were standardized with it): the
+        # old model's Standardize buffers are not copied (review of 2026-12-31; bo7.Fit._rebuild, the pilot's, does)
+        sd = {k: v for k, v in self.model.state_dict().items()
+              if ("noise_covar.noise" not in k or "second" in k) and not k.startswith("outcome_transform")}
         m.load_state_dict(sd, strict=False)
         m.eval()
         self.log.append((len(X), "rebuild", round(time.perf_counter() - t0, 4)))
@@ -245,9 +248,12 @@ def new_build_var(model):
 class BuildScatter:
     """A constraint on what a new build would be (V1): ``Z[..., k] + sd * e - bar``, with ``e`` fixed seeded standard
     normal draws, one per Monte Carlo sample and point, shared by every candidate (and, for a fully Bayesian model, by
-    every MCMC draw, each with its own ``sd``). The draws for point j don't depend on how many points follow it, so
-    the baseline's draws are the same in ``prune_inferior_points`` and in the acquisition. ``var``: a float, or a 1-D
-    tensor with one value per MCMC draw (the samples' dimension -3 before the output is taken)."""
+    every MCMC draw, each with its own ``sd``). The draws are fixed per (Monte Carlo sample count, points in the call):
+    BoTorch applies the constraints to the baseline's samples (all its points) and, separately, to the candidate's (q
+    points), so a candidate's draws are independent of every baseline point's (with draws by position alone the
+    candidate shared the first baseline point's draws; review of 2026-12-31), and the same for every candidate (common
+    random numbers across the search). ``var``: a float, or a 1-D tensor with one value per MCMC draw (the samples'
+    dimension -3 before the output is taken)."""
 
     BLOCK = 256
 
@@ -260,11 +266,11 @@ class BuildScatter:
 
     def _eps(self, mc: int, n: int):
         torch = _t()
-        blocks = self._blocks.setdefault(int(mc), [])
+        blocks = self._blocks.setdefault((int(mc), int(n)), [])
         while len(blocks) * self.BLOCK < n:
             b = len(blocks)
-            g = torch.Generator().manual_seed((self.seed * 1_000_003 + NOISE_SEED * 7919 + int(mc) * 131 + b)
-                                              % (1 << 62))
+            ss = np.random.SeedSequence([int(self.seed), NOISE_SEED, int(mc), int(n), b])
+            g = torch.Generator().manual_seed(int(ss.generate_state(1, np.uint64)[0]) % (1 << 62))
             blocks.append(torch.randn(int(mc), self.BLOCK, generator=g, dtype=torch.double))
         return torch.cat(blocks, -1)[:, :n] if len(blocks) > 1 else blocks[0][:, :n]
 
@@ -289,8 +295,8 @@ def scatter_cons(al: bool, models: dict, ix: dict, seed: int = 0) -> list:
     from twin.opt import bo7
     lp = math.log(1.0 - (bo7.AL_DENSE if al else bo7.CU_DENSE))
     lc = math.log(bo7.CRACK_FREE + bo7.CRACK_OFF)
-    return [BuildScatter(ix["log_por"], lp, new_build_var(models["log_por"]), seed=seed),
-            BuildScatter(ix["log_crack"], lc, new_build_var(models["log_crack"]), seed=seed + 1)]
+    return [BuildScatter(ix["log_por"], lp, new_build_var(models["log_por"]), seed=2 * int(seed)),
+            BuildScatter(ix["log_crack"], lc, new_build_var(models["log_crack"]), seed=2 * int(seed) + 1)]
 
 
 def scatter_info(cons) -> dict:

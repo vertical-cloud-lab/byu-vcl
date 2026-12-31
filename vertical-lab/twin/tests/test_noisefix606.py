@@ -140,7 +140,8 @@ def test_fixed_noise_fit_is_part2s_and_conditions_with_each_rows_variance():
 # ------------------------------------------------------------------------------------------------- V1
 def test_build_scatter_adds_fixed_draws_of_the_noise():
     """``BuildScatter``: latent sample + sd * fixed draws - bar; the same draws for every candidate and every call,
-    the baseline's draws the same whatever follows them, one sd per MCMC draw for a fully Bayesian model."""
+    a candidate's (a call of q points) independent of the baseline's (a call of all its points), one sd per MCMC draw
+    for a fully Bayesian model."""
     c = NF.BuildScatter(1, 0.5, 0.04, seed=11)
     Z = torch.zeros(64, 5, 7, 3)                                    # (mc, batch, n, m)
     a, b = c(Z), c(Z)
@@ -148,8 +149,11 @@ def test_build_scatter_adds_fixed_draws_of_the_noise():
     assert torch.equal(a[:, 0], a[:, 4])                           # shared over the batch of candidates
     e = (a + 0.5) / 0.2
     assert abs(float(e.mean())) < 0.2 and abs(float(e.std()) - 1.0) < 0.2
-    longer = c(torch.zeros(64, 1, 300, 3))
-    assert torch.equal(longer[:, 0, :7], a[:, 0])                   # prefix-stable
+    base = c(torch.zeros(64, 300, 3))                               # the baseline's 300 points
+    cand = c(torch.zeros(64, 5, 1, 3))                              # five candidates, q = 1
+    assert torch.equal(cand[:, 0], cand[:, 4])                      # the same draws for every candidate
+    assert not torch.equal(cand[:, 0, 0], base[:, 0])               # not the first baseline point's (review)
+    assert torch.equal(c(torch.zeros(64, 300, 3)), base)            # fixed: the same again
     ens = NF.BuildScatter(0, 0.0, torch.tensor([0.01, 0.04, 0.09]), seed=1)
     Ze = torch.zeros(32, 2, 3, 4, 2)                                # (mc, batch, mcmc, n, m)
     out = ens(Ze)

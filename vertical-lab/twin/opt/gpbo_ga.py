@@ -146,6 +146,13 @@ class _Logger:
     def write(self, rec: dict, arrays: dict):
         if not self.on:
             return
+        # PR 606 stage 0: a run carried on from a checkpoint in another directory (the pilot's last run, finished
+        # elsewhere) keeps its log under the current TWIN_ACQOPT_LOG, not the path it was saved with (the same
+        # directory when nothing moved); and the folder is made if missing, since an artifact drops empty folders
+        root = os.environ.get("TWIN_ACQOPT_LOG")
+        if root and self.dir.parent != Path(root):
+            self.dir = Path(root) / self.dir.name
+        self.dir.mkdir(parents=True, exist_ok=True)
         rec = dict(rec, idx=self.i)
         with open(self.dir / "decisions.jsonl", "a") as fh:
             fh.write(json.dumps(rec, default=_json) + "\n")

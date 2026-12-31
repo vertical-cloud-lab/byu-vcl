@@ -110,7 +110,8 @@ MEASURES = (("B", -1), ("days", +1), ("usd", +1), ("R", -1), ("fail", +1))
 def main(argv):
     root = Path(argv[0]) if argv else HERE / "runs"
     runs = [r for r in (load_run(d) for d in sorted(p for p in root.iterdir() if p.is_dir())) if r]
-    by = {(r["lab"], r["arm"], r["seed"], r.get("H") or r["hz"], r["screen"], r["variant"]): r for r in runs}
+    by = {(r["lab"], r["arm"], r["seed"], float(r.get("H") or r["hz"] or 365), r["screen"], r["variant"]): r
+          for r in runs}
     groups = sorted({k[:2] + (k[3],) for k in by if k[5] == "fixed" and k[4] == "pilot"})
     res, flags = [], []
     for r in runs:

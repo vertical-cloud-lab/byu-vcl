@@ -1,0 +1,38 @@
+{
+ "a": "/tmp/s0/pin/off_conventional_gpbo7_s0",
+ "b": "/tmp/s0/pin/portable_conventional_gpbo7_s0",
+ "campaigns": {
+  "flaime_al": {
+   "decisions_a": 7,
+   "decisions_b": 7,
+   "compared": 7,
+   "same_before_first_difference": 3,
+   "within_1e9_before_first_difference": 0,
+   "first_difference": {
+    "i": 3,
+    "day_a": 115.5417,
+    "day_b": 115.5417
+   },
+   "wall_s_a": 77.5,
+   "wall_s_b": 81.5,
+   "wall_s_a_before": 35.9,
+   "wall_s_b_before": 36.1
+  }
+ },
+ "row_same": {
+  "flaime_al": {
+   "best_new": true,
+   "n_new_alloys": true,
+   "spent": true,
+   "demonstrated": true,
+   "spend_curve": true
+  },
+  "onr_cu": {
+   "best_new": true,
+   "n_new_alloys": true,
+   "spent": true,
+   "demonstrated": true,
+   "spend_curve": true
+  }
+ }
+}

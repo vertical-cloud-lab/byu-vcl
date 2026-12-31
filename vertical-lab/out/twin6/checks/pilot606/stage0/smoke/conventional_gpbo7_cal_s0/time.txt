@@ -1,0 +1,24 @@
+	Command being timed: "bash -c ulimit -v 8000000; exec python out/twin6/checks/pilot606/pilot606.py conventional gpbo7_cal 0 130 /tmp/s0/smoke/conventional_gpbo7_cal_s0 "
+	User time (seconds): 825.99
+	System time (seconds): 3.86
+	Percent of CPU this job got: 44%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 30:49.33
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2550212
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 79
+	Minor (reclaiming a frame) page faults: 726201
+	Voluntary context switches: 19600
+	Involuntary context switches: 312829
+	Swaps: 0
+	File system inputs: 12248
+	File system outputs: 3296
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

@@ -61,9 +61,10 @@ def _is_ref(space, comp, refs):
     return any(all(abs(comp.get(e, 0.0) - r[e]) < 0.06 for e in r) for r in refs)
 
 
-def rows_with_designs(key, v, dom):
+def rows_with_designs(key, v, dom, nine=False):
     """``bo7.data_al`` / ``data_cu`` for a view and the design behind each baseline row (each tested part), in order
-    (round 8's ``run8.rows_with_designs``)."""
+    (round 8's ``run8.rows_with_designs``). ``nine`` False: the pilot's rows (the bars cube's crack reading) whatever
+    the module's noise mode, so that ``rec_v0`` in a ``noise=fixed`` run is the pilot's rule (review of 2026-12-31)."""
     from twin.opt import bo7
 
     class _CuRef:
@@ -72,7 +73,7 @@ def rows_with_designs(key, v, dom):
             return bo7.cu_reference(v_)
 
     al = key == "flaime_al"
-    D = bo7.data_al(None, v, dom) if al else bo7.data_cu(_CuRef, v, dom)
+    D = bo7.data_al(None, v, dom, nine=nine) if al else bo7.data_cu(_CuRef, v, dom)
     dids = []
     if al:
         tested = {t["build"] for t in v["tests"] if t.get("build") is not None}

@@ -1,0 +1,17 @@
+conventional_gpbo7_s0: fresh; stop at 5.4 h; memory restart at 0.6 of the cap (None MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 0.004, 'screen': 'pilot', 'pin_late': False, 'fast': False, 'pin': 'off'}
+conventional_gpbo7_s0: saved at day 2.958 (6648252 bytes) and carried on
+conventional_gpbo7_s0: saved at day 5.833 (6715084 bytes) and carried on
+conventional_gpbo7_s0: saved at day 9.417 (6719020 bytes) and carried on
+conventional_gpbo7_s0: saved at day 12.75 (6715652 bytes) and carried on
+conventional_gpbo7_s0: saved at day 15.667 (6729968 bytes) and carried on
+conventional_gpbo7_s0: saved at day 19.042 (6721756 bytes) and carried on
+conventional_gpbo7_s0: saved at day 22.125 (6720736 bytes) and carried on
+conventional_gpbo7_s0: saved at day 24.542 (6727744 bytes) and carried on
+conventional_gpbo7_s0: saved at day 27.167 (6724228 bytes) and carried on
+conventional_gpbo7_s0: saved at day 29.583 (6727260 bytes) and carried on
+conventional_gpbo7_s0: saved at day 32.042 (6732184 bytes) and carried on
+conventional_gpbo7_s0: saved at day 35.125 (6730740 bytes) and carried on
+conventional_gpbo7_s0: saved at day 38.417 (6724500 bytes) and carried on
+flaime_al best_new 0.0 tested 0
+onr_cu best_new 0.0 tested 0
+written conventional_gpbo7_s0 cpu_run_s 141.9 hook 0.0 {'VmPeak_MB': 1476.8, 'VmSize_MB': 1412.8, 'VmHWM_MB': 928.1, 'VmRSS_MB': 864.6}

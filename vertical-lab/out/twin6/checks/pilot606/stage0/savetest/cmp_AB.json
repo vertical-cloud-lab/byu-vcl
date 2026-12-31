@@ -1,0 +1,21 @@
+{
+ "a": "/tmp/s0/savetest/A",
+ "b": "/tmp/s0/savetest/B",
+ "campaigns": {},
+ "row_same": {
+  "flaime_al": {
+   "best_new": true,
+   "n_new_alloys": true,
+   "spent": true,
+   "demonstrated": true,
+   "spend_curve": true
+  },
+  "onr_cu": {
+   "best_new": true,
+   "n_new_alloys": true,
+   "spent": true,
+   "demonstrated": true,
+   "spend_curve": true
+  }
+ }
+}

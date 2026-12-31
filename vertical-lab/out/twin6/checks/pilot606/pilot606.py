@@ -73,6 +73,10 @@ HOURS = float(kv.pop("hours", "5.4"))
 # run's state at those days (``NAME.dDAY.ckpt.xz``: resumable checkpoints, the last one the year's end)
 INDAY = kv.pop("inday", "0" if LEGACY else "1") == "1"
 KEEP = tuple(int(x) for x in kv.pop("keep", "").split(",") if x.strip())
+# stage 0 (review, 2026-12-31): save the resumable checkpoint every ``save_every`` hours of wall time and carry on in
+# this process, so that a run ended at the job's limit inside one long simulated day (run_pack.sh's timeout) loses
+# at most that much. 0: off. A save and its reload change nothing (twin/ckpt6.py; stage0/cmp_inday_s0.txt)
+SAVE_EVERY = float(kv.pop("save_every", "1.0"))
 STOP_H = float(kv.pop("stop_h", "nan"))                # tests only: stop (and save) at the first step at this hour
 CONFIRM = kv.pop("confirm", "on") == "on"
 CONF_DAYS = kv.pop("confirm_days", None)               # tests only: e.g. confirm_days=150,160 (aluminum)
@@ -152,7 +156,7 @@ bofn7.BOFN7.RELEASE = True
 SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log_por": 0.05}, CU_CENSORED=False,
                 confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed(),
                 DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True, noise=NOISE, rule=RULE, legacy=LEGACY, inday=INDAY,
-                keep=list(KEEP), screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
+                keep=list(KEEP), save_every=SAVE_EVERY, screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
                 pin=os.environ.get("TWIN_PIN", ""))
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
@@ -266,8 +270,13 @@ def run_async(self, *aa, **kw):
     def stop(g):
         hooks(self, g)
         if orig is not None and KEEP and g > g0 and not g % 24.0 and int(g // 24) in KEEP and \
-                int(g // 24) not in _RUN["kept"]:
-            _RUN["snap"] = int(g // 24)                          # stop here, keep a copy, carry on (main)
+                int(g // 24) not in _RUN["kept"] and int(g // 24) < DAYS:
+            _RUN["snap"] = int(g // 24)                          # stop here, keep a copy, carry on (main); the
+            return True                                          # horizon's is the finished twin, kept after the run
+        if orig is not None and SAVE_EVERY > 0 and g > g0 and (INDAY or not g % 24.0) and \
+                time.time() - _RUN.get("saved_t", T_JOB) >= SAVE_EVERY * 3600.0 and \
+                (_RUN["stop_at"] is None or time.time() < _RUN["stop_at"]):
+            _RUN["snap"] = "save"                                # save, reload and carry on (main)
             return True
         if orig is not None and orig(g):
             return True
@@ -310,10 +319,16 @@ def main():
           f"{MEM_RESTART:g} of the cap ({_cap_kb() and round(_cap_kb() / 1024.0)} MB; restarts so far {RESTARTS}); "
           f"switches {SWITCHES}", flush=True)
     t0, c0 = time.time(), time.process_time()
+    _RUN["saved_t"] = time.time()
     while True:
         _RUN["snap"] = None
         out, tw = B6.simulate(cfg, ckpt=str(CKPT), stop_at=stop_at)
+        if out is None and _RUN["snap"] == "save":
+            _RUN["saved_t"] = time.time()
+            print(f"{NAME}: saved at day {tw['day']} ({tw['bytes']} bytes) and carried on", flush=True)
+            continue
         if out is None and _RUN["snap"] is not None:
+            _RUN["saved_t"] = time.time()
             # a day in ``keep``: the saved state is copied and the run carries on from it in this process (a resumed
             # run is the same run: twin/ckpt6.py)
             import shutil

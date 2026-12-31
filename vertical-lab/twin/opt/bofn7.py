@@ -897,7 +897,8 @@ class BOFN7(B7._BO7, P3.GPBO3):
             from twin.opt import noisefix606 as NF
             ix = {k: i for i, k in enumerate(self.out)}
             cons = NF.scatter_cons(self.al, {k: self.nfits[k].model for k in ("log_por", "log_crack")}, ix,
-                                   seed=int(self.seed) * 7 + int(self.n_dec))
+                                   seed=int(np.random.SeedSequence([int(self.seed), int(self.n_dec), 606])
+                                            .generate_state(1)[0]))
             self._last_scatter = NF.scatter_info(cons)
         n0 = len(acts)
         picked, picks, pend_new = [], [], []

@@ -4,7 +4,8 @@
 #
 # To install: copy this file to .github/workflows/stage0_606.yml (the Claude app can't write there).
 #
-# The runs (vertical-lab/out/twin6/checks/pilot606/stage0/jobs_s0.py; `jobs_s0.py table --runs` lists each one):
+# The runs (vertical-lab/out/twin6/checks/pilot606/stage0/jobs_s0.py; `jobs_s0.py table --runs` lists each one).
+# CPU-h from the pilot's mean CPU per (lab, planner) to that day, and in brackets from its costliest seed:
 #   paired_conv       112 runs  the paired check of the noise fixes inside the planners, conventional lab: every
 #                               model-based planner, seeds 0-7, a year, new (noise=fixed) and the pilot's (noise=pilot,
 #                               _pn); both under part 2's recommendation rule                       ~57 CPU-h (78)
@@ -13,31 +14,52 @@
 #   paired_auto_slow   16 runs  the same for gpbo7_cal and bofn7, seeds 0-3, to day 240             ~24 CPU-h (73)
 #   new_arms            8 runs  a one-seed smoke run of tiered, expert, bofn7_noreuse and pkgfn3_ga in both labs
 #                               (a year; day 240 for the last two in the automated lab)              ~7 CPU-h (21)
-#   screen              4 runs  tiered with the screen right and wrong, one seed, both labs, a year  ~1 CPU-h (2)
-#   finish              1 run   the pilot's vertical_gpbo7_cal_s6 carried on from its day-358 checkpoint
-#                               (artifact pilot606-vertical_gpbo7_cal_s6 of run 52771220842) as the pilot ran it,
-#                               saving inside a day                                                 ~12 CPU-h (30)
+#   screen              6 runs  tiered with the screen right, half and wrong, one seed, both labs    ~1.5 CPU-h (2)
+#   cutcheck            4 runs  fast606's cuts on (_cf) and off (_nf), vertical gpbo7 s0 (a year) and gpbo7_cal s0
+#                               (day 240), each pair in one job: picks compared decision by decision ~9 CPU-h (15)
+#   finish              1 run   only when named (the session finished it on its own runner): the pilot's
+#                               vertical_gpbo7_cal_s6 from its day-358 checkpoint (artifact pilot606-vertical_gpbo7_cal_s6
+#                               of run 52771220842) as the pilot ran it, with the cuts                ~1 CPU-h (2)
 #   selftest            2 runs  only when named: two 30-day runs to try the machinery                ~0.05 CPU-h
-# All but selftest: 173 runs in 54 jobs, about 150 CPU-h from the pilot's mean CPU (280 if every run cost as much as
-# the pilot's costliest seed). The CPU-hours are the runs' own (one thread each); the jobs' set-up adds about 5 runner
-# minutes each.
+# All the default groups: 178 runs in 89 jobs, about 146 CPU-h from the pilot's mean CPU (266 if every run cost as
+# much as the pilot's costliest seed), plus the tests job (~2 CPU-h). The CPU-hours are the runs' own (one thread
+# each, one run a physical core, as the pilot's); each job's set-up adds about 5 runner minutes. Expect the runs to
+# come in under these: every run gets fast606's cuts (fast=1) unless the `fast` input says 0, and the pilot's runs had
+# none (on the pilot's stuck day 359 the cuts made a decision 27 times cheaper, same picks).
 #
-# Each job runs a pack of up to four runs at once on the runner's 4 CPUs (a fully Bayesian run, gpbo7_cal or saasbo7,
-# counts as two for memory), via stage0/run_pack.sh, which for each run:
+# The pin (input `pin`). `off` (the default) sets no kernels, as the pilot ran in effect, so a run's rows depend on
+# the runner's CPU model; every pair of runs compared in stage 0 shares a job and so a CPU model. `portable` pins
+# the kernels before numpy loads (twin/repro.py), for rows that repeat on any CPU. A conventional-lab run costs the
+# same pinned (stage0/pin/: 625 against 630 CPU s, side by side); the automated lab's late decisions, large matrix
+# products, run 2-5 times slower (stage0/slow/slow606.md section 6), so the whole stage would be about 320 CPU-h
+# pinned (jobs_s0.py table). Keep one pin across the dispatches of a campaign: run_pack.sh refuses to carry a run on
+# under another pin (pin-mismatch).
+#
+# Each job runs a pack of two runs at once, one per physical core of the runner (a pair: a seed's two noise variants,
+# or the cut check's two, so both share a CPU model), via stage0/run_pack.sh, which for each run:
 #   1. restores its directory from the previous dispatch's artifact stage0-NAME (resume_run_id), or for `finish`
 #      from the pilot's artifact,
 #   2. skips it if the directory holds its row,
-#   3. runs pilot606.py under its address-space cap with hours=HOURS: a run still going then stops at its next
-#      hour's step and is saved (NAME.ckpt.xz), to be carried on by the next dispatch.
-# Each run's directory is uploaded as the artifact stage0-NAME (row, trace, recommendations and confirmations, memory
-# log, decision logs, console logs, kept checkpoints NAME.dDAY.ckpt.xz and any checkpoint to carry on), kept 90 days;
-# each job also uploads stage0rec-PACK (status.json and collected.json of its runs, no checkpoints). A last job
-# merges the stage0rec-* into stage0-collected and writes the runs still waiting on a checkpoint to the summary.
+#   3. runs pilot606.py under its address-space cap with hours=HOURS (4.5 by default): a run still going then stops
+#      at its next hour's step, inside a simulated day if need be, and is saved (NAME.ckpt.xz), to be carried on by
+#      the next dispatch. It also saves every hour of wall time (save_every=1.0), and a step still going at HOURS + 50
+#      minutes is ended (timeout), so one long planner decision can cost at most the hour since the last save, never
+#      the job's upload.
+# Each run's directory is uploaded as the artifact stage0-NAME (row, trace with each cube's own print settings,
+# recommendations and confirmations, memory log, decision logs, console logs, kept checkpoints NAME.dDAY.ckpt.xz at
+# days 120, 240 and 365 for seeds 0-1, and any checkpoint to carry on), kept 90 days; each job also uploads
+# stage0rec-PACK (status.json and collected.json of its runs, no checkpoints). A last job merges the stage0rec-* into
+# stage0-collected and writes the runs still waiting on a checkpoint to the summary.
+#
+# The tests job (input `tests`, first dispatch only): the slow half of the no-truth test (every model-based planner's
+# decision on a saved view; NO_TRUTH_SLOW=1), the cuts' tests, the new arms' tests and the noise fixes' tests,
+# uploaded as stage0-tests.
 #
 # How to run it: dispatch with groups=selftest first (a few minutes), then with groups empty (everything). Dispatch
 # again with resume_run_id set to the previous dispatch's run id until the summary says nothing waits: finished runs
-# are skipped, stopped ones carry on. Every dispatch must name the same groups (or empty), since a run's artifact is
-# carried only from the immediately previous dispatch. Nothing is committed: a later session fetches the artifacts.
+# are skipped, stopped ones carry on. Every dispatch must name the same groups (or empty) and the same pin, since a
+# run's artifact is carried only from the immediately previous dispatch. Nothing is committed: a later session
+# fetches the artifacts.
 
 name: twin stage0 606
 
@@ -49,7 +71,7 @@ on:
         required: true
         default: claude/issue-605-20261225-1556
       groups:
-        description: "Groups, comma-separated (empty: all but selftest): paired_conv, paired_auto, paired_auto_slow, new_arms, screen, finish, selftest"
+        description: "Groups, comma-separated (empty: all but finish and selftest): paired_conv, paired_auto, paired_auto_slow, new_arms, screen, cutcheck, finish, selftest"
         required: false
         default: ""
       only:
@@ -61,13 +83,30 @@ on:
         required: false
         default: ""
       hours:
-        description: "Hours of running per job before a run stops and is saved"
+        description: "Hours of running per job before a run stops and is saved (a step still going 50 min later is ended; its last hourly save stands)"
         required: false
-        default: "5.0"
+        default: "4.5"
       max_parallel:
         description: "Most jobs at once (empty: GitHub's limit)"
         required: false
         default: ""
+      pin:
+        description: "Floating-point kernels: off (as the pilot ran; rows depend on the CPU model) or portable (rows repeat on any CPU, about 2x the CPU). Same for every dispatch of a campaign"
+        required: false
+        type: choice
+        options: ["off", "portable"]
+        default: "off"
+      fast:
+        description: "fast606's cuts to the gpbo7 family's decisions (1, picks kept to round-off) or BoTorch's own path (0). The cutcheck runs ignore it"
+        required: false
+        type: choice
+        options: ["1", "0"]
+        default: "1"
+      tests:
+        description: "Run the tests job (the slow no-truth test and stage 0's other tests, about 2 CPU-h); only on a first dispatch (no resume_run_id)"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -79,7 +118,8 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.14.4"
-  TWIN_PIN: portable
+  TWIN_PIN: ${{ inputs.pin }}
+  S0_FAST: ${{ inputs.fast }}
   PYTHONHASHSEED: "0"
   PIP_TIMEOUT: "600"
   PIP_RETRIES: "2"
@@ -100,9 +140,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Python 3.14.4, the image's own (setup-python has no 3.14.4 for Ubuntu 26.04; as in the deployed pilot606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
       - name: The packs
         id: plan
         working-directory: vertical-lab
@@ -132,16 +171,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branch }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-          cache-dependency-path: vertical-lab/out/twin6/requirements.txt
+      - name: Python 3.14.4, the image's own (setup-python has no 3.14.4 for Ubuntu 26.04; as in the deployed pilot606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
       - name: The pinned environment
         working-directory: vertical-lab
         run: |
-          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
-          pip install -r out/twin6/requirements.txt
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          python -m pip install -r out/twin6/requirements.txt
           nproc
           free -g
           grep -m1 "model name" /proc/cpuinfo
@@ -216,6 +252,43 @@ jobs:
         run: |
           echo "run_pack.sh exited ${{ steps.run.outputs.exit }}"
           exit 1
+
+  tests:
+    if: inputs.tests && inputs.resume_run_id == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own (setup-python has no 3.14.4 for Ubuntu 26.04; as in the deployed pilot606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The pinned environment
+        working-directory: vertical-lab
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          python -m pip install -r out/twin6/requirements.txt pytest
+          grep -m1 "model name" /proc/cpuinfo
+      - name: Stage 0's tests
+        working-directory: vertical-lab
+        run: |
+          set +e
+          mkdir -p "$RUNNER_TEMP/tests"
+          rc=0
+          NO_TRUTH_SLOW=1 /usr/bin/time -v python -m pytest twin/tests/test_no_truth.py -q -rA -p no:cacheprovider \
+            > "$RUNNER_TEMP/tests/test_no_truth_slow.txt" 2>&1 || rc=1
+          /usr/bin/time -v python -m pytest twin/tests/test_fast606.py twin/tests/test_arms_s0.py twin/tests/test_noisefix606.py \
+            -q -rA -p no:cacheprovider > "$RUNNER_TEMP/tests/test_stage0.txt" 2>&1 || rc=1
+          tail -n 25 "$RUNNER_TEMP/tests/"*.txt
+          for f in "$RUNNER_TEMP/tests/"*.txt; do echo "- $(basename "$f"): $(grep -E '[0-9]+ (passed|failed)' "$f" | tail -n 1)" >> "$GITHUB_STEP_SUMMARY"; done
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage0-tests
+          path: ${{ runner.temp }}/tests/
+          retention-days: 90
+          overwrite: true
 
   collect:
     needs: [plan, run]

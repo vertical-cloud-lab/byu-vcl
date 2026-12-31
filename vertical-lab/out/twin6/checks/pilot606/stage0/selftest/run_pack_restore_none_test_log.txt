@@ -1,0 +1,5 @@
+== 1: resume id with no such artifact, hours 0.01
+conventional_gpbo7_s0_d30: no artifact stage0-conventional_gpbo7_s0_d30 in run 52866334584; starting fresh
+conventional_gpbo7_s0_d30: pilot606.py conventional gpbo7 0 30 hours=0.01 name=conventional_gpbo7_s0_d30 fast=1 (cap 3500000 kB, TWIN_PIN=off)
+Terminated                 RESUME_RUN_ID=52866334584 TWIN_PIN=off bash out/twin6/checks/pilot606/stage0/run_pack.sh /tmp/s0/rp 0.01 $N
+pack exit 143

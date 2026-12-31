@@ -1,0 +1,34 @@
+{
+ "a": "/tmp/s0/smoke/vertical_gpbo7_s0",
+ "b": "/tmp/s0/cut/vertical_gpbo7_s0",
+ "campaigns": {
+  "flaime_al": {
+   "decisions_a": 10,
+   "decisions_b": 10,
+   "compared": 10,
+   "same_before_first_difference": 10,
+   "within_1e9_before_first_difference": 0,
+   "first_difference": null,
+   "wall_s_a": 142.0,
+   "wall_s_b": 181.2,
+   "wall_s_a_before": 142.0,
+   "wall_s_b_before": 181.2
+  }
+ },
+ "row_same": {
+  "flaime_al": {
+   "best_new": true,
+   "n_new_alloys": true,
+   "spent": true,
+   "demonstrated": true,
+   "spend_curve": true
+  },
+  "onr_cu": {
+   "best_new": true,
+   "n_new_alloys": true,
+   "spent": true,
+   "demonstrated": true,
+   "spend_curve": true
+  }
+ }
+}
