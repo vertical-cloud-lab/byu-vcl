@@ -9,14 +9,14 @@ B is the best alloy printed and tested so far, as % of each kappa's optimum. Int
 |---|---|---|---|---|---|---|---|---|
 | Uniform random | 20 | 19.7 (9.3 to 30.1) | 25.3 (15.4 to 35.3) | 37.0 (28.5 to 45.5) | 0% (0/20) | 100.0 (100.0 to 100.0) | 0% (0/20) | 100.0 (100.0 to 100.0) |
 | Feasible-only random | 20 | 21.6 (10.7 to 32.5) | 34.5 (23.7 to 45.2) | 53.5 (45.0 to 61.9) | 5% (1/20) | 99.1 (97.7 to 100.6) | 0% (0/20) | 100.0 (100.0 to 100.0) |
-| Tiered CALPHAD screening *(partial: 1 of 20)* | 1 | 41.8 | 86.0 | 86.5 | 100% (1/1) | 40.0 | 0% (0/1) | 100.0 |
+| Tiered CALPHAD screening | 20 | 36.4 (28.6 to 44.1) | 59.7 (52.1 to 67.3) | 78.6 (72.4 to 84.7) | 70% (14/20) | 71.4 (61.9 to 80.8) | 5% (1/20) | 99.1 (97.5 to 100.7) |
 | Researcher-led, one factor at a time | 20 | 51.3 (43.9 to 58.8) | 62.4 (55.2 to 69.6) | 65.8 (58.6 to 73.1) | 25% (5/20) | 84.2 (73.0 to 95.3) | 5% (1/20) | 98.6 (96.3 to 101.0) |
 | Standard BO (Ax) | 20 | 9.2 (2.4 to 15.9) | 33.0 (23.5 to 42.6) | 64.3 (57.1 to 71.4) | 30% (6/20) | 92.7 (86.5 to 98.9) | 0% (0/20) | 100.0 (100.0 to 100.0) |
-| Plain EI (ablation) *(partial: 1 of 20)* | 1 | 29.2 | 82.7 | 93.3 | 100% (1/1) | 46.3 | 100% (1/1) | 80.0 |
-| SAASBO *(partial: 1 of 20)* | 1 | 29.2 | 43.9 | 75.6 | 0% (0/1) | 100.0 | 0% (0/1) | 100.0 |
-| BOFN with powder reuse | 0 | – | – | – | – | – | – | – |
-| BOFN without reuse (ablation) *(partial: 1 of 20)* | 1 | 59.1 | 87.4 | 97.4 | 100% (1/1) | 42.1 | 100% (1/1) | 63.1 |
-| pKGFN, hand-written stand-in (not the authors') | 0 | – | – | – | – | – | – | – |
+| Plain EI (ablation) | 20 | 18.5 (9.4 to 27.5) | 37.9 (26.6 to 49.1) | 71.4 (62.4 to 80.4) | 45% (9/20) | 87.0 (79.5 to 94.5) | 20% (4/20) | 95.2 (90.9 to 99.4) |
+| SAASBO | 20 | 17.1 (11.5 to 22.7) | 31.1 (24.8 to 37.3) | 54.8 (46.6 to 63.0) | 15% (3/20) | 97.8 (95.0 to 100.7) | 10% (2/20) | 98.4 (96.3 to 100.6) |
+| BOFN with powder reuse | 20 | 39.7 (31.2 to 48.1) | 65.2 (54.9 to 75.4) | 93.0 (89.2 to 96.8) | 90% (18/20) | 57.6 (46.7 to 68.6) | 85% (17/20) | 70.6 (62.4 to 78.8) |
+| BOFN without reuse (ablation) | 20 | 42.4 (34.0 to 50.7) | 61.9 (52.3 to 71.4) | 83.0 (75.7 to 90.3) | 65% (13/20) | 68.9 (56.0 to 81.8) | 60% (12/20) | 80.8 (71.4 to 90.3) |
+| pKGFN, hand-written stand-in (not the authors') | 20 | 16.7 (8.6 to 24.8) | 29.4 (18.1 to 40.7) | 58.8 (48.9 to 68.7) | 25% (5/20) | 93.8 (87.4 to 100.2) | 10% (2/20) | 94.8 (88.5 to 101.2) |
 
 ## kappa = 0.5 (optimum 0.5307)
 
@@ -24,14 +24,14 @@ B is the best alloy printed and tested so far, as % of each kappa's optimum. Int
 |---|---|---|---|---|---|---|---|---|
 | Uniform random | 20 | 37.5 (26.5 to 48.5) | 44.0 (34.6 to 53.4) | 53.2 (44.8 to 61.6) | 10% (2/20) | 94.8 (87.8 to 101.9) | 0% (0/20) | 100.0 (100.0 to 100.0) |
 | Feasible-only random | 20 | 25.2 (14.4 to 36.0) | 35.1 (25.2 to 45.1) | 50.9 (43.0 to 58.8) | 0% (0/20) | 100.0 (100.0 to 100.0) | 0% (0/20) | 100.0 (100.0 to 100.0) |
-| Tiered CALPHAD screening *(partial: 1 of 20)* | 1 | 85.0 | 85.0 | 85.0 | 100% (1/1) | 23.2 | 0% (0/1) | 100.0 |
+| Tiered CALPHAD screening | 20 | 40.3 (30.7 to 50.0) | 57.3 (49.8 to 64.8) | 71.8 (65.7 to 77.8) | 45% (9/20) | 83.2 (73.6 to 92.7) | 0% (0/20) | 100.0 (100.0 to 100.0) |
 | Researcher-led, one factor at a time | 20 | 49.1 (42.0 to 56.2) | 59.4 (52.6 to 66.3) | 63.2 (56.5 to 70.0) | 15% (3/20) | 93.0 (86.3 to 99.7) | 0% (0/20) | 100.0 (100.0 to 100.0) |
 | Standard BO (Ax) | 20 | 29.7 (19.0 to 40.5) | 49.5 (39.4 to 59.6) | 74.4 (66.2 to 82.6) | 60% (12/20) | 77.3 (66.8 to 87.7) | 30% (6/20) | 97.6 (95.5 to 99.7) |
-| Plain EI (ablation) *(partial: 1 of 20)* | 1 | 59.4 | 77.4 | 86.3 | 100% (1/1) | 67.4 | 0% (0/1) | 100.0 |
-| SAASBO *(partial: 1 of 20)* | 1 | 38.4 | 38.4 | 77.8 | 0% (0/1) | 100.0 | 0% (0/1) | 100.0 |
-| BOFN with powder reuse | 0 | – | – | – | – | – | – | – |
-| BOFN without reuse (ablation) *(partial: 1 of 20)* | 1 | 47.1 | 73.0 | 88.4 | 100% (1/1) | 50.5 | 0% (0/1) | 100.0 |
-| pKGFN, hand-written stand-in (not the authors') | 0 | – | – | – | – | – | – | – |
+| Plain EI (ablation) | 20 | 33.2 (22.2 to 44.2) | 47.6 (36.0 to 59.2) | 77.6 (69.6 to 85.7) | 65% (13/20) | 76.7 (66.8 to 86.5) | 40% (8/20) | 92.8 (88.7 to 97.0) |
+| SAASBO | 20 | 27.5 (20.1 to 35.0) | 40.3 (33.0 to 47.6) | 58.7 (50.3 to 67.1) | 25% (5/20) | 94.4 (89.8 to 98.9) | 10% (2/20) | 99.3 (98.2 to 100.3) |
+| BOFN with powder reuse | 20 | 43.7 (34.9 to 52.4) | 69.8 (61.3 to 78.2) | 85.7 (78.1 to 93.4) | 85% (17/20) | 53.8 (44.4 to 63.2) | 55% (11/20) | 76.8 (67.6 to 86.1) |
+| BOFN without reuse (ablation) | 20 | 44.0 (34.3 to 53.7) | 60.8 (52.0 to 69.6) | 77.8 (69.4 to 86.1) | 60% (12/20) | 71.4 (59.7 to 83.0) | 35% (7/20) | 87.9 (80.3 to 95.6) |
+| pKGFN, hand-written stand-in (not the authors') | 20 | 35.6 (24.6 to 46.6) | 43.2 (32.0 to 54.3) | 69.7 (63.3 to 76.2) | 25% (5/20) | 92.3 (83.9 to 100.6) | 10% (2/20) | 97.2 (93.1 to 101.3) |
 
 ## kappa = 1 (optimum 0.6937)
 
@@ -39,14 +39,14 @@ B is the best alloy printed and tested so far, as % of each kappa's optimum. Int
 |---|---|---|---|---|---|---|---|---|
 | Uniform random | 20 | 52.2 (42.9 to 61.5) | 61.1 (54.2 to 67.9) | 68.4 (64.5 to 72.3) | 15% (3/20) | 89.6 (77.8 to 101.5) | 0% (0/20) | 100.0 (100.0 to 100.0) |
 | Feasible-only random | 20 | 39.8 (28.3 to 51.3) | 44.2 (34.1 to 54.4) | 52.1 (44.3 to 59.9) | 10% (2/20) | 90.0 (78.1 to 101.9) | 0% (0/20) | 100.0 (100.0 to 100.0) |
-| Tiered CALPHAD screening *(partial: 1 of 20)* | 1 | 32.9 | 65.9 | 65.9 | 0% (0/1) | 100.0 | 0% (0/1) | 100.0 |
+| Tiered CALPHAD screening | 20 | 46.8 (38.1 to 55.6) | 55.3 (47.9 to 62.8) | 64.2 (60.7 to 67.8) | 10% (2/20) | 90.0 (78.1 to 101.9) | 0% (0/20) | 100.0 (100.0 to 100.0) |
 | Researcher-led, one factor at a time | 20 | 50.7 (43.0 to 58.5) | 54.9 (48.1 to 61.6) | 56.9 (50.8 to 63.0) | 10% (2/20) | 90.0 (78.1 to 101.9) | 0% (0/20) | 100.0 (100.0 to 100.0) |
 | Standard BO (Ax) | 20 | 48.2 (36.3 to 60.2) | 64.0 (54.3 to 73.7) | 83.2 (75.7 to 90.6) | 80% (16/20) | 56.4 (44.0 to 68.8) | 50% (10/20) | 85.2 (77.2 to 93.1) |
-| Plain EI (ablation) *(partial: 11 of 20)* | 11 | 47.1 (30.2 to 64.1) | 60.0 (42.2 to 77.9) | 72.7 (56.1 to 89.3) | 64% (7/11) | 55.9 (33.5 to 78.3) | 45% (5/11) | 84.8 (72.4 to 97.2) |
-| SAASBO *(partial: 1 of 20)* | 1 | 32.9 | 32.9 | 67.5 | 0% (0/1) | 100.0 | 0% (0/1) | 100.0 |
+| Plain EI (ablation) | 20 | 50.7 (39.4 to 62.1) | 65.7 (54.4 to 76.9) | 79.5 (70.0 to 89.1) | 70% (14/20) | 53.2 (38.7 to 67.6) | 45% (9/20) | 81.9 (72.7 to 91.2) |
+| SAASBO | 20 | 38.5 (27.2 to 49.8) | 44.0 (32.4 to 55.7) | 64.8 (53.8 to 75.7) | 45% (9/20) | 79.2 (66.5 to 91.9) | 25% (5/20) | 91.4 (84.9 to 97.9) |
 | BOFN with powder reuse | 20 | 60.2 (48.8 to 71.6) | 76.8 (66.8 to 86.7) | 90.2 (83.0 to 97.4) | 85% (17/20) | 43.9 (30.8 to 57.1) | 75% (15/20) | 58.9 (46.6 to 71.2) |
-| BOFN without reuse (ablation) *(partial: 1 of 20)* | 1 | 39.4 | 91.0 | 96.6 | 100% (1/1) | 42.1 | 100% (1/1) | 46.3 |
-| pKGFN, hand-written stand-in (not the authors') *(partial: 1 of 20)* | 1 | 78.2 | 78.2 | 84.9 | 100% (1/1) | 99.4 | 0% (0/1) | 100.0 |
+| BOFN without reuse (ablation) | 20 | 58.9 (47.7 to 70.2) | 73.4 (64.7 to 82.1) | 88.5 (82.2 to 94.8) | 80% (16/20) | 48.4 (34.6 to 62.2) | 75% (15/20) | 59.3 (46.9 to 71.7) |
+| pKGFN, hand-written stand-in (not the authors') | 20 | 61.6 (54.2 to 69.1) | 70.2 (63.7 to 76.6) | 83.1 (79.8 to 86.4) | 65% (13/20) | 61.5 (47.3 to 75.7) | 25% (5/20) | 95.2 (89.6 to 100.8) |
 
 ## Paired differences against standard BO (Ax), exploratory
 
@@ -58,13 +58,13 @@ Method minus Ax on the seeds both have: B in points of the optimum (positive: be
 |---|---|---|---|---|---|---|
 | Uniform random | 20 | 10.6 (-0.9 to 22.0) | -7.7 (-21.2 to 5.9) | -27.2 (-37.8 to -16.7) (10%/90%; p=0.00046) | 7.3 (1.1 to 13.5); p=0.031 | 0.0 (0.0 to 0.0); p=1 |
 | Feasible-only random | 20 | 12.5 (2.8 to 22.1) | 1.4 (-12.8 to 15.7) | -10.8 (-22.6 to 1.0) (35%/65%; p=0.13) | 6.4 (-0.1 to 12.9); p=0.11 | 0.0 (0.0 to 0.0); p=1 |
-| Tiered CALPHAD screening | 1 | 12.0 | 34.8 | 6.1 (100%/0%; p=1) | -52.6; p=1 | 0.0; p=1 |
+| Tiered CALPHAD screening | 20 | 27.2 (18.4 to 36.0) | 26.7 (15.3 to 38.1) | 14.3 (4.5 to 24.2) (70%/30%; p=0.023) | -21.3 (-32.5 to -10.2); p=0.004 | -0.9 (-2.5 to 0.7); p=1 |
 | Researcher-led, one factor at a time | 20 | 42.2 (34.6 to 49.8) | 29.4 (18.7 to 40.1) | 1.6 (-7.1 to 10.2) (50%/50%; p=0.76) | -8.6 (-19.2 to 2.1); p=0.19 | -1.4 (-3.7 to 1.0); p=1 |
-| Plain EI (ablation) | 1 | -0.6 | 31.5 | 12.9 (100%/0%; p=1) | -46.3; p=1 | -20.0; p=1 |
-| SAASBO | 1 | -0.6 | -7.3 | -4.7 (0%/100%; p=1) | 7.4; p=1 | 0.0; p=1 |
-| BOFN with powder reuse | 0 | – | – | – | – | – |
-| BOFN without reuse (ablation) | 1 | 29.3 | 36.2 | 17.0 (100%/0%; p=1) | -50.5; p=1 | -36.9; p=1 |
-| pKGFN, hand-written stand-in (not the authors') | 0 | – | – | – | – | – |
+| Plain EI (ablation) | 20 | 9.3 (1.9 to 16.7) | 4.8 (-8.4 to 18.0) | 7.1 (-2.4 to 16.7) (65%/35%; p=0.21) | -5.7 (-16.3 to 4.8); p=0.36 | -4.8 (-9.1 to -0.6); p=0.12 |
+| SAASBO | 20 | 8.0 (-0.2 to 16.2) | -2.0 (-11.5 to 7.6) | -9.5 (-19.9 to 0.9) (35%/65%; p=0.13) | 5.1 (-2.1 to 12.3); p=0.27 | -1.6 (-3.7 to 0.6); p=0.5 |
+| BOFN with powder reuse | 20 | 30.5 (22.8 to 38.2) | 32.1 (20.1 to 44.2) | 28.8 (22.1 to 35.4) (95%/5%; p=3.8e-06) | -35.1 (-48.5 to -21.7); p=0.00056 | -29.4 (-37.6 to -21.2); p=1.5e-05 |
+| BOFN without reuse (ablation) | 20 | 33.2 (26.0 to 40.4) | 28.8 (16.7 to 40.9) | 18.7 (10.5 to 27.0) (85%/15%; p=0.00097) | -23.9 (-38.4 to -9.3); p=0.011 | -19.2 (-28.6 to -9.7); p=0.00049 |
+| pKGFN, hand-written stand-in (not the authors') | 20 | 7.6 (0.4 to 14.8) | -3.6 (-17.3 to 10.1) | -5.4 (-15.9 to 5.0) (40%/60%; p=0.38) | 1.1 (-8.3 to 10.5); p=0.85 | -5.2 (-11.5 to 1.2); p=0.5 |
 
 ### kappa = 0.5
 
@@ -72,13 +72,13 @@ Method minus Ax on the seeds both have: B in points of the optimum (positive: be
 |---|---|---|---|---|---|---|
 | Uniform random | 20 | 7.7 (-6.1 to 21.5) | -5.5 (-19.6 to 8.6) | -21.2 (-31.9 to -10.5) (15%/85%; p=0.0027) | 17.6 (3.6 to 31.5); p=0.042 | 2.4 (0.3 to 4.5); p=0.031 |
 | Feasible-only random | 20 | -4.5 (-13.9 to 4.9) | -14.4 (-27.6 to -1.1) | -23.5 (-36.0 to -10.9) (20%/80%; p=0.0049) | 22.7 (12.3 to 33.2); p=0.00049 | 2.4 (0.3 to 4.5); p=0.031 |
-| Tiered CALPHAD screening | 1 | 46.6 | 23.2 | -4.2 (0%/100%; p=1) | -52.5; p=1 | 0.0; p=1 |
+| Tiered CALPHAD screening | 20 | 10.6 (0.4 to 20.7) | 7.8 (-3.1 to 18.7) | -2.6 (-11.8 to 6.5) (35%/65%; p=0.62) | 5.9 (-8.0 to 19.8); p=0.47 | 2.4 (0.3 to 4.5); p=0.031 |
 | Researcher-led, one factor at a time | 20 | 19.4 (10.7 to 28.1) | 9.9 (-0.5 to 20.3) | -11.2 (-20.3 to -2.0) (30%/70%; p=0.05) | 15.7 (1.8 to 29.6); p=0.065 | 2.4 (0.3 to 4.5); p=0.031 |
-| Plain EI (ablation) | 1 | 20.9 | 15.6 | -2.9 (0%/100%; p=1) | -8.4; p=1 | 0.0; p=1 |
-| SAASBO | 1 | 0.0 | -23.4 | -11.4 (0%/100%; p=1) | 24.2; p=1 | 0.0; p=1 |
-| BOFN with powder reuse | 0 | – | – | – | – | – |
-| BOFN without reuse (ablation) | 1 | 8.7 | 11.2 | -0.8 (0%/100%; p=1) | -25.3; p=1 | 0.0; p=1 |
-| pKGFN, hand-written stand-in (not the authors') | 0 | – | – | – | – | – |
+| Plain EI (ablation) | 20 | 3.5 (-6.2 to 13.2) | -1.9 (-14.5 to 10.8) | 3.2 (-3.8 to 10.2) (55%/45%; p=0.45) | -0.6 (-13.7 to 12.6); p=0.95 | -4.7 (-9.4 to -0.1); p=0.11 |
+| SAASBO | 20 | -2.2 (-9.1 to 4.7) | -9.2 (-19.2 to 0.9) | -15.7 (-23.7 to -7.7) (20%/80%; p=0.0033) | 17.1 (6.8 to 27.4); p=0.0063 | 1.7 (-0.8 to 4.1); p=0.28 |
+| BOFN with powder reuse | 20 | 13.9 (6.8 to 21.1) | 20.3 (10.4 to 30.1) | 11.3 (0.6 to 22.0) (70%/30%; p=0.084) | -23.4 (-35.6 to -11.3); p=0.0047 | -20.7 (-30.1 to -11.4); p=0.0015 |
+| BOFN without reuse (ablation) | 20 | 14.2 (4.9 to 23.6) | 11.3 (0.8 to 21.8) | 3.4 (-7.5 to 14.2) (65%/35%; p=0.59) | -5.9 (-20.8 to 9.0); p=0.5 | -9.6 (-17.5 to -1.7); p=0.045 |
+| pKGFN, hand-written stand-in (not the authors') | 20 | 5.8 (-4.5 to 16.1) | -6.3 (-18.8 to 6.2) | -4.7 (-11.5 to 2.1) (40%/60%; p=0.25) | 15.0 (2.1 to 27.9); p=0.059 | -0.4 (-5.2 to 4.4); p=0.94 |
 
 ### kappa = 1
 
@@ -86,13 +86,13 @@ Method minus Ax on the seeds both have: B in points of the optimum (positive: be
 |---|---|---|---|---|---|---|
 | Uniform random | 20 | 4.0 (-9.0 to 16.9) | -2.9 (-13.8 to 7.9) | -14.8 (-23.4 to -6.2) (15%/85%; p=0.0093) | 33.2 (22.2 to 44.2); p=0.00012 | 14.8 (6.9 to 22.8); p=0.002 |
 | Feasible-only random | 20 | -8.4 (-15.7 to -1.2) | -19.7 (-29.2 to -10.3) | -31.1 (-42.0 to -20.1) (10%/90%; p=0.00016) | 33.6 (22.7 to 44.5); p=0.00012 | 14.8 (6.9 to 22.8); p=0.002 |
-| Tiered CALPHAD screening | 1 | 0.0 | -15.2 | -19.2 (0%/100%; p=1) | 53.7; p=1 | 0.0; p=1 |
+| Tiered CALPHAD screening | 20 | -1.4 (-7.9 to 5.1) | -8.6 (-14.1 to -3.2) | -19.0 (-27.1 to -10.8) (10%/90%; p=0.0014) | 33.6 (22.7 to 44.5); p=0.00012 | 14.8 (6.9 to 22.8); p=0.002 |
 | Researcher-led, one factor at a time | 20 | 2.5 (-6.3 to 11.3) | -9.1 (-18.0 to -0.2) | -26.3 (-34.1 to -18.5) (5%/95%; p=8.4e-05) | 33.6 (22.7 to 44.5); p=0.00012 | 14.8 (6.9 to 22.8); p=0.002 |
-| Plain EI (ablation) | 11 | 3.4 (-4.9 to 11.7) | 2.2 (-5.7 to 10.1) | -3.3 (-10.1 to 3.4) (45%/55%; p=0.38) | -8.4 (-29.7 to 12.9); p=0.48 | -9.5 (-25.3 to 6.4); p=0.33 |
-| SAASBO | 1 | 0.0 | -48.2 | -17.6 (0%/100%; p=1) | 53.7; p=1 | 0.0; p=1 |
+| Plain EI (ablation) | 20 | 2.5 (-3.2 to 8.1) | 1.7 (-3.7 to 7.1) | -3.7 (-7.9 to 0.6) (45%/55%; p=0.15) | -3.3 (-15.6 to 9.0); p=0.66 | -3.2 (-14.4 to 8.0); p=0.63 |
+| SAASBO | 20 | -9.8 (-16.6 to -2.9) | -19.9 (-28.3 to -11.6) | -18.4 (-28.6 to -8.3) (20%/80%; p=0.0027) | 22.8 (12.3 to 33.3); p=0.0016 | 6.3 (-3.7 to 16.2); p=0.29 |
 | BOFN with powder reuse | 20 | 12.0 (4.8 to 19.2) | 12.8 (6.8 to 18.8) | 7.0 (-2.1 to 16.1) (80%/20%; p=0.22) | -12.5 (-23.6 to -1.4); p=0.065 | -26.2 (-41.0 to -11.5); p=0.0071 |
-| BOFN without reuse (ablation) | 1 | 6.5 | 9.9 | 11.5 (100%/0%; p=1) | -4.2; p=1 | -53.7; p=1 |
-| pKGFN, hand-written stand-in (not the authors') | 1 | 45.3 | -2.9 | -0.2 (0%/100%; p=1) | 53.0; p=1 | 0.0; p=1 |
+| BOFN without reuse (ablation) | 20 | 10.7 (3.6 to 17.9) | 9.4 (2.3 to 16.6) | 5.3 (-1.8 to 12.3) (75%/25%; p=0.21) | -8.0 (-19.5 to 3.5); p=0.25 | -25.8 (-39.5 to -12.2); p=0.0044 |
+| pKGFN, hand-written stand-in (not the authors') | 20 | 13.4 (5.0 to 21.9) | 6.2 (-2.8 to 15.1) | -0.1 (-8.7 to 8.4) (25%/75%; p=0.98) | 5.1 (-8.8 to 19.0); p=0.53 | 10.1 (-0.7 to 20.9); p=0.12 |
 
 ## CPU per run (this process's CPU seconds; one thread)
 
@@ -104,25 +104,29 @@ Method minus Ax on the seeds both have: B in points of the optimum (positive: be
 | Feasible-only random | 0 | 20 | 0 | 0 | 0 | 0.00 | AMD EPYC 7763 64-Core Processor |
 | Feasible-only random | 0.5 | 20 | 0 | 0 | 0 | 0.00 | AMD EPYC 7763 64-Core Processor |
 | Feasible-only random | 1 | 20 | 0 | 0 | 0 | 0.00 | AMD EPYC 7763 64-Core Processor |
-| Tiered CALPHAD screening | 0 | 1 | 115 | 115 | 115 | 0.03 | AMD EPYC 7763 64-Core Processor |
-| Tiered CALPHAD screening | 0.5 | 1 | 114 | 114 | 114 | 0.03 | AMD EPYC 7763 64-Core Processor |
-| Tiered CALPHAD screening | 1 | 1 | 107 | 107 | 107 | 0.03 | AMD EPYC 7763 64-Core Processor |
+| Tiered CALPHAD screening | 0 | 20 | 45 | 24 | 115 | 0.25 | AMD EPYC 7763 64-Core Processor; Intel(R) Xeon(R) 6975P-C |
+| Tiered CALPHAD screening | 0.5 | 20 | 34 | 18 | 114 | 0.19 | AMD EPYC 7763 64-Core Processor; AMD EPYC 9V45 96-Core Processor |
+| Tiered CALPHAD screening | 1 | 20 | 48 | 33 | 107 | 0.27 | AMD EPYC 7763 64-Core Processor; AMD EPYC 9V74 80-Core Processor |
 | Researcher-led, one factor at a time | 0 | 20 | 0 | 0 | 0 | 0.00 | AMD EPYC 7763 64-Core Processor |
 | Researcher-led, one factor at a time | 0.5 | 20 | 0 | 0 | 0 | 0.00 | AMD EPYC 7763 64-Core Processor |
 | Researcher-led, one factor at a time | 1 | 20 | 0 | 0 | 0 | 0.00 | AMD EPYC 7763 64-Core Processor |
 | Standard BO (Ax) | 0 | 20 | 26 | 20 | 33 | 0.14 | AMD EPYC 7763 64-Core Processor |
 | Standard BO (Ax) | 0.5 | 20 | 25 | 17 | 31 | 0.14 | AMD EPYC 7763 64-Core Processor |
 | Standard BO (Ax) | 1 | 20 | 23 | 13 | 31 | 0.13 | AMD EPYC 7763 64-Core Processor |
-| Plain EI (ablation) | 0 | 1 | 21 | 21 | 21 | 0.01 | AMD EPYC 7763 64-Core Processor |
-| Plain EI (ablation) | 0.5 | 1 | 23 | 23 | 23 | 0.01 | AMD EPYC 7763 64-Core Processor |
-| Plain EI (ablation) | 1 | 11 | 23 | 18 | 27 | 0.07 | AMD EPYC 7763 64-Core Processor |
-| SAASBO | 0 | 1 | 468 | 468 | 468 | 0.13 | AMD EPYC 7763 64-Core Processor |
-| SAASBO | 0.5 | 1 | 415 | 415 | 415 | 0.12 | AMD EPYC 7763 64-Core Processor |
-| SAASBO | 1 | 1 | 227 | 227 | 227 | 0.06 | AMD EPYC 7763 64-Core Processor |
+| Plain EI (ablation) | 0 | 20 | 13 | 9 | 21 | 0.07 | AMD EPYC 7763 64-Core Processor |
+| Plain EI (ablation) | 0.5 | 20 | 9 | 7 | 23 | 0.05 | AMD EPYC 7763 64-Core Processor; Intel(R) Xeon(R) 6975P-C |
+| Plain EI (ablation) | 1 | 20 | 17 | 9 | 27 | 0.09 | AMD EPYC 7763 64-Core Processor; Intel(R) Xeon(R) 6975P-C |
+| SAASBO | 0 | 20 | 336 | 318 | 468 | 1.87 | AMD EPYC 7763 64-Core Processor |
+| SAASBO | 0.5 | 20 | 313 | 292 | 415 | 1.74 | AMD EPYC 7763 64-Core Processor; INTEL(R) XEON(R) PLATINUM 8573C |
+| SAASBO | 1 | 20 | 246 | 227 | 260 | 1.37 | AMD EPYC 7763 64-Core Processor; AMD EPYC 9V74 80-Core Processor |
+| BOFN with powder reuse | 0 | 20 | 297 | 246 | 335 | 1.65 | AMD EPYC 9V45 96-Core Processor; Intel(R) Xeon(R) 6975P-C |
+| BOFN with powder reuse | 0.5 | 20 | 396 | 279 | 533 | 2.20 | AMD EPYC 7763 64-Core Processor; Intel(R) Xeon(R) 6975P-C |
 | BOFN with powder reuse | 1 | 20 | 725 | 521 | 1012 | 4.03 | AMD EPYC 7763 64-Core Processor |
-| BOFN without reuse (ablation) | 0 | 1 | 85 | 85 | 85 | 0.02 | AMD EPYC 7763 64-Core Processor |
-| BOFN without reuse (ablation) | 0.5 | 1 | 91 | 91 | 91 | 0.03 | AMD EPYC 7763 64-Core Processor |
-| BOFN without reuse (ablation) | 1 | 1 | 95 | 95 | 95 | 0.03 | AMD EPYC 7763 64-Core Processor |
-| pKGFN, hand-written stand-in (not the authors') | 1 | 1 | 1957 | 1957 | 1957 | 0.54 | AMD EPYC 7763 64-Core Processor |
-| **total** | | | | | | **5.74** | |
+| BOFN without reuse (ablation) | 0 | 20 | 42 | 35 | 85 | 0.24 | AMD EPYC 7763 64-Core Processor; INTEL(R) XEON(R) PLATINUM 8573C |
+| BOFN without reuse (ablation) | 0.5 | 20 | 44 | 37 | 91 | 0.25 | AMD EPYC 7763 64-Core Processor; AMD EPYC 9V74 80-Core Processor |
+| BOFN without reuse (ablation) | 1 | 20 | 59 | 52 | 95 | 0.33 | AMD EPYC 7763 64-Core Processor |
+| pKGFN, hand-written stand-in (not the authors') | 0 | 20 | 999 | 743 | 1403 | 5.55 | AMD EPYC 9V74 80-Core Processor; Intel(R) Xeon(R) 6975P-C |
+| pKGFN, hand-written stand-in (not the authors') | 0.5 | 20 | 939 | 592 | 1607 | 5.22 | AMD EPYC 7763 64-Core Processor; AMD EPYC 9V45 96-Core Processor; AMD EPYC 9V74 80-Core Processor; Intel(R) Xeon(R) 6975P-C |
+| pKGFN, hand-written stand-in (not the authors') | 1 | 20 | 1081 | 642 | 1957 | 6.00 | AMD EPYC 7763 64-Core Processor; AMD EPYC 9V45 96-Core Processor; AMD EPYC 9V74 80-Core Processor; Intel(R) Xeon(R) 6975P-C |
+| **total** | | | | | | **31.96** | |
 

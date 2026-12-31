@@ -1,6 +1,36 @@
-# PR 606, MS&T level: the talk's benchmark with every method (partial)
+# PR 606, MS&T level: the talk's benchmark with every method (complete: 600 of 600 runs)
 
-**Status (2026-12-31, about 05:05 UTC): partial; the rest is a workflow ready to dispatch.** Run here: all 60 runs
+**Status (2026-12-31, about 09:45 UTC): complete.** All 600 runs (10 methods, 20 seeds, κ = 0, 0.5 and 1): 283 run
+in the 05:05 session and 317 on GitHub-hosted runners (run 52905971763, 600 of 600; collected in 72d57f9 with
+`../stage0/results/fetch_s0.py`). Every number in this block was recomputed by `analyze_msnt606.py` from the 600
+committed run files (`results/k*/`); `analysis/tables.md`, `analysis/summary.json` and the three figures are
+regenerated. The runs' own CPU over all 600 is 32.0 CPU-hours. The authors' pKGFN is not run. Everything is
+simulated, and every comparison is exploratory (rules below; paired against standard BO on the same 20 seeds, 90 %
+intervals, exact sign-flip p-values).
+
+**In brief, all 600 runs.**
+
+- **Spend to T90, the main measure here: BOFN with powder reuse is ahead of standard BO at every κ.** It reaches T90
+  by $100k in 17, 11 and 15 of 20 seeds at κ = 0, 0.5 and 1, against Ax's 0, 6 and 10, and its restricted mean spend
+  to T90 is lower by $29.4k (21.2 to 37.6; p = 1.5e-5), $20.7k (11.4 to 30.1; p = 0.0015) and $26.2k (11.5 to 41.0;
+  p = 0.007).
+- **B at $100k, the talk's measure:** BOFN with reuse 93.0, 85.7 and 90.2 % of the optimum against Ax's 64.3, 74.4
+  and 83.2 %; paired, +28.8 points (22.1 to 35.4), +11.3 (0.6 to 22.0; p = 0.084) and +7.0 (-2.1 to 16.1; p = 0.22).
+  The gap narrows as κ grows, where the CALPHAD screen misses more of the cracking.
+- **Reuse matters where the screen is informative.** BOFN without reuse (ablation) reaches T90 in 12, 7 and 15 of 20
+  (with reuse 17, 11 and 15) and is $19.2k, $9.6k and $25.8k ahead of Ax on spend to T90 (intervals clear of zero
+  at every κ).
+- **The other model-based methods are not ahead of Ax.** Plain EI (ablation) is within $5k of Ax on spend to T90 at
+  every κ. SAASBO is behind on B at $100k by 9.5, 15.7 and 18.4 points. The hand-written pKGFN stand-in (not the
+  authors' method) is level to behind: -5.4, -4.7 and -0.1 points, T90 in 2, 2 and 5 of 20.
+- **The screen-bound methods follow the screen.** Tiered CALPHAD screening is 14.3 points ahead of Ax at κ = 0 (the
+  screen exactly right), 2.6 behind at 0.5 and 19.0 behind at 1. The researcher-led method leads by 42 points at $25k
+  at κ = 0, is level by $100k, and is behind at κ = 0.5 and 1. Uniform and feasible-only random are behind at every κ.
+
+*Earlier status (05:05 UTC, 283 runs; superseded by the block above, kept for the record):*
+
+
+**Status then (2026-12-31, about 05:05 UTC): partial; the rest was a workflow ready to dispatch.** Run here: all 60 runs
 (20 seeds at κ = 0, 0.5 and 1) of uniform random, feasible-only random, the researcher-led method and standard BO
 (Ax); all 20 seeds of BOFN with powder reuse at κ = 1; 11 seeds of plain EI at κ = 1; and seed 0 of
 every other method at every κ that fit (tiered screening, plain EI, SAASBO and BOFN without reuse at all three; the
@@ -115,6 +145,9 @@ twin, this level has no test that would fail if one did.
 [`src/msnt606/planners_new.py`](src/msnt606/planners_new.py).
 
 ## Results so far
+
+*(2026-12-31, 09:45 UTC: the figure is regenerated from all 600 runs; the table below is from the 283 runs of
+05:05 UTC. `analysis/tables.md` has every method at 20 seeds and every κ, from the committed files.)*
 
 ![Best alloy against new spend, every method, one panel per kappa](analysis/fig_best_vs_spend.png)
 
