@@ -1,6 +1,6 @@
 # Setup and environment notes
 
-Optional reading: what to install, and what differs between machines.
+Optional reading: what to install, what differs between machines, and the narration commands.
 
 ## Install
 
@@ -18,6 +18,11 @@ Sans or DejaVu Sans, which are wider, so lines wrap and scroll differently. Rend
 font (Noto Color Emoji on Linux).
 
 ## The voice (narration)
+
+Write `scripts/narration/lines.json` as `{"demo": [{"at": 1.0, "text": "..."}]}`, then run `python cues.py`,
+`python narration/synth.py --asr` and `python narration/mix.py` from `scripts/`. `synth.py` fails if a line
+runs into the next one or the end card, and `--asr` transcribes each line back, which catches mispronounced
+names. Re-run `cues.py` after timing changes and `mix.py` after every render.
 
 [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) runs on a CPU. Give it its own environment, since it pins
 older libraries. What worked in December 2026 on Linux:

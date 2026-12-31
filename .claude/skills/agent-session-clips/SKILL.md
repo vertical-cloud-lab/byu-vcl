@@ -45,6 +45,7 @@ did, and why the result can be believed. Build the clip around those three thing
    [setup.md](setup.md#reading-the-record-on-github).
 3. **Storyboard the beats.** Each beat needs a quote or an artifact you can point to; drop any beat with
    neither. In the clips this was built for, 20–30 s held 3–5 beats plus a 3 s end card.
+   [example.md](example.md) is one storyboard from a public thread, with what it leaves out and why.
 4. **Write the scene.** Copy [scripts/scenes/demo.js](scripts/scenes/demo.js), which uses the common blocks:
    `E.stage`, `E.human`, `E.agent`, `E.camera`, `E.image`, `E.timeline`, `E.endcard`. For more evidence use
    `E.videoTile`, `E.logtail`, `E.callout` and `E.task`; options are in the comments of
@@ -69,14 +70,6 @@ the beats, speed up waits with a visible label, crop until text reaches 48 px). 
 
 ## Narration (optional)
 
-Write `scripts/narration/lines.json` as `{"demo": [{"at": 1.0, "text": "..."}]}`, then run `python cues.py`,
-`python narration/synth.py --asr` and `python narration/mix.py` from `scripts/`. The voice says why it
-matters while the screen shows what happened; it never reads the screen aloud. `synth.py` fails if a line
-runs into the next one or the end card, and `--asr` transcribes each line back, which catches mispronounced
-names. Re-run `cues.py` after timing changes and `mix.py` after every render.
-
-## Files
-
-- [example.md](example.md): one worked storyboard, from a public thread.
-- [without-the-engine.md](without-the-engine.md): PowerPoint and existing-recording routes.
-- [setup.md](setup.md): installing, fonts, the voice, render times, reading GitHub threads.
+The voice says why it matters while the screen shows what happened; it never reads the screen aloud. The
+commands, and the checks that catch overruns and mispronounced names, are in
+[setup.md](setup.md#the-voice-narration).
