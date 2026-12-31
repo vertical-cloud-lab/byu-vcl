@@ -1,0 +1,1590 @@
+{
+ "video": "BdAqLFg46QE",
+ "summary": "Continues inside the atomizer enclosure along the page-top wall, then exits through the page-right PVC strip door. Inside: a blank floor-level junction box beside the heat exchanger with EMT up to the enclosure ceiling and along the floor (Sterling: no markings, 'not being used'); a NEMA 5-15R duplex under a while-in-use cover between the heat exchanger and the chilled-water drops that powers only the AirGradient-style monitor (USB); the heat exchanger's black cord traced across the floor to a red IEC 60309 connection (Bals) on the atomizer's own base; the atomizer's supply is a red (400 V class) IEC 60309 plug in a gray surface socket on the page-top wall behind the vacuum pump, fed by EMT from above (rating not readable); four more receptacles with while-in-use covers (two in the page-top-left corner by the Nilfisk 118 EXP 120 V vacuum, two on the page-left wall by the steel cabinet), all unused. Outside: a duplex on EMT above the counter on the page-right wall, and two Square D VisiPacT 60 A 600 V disconnects mounted on the enclosure's galvanized page-right face (not on the page-top wall), both ON: VHU362 non-fused, '1LH-2,4,6 Feeds X-former', brown/orange/yellow conductors; VH362 fused with three Bussmann FRS-R-40 (40 A Class RK5), 'from xformer to equipment'. Two thicker EMTs leave VH362 and two thinner leave VHU362, all going up and over the enclosure top; the trace ends unresolved. No panel, breaker, directory, Type F receptacle, power strip, UPS or transformer nameplate appears; the white object on the enclosure roof is a flexible air duct.",
+ "items": [
+  {
+   "id": "BdAqLFg46QE-01",
+   "kind": "junction_box",
+   "description": "Square steel junction box with a flat blank cover (4 screws), surface-mounted on the block wall at floor level. EMT enters its top through a connector with a black insulating bushing; a second EMT leaves its bottom toward page-left. No device on it.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t001650.jpg",
+     "t": 1.65,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t000000.jpg",
+     "t": 0.0
+    },
+    {
+     "file": "BdAqLFg46QE_t048823.jpg",
+     "t": 48.823
+    },
+    {
+     "file": "BdAqLFg46QE_t078218.jpg",
+     "t": 78.218
+    }
+   ],
+   "transcript": [
+    {
+     "t": 2.8,
+     "quote": "so I'm not seeing any markings on this one"
+    },
+    {
+     "t": 45.9,
+     "quote": "Okay, which means, that's not being used"
+    }
+   ],
+   "location": "Inside the enclosure, on the page-top (block) wall at floor level (box about 0.15-0.45 m above the floor), just page-left of the heat exchanger cabinet, behind the stacked cartons.",
+   "plan": {
+    "x": 1.05,
+    "y": 0.05,
+    "z": 0.3,
+    "pm": 0.4
+   },
+   "links": [
+    "conduit BdAqLFg46QE-02 rises from its top to the enclosure ceiling",
+    "conduit BdAqLFg46QE-03 leaves its bottom and runs page-left along the floor toward receptacle BdAqLFg46QE-14"
+   ],
+   "notes": "Video opens on this box. At 45.9-49.9 s, right after tracing the heat exchanger's cord to the atomizer (BdAqLFg46QE-07, BdAqLFg46QE-08), the camera returns to it (t048823) as Sterling says it is not being used. Inference only, not shown: it could be where the heat exchanger's dedicated circuit was meant to land (facility notes: 230 V 10 A Type F on 1PA-3,5); no Type F receptacle or circuit number is visible anywhere in this video."
+  },
+  {
+   "id": "BdAqLFg46QE-02",
+   "kind": "conduit",
+   "description": "Vertical EMT from the top of junction box BdAqLFg46QE-01 straight up the page-top block wall (one-hole straps) and through the enclosure's galvanized ceiling.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t000000.jpg",
+     "t": 0.0,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t002155.jpg",
+     "t": 2.155
+    },
+    {
+     "file": "BdAqLFg46QE_t003300.jpg",
+     "t": 3.3
+    },
+    {
+     "file": "BdAqLFg46QE_t004344.jpg",
+     "t": 4.344
+    }
+   ],
+   "transcript": [],
+   "location": "Inside the enclosure, page-top wall, from the box (about 0.45 m) up to the enclosure ceiling (about 3.2 m), just page-left of the heat exchanger.",
+   "plan": {
+    "x": 1.05,
+    "y": 0.03,
+    "z": 1.8,
+    "pm": 0.4
+   },
+   "links": [
+    "runs from BdAqLFg46QE-01 up through the enclosure ceiling; where it goes above the ceiling is not shown"
+   ],
+   "notes": "Trade size not printed; looks like 1/2 to 3/4 in. EMT (estimate). Ceiling penetration clearest at t003300."
+  },
+  {
+   "id": "BdAqLFg46QE-03",
+   "kind": "conduit",
+   "description": "Floor-level EMT from the bottom of junction box BdAqLFg46QE-01 toward page-left, behind the cartons; the same run appears to end at the bottom of surface receptacle box BdAqLFg46QE-14.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t048823.jpg",
+     "t": 48.823,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t001650.jpg",
+     "t": 1.65
+    },
+    {
+     "file": "BdAqLFg46QE_t075524.jpg",
+     "t": 75.524
+    },
+    {
+     "file": "BdAqLFg46QE_t078218.jpg",
+     "t": 78.218
+    }
+   ],
+   "transcript": [],
+   "location": "Inside the enclosure, along the base of the page-top wall, about 0.05-0.2 m above the floor, between plan x about 0.75 and 1.05.",
+   "plan": {
+    "x": 0.9,
+    "y": 0.05,
+    "z": 0.12,
+    "pm": 0.4
+   },
+   "links": [
+    "from BdAqLFg46QE-01 (bottom) to BdAqLFg46QE-14 (bottom); the middle is hidden by cartons, so continuity is inferred"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BdAqLFg46QE-04",
+   "kind": "receptacle",
+   "description": "Ivory duplex receptacle, NEMA 5-15R configuration (two parallel slots, no T-slot, ground hole down) = 120 V 15 A, in a flush box in the block wall under a gray while-in-use cover with its lid open. A white USB cable is plugged in at the lower outlet position (plug or adapter body hidden by the cover's lower lip).",
+   "labels": [
+    "none visible"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t018923.jpg",
+     "t": 18.923,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t010606.jpg",
+     "t": 10.606
+    },
+    {
+     "file": "BdAqLFg46QE_t005926.jpg",
+     "t": 5.926
+    },
+    {
+     "file": "BdAqLFg46QE_t021718.jpg",
+     "t": 21.718
+    }
+   ],
+   "transcript": [
+    {
+     "t": 8.0,
+     "quote": "that's just going to be air gradient"
+    }
+   ],
+   "location": "Inside the enclosure, page-top wall, about 0.5 m above the floor, immediately page-right of the heat exchanger cabinet (behind its red/yellow rotary switch) and page-left of the chilled-water drops.",
+   "plan": {
+    "x": 1.82,
+    "y": 0.02,
+    "z": 0.5,
+    "pm": 0.4
+   },
+   "links": [
+    "powers the air monitor on the heat exchanger through USB cable BdAqLFg46QE-06",
+    "the heat exchanger's own cord BdAqLFg46QE-07 does NOT plug in here; it was traced to the atomizer (BdAqLFg46QE-08)"
+   ],
+   "notes": "The only US 120 V receptacle near the heat exchanger. No GFCI test/reset buttons on the device (upstream GFCI protection cannot be judged)."
+  },
+  {
+   "id": "BdAqLFg46QE-05",
+   "kind": "switch",
+   "description": "Heat exchanger main rotary switch: red handle on a yellow square plate, on the AMAZEMET heat exchanger cabinet's page-right side near its back edge.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t017206.jpg",
+     "t": 17.206,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t005926.jpg",
+     "t": 5.926
+    },
+    {
+     "file": "BdAqLFg46QE_t016566.jpg",
+     "t": 16.566
+    },
+    {
+     "file": "BdAqLFg46QE_t011280.jpg",
+     "t": 11.28
+    }
+   ],
+   "transcript": [],
+   "location": "Inside the enclosure, on the heat exchanger (black AMAZEMET cabinet, logo at t014075/t015287), page-right side, about 0.6 m above the floor, next to receptacle BdAqLFg46QE-04.",
+   "plan": {
+    "x": 1.75,
+    "y": 0.3,
+    "z": 0.6,
+    "pm": 0.4
+   },
+   "links": [
+    "part of the heat exchanger, whose supply cord is BdAqLFg46QE-07"
+   ],
+   "notes": "Handle position (ON/OFF) not legible; no text readable on the plate."
+  },
+  {
+   "id": "BdAqLFg46QE-06",
+   "kind": "cord",
+   "description": "White USB cable from the lower outlet of receptacle BdAqLFg46QE-04 to a white air-quality monitor with a small display standing on top of the heat exchanger (Sterling calls it 'air gradient'). The cable drops to the floor and a white cable climbs the cabinet's page-right side to the monitor; probably one cable with slack on the floor.",
+   "labels": [
+    "monitor logo not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t015994.jpg",
+     "t": 15.994,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t013300.jpg",
+     "t": 13.3
+    },
+    {
+     "file": "BdAqLFg46QE_t018923.jpg",
+     "t": 18.923
+    },
+    {
+     "file": "BdAqLFg46QE_t012324.jpg",
+     "t": 12.324
+    }
+   ],
+   "transcript": [
+    {
+     "t": 8.0,
+     "quote": "that's just going to be air gradient"
+    }
+   ],
+   "location": "Inside the enclosure, from receptacle BdAqLFg46QE-04 (0.5 m) to the heat exchanger top (about 1 m).",
+   "plan": {
+    "x": 1.75,
+    "y": 0.3,
+    "z": 0.7,
+    "pm": 0.5
+   },
+   "links": [
+    "plugs into BdAqLFg46QE-04"
+   ],
+   "notes": "Low-power USB load only."
+  },
+  {
+   "id": "BdAqLFg46QE-07",
+   "kind": "cord",
+   "description": "Heat exchanger power cord: black cord leaving the base of the heat exchanger cabinet (page-right side), traced by hand through the coils of black cords and hoses on the floor to the atomizer's lower red IEC 60309 connector (BdAqLFg46QE-08).",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t023435.jpg",
+     "t": 23.435,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t024109.jpg",
+     "t": 24.109
+    },
+    {
+     "file": "BdAqLFg46QE_t026769.jpg",
+     "t": 26.769
+    },
+    {
+     "file": "BdAqLFg46QE_t032728.jpg",
+     "t": 32.728
+    }
+   ],
+   "transcript": [
+    {
+     "t": 13.0,
+     "quote": "then here we have, I think this is the heat exchanger"
+    },
+    {
+     "t": 22.1,
+     "quote": "maybe getting, yeah, looks like it's getting powered from there"
+    },
+    {
+     "t": 35.4,
+     "quote": "yeah, that's what plugs in right over there, to that bottom."
+    }
+   ],
+   "location": "Inside the enclosure, on the floor between the heat exchanger (plan x about 1.75) and the atomizer's base (plan x about 3.7), along the page-top wall.",
+   "plan": {
+    "x": 2.7,
+    "y": 0.45,
+    "z": 0.02,
+    "pm": 0.8
+   },
+   "links": [
+    "plugs into the lower red IEC 60309 connector of BdAqLFg46QE-08 on the atomizer base"
+   ],
+   "notes": "The trace (24.7-34.6 s) is through a tangle of identical black cords, so the identification rests on Sterling's conclusion at 35.4-40.0 s. Matches the maker's statement that the heat exchanger plugs into an outlet on the induction module. Plug face and rating not readable."
+  },
+  {
+   "id": "BdAqLFg46QE-08",
+   "kind": "receptacle",
+   "description": "Two red IEC 60309 (pin-and-sleeve, red = 400 V class) connections on a light-gray housing at the atomizer's blue base frame. Upper: a red plug with a light-gray gland inserted into a socket whose red hinged lid (Bals label) is flipped up. Lower: a larger red ribbed plug with a black gland and black cord mated to the housing.",
+   "labels": [
+    "upper lid label: \"Bals\" (rest of the label not readable)",
+    "lower: label not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t040708.jpg",
+     "t": 40.708,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t035658.jpg",
+     "t": 35.658
+    },
+    {
+     "file": "BdAqLFg46QE_t039025.jpg",
+     "t": 39.025
+    },
+    {
+     "file": "BdAqLFg46QE_t037207.jpg",
+     "t": 37.207
+    }
+   ],
+   "transcript": [
+    {
+     "t": 35.4,
+     "quote": "yeah, that's what plugs in right over there, to that bottom."
+    }
+   ],
+   "location": "Inside the enclosure, on the atomizer's blue base frame at floor level (about 0.2-0.5 m), on the side toward its vacuum pump, behind the corrugated stainless vacuum hose.",
+   "plan": {
+    "x": 3.7,
+    "y": 0.45,
+    "z": 0.35,
+    "pm": 0.6
+   },
+   "links": [
+    "the heat exchanger cord BdAqLFg46QE-07 plugs into the lower connection",
+    "a metal cable gland with a thick black cable is on the same frame (t035658); possibly the atomizer supply cord BdAqLFg46QE-10 (not traced)"
+   ],
+   "notes": "Pin count and amp rating not readable. Sizes look like 16 A (upper) and 32 A (lower), estimate only. These are equipment-side outlets, not building wiring."
+  },
+  {
+   "id": "BdAqLFg46QE-09",
+   "kind": "receptacle",
+   "description": "IEC 60309 pin-and-sleeve socket in a gray surface-mount housing angled face-down (side latch, dark lid flipped aside), fed by EMT entering its top; a red (400 V class) plug with a black gland and black cord is inserted from below. This is the atomizer's supply.",
+   "labels": [
+    "embossed mark on the housing face, not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t043638.jpg",
+     "t": 43.638,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t042998.jpg",
+     "t": 42.998
+    },
+    {
+     "file": "BdAqLFg46QE_t044244.jpg",
+     "t": 44.244
+    },
+    {
+     "file": "BdAqLFg46QE_t045086.jpg",
+     "t": 45.086
+    }
+   ],
+   "transcript": [
+    {
+     "t": 53.5,
+     "quote": "that's got the massive breaker up there"
+    }
+   ],
+   "location": "Inside the enclosure, page-top block wall just above the floor cove base (about 0.3-0.5 m), directly behind the atomizer's rotary-vane vacuum pump and page-left of the gas-cylinder rack.",
+   "plan": {
+    "x": 3.9,
+    "y": 0.03,
+    "z": 0.4,
+    "pm": 0.5
+   },
+   "links": [
+    "fed by conduit BdAqLFg46QE-11 from above",
+    "the atomizer cord BdAqLFg46QE-10 plugs in here"
+   ],
+   "notes": "Rating not printed legibly. Red color means 380-415 V; plug size is consistent with 32 A (estimate). Facility notes say the atomizer is 400 V 3-ph 32 A 3P+N+PE fed through the transformer and disconnects BdAqLFg46QE-25/BdAqLFg46QE-20; this socket is the likely end of that run but the conduit was not followed."
+  },
+  {
+   "id": "BdAqLFg46QE-10",
+   "kind": "cord",
+   "description": "Atomizer supply cord: black cord from the red plug in socket BdAqLFg46QE-09 down into a floor coil toward the atomizer base.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t042998.jpg",
+     "t": 42.998,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t044244.jpg",
+     "t": 44.244
+    }
+   ],
+   "transcript": [],
+   "location": "Inside the enclosure, floor in front of the page-top wall between the socket and the atomizer.",
+   "plan": {
+    "x": 3.8,
+    "y": 0.25,
+    "z": 0.05,
+    "pm": 0.6
+   },
+   "links": [
+    "plugs into BdAqLFg46QE-09; other end not traced (probably the gland on the atomizer frame seen near BdAqLFg46QE-08)"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BdAqLFg46QE-11",
+   "kind": "conduit",
+   "description": "EMT from the top of socket BdAqLFg46QE-09 straight up the page-top block wall (one-hole straps) to the enclosure ceiling, a short distance page-left of the copper compressed-air line.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t054211.jpg",
+     "t": 54.211,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t044244.jpg",
+     "t": 44.244
+    },
+    {
+     "file": "BdAqLFg46QE_t051584.jpg",
+     "t": 51.584
+    },
+    {
+     "file": "BdAqLFg46QE_t056534.jpg",
+     "t": 56.534
+    }
+   ],
+   "transcript": [
+    {
+     "t": 53.5,
+     "quote": "that's got the massive breaker up there"
+    },
+    {
+     "t": 58.7,
+     "quote": "so that's, that's basically what we're working with, in here"
+    }
+   ],
+   "location": "Inside the enclosure, page-top wall above the vacuum pump, from about 0.6 m to the ceiling (about 3.2 m).",
+   "plan": {
+    "x": 3.9,
+    "y": 0.03,
+    "z": 1.9,
+    "pm": 0.5
+   },
+   "links": [
+    "feeds socket BdAqLFg46QE-09; above the enclosure ceiling not shown"
+   ],
+   "notes": "Trade size not printed. 'Massive breaker up there' is Sterling's remark while following this conduit up; no breaker is visible in these frames."
+  },
+  {
+   "id": "BdAqLFg46QE-12",
+   "kind": "cord",
+   "description": "Power cord of a Nilfisk CFM 118 EXP vacuum (\"118 EXP\", \"Nilfisk cfm\", yellow tag \"P-3918\", yellow sticker \"120V\"), coiled on its handle; not plugged in as far as visible.",
+   "labels": [
+    "118 EXP",
+    "Nilfisk cfm",
+    "P-3918",
+    "120V",
+    "nameplate text not readable"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t062729.jpg",
+     "t": 62.729,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t061551.jpg",
+     "t": 61.551
+    },
+    {
+     "file": "BdAqLFg46QE_t062494.jpg",
+     "t": 62.494
+    },
+    {
+     "file": "BdAqLFg46QE_t077040.jpg",
+     "t": 77.04
+    }
+   ],
+   "transcript": [],
+   "location": "Inside the enclosure, in the page-top/page-left corner, on the floor.",
+   "plan": {
+    "x": 0.35,
+    "y": 0.35,
+    "z": 0.6,
+    "pm": 0.5
+   },
+   "links": [
+    "nearest receptacles are BdAqLFg46QE-13 and BdAqLFg46QE-14, but no plug is seen in either"
+   ],
+   "notes": "Landmarks list the Nilfisk at (4.865, 0.762) and a consumables desk at (0.6, 0.42); in this video the Nilfisk stands in the page-top-left corner and no desk is there. '120V' read at t062729 (upside down)."
+  },
+  {
+   "id": "BdAqLFg46QE-13",
+   "kind": "receptacle",
+   "description": "Receptacle in a flush box with a clear while-in-use cover (closed); device type not readable.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t076366.jpg",
+     "t": 76.366,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t075524.jpg",
+     "t": 75.524
+    },
+    {
+     "file": "BdAqLFg46QE_t060978.jpg",
+     "t": 60.978
+    }
+   ],
+   "transcript": [
+    {
+     "t": 76.6,
+     "quote": "because they all seem to have these receptacle boxes"
+    }
+   ],
+   "location": "Inside the enclosure, page-top block wall near the page-left corner, about 0.45 m above the floor, just page-right of the Nilfisk.",
+   "plan": {
+    "x": 0.55,
+    "y": 0.02,
+    "z": 0.45,
+    "pm": 0.4
+   },
+   "links": [],
+   "notes": "Nothing plugged in."
+  },
+  {
+   "id": "BdAqLFg46QE-14",
+   "kind": "receptacle",
+   "description": "Receptacle in a gray surface box with a clear while-in-use cover (closed); EMT leaves the box bottom and runs page-right at floor level. Device type not readable.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t076366.jpg",
+     "t": 76.366,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t075524.jpg",
+     "t": 75.524
+    },
+    {
+     "file": "BdAqLFg46QE_t061551.jpg",
+     "t": 61.551
+    }
+   ],
+   "transcript": [
+    {
+     "t": 76.6,
+     "quote": "because they all seem to have these receptacle boxes"
+    }
+   ],
+   "location": "Inside the enclosure, page-top block wall, about 0.3 m above the floor, between BdAqLFg46QE-13 and the cartons.",
+   "plan": {
+    "x": 0.75,
+    "y": 0.05,
+    "z": 0.3,
+    "pm": 0.4
+   },
+   "links": [
+    "conduit BdAqLFg46QE-03 connects its bottom to junction box BdAqLFg46QE-01"
+   ],
+   "notes": "Nothing plugged in."
+  },
+  {
+   "id": "BdAqLFg46QE-15",
+   "kind": "receptacle",
+   "description": "Receptacle in a flush box with a clear while-in-use cover (closed); a round device face is visible but its type is not readable.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t068689.jpg",
+     "t": 68.689,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t068150.jpg",
+     "t": 68.15
+    }
+   ],
+   "transcript": [
+    {
+     "t": 63.8,
+     "quote": "I'm just going to assume there's nothing but, yeah, can't really be anything back behind that"
+    },
+    {
+     "t": 76.6,
+     "quote": "because they all seem to have these receptacle boxes"
+    }
+   ],
+   "location": "Inside the enclosure, page-left block wall, about 0.35 m above the floor, just page-bottom of the gray steel cabinet (sign \"DO NOT OPEN ANY JARS WITHOUT A RESPIRATOR\").",
+   "plan": {
+    "x": 0.02,
+    "y": 2.05,
+    "z": 0.35,
+    "pm": 0.5
+   },
+   "links": [
+    "conduit BdAqLFg46QE-17 passes below it at floor level"
+   ],
+   "notes": "Nothing plugged in."
+  },
+  {
+   "id": "BdAqLFg46QE-16",
+   "kind": "receptacle",
+   "description": "Receptacle in a gray surface box with a clear while-in-use cover (closed), right against the cabinet's edge; EMT leaves the box bottom. Device type not readable.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t068689.jpg",
+     "t": 68.689,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t068150.jpg",
+     "t": 68.15
+    }
+   ],
+   "transcript": [
+    {
+     "t": 76.6,
+     "quote": "because they all seem to have these receptacle boxes"
+    }
+   ],
+   "location": "Inside the enclosure, page-left block wall, about 0.3 m above the floor, between BdAqLFg46QE-15 and the steel cabinet.",
+   "plan": {
+    "x": 0.05,
+    "y": 1.85,
+    "z": 0.3,
+    "pm": 0.5
+   },
+   "links": [
+    "conduit BdAqLFg46QE-17 leaves its bottom"
+   ],
+   "notes": "Nothing plugged in."
+  },
+  {
+   "id": "BdAqLFg46QE-17",
+   "kind": "conduit",
+   "description": "Floor-level EMT from the bottom of BdAqLFg46QE-16, bending to run page-bottom along the page-left wall below BdAqLFg46QE-15 (strap visible); far end off-frame.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t068689.jpg",
+     "t": 68.689,
+     "clearest": true
+    }
+   ],
+   "transcript": [],
+   "location": "Inside the enclosure, base of the page-left wall, about 0.1 m above the floor, from plan y about 1.85 toward larger y.",
+   "plan": {
+    "x": 0.05,
+    "y": 2.2,
+    "z": 0.1,
+    "pm": 0.6
+   },
+   "links": [
+    "from BdAqLFg46QE-16 toward page-bottom; destination not shown"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BdAqLFg46QE-18",
+   "kind": "switch",
+   "description": "Atomizer main rotary switch: red handle on a yellow plate, on the atomizer's blue frame on the side facing the gas cylinders, with text labels and a blue mandatory-action symbol below it; a yellow electrical-warning sticker is at the top of the atomizer's blue cabinet door.",
+   "labels": [
+    "not readable (motion blur)"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t080474.jpg",
+     "t": 80.474,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t080508.jpg",
+     "t": 80.508
+    },
+    {
+     "file": "BdAqLFg46QE_t079565.jpg",
+     "t": 79.565
+    }
+   ],
+   "transcript": [
+    {
+     "t": 80.6,
+     "quote": "and I'll just check real quick over here, and back here"
+    }
+   ],
+   "location": "Inside the enclosure, atomizer frame, page-right side toward the cylinders, about 1.0 m above the floor.",
+   "plan": {
+    "x": 3.65,
+    "y": 0.7,
+    "z": 1.0,
+    "pm": 0.6
+   },
+   "links": [
+    "equipment switch of the atomizer, which is fed by BdAqLFg46QE-09 through cord BdAqLFg46QE-10"
+   ],
+   "notes": "ON/OFF position not legible."
+  },
+  {
+   "id": "BdAqLFg46QE-19",
+   "kind": "cord",
+   "description": "Black power cord leaving the terminal box of the atomizer vacuum pump's gray electric motor (blue round sticker on the terminal box, red rotation-arrow sticker on the motor), looping on the floor.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t085121.jpg",
+     "t": 85.121,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t084986.jpg",
+     "t": 84.986
+    },
+    {
+     "file": "BdAqLFg46QE_t085558.jpg",
+     "t": 85.558
+    }
+   ],
+   "transcript": [
+    {
+     "t": 84.8,
+     "quote": "so that's the, yeah, that's the same thing, with the electrical"
+    }
+   ],
+   "location": "Inside the enclosure, on the floor at the rotary-vane vacuum pump between the atomizer and the cylinder rack, page-top wall.",
+   "plan": {
+    "x": 4.05,
+    "y": 0.3,
+    "z": 0.05,
+    "pm": 0.5
+   },
+   "links": [
+    "destination not traced; probably one of the atomizer-side connections of BdAqLFg46QE-08 (inference)"
+   ],
+   "notes": "Motor nameplate not readable."
+  },
+  {
+   "id": "BdAqLFg46QE-20",
+   "kind": "disconnect",
+   "description": "Schneider Electric / Square D VisiPacT heavy-duty safety switch VH362: fusible, 3-pole, 60 A, 600 V, NEMA Type 1, with three 40 A Class RK5 fuses (BdAqLFg46QE-27). Handle up, showing ON. Handwritten \"from xformer to equipment\": the load-side (400 V) disconnect between the transformer and the atomizer.",
+   "labels": [
+    "VisiPacT",
+    "Schneider Electric",
+    "HEAVY DUTY SAFETY SWITCH",
+    "INTERRUPTOR DE SEGURIDAD DE SERVICIO PESADO",
+    "INTERRUPTEUR DE SÉCURITÉ À FORT CALIBRE",
+    "SQUARE D",
+    "rating label: VH362 / Type 1 / 60A / 600V~ / 600V⎓ / 15262142 (serial slightly soft) + QR code",
+    "handwritten (cream paint marker) on the cover top: from xformer to equipment",
+    "red sticker: EMERGENCY DISCONNECT / DESCONEXIÓN DE EMERGENCIA",
+    "DANGER label (English legible at t131520): \"DANGER / HAZARD OF ELECTRIC SHOCK, EXPLOSION OR ARC FLASH / Apply appropriate personal protective equipment (PPE) and follow safe electrical work practices. See NFPA 70E or CSA Z462. / This equipment must only be installed and serviced by qualified electrical personnel / Never operate energized switch with door open. / Turn off switch before removing or installing fuses or making load side connections. / ...a proper rated voltage sensing device at all line and load fuse clips to confirm... / ...power supplying switch before doing any other work on or inside switch. / ...renewable link fuses in fused switches / ...must be intact and installed correctly, when provided, before power is turned on to... / ...to follow these instructions will result in death or serious injury. / To lock out switch, place padlock hasp through hole in lockplate and above handle.\" (Spanish and French lockout lines below it partly legible; the vertical part code on the label edge is not readable)",
+    "embossed by the handle: ON I / O OFF; on the red handle: ON"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t097343.jpg",
+     "t": 97.343,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t114953.jpg",
+     "t": 114.953
+    },
+    {
+     "file": "BdAqLFg46QE_t112529.jpg",
+     "t": 112.529
+    },
+    {
+     "file": "BdAqLFg46QE_t131520.jpg",
+     "t": 131.52
+    }
+   ],
+   "transcript": [
+    {
+     "t": 92.7,
+     "quote": "and then over here, this is where we've got, some of the fuses, and the boxes"
+    },
+    {
+     "t": 105.6,
+     "quote": "so no, both are on"
+    },
+    {
+     "t": 110.5,
+     "quote": "probably best to just, not, do anything with this"
+    },
+    {
+     "t": 157.7,
+     "quote": "we've got, these two thicker ones"
+    }
+   ],
+   "location": "OUTSIDE the enclosure, mounted on its galvanized page-right face (facing page-right), about 1.4 m above the floor to center; the one farther from the page-top-wall corner, immediately beside the PVC strip door (seen through the strips at t088454). Door 154-2 is on the page-top wall to its right.",
+   "plan": {
+    "x": 5.28,
+    "y": 0.65,
+    "z": 1.4,
+    "pm": 0.35
+   },
+   "links": [
+    "contains fuses BdAqLFg46QE-27",
+    "two thicker EMTs BdAqLFg46QE-21 leave its top",
+    "by its label it is fed from the transformer whose primary disconnect is BdAqLFg46QE-25; its load is most likely the atomizer socket BdAqLFg46QE-09 (not traced)"
+   ],
+   "notes": "Not on the page-top wall as the landmarks and brief say (x 5.33/5.62, y 0.08): both disconnects are on the enclosure's page-right face between the page-top-wall corner (vertical copper pipe) and the strip door (t093741, t094549, t163777). ON at t112529."
+  },
+  {
+   "id": "BdAqLFg46QE-21",
+   "kind": "conduit",
+   "description": "Two thicker EMTs from the top of BdAqLFg46QE-20 straight up the enclosure's page-right face, bending over the top edge onto the enclosure roof.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t159467.jpg",
+     "t": 159.467,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t134483.jpg",
+     "t": 134.483
+    },
+    {
+     "file": "BdAqLFg46QE_t163777.jpg",
+     "t": 163.777
+    },
+    {
+     "file": "BdAqLFg46QE_t088454.jpg",
+     "t": 88.454
+    }
+   ],
+   "transcript": [
+    {
+     "t": 134.8,
+     "quote": "those are going up"
+    },
+    {
+     "t": 157.7,
+     "quote": "we've got, these two thicker ones"
+    }
+   ],
+   "location": "Outside the enclosure, on its page-right face from about 1.65 m to the top (about 3.3 m), then over the roof toward page-left.",
+   "plan": {
+    "x": 5.22,
+    "y": 0.65,
+    "z": 2.5,
+    "pm": 0.5
+   },
+   "links": [
+    "leave BdAqLFg46QE-20; where they go on the roof is not shown (one is presumably from the transformer secondary, the other to the atomizer socket BdAqLFg46QE-09)"
+   ],
+   "notes": "Trade size not printed; Sterling calls them the 'thicker ones' (about 1 in., estimate). Consistent with the larger 400 V side current (about 43 A at 30 kVA vs about 36 A at 480 V)."
+  },
+  {
+   "id": "BdAqLFg46QE-22",
+   "kind": "receptacle",
+   "description": "Duplex receptacle (gray/white) under a raised galvanized cover on a 4-in. square surface box, with EMT entering one side and leaving the other. 5-15R vs 5-20R and GFCI buttons not distinguishable at this resolution.",
+   "labels": [
+    "not readable"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t092528.jpg",
+     "t": 92.528,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t091653.jpg",
+     "t": 91.653
+    },
+    {
+     "file": "BdAqLFg46QE_t092394.jpg",
+     "t": 92.394
+    }
+   ],
+   "transcript": [],
+   "location": "OUTSIDE the enclosure, page-right wall above the black-top counter, about 0.2 m above the countertop (about 1.1 m above the floor), about 0.5 m from the page-top-wall corner (sink end of the counter).",
+   "plan": {
+    "x": 7.84,
+    "y": 0.55,
+    "z": 1.1,
+    "pm": 0.4
+   },
+   "links": [
+    "fed by conduit BdAqLFg46QE-23"
+   ],
+   "notes": "Nothing plugged in. Facility notes list a counter GFCI on 1PA-20; the GFCI feature cannot be confirmed here."
+  },
+  {
+   "id": "BdAqLFg46QE-23",
+   "kind": "conduit",
+   "description": "EMT dropping from the ceiling near the page-top/page-right corner, elbowing at about 1.2 m, then running horizontally along the page-right wall through receptacle box BdAqLFg46QE-22 and on past a blank plate (BdAqLFg46QE-24) toward page-bottom.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t091653.jpg",
+     "t": 91.653,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t092528.jpg",
+     "t": 92.528
+    }
+   ],
+   "transcript": [],
+   "location": "Outside the enclosure, page-right wall above the counter, at about 1.2 m height.",
+   "plan": {
+    "x": 7.84,
+    "y": 0.8,
+    "z": 1.3,
+    "pm": 0.6
+   },
+   "links": [
+    "feeds BdAqLFg46QE-22; continues past BdAqLFg46QE-24, far end off-frame"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BdAqLFg46QE-24",
+   "kind": "other",
+   "description": "Flush steel blank cover plate (4 screws) on the page-right block wall just below the horizontal EMT; likely an abandoned or spare box.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t091653.jpg",
+     "t": 91.653,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t092528.jpg",
+     "t": 92.528
+    }
+   ],
+   "transcript": [],
+   "location": "Outside the enclosure, page-right wall above the counter, about 1.0-1.1 m from the page-top-wall corner, about 1.1 m above the floor.",
+   "plan": {
+    "x": 7.86,
+    "y": 1.05,
+    "z": 1.1,
+    "pm": 0.4
+   },
+   "links": [
+    "conduit BdAqLFg46QE-23 passes in front of it"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "BdAqLFg46QE-25",
+   "kind": "disconnect",
+   "description": "Schneider Electric / Square D VisiPacT heavy-duty safety switch VHU362: non-fusible, 3-pole, 60 A, 600 V, NEMA Type 1. Handle up, showing ON. Handwritten \"1LH-2,4,6 Feeds X-former\": the transformer's primary (480 V) disconnect, fed from panel 1LH circuits 2,4,6. Its window shows three poles with brown, orange and yellow conductors (the 480 V color code).",
+   "labels": [
+    "VisiPacT",
+    "Schneider Electric",
+    "HEAVY DUTY SAFETY SWITCH",
+    "INTERRUPTOR DE SEGURIDAD DE SERVICIO PESADO",
+    "INTERRUPTEUR DE SÉCURITÉ À FORT CALIBRE",
+    "SQUARE D",
+    "rating label: VHU362 / Type 1 / 60A / 600V~ / 600V⎓ / 15262233 + QR code",
+    "handwritten (cream paint marker) on the cover top: 1LH-2,4,6 Feeds X-former (the comma between 4 and 6 is faint)",
+    "red sticker: EMERGENCY DISCONNECT / DESCONEXIÓN DE EMERGENCIA",
+    "DANGER label of the same layout as BdAqLFg46QE-20 (header legible at t152598)",
+    "embossed by the handle: ON I; on the red handle: ON"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t155224.jpg",
+     "t": 155.224,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t099869.jpg",
+     "t": 99.869
+    },
+    {
+     "file": "BdAqLFg46QE_t151083.jpg",
+     "t": 151.083
+    },
+    {
+     "file": "BdAqLFg46QE_t137412.jpg",
+     "t": 137.412
+    }
+   ],
+   "transcript": [
+    {
+     "t": 105.6,
+     "quote": "so no, both are on"
+    },
+    {
+     "t": 143.3,
+     "quote": "I'm not seeing anything below, so it's really just these, things in there"
+    },
+    {
+     "t": 153.0,
+     "quote": "those three"
+    },
+    {
+     "t": 161.1,
+     "quote": "these two thinner ones"
+    }
+   ],
+   "location": "OUTSIDE the enclosure, on its galvanized page-right face about 1.4 m above the floor to center, the one nearer the page-top-wall corner (vertical copper pipe in the corner), page-top side of BdAqLFg46QE-20.",
+   "plan": {
+    "x": 5.28,
+    "y": 0.35,
+    "z": 1.4,
+    "pm": 0.35
+   },
+   "links": [
+    "fed from panel 1LH circuits 2,4,6 (by its label; panel not in this video)",
+    "feeds the transformer (by its label; transformer not in this video), whose secondary disconnect is BdAqLFg46QE-20",
+    "two thinner EMTs BdAqLFg46QE-26 leave its top"
+   ],
+   "notes": "Not fused: no fuse clips or fuses below the blades (143.3 s 'not seeing anything below'). Brown/orange/yellow conductors clearest at t151083. ON at t099869. Same location caveat as BdAqLFg46QE-20."
+  },
+  {
+   "id": "BdAqLFg46QE-26",
+   "kind": "conduit",
+   "description": "Two thinner EMTs from the top of BdAqLFg46QE-25 up the enclosure's page-right face and over its top edge; one loops over the white flexible air duct on the enclosure roof, the corner-side one bends toward the page-top wall and seems to join the run along the wall/ceiling junction (BdAqLFg46QE-28).",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t162968.jpg",
+     "t": 162.968,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t165022.jpg",
+     "t": 165.022
+    },
+    {
+     "file": "BdAqLFg46QE_t170612.jpg",
+     "t": 170.612
+    },
+    {
+     "file": "BdAqLFg46QE_t163777.jpg",
+     "t": 163.777
+    }
+   ],
+   "transcript": [
+    {
+     "t": 161.1,
+     "quote": "these two thinner ones"
+    },
+    {
+     "t": 166.4,
+     "quote": "trying to trace, this, up, and over, wait"
+    }
+   ],
+   "location": "Outside the enclosure, page-right face from about 1.65 m to the top (about 3.3 m), then over the roof near the page-top-wall corner.",
+   "plan": {
+    "x": 5.22,
+    "y": 0.35,
+    "z": 2.6,
+    "pm": 0.5
+   },
+   "links": [
+    "leave BdAqLFg46QE-25; one possibly continues as BdAqLFg46QE-28 toward panel 1LH (inference); the trace in the video ends unresolved at 174.2 s ('wait')"
+   ],
+   "notes": "Trade size not printed; 'thinner ones' (about 3/4 in., estimate)."
+  },
+  {
+   "id": "BdAqLFg46QE-27",
+   "kind": "other",
+   "description": "Fuse set inside BdAqLFg46QE-20: three Bussmann FUSETRON dual-element time-delay Class RK5 fuses, FRS-R-40 (40 A), 600 Vac, all three labels legible.",
+   "labels": [
+    "Bussmann",
+    "FUSETRON",
+    "ENERGY EFFICIENT",
+    "DUAL-ELEMENT TIME-DELAY",
+    "CLASS RK5 FUSE",
+    "FRS-R-40 AMP",
+    "600Vac",
+    "AC IR 200kA",
+    "250Vdc",
+    "DC IR 20kA"
+   ],
+   "status": "readable",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t121620.jpg",
+     "t": 121.62,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t129701.jpg",
+     "t": 129.701
+    },
+    {
+     "file": "BdAqLFg46QE_t130577.jpg",
+     "t": 130.577
+    },
+    {
+     "file": "BdAqLFg46QE_t117445.jpg",
+     "t": 117.445
+    }
+   ],
+   "transcript": [
+    {
+     "t": 95.8,
+     "quote": "some of the fuses"
+    },
+    {
+     "t": 117.2,
+     "quote": "let's see if we can find, I don't know if I was kind of going on, with some of these"
+    }
+   ],
+   "location": "Outside the enclosure, inside disconnect BdAqLFg46QE-20 (seen through its window), about 1.3 m above the floor.",
+   "plan": {
+    "x": 5.28,
+    "y": 0.65,
+    "z": 1.3,
+    "pm": 0.35
+   },
+   "links": [
+    "installed in BdAqLFg46QE-20"
+   ],
+   "notes": "Matches the facility notes' '60 A disconnect fused at 40 A'."
+  },
+  {
+   "id": "BdAqLFg46QE-28",
+   "kind": "conduit",
+   "description": "EMT along the page-top block wall at the wall/ceiling junction (coupling at a joint), heading page-right from the enclosure corner over door 154-2.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t174484.jpg",
+     "t": 174.484,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t175932.jpg",
+     "t": 175.932
+    },
+    {
+     "file": "BdAqLFg46QE_t173036.jpg",
+     "t": 173.036
+    },
+    {
+     "file": "BdAqLFg46QE_t165022.jpg",
+     "t": 165.022
+    }
+   ],
+   "transcript": [
+    {
+     "t": 166.4,
+     "quote": "trying to trace, this, up, and over, wait"
+    }
+   ],
+   "location": "Outside the enclosure, top of the page-top wall at the ceiling (about 4 m, estimate), from plan x about 5.2 toward door 154-2 and beyond.",
+   "plan": {
+    "x": 6.0,
+    "y": 0.05,
+    "z": 3.9,
+    "pm": 1.0
+   },
+   "links": [
+    "appears to receive one of the conduits BdAqLFg46QE-26 from BdAqLFg46QE-25; destination not shown (perhaps panel 1LH, inference)"
+   ],
+   "notes": "The 30 kVA transformer itself (facility notes: 'above the door') is not seen in this video; the white rounded object on the enclosure roof is a flexible insulated air duct with a metal collar (t165022, t170612), not a transformer."
+  },
+  {
+   "id": "BdAqLFg46QE-29",
+   "kind": "other",
+   "description": "Linear LED room light fixture hung from strut near the ceiling by door 154-2.",
+   "labels": [
+    "none visible"
+   ],
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "BdAqLFg46QE_t173036.jpg",
+     "t": 173.036,
+     "clearest": true
+    },
+    {
+     "file": "BdAqLFg46QE_t166437.jpg",
+     "t": 166.437
+    },
+    {
+     "file": "BdAqLFg46QE_t175932.jpg",
+     "t": 175.932
+    }
+   ],
+   "transcript": [],
+   "location": "Outside the enclosure, near the ceiling over the area between the enclosure and door 154-2.",
+   "plan": {
+    "x": 6.6,
+    "y": 0.8,
+    "z": 3.7,
+    "pm": 1.0
+   },
+   "links": [],
+   "notes": "Its switch is not seen."
+  }
+ ],
+ "privacy": [
+  {
+   "file": "BdAqLFg46QE_t152295.jpg",
+   "what": "face reflection (the person filming) in the window of disconnect VHU362",
+   "box": [
+    0.35,
+    0.15,
+    0.9,
+    0.48
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t152598.jpg",
+   "what": "face reflection in the VHU362 window",
+   "box": [
+    0.38,
+    0.15,
+    0.88,
+    0.47
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t153002.jpg",
+   "what": "face reflection in the VHU362 window",
+   "box": [
+    0.35,
+    0.08,
+    0.88,
+    0.45
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t131520.jpg",
+   "what": "partial head/eyes reflection at the top of the VH362 window",
+   "box": [
+    0.0,
+    0.0,
+    0.6,
+    0.22
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t131486.jpg",
+   "what": "partial head reflection at the top of the VH362 window",
+   "box": [
+    0.0,
+    0.0,
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t142496.jpg",
+   "what": "blurred reflection of the filmer's head/face in the galvanized enclosure face",
+   "box": [
+    0.4,
+    0.3,
+    0.8,
+    0.7
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t142597.jpg",
+   "what": "blurred reflection of the filmer's head/face in the galvanized enclosure face",
+   "box": [
+    0.4,
+    0.3,
+    0.8,
+    0.7
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t143439.jpg",
+   "what": "blurred reflection of the filmer's head/face in the galvanized enclosure face",
+   "box": [
+    0.4,
+    0.3,
+    0.85,
+    0.7
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t143507.jpg",
+   "what": "blurred reflection of the filmer's head/face in the galvanized enclosure face",
+   "box": [
+    0.4,
+    0.3,
+    0.85,
+    0.7
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t000000.jpg",
+   "what": "export paperwork on the heat exchanger with a broker contact block (address and phone number, partly legible) and a handwritten signature",
+   "box": [
+    0.42,
+    0.68,
+    0.98,
+    1.0
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t015287.jpg",
+   "what": "same export paperwork (text not legible at this angle; flagged conservatively)",
+   "box": [
+    0.08,
+    0.18,
+    0.8,
+    0.36
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t086535.jpg",
+   "what": "gas cylinder supplier label with company address and phone number (partly legible)",
+   "box": [
+    0.3,
+    0.0,
+    0.85,
+    0.12
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t086434.jpg",
+   "what": "same cylinder label, cut off and blurred (conservative)",
+   "box": [
+    0.25,
+    0.0,
+    0.95,
+    0.1
+   ]
+  },
+  {
+   "file": "BdAqLFg46QE_t087006.jpg",
+   "what": "same cylinder label, small and blurred (conservative)",
+   "box": [
+    0.15,
+    0.08,
+    0.52,
+    0.24
+   ]
+  }
+ ],
+ "wide_frames": [
+  {
+   "file": "BdAqLFg46QE_t000000.jpg",
+   "t": 0.0,
+   "what": "inside enclosure, page-top wall: junction box -01 and its EMT, cartons, heat exchanger top"
+  },
+  {
+   "file": "BdAqLFg46QE_t005926.jpg",
+   "t": 5.926,
+   "what": "inside enclosure, page-top wall: heat exchanger page-right side, rotary switch, receptacle -04, chilled-water drops"
+  },
+  {
+   "file": "BdAqLFg46QE_t016566.jpg",
+   "t": 16.566,
+   "what": "heat exchanger side, receptacle -04 with USB cable, braided hoses"
+  },
+  {
+   "file": "BdAqLFg46QE_t044244.jpg",
+   "t": 44.244,
+   "what": "inside enclosure, page-top wall at the vacuum pump: IEC socket -09 and its EMT -11"
+  },
+  {
+   "file": "BdAqLFg46QE_t054211.jpg",
+   "t": 54.211,
+   "what": "EMT -11 rising up the page-top wall next to the copper compressed-air line"
+  },
+  {
+   "file": "BdAqLFg46QE_t056534.jpg",
+   "t": 56.534,
+   "what": "upper page-top wall and enclosure ceiling where EMT -11 enters"
+  },
+  {
+   "file": "BdAqLFg46QE_t060978.jpg",
+   "t": 60.978,
+   "what": "page-top-left corner: Nilfisk, receptacles -13 and -14, cartons"
+  },
+  {
+   "file": "BdAqLFg46QE_t061551.jpg",
+   "t": 61.551,
+   "what": "page-top-left corner: Nilfisk, receptacle -14, cartons"
+  },
+  {
+   "file": "BdAqLFg46QE_t068689.jpg",
+   "t": 68.689,
+   "what": "page-left wall: steel cabinet with receptacles -15/-16 and floor EMT -17"
+  },
+  {
+   "file": "BdAqLFg46QE_t075524.jpg",
+   "t": 75.524,
+   "what": "page-top wall near the page-left corner: receptacles -13/-14 and floor EMT"
+  },
+  {
+   "file": "BdAqLFg46QE_t077040.jpg",
+   "t": 77.04,
+   "what": "same corner, wider"
+  },
+  {
+   "file": "BdAqLFg46QE_t078218.jpg",
+   "t": 78.218,
+   "what": "cartons, junction box -01 and EMT -02 by the heat exchanger"
+  },
+  {
+   "file": "BdAqLFg46QE_t079565.jpg",
+   "t": 79.565,
+   "what": "chilled-water drops, cord tangle on the floor, atomizer blue cabinet"
+  },
+  {
+   "file": "BdAqLFg46QE_t080508.jpg",
+   "t": 80.508,
+   "what": "atomizer frame with rotary switch -18, gas cylinders on the page-top wall"
+  },
+  {
+   "file": "BdAqLFg46QE_t091653.jpg",
+   "t": 91.653,
+   "what": "outside enclosure: counter on the page-right wall with receptacle -22, EMT -23, blank plate -24"
+  },
+  {
+   "file": "BdAqLFg46QE_t092528.jpg",
+   "t": 92.528,
+   "what": "counter, sink and receptacle -22 (page-right wall, near the page-top corner)"
+  },
+  {
+   "file": "BdAqLFg46QE_t093741.jpg",
+   "t": 93.741,
+   "what": "enclosure page-right face with VHU362, the corner copper pipe, door 154-2 on the page-top wall"
+  },
+  {
+   "file": "BdAqLFg46QE_t094549.jpg",
+   "t": 94.549,
+   "what": "both disconnects on the enclosure's galvanized page-right face"
+  },
+  {
+   "file": "BdAqLFg46QE_t134483.jpg",
+   "t": 134.483,
+   "what": "conduits rising from the disconnects to the enclosure top"
+  },
+  {
+   "file": "BdAqLFg46QE_t163777.jpg",
+   "t": 163.777,
+   "what": "both disconnects, their conduits looping over the enclosure top, the copper-pipe corner"
+  },
+  {
+   "file": "BdAqLFg46QE_t165022.jpg",
+   "t": 165.022,
+   "what": "enclosure roof edge: conduits over the white air duct, sprinkler pipe, wall/ceiling EMT"
+  },
+  {
+   "file": "BdAqLFg46QE_t166437.jpg",
+   "t": 166.437,
+   "what": "outside corner of the enclosure page-right face and the page-top wall at the ceiling: conduits over the enclosure top, EMT -28 along the wall/ceiling junction, door 154-2, edge of the LED fixture"
+  },
+  {
+   "file": "BdAqLFg46QE_t175932.jpg",
+   "t": 175.932,
+   "what": "page-top wall at the ceiling: EMT -28, copper and PVC pipes on strut, LED fixture"
+  }
+ ],
+ "showcase": [
+  {
+   "file": "BdAqLFg46QE_t155224.jpg",
+   "t": 155.224,
+   "what": "VHU362 60 A non-fused disconnect, label and '1LH-2,4,6 Feeds X-former'"
+  },
+  {
+   "file": "BdAqLFg46QE_t097343.jpg",
+   "t": 97.343,
+   "what": "VH362 60 A fused disconnect with 'from xformer to equipment'"
+  },
+  {
+   "file": "BdAqLFg46QE_t121620.jpg",
+   "t": 121.62,
+   "what": "Bussmann FRS-R-40 Class RK5 fuses in VH362"
+  },
+  {
+   "file": "BdAqLFg46QE_t151083.jpg",
+   "t": 151.083,
+   "what": "VHU362 window: brown/orange/yellow 480 V conductors on three poles"
+  },
+  {
+   "file": "BdAqLFg46QE_t112529.jpg",
+   "t": 112.529,
+   "what": "VH362 handle in the ON position"
+  },
+  {
+   "file": "BdAqLFg46QE_t043638.jpg",
+   "t": 43.638,
+   "what": "atomizer supply: red IEC 60309 plug in the gray wall socket on EMT"
+  },
+  {
+   "file": "BdAqLFg46QE_t040708.jpg",
+   "t": 40.708,
+   "what": "red Bals IEC 60309 connections on the atomizer base (heat exchanger cord into the lower one)"
+  },
+  {
+   "file": "BdAqLFg46QE_t018923.jpg",
+   "t": 18.923,
+   "what": "NEMA 5-15R receptacle by the heat exchanger with the air monitor's USB cable"
+  },
+  {
+   "file": "BdAqLFg46QE_t001650.jpg",
+   "t": 1.65,
+   "what": "blank junction box by the heat exchanger ('not being used')"
+  },
+  {
+   "file": "BdAqLFg46QE_t163777.jpg",
+   "t": 163.777,
+   "what": "both disconnects on the enclosure's page-right face with conduits going up and over"
+  }
+ ]
+}

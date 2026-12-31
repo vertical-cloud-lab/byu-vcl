@@ -1,0 +1,1503 @@
+{
+ "video": "MBqK8GPwsic",
+ "summary": "Last of the seven shorts (2:14). Filmed from high up (camera about 3.3-3.6 m, above the enclosure roof) outside the enclosure's page-bottom face near the H2D bench and pillar. Sterling first looks at old painted building conduits at the ceiling near the page-left wall and PiPER/transformer corner, where a painted box feeds two flexible-conduit drops to LED fixtures ('that's for lighting'), and glimpses the transformer's top with two EMTs rising up the corner. Then the enclosure roof: a duplex NEMA 5-20R at the top of the page-bottom face (EMT from below, MC above) with the dehumidifier's 5-15P in the top outlet and the condensate pump's 5-15P lying unplugged on the box; a roof junction box with four MC cables, one tagged 'BLK/WHT'; and a pre-existing duplex 5-20R high on the page-top wall, with EMT along the wall and an MC loop down to the roof ('coming from ... the wall over there ... was already there'). He ends on conduits rising into the ceiling. No panel, breaker, disconnect or transformer nameplate is visible (no kVA). Non-electrical, noted only: a painted sprinkler pipe with an upright head beside the ceiling box ('a sprinkler, maybe?'), braided stainless sprinkler drops through the roof, white PVC-jacketed chilled-water lines with a U-offset on the page-top wall ('building water in and out'), copper pipes behind them, a Charlotte Pipe 3/4 in PVC SCH 40 condensate line, a big insulated pipe on clevis hangers, spiral ducts, and a handwritten notebook-paper sign starting 'PUT ON GLOVES BEFORE YOU TOUCH' (rest cut off; no phone number).",
+ "items": [
+  {
+   "id": "MBqK8GPwsic-01",
+   "kind": "conduit",
+   "description": "Vertical EMT conduit on the outside of the enclosure's page-bottom face, behind the H2D bench, rising to the duplex receptacle box at the top edge of the face (MBqK8GPwsic-17).",
+   "labels": "none visible (no size or marking printed on it)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t045067.jpg",
+     "t": 45.067
+    },
+    {
+     "file": "MBqK8GPwsic_t020400.jpg",
+     "t": 20.4
+    },
+    {
+     "file": "MBqK8GPwsic_t000367.jpg",
+     "t": 0.367
+    },
+    {
+     "file": "MBqK8GPwsic_t036967.jpg",
+     "t": 36.967
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t045067.jpg",
+   "transcript": [],
+   "location": "Outside the atomizer enclosure, on its page-bottom face (y about 3.15), behind the H2D bench, just left of the black box MBqK8GPwsic-02 when facing the face. Runs vertically from bench level up to about 3.1 m (top edge of the face). Its lower end is out of view in this short.",
+   "plan": {
+    "x": 2.95,
+    "y": 3.17,
+    "z": 2.1,
+    "pm": 0.4
+   },
+   "links": [
+    "Enters the bottom of receptacle box MBqK8GPwsic-17 through a set-screw connector (t020400)",
+    "The black box MBqK8GPwsic-02 hangs beside it at about 1.35 m"
+   ],
+   "notes": "Trade size about 1/2 to 3/4 in by eye; a one-hole strap holds it to the face (t045067). Which feeds the receptacle, this EMT or the MC cable MBqK8GPwsic-23 at the top of the box, cannot be told."
+  },
+  {
+   "id": "MBqK8GPwsic-02",
+   "kind": "other",
+   "description": "Black box hung on the enclosure face beside EMT MBqK8GPwsic-01, with a black cord running down toward the bench (the 'Black power supply on the conduit' landmark).",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t000367.jpg",
+     "t": 0.367
+    },
+    {
+     "file": "MBqK8GPwsic_t000500.jpg",
+     "t": 0.5
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t000367.jpg",
+   "transcript": [],
+   "location": "Outside the enclosure, on its page-bottom face just right of EMT MBqK8GPwsic-01 (facing the face), about 1.3-1.4 m up, above the H2D bench and its AMS.",
+   "plan": {
+    "x": 3.05,
+    "y": 3.22,
+    "z": 1.35,
+    "pm": 0.3
+   },
+   "links": [
+    "Mounted on or next to EMT MBqK8GPwsic-01"
+   ],
+   "notes": "Seen only in the first half second, motion-blurred. What it is and what it plugs into are not visible. Green handwriting and magnet-held small parts on the face next to it are too blurred to read."
+  },
+  {
+   "id": "MBqK8GPwsic-03",
+   "kind": "transformer",
+   "description": "Atomizer transformer: only the top of its dark gray steel case is seen, from above, at the foot of the two conduits MBqK8GPwsic-04 and MBqK8GPwsic-05.",
+   "labels": "not readable (nameplate not in view)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t035400.jpg",
+     "t": 35.4
+    },
+    {
+     "file": "MBqK8GPwsic_t001100.jpg",
+     "t": 1.1
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t035400.jpg",
+   "transcript": [],
+   "location": "Floor-standing outside the enclosure, in the corner between the enclosure's page-bottom face and the page-left (CMU) wall, next to the PiPER cell.",
+   "plan": {
+    "x": 0.5,
+    "y": 3.5,
+    "z": 0.0,
+    "pm": 0.4
+   },
+   "links": [
+    "Two EMTs, MBqK8GPwsic-04 and MBqK8GPwsic-05, leave its top and rise up the corner"
+   ],
+   "notes": "No kVA, voltages, phase or maker can be read in this short; the nameplate must come from another one. Plan z is the base (floor), as in the landmark list."
+  },
+  {
+   "id": "MBqK8GPwsic-04",
+   "kind": "conduit",
+   "description": "EMT leaving the top of transformer MBqK8GPwsic-03 and rising vertically up the corner between the enclosure's page-bottom face and the page-left wall, then bending 90 degrees at about enclosure-roof height to run horizontally (first of a parallel pair with MBqK8GPwsic-05).",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t035400.jpg",
+     "t": 35.4
+    },
+    {
+     "file": "MBqK8GPwsic_t006267.jpg",
+     "t": 6.267
+    },
+    {
+     "file": "MBqK8GPwsic_t001100.jpg",
+     "t": 1.1
+    },
+    {
+     "file": "MBqK8GPwsic_t033933.jpg",
+     "t": 33.933
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t035400.jpg",
+   "transcript": [],
+   "location": "Corner of the page-left wall and the enclosure's page-bottom face (x about 0.1-0.3, y about 3.2-3.5), from the transformer top up to about 3.2 m, where it turns horizontal.",
+   "plan": {
+    "x": 0.2,
+    "y": 3.3,
+    "z": 2.2,
+    "pm": 0.5
+   },
+   "links": [
+    "From transformer MBqK8GPwsic-03",
+    "Runs beside MBqK8GPwsic-05",
+    "May continue as the strap-hung EMT pair MBqK8GPwsic-22 (not traced)"
+   ],
+   "notes": "After the bend the pair appears to head toward the enclosure (page-top direction, over the roof along the page-left wall); not followed further. Which of the two is the primary (presumably from disconnect 1 on the page-top wall) and which the secondary (to the atomizer) cannot be told."
+  },
+  {
+   "id": "MBqK8GPwsic-05",
+   "kind": "conduit",
+   "description": "Second EMT of the pair from the top of transformer MBqK8GPwsic-03, running beside MBqK8GPwsic-04 up the corner and through the same 90-degree bend.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t035400.jpg",
+     "t": 35.4
+    },
+    {
+     "file": "MBqK8GPwsic_t006267.jpg",
+     "t": 6.267
+    },
+    {
+     "file": "MBqK8GPwsic_t001100.jpg",
+     "t": 1.1
+    },
+    {
+     "file": "MBqK8GPwsic_t033933.jpg",
+     "t": 33.933
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t035400.jpg",
+   "transcript": [],
+   "location": "Same corner as MBqK8GPwsic-04 (x about 0.1-0.3, y about 3.2-3.5), transformer top to about 3.2 m.",
+   "plan": {
+    "x": 0.25,
+    "y": 3.3,
+    "z": 2.2,
+    "pm": 0.5
+   },
+   "links": [
+    "From transformer MBqK8GPwsic-03",
+    "Runs beside MBqK8GPwsic-04",
+    "May continue as the strap-hung EMT pair MBqK8GPwsic-22 (not traced)"
+   ],
+   "notes": "See MBqK8GPwsic-04."
+  },
+  {
+   "id": "MBqK8GPwsic-06",
+   "kind": "other",
+   "description": "Suspended LED strip light fixture (lit), hung on aircraft cables, fed by flexible conduit MBqK8GPwsic-07.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t032667.jpg",
+     "t": 32.667
+    },
+    {
+     "file": "MBqK8GPwsic_t003400.jpg",
+     "t": 3.4
+    },
+    {
+     "file": "MBqK8GPwsic_t001100.jpg",
+     "t": 1.1
+    },
+    {
+     "file": "MBqK8GPwsic_t006267.jpg",
+     "t": 6.267
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t032667.jpg",
+   "transcript": [
+    {
+     "t": 30.1,
+     "quote": "This one, this one, that's for lighting"
+    }
+   ],
+   "location": "Outside the enclosure, above the area between the PiPER cell and the transformer, near the page-left (CMU) wall, about 3.0-3.3 m up.",
+   "plan": {
+    "x": 0.9,
+    "y": 4.1,
+    "z": 3.1,
+    "pm": 0.8
+   },
+   "links": [
+    "Fed by flexible conduit MBqK8GPwsic-07 from ceiling box MBqK8GPwsic-09"
+   ],
+   "notes": "One of two light drops Sterling calls 'for lighting'."
+  },
+  {
+   "id": "MBqK8GPwsic-07",
+   "kind": "conduit",
+   "description": "Gray flexible metal conduit drop from the painted ceiling box MBqK8GPwsic-09 down to LED fixture MBqK8GPwsic-06; zip-tied to the curved painted conduit near the box.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t032667.jpg",
+     "t": 32.667
+    },
+    {
+     "file": "MBqK8GPwsic_t003400.jpg",
+     "t": 3.4
+    },
+    {
+     "file": "MBqK8GPwsic_t006267.jpg",
+     "t": 6.267
+    },
+    {
+     "file": "MBqK8GPwsic_t013000.jpg",
+     "t": 13.0
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t032667.jpg",
+   "transcript": [
+    {
+     "t": 30.1,
+     "quote": "This one, this one, that's for lighting"
+    }
+   ],
+   "location": "Hangs from the ceiling box (about 4.1 m) to the fixture (about 3.1 m), near the page-left wall above the PiPER and transformer corner.",
+   "plan": {
+    "x": 0.9,
+    "y": 4.05,
+    "z": 3.6,
+    "pm": 0.8
+   },
+   "links": [
+    "From junction box MBqK8GPwsic-09 to LED fixture MBqK8GPwsic-06"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "MBqK8GPwsic-08",
+   "kind": "conduit",
+   "description": "Old painted-over conduit that comes out of the page-left CMU wall just below the ceiling soffit (a coupling with peeled paint), runs along under the ceiling and curves down into the painted ceiling box MBqK8GPwsic-09.",
+   "labels": "none visible (painted)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t008233.jpg",
+     "t": 8.233
+    },
+    {
+     "file": "MBqK8GPwsic_t002267.jpg",
+     "t": 2.267
+    },
+    {
+     "file": "MBqK8GPwsic_t013000.jpg",
+     "t": 13.0
+    },
+    {
+     "file": "MBqK8GPwsic_t027067.jpg",
+     "t": 27.067
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t008233.jpg",
+   "transcript": [
+    {
+     "t": 2.2,
+     "quote": "we've got this, this one, I don't know, yeah, up there, right in the middle of the screen, that one kind of goes along this way and down"
+    },
+    {
+     "t": 17.5,
+     "quote": "I'm actually not sure what that one is for, but it looks like that's a sprinkler, maybe?"
+    }
+   ],
+   "location": "Page-left (CMU) wall near the PiPER corner, from the wall at about 4.0 m across under the ceiling into box MBqK8GPwsic-09, outside the enclosure.",
+   "plan": {
+    "x": 0.3,
+    "y": 4.4,
+    "z": 4.0,
+    "pm": 1.0
+   },
+   "links": [
+    "Ends in junction box MBqK8GPwsic-09, which feeds the light drops MBqK8GPwsic-07 and MBqK8GPwsic-11"
+   ],
+   "notes": "Sterling points at it and is not sure what it is for, then wonders about a sprinkler. The painted pipe with an upright sprinkler head (t027067) is a separate horizontal pipe passing the box (non-electrical); this one ends in the box that feeds the light drops, so it is recorded as conduit. Its source beyond the wall (the neighboring room) is not visible."
+  },
+  {
+   "id": "MBqK8GPwsic-09",
+   "kind": "junction_box",
+   "description": "Old painted junction box (narrow, seen edge-on) at ceiling level where painted conduits meet; the two flexible light drops MBqK8GPwsic-07 and MBqK8GPwsic-11 leave it.",
+   "labels": "none visible (painted)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t013000.jpg",
+     "t": 13.0
+    },
+    {
+     "file": "MBqK8GPwsic_t006267.jpg",
+     "t": 6.267
+    },
+    {
+     "file": "MBqK8GPwsic_t003400.jpg",
+     "t": 3.4
+    },
+    {
+     "file": "MBqK8GPwsic_t032667.jpg",
+     "t": 32.667
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t013000.jpg",
+   "transcript": [
+    {
+     "t": 30.1,
+     "quote": "This one, this one, that's for lighting"
+    }
+   ],
+   "location": "Just under the ceiling (about 4.1 m), between the PiPER corner and the pillar, outside the enclosure; a painted sprinkler pipe passes right beside it.",
+   "plan": {
+    "x": 0.9,
+    "y": 4.0,
+    "z": 4.1,
+    "pm": 1.0
+   },
+   "links": [
+    "Painted conduits MBqK8GPwsic-08, MBqK8GPwsic-12 and MBqK8GPwsic-13 enter it",
+    "Flexible drops MBqK8GPwsic-07 and MBqK8GPwsic-11 leave it for LED fixtures MBqK8GPwsic-06 and MBqK8GPwsic-10"
+   ],
+   "notes": "Paint covers any marking."
+  },
+  {
+   "id": "MBqK8GPwsic-10",
+   "kind": "other",
+   "description": "LED strip light fixture mounted under a slotted steel strut channel (lit), hung on aircraft cables, fed by flexible conduit MBqK8GPwsic-11.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t034633.jpg",
+     "t": 34.633
+    },
+    {
+     "file": "MBqK8GPwsic_t035400.jpg",
+     "t": 35.4
+    },
+    {
+     "file": "MBqK8GPwsic_t036000.jpg",
+     "t": 36.0
+    },
+    {
+     "file": "MBqK8GPwsic_t032667.jpg",
+     "t": 32.667
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t034633.jpg",
+   "transcript": [
+    {
+     "t": 30.1,
+     "quote": "This one, this one, that's for lighting"
+    }
+   ],
+   "location": "Outside the enclosure, near fixture MBqK8GPwsic-06 but closer to the enclosure corner, about 2.9-3.1 m up.",
+   "plan": {
+    "x": 1.2,
+    "y": 3.7,
+    "z": 3.0,
+    "pm": 0.8
+   },
+   "links": [
+    "Fed by flexible conduit MBqK8GPwsic-11 from ceiling box MBqK8GPwsic-09"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "MBqK8GPwsic-11",
+   "kind": "conduit",
+   "description": "Gray flexible metal conduit drop from ceiling box MBqK8GPwsic-09 down to the strut-mounted LED fixture MBqK8GPwsic-10.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t033933.jpg",
+     "t": 33.933
+    },
+    {
+     "file": "MBqK8GPwsic_t032667.jpg",
+     "t": 32.667
+    },
+    {
+     "file": "MBqK8GPwsic_t006267.jpg",
+     "t": 6.267
+    },
+    {
+     "file": "MBqK8GPwsic_t034633.jpg",
+     "t": 34.633
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t033933.jpg",
+   "transcript": [
+    {
+     "t": 30.1,
+     "quote": "This one, this one, that's for lighting"
+    }
+   ],
+   "location": "From the ceiling box (about 4.1 m) down to the fixture (about 3.0 m), near the page-left wall.",
+   "plan": {
+    "x": 1.0,
+    "y": 3.9,
+    "z": 3.55,
+    "pm": 0.8
+   },
+   "links": [
+    "From junction box MBqK8GPwsic-09 to LED fixture MBqK8GPwsic-10"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "MBqK8GPwsic-12",
+   "kind": "conduit",
+   "description": "Thinner painted conduit leaving the top of ceiling box MBqK8GPwsic-09 and running up to the ceiling and soffit; destination not visible.",
+   "labels": "none visible (painted)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t013000.jpg",
+     "t": 13.0
+    },
+    {
+     "file": "MBqK8GPwsic_t006267.jpg",
+     "t": 6.267
+    },
+    {
+     "file": "MBqK8GPwsic_t003400.jpg",
+     "t": 3.4
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t013000.jpg",
+   "transcript": [],
+   "location": "At the ceiling (about 4.1-4.2 m) above box MBqK8GPwsic-09, near the page-left wall.",
+   "plan": {
+    "x": 0.8,
+    "y": 4.0,
+    "z": 4.15,
+    "pm": 1.0
+   },
+   "links": [
+    "Leaves junction box MBqK8GPwsic-09"
+   ],
+   "notes": "Painted like the building's other old pipes; recorded as conduit because it enters the box."
+  },
+  {
+   "id": "MBqK8GPwsic-13",
+   "kind": "conduit",
+   "description": "Painted conduit leaving box MBqK8GPwsic-09 and running up and away over the large painted pipes at the ceiling; destination not visible.",
+   "labels": "none visible (painted)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t006267.jpg",
+     "t": 6.267
+    },
+    {
+     "file": "MBqK8GPwsic_t013000.jpg",
+     "t": 13.0
+    },
+    {
+     "file": "MBqK8GPwsic_t003400.jpg",
+     "t": 3.4
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t006267.jpg",
+   "transcript": [],
+   "location": "At the ceiling (about 4.1-4.2 m), from box MBqK8GPwsic-09 toward the room's interior.",
+   "plan": {
+    "x": 1.1,
+    "y": 3.9,
+    "z": 4.15,
+    "pm": 1.0
+   },
+   "links": [
+    "Leaves junction box MBqK8GPwsic-09"
+   ],
+   "notes": "Same caveat as MBqK8GPwsic-12."
+  },
+  {
+   "id": "MBqK8GPwsic-14",
+   "kind": "other",
+   "description": "Cylindrical inline duct device (air valve or damper) on the round ductwork above the enclosure roof, with a gray box on its side and two labels.",
+   "labels": "White label: pictograms (red circles) and two lines of small text, not readable. Blue label: small text, not readable; its last line appears to end in 'Air Systems' (first word not readable).",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t116033.jpg",
+     "t": 116.033
+    },
+    {
+     "file": "MBqK8GPwsic_t015733.jpg",
+     "t": 15.733
+    },
+    {
+     "file": "MBqK8GPwsic_t021167.jpg",
+     "t": 21.167
+    },
+    {
+     "file": "MBqK8GPwsic_t125567.jpg",
+     "t": 125.567
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t116033.jpg",
+   "transcript": [],
+   "location": "Above the enclosure roof near the pillar, on the ductwork just below the ceiling, about 3.8-4.0 m up.",
+   "plan": {
+    "x": 1.9,
+    "y": 2.8,
+    "z": 3.9,
+    "pm": 1.2
+   },
+   "links": [
+    "The strap-hung EMT pair MBqK8GPwsic-22 passes beside it"
+   ],
+   "notes": "If the gray box is an actuator it needs power or control wiring, but no cable into it could be traced in this short."
+  },
+  {
+   "id": "MBqK8GPwsic-15",
+   "kind": "conduit",
+   "description": "Short light-colored flexible armored cable arching from the roof surface into a hole in the enclosure roof, joined at a yellow tag to MC cable that runs along the roof toward the page-bottom edge.",
+   "labels": "yellow tag, text not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t021167.jpg",
+     "t": 21.167
+    },
+    {
+     "file": "MBqK8GPwsic_t015733.jpg",
+     "t": 15.733
+    },
+    {
+     "file": "MBqK8GPwsic_t017300.jpg",
+     "t": 17.3
+    },
+    {
+     "file": "MBqK8GPwsic_t101967.jpg",
+     "t": 101.967
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t021167.jpg",
+   "transcript": [],
+   "location": "On the enclosure roof, a little behind its page-bottom edge, left of receptacle MBqK8GPwsic-17 (toward the pillar), about 3.2 m up.",
+   "plan": {
+    "x": 2.1,
+    "y": 2.7,
+    "z": 3.2,
+    "pm": 0.8
+   },
+   "links": [
+    "Goes through the roof into the enclosure (what it feeds inside is not visible)",
+    "Its MC end appears to run toward receptacle box MBqK8GPwsic-17 (not certain)"
+   ],
+   "notes": "A second yellow-tagged MC crosses the roof's raised seam nearby (t021167). At 1:41.4 Sterling says 'that's certainly bent in' while the camera is on the roof edge near this cable; it is unclear whether he means the cable or the bent roof sheet."
+  },
+  {
+   "id": "MBqK8GPwsic-16",
+   "kind": "other",
+   "description": "LED strip light fixture (lit) mounted on strut at enclosure-roof-edge level on the page-bottom side, with MC cable from the roof junction box beside it.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t129167.jpg",
+     "t": 129.167
+    },
+    {
+     "file": "MBqK8GPwsic_t119633.jpg",
+     "t": 119.633
+    },
+    {
+     "file": "MBqK8GPwsic_t015733.jpg",
+     "t": 15.733
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t129167.jpg",
+   "transcript": [],
+   "location": "Along the top edge of the enclosure's page-bottom face, about 3.2 m up, between the pillar and the H2D bench.",
+   "plan": {
+    "x": 1.9,
+    "y": 3.15,
+    "z": 3.2,
+    "pm": 1.2
+   },
+   "links": [
+    "MC from roof junction box MBqK8GPwsic-30 appears to feed it"
+   ],
+   "notes": "Possibly more than one fixture: the lit one near the pillar at 0:15.7 may be a different unit from the one at 2:09."
+  },
+  {
+   "id": "MBqK8GPwsic-17",
+   "kind": "receptacle",
+   "description": "Duplex NEMA 5-20R receptacle (20 A 125 V, T-slot neutral), ivory, in a 4 in square steel box with a raised cover at the top edge of the enclosure's page-bottom face; EMT MBqK8GPwsic-01 enters the box bottom, MC cable MBqK8GPwsic-23 the top.",
+   "labels": "nothing printed on the cover; 5-20R read from the T-shaped neutral slot of the lower (empty) outlet",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t020400.jpg",
+     "t": 20.4
+    },
+    {
+     "file": "MBqK8GPwsic_t019533.jpg",
+     "t": 19.533
+    },
+    {
+     "file": "MBqK8GPwsic_t098800.jpg",
+     "t": 98.8
+    },
+    {
+     "file": "MBqK8GPwsic_t036967.jpg",
+     "t": 36.967
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t020400.jpg",
+   "transcript": [],
+   "location": "Outside the enclosure, on its page-bottom face at the very top edge (about 3.1 m), directly above EMT MBqK8GPwsic-01, behind the H2D bench.",
+   "plan": {
+    "x": 2.9,
+    "y": 3.17,
+    "z": 3.1,
+    "pm": 0.4
+   },
+   "links": [
+    "Fed from below by EMT MBqK8GPwsic-01 and/or by MC MBqK8GPwsic-23 from roof junction box MBqK8GPwsic-24",
+    "Top outlet: dehumidifier cord MBqK8GPwsic-18 (NEMA 5-15P plug)",
+    "Bottom outlet: empty",
+    "The condensate pump's plug (MBqK8GPwsic-19) lies unplugged on top of the box"
+   ],
+   "notes": "The top outlet's slots are hidden by the plug."
+  },
+  {
+   "id": "MBqK8GPwsic-18",
+   "kind": "cord",
+   "description": "Black power cord plugged (NEMA 5-15P) into the top outlet of receptacle MBqK8GPwsic-17; loops across the roof and rises to the underside of the dehumidifier MBqK8GPwsic-21.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t067067.jpg",
+     "t": 67.067
+    },
+    {
+     "file": "MBqK8GPwsic_t020400.jpg",
+     "t": 20.4
+    },
+    {
+     "file": "MBqK8GPwsic_t045067.jpg",
+     "t": 45.067
+    },
+    {
+     "file": "MBqK8GPwsic_t036967.jpg",
+     "t": 36.967
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t067067.jpg",
+   "transcript": [],
+   "location": "Enclosure roof, from the page-bottom edge (about 3.1 m) up to the dehumidifier (about 3.5 m).",
+   "plan": {
+    "x": 3.15,
+    "y": 3.0,
+    "z": 3.25,
+    "pm": 0.6
+   },
+   "links": [
+    "Plugs into MBqK8GPwsic-17 (top outlet)",
+    "Appears to be the power cord of dehumidifier MBqK8GPwsic-21"
+   ],
+   "notes": "Traced by eye across frames; where it enters the dehumidifier is partly hidden."
+  },
+  {
+   "id": "MBqK8GPwsic-19",
+   "kind": "cord",
+   "description": "Black cord from condensate pump MBqK8GPwsic-20 ending in a NEMA 5-15P plug that lies unplugged on top of receptacle box MBqK8GPwsic-17.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t098800.jpg",
+     "t": 98.8
+    },
+    {
+     "file": "MBqK8GPwsic_t020400.jpg",
+     "t": 20.4
+    },
+    {
+     "file": "MBqK8GPwsic_t103733.jpg",
+     "t": 103.733
+    },
+    {
+     "file": "MBqK8GPwsic_t017300.jpg",
+     "t": 17.3
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t098800.jpg",
+   "transcript": [],
+   "location": "On the enclosure roof at the page-bottom edge, the plug resting on box MBqK8GPwsic-17, about 3.15 m up.",
+   "plan": {
+    "x": 2.95,
+    "y": 3.0,
+    "z": 3.3,
+    "pm": 0.5
+   },
+   "links": [
+    "Comes from condensate pump MBqK8GPwsic-20",
+    "Not plugged in; the bottom outlet of MBqK8GPwsic-17 is free"
+   ],
+   "notes": "The pump appears to have been unpowered when filmed, unless it has another feed. The plug itself is clear; the cord's run to the pump is traced across frames."
+  },
+  {
+   "id": "MBqK8GPwsic-20",
+   "kind": "other",
+   "description": "Small black condensate pump hung under the dehumidifier's slotted strut, with white PVC drain piping and the black cord MBqK8GPwsic-19.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t019533.jpg",
+     "t": 19.533
+    },
+    {
+     "file": "MBqK8GPwsic_t017300.jpg",
+     "t": 17.3
+    },
+    {
+     "file": "MBqK8GPwsic_t036967.jpg",
+     "t": 36.967
+    },
+    {
+     "file": "MBqK8GPwsic_t063267.jpg",
+     "t": 63.267
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t019533.jpg",
+   "transcript": [],
+   "location": "Hung under the dehumidifier frame above the enclosure roof, just behind receptacle MBqK8GPwsic-17, about 3.4-3.6 m up.",
+   "plan": {
+    "x": 2.95,
+    "y": 2.8,
+    "z": 3.5,
+    "pm": 0.6
+   },
+   "links": [
+    "Its cord MBqK8GPwsic-19 ends in an unplugged 5-15P on box MBqK8GPwsic-17"
+   ],
+   "notes": "The drain is Charlotte Pipe 3/4 in PVC SCH 40 (printed '...PVC 1120 SCH 40 PR 480 PSI @ 23°C...', '...ASTM D1785-21a CP-110-P MADE IN U.S.A. 08/11/26'); non-electrical."
+  },
+  {
+   "id": "MBqK8GPwsic-21",
+   "kind": "other",
+   "description": "Ceiling-hung dehumidifier (the Quest Dual 155 landmark) on threaded rods and slotted strut above the enclosure roof, with a filter grille on one end and a round duct dropping into the roof.",
+   "labels": "not readable (no label legible in this short)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t050067.jpg",
+     "t": 50.067
+    },
+    {
+     "file": "MBqK8GPwsic_t067067.jpg",
+     "t": 67.067
+    },
+    {
+     "file": "MBqK8GPwsic_t045067.jpg",
+     "t": 45.067
+    },
+    {
+     "file": "MBqK8GPwsic_t117400.jpg",
+     "t": 117.4
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t050067.jpg",
+   "transcript": [],
+   "location": "Above the enclosure roof, just behind (page-top side of) receptacle MBqK8GPwsic-17 and roof junction box MBqK8GPwsic-24; its bottom about 0.4-0.6 m above the roof.",
+   "plan": {
+    "x": 3.3,
+    "y": 2.6,
+    "z": 3.65,
+    "pm": 0.8
+   },
+   "links": [
+    "Its cord MBqK8GPwsic-18 plugs into MBqK8GPwsic-17",
+    "Condensate pump MBqK8GPwsic-20 hangs under its frame",
+    "Roof junction box MBqK8GPwsic-24 sits right under it"
+   ],
+   "notes": "This short places it over the page-bottom half of the roof, about x 2.6-3.8, not at the landmark estimate (4.225, 0.732). A second black cable leaves its far end and loops toward the page-top wall (t050067); its destination is not visible."
+  },
+  {
+   "id": "MBqK8GPwsic-22",
+   "kind": "conduit",
+   "description": "Pair of unpainted EMTs running together just below the ceiling, strap-hung above the round ducts and passing the inline duct device MBqK8GPwsic-14, with offsets and a bend up toward the ceiling.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t114633.jpg",
+     "t": 114.633
+    },
+    {
+     "file": "MBqK8GPwsic_t116033.jpg",
+     "t": 116.033
+    },
+    {
+     "file": "MBqK8GPwsic_t021167.jpg",
+     "t": 21.167
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t114633.jpg",
+   "transcript": [
+    {
+     "t": 116.2,
+     "quote": "where those are routing, those seem to go up, up into the ceiling"
+    }
+   ],
+   "location": "Above the enclosure roof near the pillar end, about 3.8-4.1 m up, just under the ceiling.",
+   "plan": {
+    "x": 1.9,
+    "y": 2.8,
+    "z": 3.95,
+    "pm": 1.2
+   },
+   "links": [
+    "Possibly the continuation of the transformer pair MBqK8GPwsic-04 and MBqK8GPwsic-05 (same pairing), not traced"
+   ],
+   "notes": "Two conduits in one row because they run together and neither end is visible."
+  },
+  {
+   "id": "MBqK8GPwsic-23",
+   "kind": "conduit",
+   "description": "MC (metal-clad armored) cable from the top of receptacle box MBqK8GPwsic-17 along the roof edge to roof junction box MBqK8GPwsic-24.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t045067.jpg",
+     "t": 45.067
+    },
+    {
+     "file": "MBqK8GPwsic_t036967.jpg",
+     "t": 36.967
+    },
+    {
+     "file": "MBqK8GPwsic_t063267.jpg",
+     "t": 63.267
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t045067.jpg",
+   "transcript": [],
+   "location": "On the enclosure roof along its page-bottom edge, about 3.2 m up.",
+   "plan": {
+    "x": 3.2,
+    "y": 3.05,
+    "z": 3.2,
+    "pm": 0.5
+   },
+   "links": [
+    "From receptacle box MBqK8GPwsic-17 to junction box MBqK8GPwsic-24"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "MBqK8GPwsic-24",
+   "kind": "junction_box",
+   "description": "Steel junction box with three round knockouts on its face, lying on the enclosure roof near its page-bottom edge; four MC cables, two at each end.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t045067.jpg",
+     "t": 45.067
+    },
+    {
+     "file": "MBqK8GPwsic_t067067.jpg",
+     "t": 67.067
+    },
+    {
+     "file": "MBqK8GPwsic_t050067.jpg",
+     "t": 50.067
+    },
+    {
+     "file": "MBqK8GPwsic_t038300.jpg",
+     "t": 38.3
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t045067.jpg",
+   "transcript": [
+    {
+     "t": 37.0,
+     "quote": "uh, that's also for lots of lighting"
+    }
+   ],
+   "location": "On the enclosure roof right under the dehumidifier, about 0.5-0.7 m page-right of receptacle MBqK8GPwsic-17 and just behind the page-bottom edge, about 3.2 m up.",
+   "plan": {
+    "x": 3.5,
+    "y": 2.95,
+    "z": 3.2,
+    "pm": 0.6
+   },
+   "links": [
+    "MC MBqK8GPwsic-23 from receptacle box MBqK8GPwsic-17",
+    "MC MBqK8GPwsic-25 (tag 'BLK/WHT') leaves toward the page-right end",
+    "MC MBqK8GPwsic-28 from wall box MBqK8GPwsic-26 may be one of the others (not traced)",
+    "A fourth MC heads back across the roof; destination not visible"
+   ],
+   "notes": "Sterling's 'also for lots of lighting' comes as the camera moves onto these roof MC cables."
+  },
+  {
+   "id": "MBqK8GPwsic-25",
+   "kind": "conduit",
+   "description": "MC cable from roof junction box MBqK8GPwsic-24 continuing along the roof toward the page-right end, carrying a yellow tag printed 'BLK/WHT'.",
+   "labels": "BLK/WHT (yellow tag on the armor)",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t105633.jpg",
+     "t": 105.633
+    },
+    {
+     "file": "MBqK8GPwsic_t050067.jpg",
+     "t": 50.067
+    },
+    {
+     "file": "MBqK8GPwsic_t072300.jpg",
+     "t": 72.3
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t105633.jpg",
+   "transcript": [],
+   "location": "Enclosure roof near its page-bottom edge, page-right of box MBqK8GPwsic-24, about 3.2 m up.",
+   "plan": {
+    "x": 3.9,
+    "y": 2.9,
+    "z": 3.2,
+    "pm": 0.8
+   },
+   "links": [
+    "From junction box MBqK8GPwsic-24; far end not visible"
+   ],
+   "notes": "'BLK/WHT' presumably names the conductor colors (black and white: one 120 V circuit)."
+  },
+  {
+   "id": "MBqK8GPwsic-26",
+   "kind": "receptacle",
+   "description": "Duplex NEMA 5-20R receptacle (both outlets show the T-slot neutral; dark gray face) in a 4 in square box with a raised cover, on the page-top CMU wall just below the ceiling soffit; both outlets empty.",
+   "labels": "none visible",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t074567.jpg",
+     "t": 74.567
+    },
+    {
+     "file": "MBqK8GPwsic_t084033.jpg",
+     "t": 84.033
+    },
+    {
+     "file": "MBqK8GPwsic_t075067.jpg",
+     "t": 75.067
+    },
+    {
+     "file": "MBqK8GPwsic_t050067.jpg",
+     "t": 50.067
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t074567.jpg",
+   "transcript": [
+    {
+     "t": 70.2,
+     "quote": "so we've got over there, something coming from, I'm assuming, yeah, the wall over there, the wall over there, kind of behind that, that vent"
+    },
+    {
+     "t": 87.0,
+     "quote": "and so that's definitely coming from, that I think is just, was already there"
+    }
+   ],
+   "location": "Page-top wall, outside and above the enclosure roof, about 3.8-3.9 m up, just under the ceiling soffit and above the big white insulated pipe, a little page-right of the chilled-water U-offset with the wood board.",
+   "plan": {
+    "x": 3.0,
+    "y": 0.03,
+    "z": 3.85,
+    "pm": 1.0
+   },
+   "links": [
+    "Fed by EMT MBqK8GPwsic-27 along the wall (enters its left side)",
+    "MC MBqK8GPwsic-28 leaves its upper left and loops down to the roof"
+   ],
+   "notes": "A black object (cord end or cap) lies on top of the box. Sterling thinks this wall feed was already there, i.e. building wiring older than the enclosure."
+  },
+  {
+   "id": "MBqK8GPwsic-27",
+   "kind": "conduit",
+   "description": "EMT along the page-top wall entering the left side of wall receptacle box MBqK8GPwsic-26.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t074567.jpg",
+     "t": 74.567
+    },
+    {
+     "file": "MBqK8GPwsic_t072300.jpg",
+     "t": 72.3
+    },
+    {
+     "file": "MBqK8GPwsic_t108633.jpg",
+     "t": 108.633
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t074567.jpg",
+   "transcript": [
+    {
+     "t": 70.2,
+     "quote": "so we've got over there, something coming from, I'm assuming, yeah, the wall over there, the wall over there, kind of behind that, that vent"
+    },
+    {
+     "t": 87.0,
+     "quote": "and so that's definitely coming from, that I think is just, was already there"
+    }
+   ],
+   "location": "Page-top wall above the enclosure roof, about 3.8 m up, running page-left from box MBqK8GPwsic-26.",
+   "plan": {
+    "x": 2.5,
+    "y": 0.03,
+    "z": 3.8,
+    "pm": 1.0
+   },
+   "links": [
+    "Feeds wall receptacle MBqK8GPwsic-26"
+   ],
+   "notes": "Where it comes from is not visible."
+  },
+  {
+   "id": "MBqK8GPwsic-28",
+   "kind": "conduit",
+   "description": "MC cable leaving the upper-left connector of wall box MBqK8GPwsic-26, looping down behind the white chilled-water pipes to the enclosure roof and continuing along the roof past a strut bracket.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t074567.jpg",
+     "t": 74.567
+    },
+    {
+     "file": "MBqK8GPwsic_t108633.jpg",
+     "t": 108.633
+    },
+    {
+     "file": "MBqK8GPwsic_t084033.jpg",
+     "t": 84.033
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t074567.jpg",
+   "transcript": [
+    {
+     "t": 84.2,
+     "quote": "and that I think is what goes down and around"
+    }
+   ],
+   "location": "From about 3.85 m on the page-top wall down to the roof (about 3.2 m) next to the page-top wall.",
+   "plan": {
+    "x": 2.9,
+    "y": 0.2,
+    "z": 3.5,
+    "pm": 1.0
+   },
+   "links": [
+    "From wall box MBqK8GPwsic-26 down to the roof; probably on to roof junction box MBqK8GPwsic-24 (not traced)"
+   ],
+   "notes": "If so, the roof receptacle MBqK8GPwsic-17 is fed from this pre-existing wall box, but that is an inference."
+  },
+  {
+   "id": "MBqK8GPwsic-29",
+   "kind": "conduit",
+   "description": "Other EMT runs along the page-top CMU wall above the enclosure roof: two lower parallel runs and a higher one with an offset, passing near box MBqK8GPwsic-26.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t072300.jpg",
+     "t": 72.3
+    },
+    {
+     "file": "MBqK8GPwsic_t088767.jpg",
+     "t": 88.767
+    },
+    {
+     "file": "MBqK8GPwsic_t090933.jpg",
+     "t": 90.933
+    },
+    {
+     "file": "MBqK8GPwsic_t050067.jpg",
+     "t": 50.067
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t072300.jpg",
+   "transcript": [],
+   "location": "Page-top wall, about 3.4-3.9 m up, above the enclosure roof.",
+   "plan": {
+    "x": 3.0,
+    "y": 0.03,
+    "z": 3.6,
+    "pm": 1.2
+   },
+   "links": [
+    "Pass beside wall box MBqK8GPwsic-26; ends not visible"
+   ],
+   "notes": "Several conduits in one row because their ends are out of view; they may go down to the disconnects (x about 5.3-5.6) or to the chilled-water and power drops (x about 1.9), not traced."
+  },
+  {
+   "id": "MBqK8GPwsic-30",
+   "kind": "junction_box",
+   "description": "Small steel junction box on the enclosure roof at its edge, under the big white insulated pipe, with MC cables to the left and right and one rising.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t129167.jpg",
+     "t": 129.167
+    },
+    {
+     "file": "MBqK8GPwsic_t085633.jpg",
+     "t": 85.633
+    },
+    {
+     "file": "MBqK8GPwsic_t123267.jpg",
+     "t": 123.267
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t129167.jpg",
+   "transcript": [],
+   "location": "On the enclosure roof at its page-bottom edge (as far as can be told), right under the big insulated pipe, with LED fixture MBqK8GPwsic-16 just left of it, about 3.2 m up.",
+   "plan": {
+    "x": 2.3,
+    "y": 3.05,
+    "z": 3.2,
+    "pm": 1.2
+   },
+   "links": [
+    "MC runs left toward LED fixture MBqK8GPwsic-16 and right along the roof",
+    "Flexible conduit MBqK8GPwsic-32 rises from near it toward the ceiling (estimate)"
+   ],
+   "notes": "A different box from MBqK8GPwsic-24: this one has the insulated pipe above it, that one the dehumidifier."
+  },
+  {
+   "id": "MBqK8GPwsic-31",
+   "kind": "conduit",
+   "description": "Unpainted EMT coming down from the ceiling with a 90-degree bend, then running horizontally above the big insulated pipe; ends not visible.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t122133.jpg",
+     "t": 122.133
+    },
+    {
+     "file": "MBqK8GPwsic_t119633.jpg",
+     "t": 119.633
+    },
+    {
+     "file": "MBqK8GPwsic_t120900.jpg",
+     "t": 120.9
+    },
+    {
+     "file": "MBqK8GPwsic_t123267.jpg",
+     "t": 123.267
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t122133.jpg",
+   "transcript": [
+    {
+     "t": 116.2,
+     "quote": "where those are routing, those seem to go up, up into the ceiling"
+    }
+   ],
+   "location": "Above the page-bottom edge of the enclosure roof, about 3.6-4.2 m up, beside the big insulated pipe and the large rectangular duct.",
+   "plan": {
+    "x": 2.3,
+    "y": 3.0,
+    "z": 3.9,
+    "pm": 1.2
+   },
+   "links": [
+    "Goes up into the ceiling; the other end is not visible"
+   ],
+   "notes": "A dark (black) pipe with a similar 90-degree bend runs next to it (t123267); it may be a black-painted conduit or a non-electrical pipe."
+  },
+  {
+   "id": "MBqK8GPwsic-32",
+   "kind": "conduit",
+   "description": "Flexible metal conduit (or MC) rising vertically from the roof-edge area near junction box MBqK8GPwsic-30, beside an aircraft cable and the black clevis hanger of the big insulated pipe, up into the ceiling.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "MBqK8GPwsic_t133267.jpg",
+     "t": 133.267
+    },
+    {
+     "file": "MBqK8GPwsic_t129167.jpg",
+     "t": 129.167
+    },
+    {
+     "file": "MBqK8GPwsic_t132967.jpg",
+     "t": 132.967
+    }
+   ],
+   "clearest": "MBqK8GPwsic_t133267.jpg",
+   "transcript": [
+    {
+     "t": 116.2,
+     "quote": "where those are routing, those seem to go up, up into the ceiling"
+    }
+   ],
+   "location": "From the enclosure roof edge (about 3.2 m) up to the ceiling (about 4.2 m), on the page-bottom side.",
+   "plan": {
+    "x": 2.3,
+    "y": 3.1,
+    "z": 3.8,
+    "pm": 1.2
+   },
+   "links": [
+    "Rises from roof junction box MBqK8GPwsic-30 (estimate) to the ceiling"
+   ],
+   "notes": "It could instead be a light drop from a ceiling box; neither end is clear."
+  }
+ ],
+ "privacy": [
+  {
+   "file": "MBqK8GPwsic_t051900.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t052167.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t052600.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t053333.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t053500.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t054367.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t054700.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t055033.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t055500.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t056433.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t056733.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t057467.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t057800.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "MBqK8GPwsic_t058233.jpg",
+   "what": "Blurred reflection of the person filming (dark head shape and blue shirt) in the galvanized enclosure panel; no facial features can be made out (low risk)",
+   "box": [
+    0.15,
+    0.55,
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "wide_frames": [
+  {
+   "file": "MBqK8GPwsic_t072300.jpg",
+   "t": 72.3,
+   "what": "Page-top wall above the enclosure roof: chilled-water U-offset with wood board, wall receptacle box, EMT runs, the dehumidifier's end, roof junction box and MC cables"
+  },
+  {
+   "file": "MBqK8GPwsic_t050067.jpg",
+   "t": 50.067,
+   "what": "Wider view of the same page-top wall and the roof, with the roof junction box and the dehumidifier"
+  },
+  {
+   "file": "MBqK8GPwsic_t045067.jpg",
+   "t": 45.067,
+   "what": "Top of the enclosure's page-bottom face with the vertical EMT, the roof junction box, the dehumidifier and the page-top wall beyond"
+  },
+  {
+   "file": "MBqK8GPwsic_t067067.jpg",
+   "t": 67.067,
+   "what": "Enclosure roof under the dehumidifier: junction box with four MC cables, dehumidifier cord, round duct into the roof, PVC condensate line"
+  },
+  {
+   "file": "MBqK8GPwsic_t063267.jpg",
+   "t": 63.267,
+   "what": "Roof corner with the 5-20R receptacle box and cords, round ducts, sprinkler drop and condensate pump"
+  },
+  {
+   "file": "MBqK8GPwsic_t021167.jpg",
+   "t": 21.167,
+   "what": "Enclosure roof from near the pillar: round ducts, inline duct device, EMT pair, LED fixture"
+  },
+  {
+   "file": "MBqK8GPwsic_t013000.jpg",
+   "t": 13.0,
+   "what": "Ceiling near the page-left wall and PiPER corner: painted box, painted conduits, flexible light drops"
+  },
+  {
+   "file": "MBqK8GPwsic_t000367.jpg",
+   "t": 0.367,
+   "what": "Enclosure page-bottom face behind the H2D and AMS: vertical EMT and the black box on it"
+  },
+  {
+   "file": "MBqK8GPwsic_t108633.jpg",
+   "t": 108.633,
+   "what": "Page-top wall: chilled-water lines, copper pipe behind them, MC loop down from the wall box, roof MC cables"
+  }
+ ],
+ "showcase": [
+  {
+   "file": "MBqK8GPwsic_t020400.jpg",
+   "t": 20.4,
+   "what": "Duplex NEMA 5-20R at the top of the enclosure face, dehumidifier 5-15P in the top outlet, loose pump plug on the box, EMT into the box bottom"
+  },
+  {
+   "file": "MBqK8GPwsic_t098800.jpg",
+   "t": 98.8,
+   "what": "Unplugged 5-15P of the condensate pump lying on the receptacle box; 5-20R T-slot of the free outlet"
+  },
+  {
+   "file": "MBqK8GPwsic_t045067.jpg",
+   "t": 45.067,
+   "what": "Roof junction box with MC cables, vertical EMT down the face, dehumidifier above"
+  },
+  {
+   "file": "MBqK8GPwsic_t105633.jpg",
+   "t": 105.633,
+   "what": "MC cable tag reading 'BLK/WHT'"
+  },
+  {
+   "file": "MBqK8GPwsic_t074567.jpg",
+   "t": 74.567,
+   "what": "Pre-existing duplex 5-20R box high on the page-top wall with EMT and MC"
+  },
+  {
+   "file": "MBqK8GPwsic_t013000.jpg",
+   "t": 13.0,
+   "what": "Painted ceiling box with the two flexible light drops ('that's for lighting')"
+  },
+  {
+   "file": "MBqK8GPwsic_t035400.jpg",
+   "t": 35.4,
+   "what": "Top of the atomizer transformer with its two riser EMTs, strut-mounted LED fixture"
+  },
+  {
+   "file": "MBqK8GPwsic_t019533.jpg",
+   "t": 19.533,
+   "what": "Condensate pump under the dehumidifier strut, its cord and PVC drain"
+  },
+  {
+   "file": "MBqK8GPwsic_t114633.jpg",
+   "t": 114.633,
+   "what": "Strap-hung EMT pair above the round ducts"
+  },
+  {
+   "file": "MBqK8GPwsic_t129167.jpg",
+   "t": 129.167,
+   "what": "Roof-edge junction box under the big insulated pipe, MC to the LED fixture"
+  }
+ ]
+}

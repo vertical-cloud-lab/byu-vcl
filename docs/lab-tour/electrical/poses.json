@@ -1,0 +1,181 @@
+{
+ "poses": {
+  "tiKVW2-SjcM_t092633": {
+   "f": 812.8,
+   "fovY": 99.49,
+   "pos": [
+    6.6616,
+    1.7162,
+    1.769
+   ],
+   "R": [
+    [
+     0.636771,
+     0.036554,
+     -0.770186
+    ],
+    [
+     0.140989,
+     -0.987555,
+     0.069695
+    ],
+    [
+     -0.758053,
+     -0.152968,
+     -0.634
+    ]
+   ],
+   "plan": {
+    "x": 6.662,
+    "y": 1.769,
+    "h": 1.716,
+    "heading_deg": -140.1,
+    "pitch_deg": -8.8,
+    "roll_deg": 2.1
+   },
+   "residual_px": {
+    "mean": 2.1,
+    "max": 7.1
+   },
+   "observations": [
+    {
+     "what": "door 154-2 frame, outer top left",
+     "err_px": 0.6
+    },
+    {
+     "what": "door 154-2 frame, outer bottom left",
+     "err_px": 6.5
+    },
+    {
+     "what": "door 154-2 frame, outer left edge",
+     "err_px": 1.5
+    },
+    {
+     "what": "door 154-2 frame, outer left edge",
+     "err_px": 7.1
+    },
+    {
+     "what": "door 154-2 frame, outer left edge",
+     "err_px": 2.0
+    },
+    {
+     "what": "door 154-2 frame, outer top edge",
+     "err_px": 0.0
+    },
+    {
+     "what": "enclosure corner with the page-top wall (x 5.48)",
+     "err_px": 0.7
+    },
+    {
+     "what": "enclosure corner with the page-top wall (x 5.48)",
+     "err_px": 1.3
+    },
+    {
+     "what": "enclosure corner with the page-top wall (x 5.48)",
+     "err_px": 1.0
+    },
+    {
+     "what": "enclosure corner with the page-top wall (x 5.48)",
+     "err_px": 0.3
+    }
+   ]
+  },
+  "tiKVW2-SjcM_t089167": {
+   "f": 856.0,
+   "fovY": 96.56,
+   "pos": [
+    6.7453,
+    1.782,
+    1.8951
+   ],
+   "R": [
+    [
+     0.885481,
+     -0.087012,
+     -0.456457
+    ],
+    [
+     -0.004462,
+     -0.983859,
+     0.178891
+    ],
+    [
+     -0.464655,
+     -0.156368,
+     -0.871576
+    ]
+   ],
+   "plan": {
+    "x": 6.745,
+    "y": 1.895,
+    "h": 1.782,
+    "heading_deg": -118.1,
+    "pitch_deg": -9.0,
+    "roll_deg": -5.1
+   },
+   "residual_px": {
+    "mean": 0.7,
+    "max": 2.7
+   },
+   "observations": [
+    {
+     "what": "door 154-2 frame, outer top left",
+     "err_px": 1.5
+    },
+    {
+     "what": "door 154-2 frame, outer bottom left",
+     "err_px": 2.1
+    },
+    {
+     "what": "door 154-2 leaf, top left",
+     "err_px": 0.9
+    },
+    {
+     "what": "door 154-2 leaf, bottom left",
+     "err_px": 2.7
+    },
+    {
+     "what": "door 154-2 frame, outer top edge",
+     "err_px": 0.3
+    },
+    {
+     "what": "door 154-2 frame, outer top edge",
+     "err_px": 0.1
+    },
+    {
+     "what": "door 154-2 leaf, top edge",
+     "err_px": 0.0
+    },
+    {
+     "what": "door 154-2 leaf, top edge",
+     "err_px": 0.2
+    },
+    {
+     "what": "door 154-2 leaf, bottom edge",
+     "err_px": 0.2
+    },
+    {
+     "what": "door 154-2 leaf, bottom edge",
+     "err_px": 0.8
+    },
+    {
+     "what": "door 154-2 frame, outer left edge",
+     "err_px": 0.7
+    },
+    {
+     "what": "door 154-2 frame, outer left edge",
+     "err_px": 0.0
+    },
+    {
+     "what": "door 154-2 leaf, left edge",
+     "err_px": 0.4
+    },
+    {
+     "what": "door 154-2 leaf, left edge",
+     "err_px": 0.3
+    }
+   ]
+  }
+ },
+ "_note": "Short frames posed from hand-picked room features (electrical/register.py, landmarks.json). pos = camera center [x, h, y] in plan meters, R = OpenCV world-to-camera, f in pixels at 1080 x 1920."
+}

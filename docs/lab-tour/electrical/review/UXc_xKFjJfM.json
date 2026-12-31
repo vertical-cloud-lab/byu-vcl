@@ -1,0 +1,1915 @@
+{
+ "video": "UXc_xKFjJfM",
+ "summary": "Sterling walks the inside of the atomizer enclosure tracing receptacles and conduit. No panel, breaker, directory, transformer or disconnect appears, and every circuit seen leaves upward in EMT through the enclosure ceiling, so nothing here ties a receptacle to a breaker (he guesses the A chain is 'all on the same breaker', 1:49.5). Atomizer power: a red IEC 60309 receptacle (rating not readable; red = 400 V class) on the page-top wall behind the vacuum pump, on its own EMT from the ceiling, with a plug and black cord toward the atomizer (UXc_xKFjJfM-21). On the atomizer's frame a bracket holds a Bals 16 A 3P+PE 380-415 V IP44 socket feeding the vacuum pump and a Schneider PKF32F735 32 A 3P+N+E 346-415 V IP67 device mated to a second housing; a label beside them reads '... I max 13A'. No Type F (Schuko) receptacle and no feed for the heat exchanger are visible; its nameplate is unreadable. Newer 20 A circuits in EMT with in-use covers: A1 (riser from the ceiling) -> A2 -> A3 along the page-bottom face under the desk and prep table, around the corner, to B4 on the page-left wall; and ceiling -> junction box C3 -> C2 on the page-top wall behind the Nilfisk. Older flush outlets with in-use covers: B3 (ivory 5-15R, 'what was originally there'), C1 (not opened), C4 (at the chilled-water drops, thin white cord). Two light switches with their own EMT risers on the page-right face by its strip door; a wall-mounted 12-outlet surge strip by the page-bottom strip door; EMT and a receptacle above the sink counter outside, seen blurred through the strips. Model landmarks out of date: the Nilfisk 118 EX now stands in the page-top-left corner (0, 0), and the light-wood sit-stand desk is against the inside of the page-bottom face beside its strip door. The galvanized sheet mirrors the filmer's face as a blur in many close-ups (20 clearest frames flagged); no badges or phone numbers.",
+ "items": [
+  {
+   "id": "UXc_xKFjJfM-01",
+   "kind": "cord",
+   "description": "Black cords lying in loops on the floor under the light-wood desk: two from A1's plugs, one from A2's top plug, and one dropping from the desk top.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t004921.jpg",
+     "t": 4.921
+    },
+    {
+     "file": "UXc_xKFjJfM_t000169.jpg",
+     "t": 0.169
+    },
+    {
+     "file": "UXc_xKFjJfM_t001281.jpg",
+     "t": 1.281
+    },
+    {
+     "file": "UXc_xKFjJfM_t069979.jpg",
+     "t": 69.979
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t004921.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, on the floor under the light-wood sit-stand desk that stands against the inside of the page-bottom face (y = 3.14), just page-left (-x) of that face's strip door.",
+   "plan": {
+    "x": 3.0,
+    "y": 2.9,
+    "z": 0.05,
+    "pm": 0.6
+   },
+   "links": [
+    "Two cords plug into A1 (UXc_xKFjJfM-05), one into A2 (UXc_xKFjJfM-02).",
+    "One of them may be the power strip UXc_xKFjJfM-08's own cord (not traced)."
+   ],
+   "notes": "Far ends not traced. The cord dropping from the desk top may be the sit-stand desk's own power cord."
+  },
+  {
+   "id": "UXc_xKFjJfM-02",
+   "kind": "receptacle",
+   "description": "A2: duplex NEMA 5-20R (T-slot), gray, in a gray surface weatherproof box with an in-use cover (clear lid) on the galvanized sheet. Top outlet holds a round black right-angle plug (mesh face); bottom outlet empty.",
+   "labels": "not readable (no text legible on the device or cover in these frames)",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t075440.jpg",
+     "t": 75.44
+    },
+    {
+     "file": "UXc_xKFjJfM_t074530.jpg",
+     "t": 74.53
+    },
+    {
+     "file": "UXc_xKFjJfM_t000573.jpg",
+     "t": 0.573
+    },
+    {
+     "file": "UXc_xKFjJfM_t004921.jpg",
+     "t": 4.921
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t075440.jpg",
+   "transcript": [
+    {
+     "t": "1:11.0",
+     "quote": "oh, and then connects over to this one"
+    }
+   ],
+   "location": "Inside the enclosure, inside of the page-bottom face (galvanized, y = 3.14), under the light-wood desk near its page-left (-x) end, about 0.45 m above the floor.",
+   "plan": {
+    "x": 2.65,
+    "y": 3.09,
+    "z": 0.45,
+    "pm": 0.5
+   },
+   "links": [
+    "EMT UXc_xKFjJfM-04 from A1 (UXc_xKFjJfM-05) enters its bottom.",
+    "EMT UXc_xKFjJfM-03 leaves its top for A3 (UXc_xKFjJfM-30).",
+    "Its top plug's cord is in UXc_xKFjJfM-01."
+   ],
+   "notes": "20 A 125 V by configuration. Same box, cover and device type as A3, B4 and C2. Breaker not shown; Sterling guesses the A1-A2-A3-B4 chain is all on one breaker (1:49.5)."
+  },
+  {
+   "id": "UXc_xKFjJfM-03",
+   "kind": "conduit",
+   "description": "EMT from the top of A2, bent up and run level just under the desk and prep-table tops along the page-bottom face, then down into the top of A3.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t000573.jpg",
+     "t": 0.573
+    },
+    {
+     "file": "UXc_xKFjJfM_t004921.jpg",
+     "t": 4.921
+    },
+    {
+     "file": "UXc_xKFjJfM_t075440.jpg",
+     "t": 75.44
+    },
+    {
+     "file": "UXc_xKFjJfM_t081305.jpg",
+     "t": 81.305
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t000573.jpg",
+   "transcript": [
+    {
+     "t": "1:17.1",
+     "quote": "and then over here to this one"
+    }
+   ],
+   "location": "Inside the enclosure, on the inside of the page-bottom face from A2 (x about 2.65) to A3 (x about 1.9), about 0.6 m above the floor.",
+   "plan": {
+    "x": 2.3,
+    "y": 3.1,
+    "z": 0.6,
+    "pm": 0.5
+   },
+   "links": [
+    "Runs from A2 (UXc_xKFjJfM-02) to A3 (UXc_xKFjJfM-30)."
+   ],
+   "notes": "Raintight compression connectors (black nut, yellow ring) at both boxes; size not printed in view."
+  },
+  {
+   "id": "UXc_xKFjJfM-04",
+   "kind": "conduit",
+   "description": "Floor-level EMT from the bottom of A1, swept down to the base of the page-bottom face, strapped along it and swept up into the bottom of A2.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t004921.jpg",
+     "t": 4.921
+    },
+    {
+     "file": "UXc_xKFjJfM_t000573.jpg",
+     "t": 0.573
+    },
+    {
+     "file": "UXc_xKFjJfM_t001281.jpg",
+     "t": 1.281
+    },
+    {
+     "file": "UXc_xKFjJfM_t072103.jpg",
+     "t": 72.103
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t004921.jpg",
+   "transcript": [
+    {
+     "t": "1:11.0",
+     "quote": "oh, and then connects over to this one"
+    }
+   ],
+   "location": "Inside the enclosure, along the floor-level edge of the page-bottom face under the light-wood desk, from x about 3.35 to x about 2.65.",
+   "plan": {
+    "x": 3.0,
+    "y": 3.1,
+    "z": 0.1,
+    "pm": 0.5
+   },
+   "links": [
+    "Runs from A1 (UXc_xKFjJfM-05) to A2 (UXc_xKFjJfM-02)."
+   ],
+   "notes": "One-hole straps."
+  },
+  {
+   "id": "UXc_xKFjJfM-05",
+   "kind": "receptacle",
+   "description": "A1: duplex receptacle in a gray surface weatherproof box with an Intermatic in-use cover (clear lid) on the galvanized sheet. Both outlets occupied: top a round black right-angle plug (mesh face), bottom a black molded NEMA 5-15P plug; slot shapes hidden.",
+   "labels": "INTERMATIC (on the in-use cover); device markings not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t063035.jpg",
+     "t": 63.035
+    },
+    {
+     "file": "UXc_xKFjJfM_t002225.jpg",
+     "t": 2.225
+    },
+    {
+     "file": "UXc_xKFjJfM_t003337.jpg",
+     "t": 3.337
+    },
+    {
+     "file": "UXc_xKFjJfM_t004921.jpg",
+     "t": 4.921
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t063035.jpg",
+   "transcript": [
+    {
+     "t": "1:01.0",
+     "quote": "we got this one"
+    },
+    {
+     "t": "1:08.3",
+     "quote": "that one goes straight up"
+    }
+   ],
+   "location": "Inside the enclosure, inside of the page-bottom face under the light-wood desk near its page-right (+x) end, close to the strip door, about 0.35 m above the floor.",
+   "plan": {
+    "x": 3.35,
+    "y": 3.09,
+    "z": 0.35,
+    "pm": 0.5
+   },
+   "links": [
+    "Fed from above by EMT riser UXc_xKFjJfM-06.",
+    "EMT UXc_xKFjJfM-04 leaves its bottom for A2 (UXc_xKFjJfM-02).",
+    "Its two plugs' cords are in UXc_xKFjJfM-01; one may be the power strip UXc_xKFjJfM-08 (not traced)."
+   ],
+   "notes": "Probably the same 20 A device as A2 and A3 (same box and cover), but the slots are covered by plugs. Head of the A1-A2-A3-B4 chain."
+  },
+  {
+   "id": "UXc_xKFjJfM-06",
+   "kind": "conduit",
+   "description": "EMT riser from the top of A1 straight up the inside of the page-bottom face (one-hole straps).",
+   "labels": "not readable (strap stamping blurred)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t067990.jpg",
+     "t": 67.99
+    },
+    {
+     "file": "UXc_xKFjJfM_t068058.jpg",
+     "t": 68.058
+    },
+    {
+     "file": "UXc_xKFjJfM_t002225.jpg",
+     "t": 2.225
+    },
+    {
+     "file": "UXc_xKFjJfM_t001787.jpg",
+     "t": 1.787
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t067990.jpg",
+   "transcript": [
+    {
+     "t": "1:08.3",
+     "quote": "that one goes straight up"
+    }
+   ],
+   "location": "Inside the enclosure, vertical on the inside of the page-bottom face above A1, from about 0.45 m up toward the enclosure ceiling (about 3.2 m).",
+   "plan": {
+    "x": 3.35,
+    "y": 3.1,
+    "z": 1.8,
+    "pm": 0.5
+   },
+   "links": [
+    "Feeds A1 (UXc_xKFjJfM-05) and so the whole A1-A2-A3-B4 chain."
+   ],
+   "notes": "Its top end and where it goes above the enclosure ceiling are not shown."
+  },
+  {
+   "id": "UXc_xKFjJfM-07",
+   "kind": "cord",
+   "description": "Black cable from a plug in the power strip's top outlet, running up the galvanized wall above the strip toward the enclosure ceiling.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t006472.jpg",
+     "t": 6.472
+    },
+    {
+     "file": "UXc_xKFjJfM_t005663.jpg",
+     "t": 5.663
+    },
+    {
+     "file": "UXc_xKFjJfM_t007011.jpg",
+     "t": 7.011
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t006472.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, on the inside of the page-bottom face just page-left (-x) of its strip door, from about 1.6 m upward.",
+   "plan": {
+    "x": 3.5,
+    "y": 3.1,
+    "z": 2.4,
+    "pm": 0.6
+   },
+   "links": [
+    "Plugged into the power strip UXc_xKFjJfM-08."
+   ],
+   "notes": "Destination not shown."
+  },
+  {
+   "id": "UXc_xKFjJfM-08",
+   "kind": "power_strip",
+   "description": "Black wall-mounted surge-protector strip: about 12 NEMA 5-15R outlets in two columns, 3 USB-A and 1 USB-C ports at the top, two blue LEDs and a lit red rocker switch (on) at the bottom. One plug in the top outlet; its own cord leaves the bottom toward the floor.",
+   "labels": "brand text at the bottom not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t006472.jpg",
+     "t": 6.472
+    },
+    {
+     "file": "UXc_xKFjJfM_t006506.jpg",
+     "t": 6.506
+    },
+    {
+     "file": "UXc_xKFjJfM_t007011.jpg",
+     "t": 7.011
+    },
+    {
+     "file": "UXc_xKFjJfM_t005663.jpg",
+     "t": 5.663
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t006472.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, on the galvanized inside of the page-bottom face immediately page-left (-x) of the PVC strip door, above the light-wood desk, about 1.2-1.6 m above the floor.",
+   "plan": {
+    "x": 3.5,
+    "y": 3.09,
+    "z": 1.35,
+    "pm": 0.4
+   },
+   "links": [
+    "Feeds cable UXc_xKFjJfM-07.",
+    "Its cord probably plugs into A1 (UXc_xKFjJfM-05) just below (not traced)."
+   ],
+   "notes": "No rating legible. The model's 'black drafting stool holding the power strip' at (4.99, 2.93) is out of frame in this video, so it is neither confirmed nor ruled out."
+  },
+  {
+   "id": "UXc_xKFjJfM-09",
+   "kind": "label",
+   "description": "Small green tape label on the galvanized sheet just above the power strip.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t006472.jpg",
+     "t": 6.472
+    },
+    {
+     "file": "UXc_xKFjJfM_t006506.jpg",
+     "t": 6.506
+    },
+    {
+     "file": "UXc_xKFjJfM_t007011.jpg",
+     "t": 7.011
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t006472.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, page-bottom face beside its strip door, about 1.7 m above the floor.",
+   "plan": {
+    "x": 3.5,
+    "y": 3.1,
+    "z": 1.75,
+    "pm": 0.4
+   },
+   "links": [
+    "Above the power strip UXc_xKFjJfM-08."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UXc_xKFjJfM-10",
+   "kind": "receptacle",
+   "description": "C1: flush wall box in the CMU with a gray in-use cover (clear lid, closed). Not opened; device not seen.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t144543.jpg",
+     "t": 144.543
+    },
+    {
+     "file": "UXc_xKFjJfM_t008495.jpg",
+     "t": 8.495
+    },
+    {
+     "file": "UXc_xKFjJfM_t008798.jpg",
+     "t": 8.798
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t144543.jpg",
+   "transcript": [
+    {
+     "t": "2:22.4",
+     "quote": "looks like we've got relation there [Whisper, unclear]"
+    }
+   ],
+   "location": "Inside the enclosure, page-top wall (painted CMU, y = 0), behind the Nilfisk 118 EX vacuum in the page-top-left corner, about 0.45 m above the floor.",
+   "plan": {
+    "x": 0.45,
+    "y": 0.02,
+    "z": 0.45,
+    "pm": 0.4
+   },
+   "links": [],
+   "notes": "Same flush style as B3 and C4, which look like the original wall outlets with in-use covers added later (inference)."
+  },
+  {
+   "id": "UXc_xKFjJfM-11",
+   "kind": "receptacle",
+   "description": "C2: duplex NEMA 5-20R (T-slot), gray, both outlets empty, in a gray surface box with an Intermatic in-use cover (clear lid); EMT leaves its bottom and sweeps down to the floor.",
+   "labels": "INTERMATIC (on the cover side and molded on the inner plate)",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t152666.jpg",
+     "t": 152.666
+    },
+    {
+     "file": "UXc_xKFjJfM_t153442.jpg",
+     "t": 153.442
+    },
+    {
+     "file": "UXc_xKFjJfM_t146902.jpg",
+     "t": 146.902
+    },
+    {
+     "file": "UXc_xKFjJfM_t144543.jpg",
+     "t": 144.543
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t152666.jpg",
+   "transcript": [
+    {
+     "t": "2:27.0",
+     "quote": "and then this which"
+    },
+    {
+     "t": "2:37.0",
+     "quote": "connects over to this up there"
+    }
+   ],
+   "location": "Inside the enclosure, page-top wall (CMU), page-right (+x) of C1 behind the Nilfisk vacuum, about 0.3 m above the floor.",
+   "plan": {
+    "x": 0.75,
+    "y": 0.04,
+    "z": 0.3,
+    "pm": 0.4
+   },
+   "links": [
+    "EMT UXc_xKFjJfM-35 from its bottom runs along the floor to junction box C3 (UXc_xKFjJfM-36)."
+   ],
+   "notes": "20 A 125 V by configuration."
+  },
+  {
+   "id": "UXc_xKFjJfM-12",
+   "kind": "light_switch",
+   "description": "First of two side-by-side light switches: single toggle (gray handle) in a gray weatherproof box with an Intermatic in-use cover (clear lid).",
+   "labels": "INTERMATIC and 'US PAT...' on the cover side, rest not readable; no rating legible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t021506.jpg",
+     "t": 21.506
+    },
+    {
+     "file": "UXc_xKFjJfM_t020225.jpg",
+     "t": 20.225
+    },
+    {
+     "file": "UXc_xKFjJfM_t013045.jpg",
+     "t": 13.045
+    },
+    {
+     "file": "UXc_xKFjJfM_t010315.jpg",
+     "t": 10.315
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t021506.jpg",
+   "transcript": [
+    {
+     "t": "0:11.7",
+     "quote": "we've got this one here, it's up there"
+    },
+    {
+     "t": "0:20.4",
+     "quote": "oh right, this is just the light switch"
+    }
+   ],
+   "location": "Inside the enclosure, on the galvanized jamb at the page-top end of the page-right face's strip door (x = 5.20, door from y 0.55), next to the coat hooks, about 1.2 m above the floor.",
+   "plan": {
+    "x": 5.13,
+    "y": 0.45,
+    "z": 1.2,
+    "pm": 0.4
+   },
+   "links": [
+    "EMT riser UXc_xKFjJfM-14 leaves its top for the enclosure ceiling.",
+    "Probably switches the enclosure's ceiling LED strips (not shown)."
+   ],
+   "notes": "Sterling identifies both as light switches."
+  },
+  {
+   "id": "UXc_xKFjJfM-13",
+   "kind": "light_switch",
+   "description": "Second light switch, beside the first: single toggle in a gray weatherproof box with an Intermatic in-use cover (clear lid).",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t026428.jpg",
+     "t": 26.428
+    },
+    {
+     "file": "UXc_xKFjJfM_t020225.jpg",
+     "t": 20.225
+    },
+    {
+     "file": "UXc_xKFjJfM_t024001.jpg",
+     "t": 24.001
+    },
+    {
+     "file": "UXc_xKFjJfM_t013045.jpg",
+     "t": 13.045
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t026428.jpg",
+   "transcript": [
+    {
+     "t": "0:22.4",
+     "quote": "and another light switch, it's up there"
+    }
+   ],
+   "location": "Inside the enclosure, beside switch 1 on the page-right face jamb at the page-top end of its strip door, about 1.2 m above the floor.",
+   "plan": {
+    "x": 5.13,
+    "y": 0.5,
+    "z": 1.2,
+    "pm": 0.4
+   },
+   "links": [
+    "EMT riser UXc_xKFjJfM-15 leaves its top for the enclosure ceiling."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UXc_xKFjJfM-14",
+   "kind": "conduit",
+   "description": "EMT riser from the top of switch box 1 straight up to the enclosure ceiling (compression connector with black nut and yellow ring, one-hole straps).",
+   "labels": "tube print 'INCH MARK' and '...VERSLICK' (probably SILVERSLICK); one strap stamped '3/4\" E...' (0:17.5) and one '...EMT' (0:15.6), which riser each strap is on is not certain",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t015641.jpg",
+     "t": 15.641
+    },
+    {
+     "file": "UXc_xKFjJfM_t017528.jpg",
+     "t": 17.528
+    },
+    {
+     "file": "UXc_xKFjJfM_t013888.jpg",
+     "t": 13.888
+    },
+    {
+     "file": "UXc_xKFjJfM_t012978.jpg",
+     "t": 12.978
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t015641.jpg",
+   "transcript": [
+    {
+     "t": "0:13.9",
+     "quote": "it's ... up there"
+    }
+   ],
+   "location": "Inside the enclosure, vertical on the page-right face jamb above the switches, from about 1.3 m to the enclosure ceiling (about 3.2 m).",
+   "plan": {
+    "x": 5.13,
+    "y": 0.45,
+    "z": 2.2,
+    "pm": 0.4
+   },
+   "links": [
+    "Runs from switch UXc_xKFjJfM-12 up into the enclosure ceiling."
+   ],
+   "notes": "Size probably 3/4 in. (partly legible strap). A black articulating arm with a clamp is fastened to one of the two risers just below the ceiling (0:17.5); what it holds is not shown."
+  },
+  {
+   "id": "UXc_xKFjJfM-15",
+   "kind": "conduit",
+   "description": "EMT riser from the top of switch box 2, parallel to the first, up to the enclosure ceiling.",
+   "labels": "tube print '...LVERSLICK' partly legible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t026967.jpg",
+     "t": 26.967
+    },
+    {
+     "file": "UXc_xKFjJfM_t020967.jpg",
+     "t": 20.967
+    },
+    {
+     "file": "UXc_xKFjJfM_t022551.jpg",
+     "t": 22.551
+    },
+    {
+     "file": "UXc_xKFjJfM_t013045.jpg",
+     "t": 13.045
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t026967.jpg",
+   "transcript": [
+    {
+     "t": "0:25.9",
+     "quote": "light switch, it's up there"
+    }
+   ],
+   "location": "Inside the enclosure, vertical on the page-right face jamb beside the first riser, from about 1.3 m to the enclosure ceiling.",
+   "plan": {
+    "x": 5.13,
+    "y": 0.5,
+    "z": 2.2,
+    "pm": 0.4
+   },
+   "links": [
+    "Runs from switch UXc_xKFjJfM-13 up into the enclosure ceiling."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UXc_xKFjJfM-16",
+   "kind": "conduit",
+   "description": "Horizontal surface EMT just above the sink counter's backsplash, from a gray box at its left (-y) end to a surface receptacle box; seen blurred through the PVC strips.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t023394.jpg",
+     "t": 23.394
+    },
+    {
+     "file": "UXc_xKFjJfM_t023832.jpg",
+     "t": 23.832
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t023394.jpg",
+   "transcript": [],
+   "location": "Outside the enclosure, on the page-right wall (x = 7.86) above the black-top sink and eye-rinse counter, about 1.1 m above the floor.",
+   "plan": {
+    "x": 7.84,
+    "y": 1.0,
+    "z": 1.1,
+    "pm": 0.8
+   },
+   "links": [
+    "Joins box UXc_xKFjJfM-17 and receptacle UXc_xKFjJfM-18."
+   ],
+   "notes": "Seen only through the page-right face's strip door."
+  },
+  {
+   "id": "UXc_xKFjJfM-17",
+   "kind": "junction_box",
+   "description": "Gray box at the left (-y) end of the EMT above the sink counter (box or receptacle, not resolvable).",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t023394.jpg",
+     "t": 23.394
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t023394.jpg",
+   "transcript": [],
+   "location": "Outside the enclosure, page-right wall above the counter backsplash, about 1.1 m above the floor.",
+   "plan": {
+    "x": 7.84,
+    "y": 0.6,
+    "z": 1.1,
+    "pm": 0.8
+   },
+   "links": [
+    "End of EMT UXc_xKFjJfM-16."
+   ],
+   "notes": "Blurred."
+  },
+  {
+   "id": "UXc_xKFjJfM-18",
+   "kind": "receptacle",
+   "description": "Surface receptacle box at the end of the EMT above the sink counter, with a white charger cord plugged in that runs down to items on the counter.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t023394.jpg",
+     "t": 23.394
+    },
+    {
+     "file": "UXc_xKFjJfM_t023832.jpg",
+     "t": 23.832
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t023394.jpg",
+   "transcript": [],
+   "location": "Outside the enclosure, page-right wall above the counter backsplash, about 1.1 m above the floor.",
+   "plan": {
+    "x": 7.84,
+    "y": 1.3,
+    "z": 1.1,
+    "pm": 0.8
+   },
+   "links": [
+    "Fed by EMT UXc_xKFjJfM-16."
+   ],
+   "notes": "Blurred; could be the counter GFCI that the facility sheet puts on 1PA-20, but the device is not visible."
+  },
+  {
+   "id": "UXc_xKFjJfM-19",
+   "kind": "other",
+   "description": "Flush stainless wall plate with a round dark device between the two faucets above the sink counter; type not identifiable.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t023394.jpg",
+     "t": 23.394
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t023394.jpg",
+   "transcript": [],
+   "location": "Outside the enclosure, page-right wall above the counter backsplash, between the faucets, about 1.1 m above the floor.",
+   "plan": {
+    "x": 7.85,
+    "y": 1.9,
+    "z": 1.1,
+    "pm": 0.8
+   },
+   "links": [],
+   "notes": "Blurred; might be a receptacle or a plumbing or eye-rinse fitting."
+  },
+  {
+   "id": "UXc_xKFjJfM-20",
+   "kind": "conduit",
+   "description": "EMT coming down the page-top wall from the enclosure ceiling into the top of the atomizer receptacle's housing (compression connector). Sterling's 'massive one, going up'.",
+   "labels": "'INCH MARK' with inch tick marks and '...SILVERSLICK' partly legible; size not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t032461.jpg",
+     "t": 32.461
+    },
+    {
+     "file": "UXc_xKFjJfM_t036304.jpg",
+     "t": 36.304
+    },
+    {
+     "file": "UXc_xKFjJfM_t038259.jpg",
+     "t": 38.259
+    },
+    {
+     "file": "UXc_xKFjJfM_t057878.jpg",
+     "t": 57.878
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t032461.jpg",
+   "transcript": [
+    {
+     "t": "0:32.4",
+     "quote": "we've got the massive, massive one, going up, going up, the atomizer"
+    }
+   ],
+   "location": "Inside the enclosure, vertical on the page-top wall (CMU) behind the vacuum pump, from about 0.5 m to the enclosure ceiling (about 3.2 m).",
+   "plan": {
+    "x": 4.1,
+    "y": 0.03,
+    "z": 1.9,
+    "pm": 0.4
+   },
+   "links": [
+    "Feeds the IEC 60309 receptacle UXc_xKFjJfM-21."
+   ],
+   "notes": "Where it goes above the enclosure ceiling is not shown. The facility sheet's 480 V panel, 30 kVA transformer and disconnects for this circuit do not appear in this video."
+  },
+  {
+   "id": "UXc_xKFjJfM-21",
+   "kind": "receptacle",
+   "description": "Red IEC 60309 pin-and-sleeve receptacle facing down under a gray-painted angled metal housing; gray hinged lid open; a red plug inserted from below with its black cord leaving to the page-left, toward the atomizer.",
+   "labels": "not readable (no rating label legible)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t038259.jpg",
+     "t": 38.259
+    },
+    {
+     "file": "UXc_xKFjJfM_t033810.jpg",
+     "t": 33.81
+    },
+    {
+     "file": "UXc_xKFjJfM_t032461.jpg",
+     "t": 32.461
+    },
+    {
+     "file": "UXc_xKFjJfM_t057878.jpg",
+     "t": 57.878
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t038259.jpg",
+   "transcript": [
+    {
+     "t": "0:32.4",
+     "quote": "we've got the massive, massive one, going up, going up, the atomizer"
+    }
+   ],
+   "location": "Inside the enclosure, page-top wall (CMU) directly behind the vacuum pump, between the atomizer and the gas cylinders, about 0.4 m above the floor.",
+   "plan": {
+    "x": 4.1,
+    "y": 0.05,
+    "z": 0.4,
+    "pm": 0.4
+   },
+   "links": [
+    "Fed by EMT UXc_xKFjJfM-20 from the enclosure ceiling.",
+    "Its plug's black cord UXc_xKFjJfM-22 runs toward the atomizer."
+   ],
+   "notes": "Red means the 380-415 V (6h) class. Pin count and amps not visible; the facility sheet says 32 A 3P+N+PE for the atomizer, which the video does not confirm. This is the only IEC 60309 wall receptacle in the video; no Type F (Schuko) receptacle appears."
+  },
+  {
+   "id": "UXc_xKFjJfM-22",
+   "kind": "cord",
+   "description": "Black cord from the red plug in the IEC 60309 wall receptacle, running down and toward the atomizer.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t038259.jpg",
+     "t": 38.259
+    },
+    {
+     "file": "UXc_xKFjJfM_t033810.jpg",
+     "t": 33.81
+    },
+    {
+     "file": "UXc_xKFjJfM_t057878.jpg",
+     "t": 57.878
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t038259.jpg",
+   "transcript": [
+    {
+     "t": "0:32.4",
+     "quote": "the atomizer"
+    }
+   ],
+   "location": "Inside the enclosure, from the wall receptacle behind the vacuum pump down to the floor and toward the atomizer.",
+   "plan": {
+    "x": 3.85,
+    "y": 0.25,
+    "z": 0.2,
+    "pm": 0.6
+   },
+   "links": [
+    "Plug end in UXc_xKFjJfM-21.",
+    "Far end not shown: it could end in the atomizer itself or at the bracket device UXc_xKFjJfM-27."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UXc_xKFjJfM-23",
+   "kind": "cord",
+   "description": "Coils of thick black cable and/or hose on the floor between the atomizer, vacuum pump, page-top wall and the chilled-water drops.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t038259.jpg",
+     "t": 38.259
+    },
+    {
+     "file": "UXc_xKFjJfM_t054844.jpg",
+     "t": 54.844
+    },
+    {
+     "file": "UXc_xKFjJfM_t170330.jpg",
+     "t": 170.33
+    },
+    {
+     "file": "UXc_xKFjJfM_t172588.jpg",
+     "t": 172.588
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t038259.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, on the floor along the page-top wall from about the drops (x 1.8) to the pump (x 4.0).",
+   "plan": {
+    "x": 2.9,
+    "y": 0.3,
+    "z": 0.05,
+    "pm": 1.3
+   },
+   "links": [],
+   "notes": "Ends not traced. Some are probably the heat exchanger's water hoses and some power or signal cables; the heat exchanger's own power cord and receptacle are not identified anywhere in the video."
+  },
+  {
+   "id": "UXc_xKFjJfM-24",
+   "kind": "receptacle",
+   "description": "Upper socket on a bracket on the atomizer's blue frame: red Bals IEC 60309 socket, 16 A, 3P+PE (4-pin), 6h 380-415 V, IP44, in a white angled housing; red hinged lid (with the label) flipped up, red plug with white grip inserted.",
+   "labels": "Bals | Burgweg 22 · D-57399 Kirchhundem | 16A | 6h | 380V~ - 415V~ | 3P+PE | Typ 12735 | Made in Germany | E41 | IP44 | EAC (plus a small triangular mark; 'UK CA' molded into the red housing)",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t043046.jpg",
+     "t": 43.046
+    },
+    {
+     "file": "UXc_xKFjJfM_t042338.jpg",
+     "t": 42.338
+    },
+    {
+     "file": "UXc_xKFjJfM_t040551.jpg",
+     "t": 40.551
+    },
+    {
+     "file": "UXc_xKFjJfM_t041158.jpg",
+     "t": 41.158
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t043046.jpg",
+   "transcript": [
+    {
+     "t": "0:40.4",
+     "quote": "I guess we got those"
+    }
+   ],
+   "location": "Inside the enclosure, on the atomizer's blue frame on its page-right (+x) side facing the vacuum pump, upper of two sockets, about 0.5 m above the floor.",
+   "plan": {
+    "x": 3.75,
+    "y": 0.45,
+    "z": 0.5,
+    "pm": 0.5
+   },
+   "links": [
+    "Plug and cord UXc_xKFjJfM-25 in it run to the vacuum pump."
+   ],
+   "notes": "Label is on the socket's hinged lid. A 4-pin 400 V outlet suits a three-phase pump motor (inference)."
+  },
+  {
+   "id": "UXc_xKFjJfM-25",
+   "kind": "cord",
+   "description": "Red 16 A IEC 60309 plug with white grip in the Bals socket, with a black cord running to the vacuum pump.",
+   "labels": "not readable (the plug's own label not seen)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t040551.jpg",
+     "t": 40.551
+    },
+    {
+     "file": "UXc_xKFjJfM_t057878.jpg",
+     "t": 57.878
+    },
+    {
+     "file": "UXc_xKFjJfM_t051473.jpg",
+     "t": 51.473
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t040551.jpg",
+   "transcript": [
+    {
+     "t": "0:50.9",
+     "quote": "big comp [Whisper, unclear]"
+    }
+   ],
+   "location": "Inside the enclosure, from the atomizer bracket to the vacuum pump beside it, about 0.2-0.5 m above the floor.",
+   "plan": {
+    "x": 3.9,
+    "y": 0.35,
+    "z": 0.35,
+    "pm": 0.5
+   },
+   "links": [
+    "Plugged into UXc_xKFjJfM-24.",
+    "Powers the vacuum pump (gray rotary-vane pump with blue oil-mist filter); cord path inferred from the frames."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UXc_xKFjJfM-26",
+   "kind": "receptacle",
+   "description": "Lower white angled socket housing on the same atomizer bracket, with the red Schneider 32 A device mated into it.",
+   "labels": "not readable (housing's own label not seen)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t040551.jpg",
+     "t": 40.551
+    },
+    {
+     "file": "UXc_xKFjJfM_t044226.jpg",
+     "t": 44.226
+    },
+    {
+     "file": "UXc_xKFjJfM_t048001.jpg",
+     "t": 48.001
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t040551.jpg",
+   "transcript": [
+    {
+     "t": "0:40.4",
+     "quote": "I guess we got those"
+    }
+   ],
+   "location": "Atomizer bracket, below the Bals socket, about 0.3 m above the floor.",
+   "plan": {
+    "x": 3.75,
+    "y": 0.45,
+    "z": 0.3,
+    "pm": 0.5
+   },
+   "links": [
+    "Mated with UXc_xKFjJfM-27."
+   ],
+   "notes": "If the Schneider device is a plug (PKF is Schneider's PratiKa plug series, as far as I know), this housing is a 32 A 3P+N+E socket outlet; if it is a connector, this is an inlet. The video doesn't settle it."
+  },
+  {
+   "id": "UXc_xKFjJfM-27",
+   "kind": "other",
+   "description": "Red Schneider Electric PratiKa IEC 60309 device, 32 A, 3P+N+E (5-pin), 6h 346-415 V, IP67, mated into the lower bracket housing; a black cord leaves its rear.",
+   "labels": "Schneider Electric | MADE IN ITALY | PKF32F735 | 6h/200/346-240/415V~ | 3P+N+(earth symbol) | 50÷60Hz | IP67 32A | EAC | XX 23w39 (plus a WEEE bin symbol and two other certification marks)",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t047091.jpg",
+     "t": 47.091
+    },
+    {
+     "file": "UXc_xKFjJfM_t045911.jpg",
+     "t": 45.911
+    },
+    {
+     "file": "UXc_xKFjJfM_t046417.jpg",
+     "t": 46.417
+    },
+    {
+     "file": "UXc_xKFjJfM_t040551.jpg",
+     "t": 40.551
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t047091.jpg",
+   "transcript": [
+    {
+     "t": "0:40.4",
+     "quote": "I guess we got those"
+    }
+   ],
+   "location": "Inside the enclosure, on the atomizer bracket, lower position, about 0.3 m above the floor.",
+   "plan": {
+    "x": 3.8,
+    "y": 0.45,
+    "z": 0.3,
+    "pm": 0.5
+   },
+   "links": [
+    "Mated with UXc_xKFjJfM-26.",
+    "Its black cord runs off toward the pump and wall side; far end not shown (possibly the cord UXc_xKFjJfM-22 from the wall receptacle)."
+   ],
+   "notes": "Matches the 32 A, 5-pin, 400 V rating the facility sheet gives for the atomizer feed, but which way power flows through it is not visible."
+  },
+  {
+   "id": "UXc_xKFjJfM-28",
+   "kind": "other",
+   "description": "Gray metal angled rectangular industrial connector hood (multi-pin, Harting-style) on the atomizer's blue frame, with a black cable leaving downward; a white label with a yellow electrical-hazard (lightning bolt) triangle beside it.",
+   "labels": "hazard label text not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t054844.jpg",
+     "t": 54.844
+    },
+    {
+     "file": "UXc_xKFjJfM_t055754.jpg",
+     "t": 55.754
+    },
+    {
+     "file": "UXc_xKFjJfM_t040551.jpg",
+     "t": 40.551
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t054844.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, atomizer's page-right (+x) side above the KF vacuum flange and the socket bracket, about 0.6 m above the floor.",
+   "plan": {
+    "x": 3.7,
+    "y": 0.4,
+    "z": 0.6,
+    "pm": 0.5
+   },
+   "links": [
+    "Its cable runs down among the floor coils UXc_xKFjJfM-23."
+   ],
+   "notes": "Purpose not shown."
+  },
+  {
+   "id": "UXc_xKFjJfM-29",
+   "kind": "label",
+   "description": "White printed label on the atomizer's blue frame beside the socket bracket.",
+   "labels": "'... I max 13A' readable; the start is blurred (one frame suggests '3x400V,', not confirmed)",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t044967.jpg",
+     "t": 44.967
+    },
+    {
+     "file": "UXc_xKFjJfM_t045068.jpg",
+     "t": 45.068
+    },
+    {
+     "file": "UXc_xKFjJfM_t044226.jpg",
+     "t": 44.226
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t044967.jpg",
+   "transcript": [
+    {
+     "t": "0:40.4",
+     "quote": "I guess we got those"
+    }
+   ],
+   "location": "Inside the enclosure, on the atomizer frame next to the upper (Bals) socket, about 0.55 m above the floor.",
+   "plan": {
+    "x": 3.75,
+    "y": 0.45,
+    "z": 0.55,
+    "pm": 0.5
+   },
+   "links": [
+    "Labels one of the bracket sockets (UXc_xKFjJfM-24 or UXc_xKFjJfM-26; which one is not certain)."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UXc_xKFjJfM-30",
+   "kind": "receptacle",
+   "description": "A3: duplex NEMA 5-20R (T-slot), gray, in a gray surface box with an in-use cover (clear lid) on the galvanized sheet under the prep table. Top outlet empty; bottom outlet holds a beige round plug with a beige cord.",
+   "labels": "not readable",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t081305.jpg",
+     "t": 81.305
+    },
+    {
+     "file": "UXc_xKFjJfM_t079047.jpg",
+     "t": 79.047
+    },
+    {
+     "file": "UXc_xKFjJfM_t082316.jpg",
+     "t": 82.316
+    },
+    {
+     "file": "UXc_xKFjJfM_t081676.jpg",
+     "t": 81.676
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t081305.jpg",
+   "transcript": [
+    {
+     "t": "1:17.1",
+     "quote": "and then over here to this one"
+    }
+   ],
+   "location": "Inside the enclosure, inside of the page-bottom face under the gray prep table, about 0.45 m above the floor.",
+   "plan": {
+    "x": 1.9,
+    "y": 3.09,
+    "z": 0.45,
+    "pm": 0.6
+   },
+   "links": [
+    "EMT UXc_xKFjJfM-03 from A2 enters its top.",
+    "EMT UXc_xKFjJfM-31 leaves its bottom for the corner and B4 (UXc_xKFjJfM-33).",
+    "Beige cord from its bottom outlet runs down to the floor (destination not traced)."
+   ],
+   "notes": "20 A 125 V by configuration."
+  },
+  {
+   "id": "UXc_xKFjJfM-31",
+   "kind": "conduit",
+   "description": "Floor-level EMT from the bottom of A3 along the base of the page-bottom face to the page-left corner, swept 90 degrees around it, then along the page-left wall at baseboard height, under B3, into the side of B4.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t091013.jpg",
+     "t": 91.013
+    },
+    {
+     "file": "UXc_xKFjJfM_t081305.jpg",
+     "t": 81.305
+    },
+    {
+     "file": "UXc_xKFjJfM_t122463.jpg",
+     "t": 122.463
+    },
+    {
+     "file": "UXc_xKFjJfM_t141003.jpg",
+     "t": 141.003
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t091013.jpg",
+   "transcript": [
+    {
+     "t": "1:23.0",
+     "quote": "and then over here just wrapping right around"
+    },
+    {
+     "t": "2:06.8",
+     "quote": "and then this coming all the way around to here"
+    }
+   ],
+   "location": "Inside the enclosure at floor level: page-bottom face from x about 1.9 to the corner (0, 3.14), then the page-left wall (CMU, x = 0) from y about 3.1 to B4 at y about 1.95.",
+   "plan": {
+    "x": 0.3,
+    "y": 2.9,
+    "z": 0.1,
+    "pm": 1.5
+   },
+   "links": [
+    "Runs from A3 (UXc_xKFjJfM-30) to B4 (UXc_xKFjJfM-33).",
+    "Passes under B3 (UXc_xKFjJfM-34) without entering it."
+   ],
+   "notes": "About 3 m long; one-hole straps."
+  },
+  {
+   "id": "UXc_xKFjJfM-32",
+   "kind": "other",
+   "description": "Two loose, open-ended gray tubes standing upright in the page-left corner of the page-bottom face; no fittings, not connected to anything.",
+   "labels": "none visible",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t089126.jpg",
+     "t": 89.126
+    },
+    {
+     "file": "UXc_xKFjJfM_t088586.jpg",
+     "t": 88.586
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t089126.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, corner of the page-bottom face and page-left wall, from the floor to about 1 m.",
+   "plan": {
+    "x": 0.1,
+    "y": 3.05,
+    "z": 0.5,
+    "pm": 0.3
+   },
+   "links": [],
+   "notes": "Look like spare gray PVC conduit or pipe stock."
+  },
+  {
+   "id": "UXc_xKFjJfM-33",
+   "kind": "receptacle",
+   "description": "B4: duplex NEMA 5-20R (T-slot), gray, both outlets empty, in a newer gray surface box ('+' embossed on its top) with an in-use cover (clear lid); EMT enters its page-bottom side with a one-hole strap.",
+   "labels": "not readable (embossed mark on the cover corner not legible)",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t136217.jpg",
+     "t": 136.217
+    },
+    {
+     "file": "UXc_xKFjJfM_t135172.jpg",
+     "t": 135.172
+    },
+    {
+     "file": "UXc_xKFjJfM_t112823.jpg",
+     "t": 112.823
+    },
+    {
+     "file": "UXc_xKFjJfM_t141003.jpg",
+     "t": 141.003
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t136217.jpg",
+   "transcript": [
+    {
+     "t": "1:40.5",
+     "quote": "over to this one"
+    },
+    {
+     "t": "1:49.5",
+     "quote": "it's all on the same breaker then, oh wait, let's see"
+    },
+    {
+     "t": "2:17.6",
+     "quote": "so those are all connected"
+    }
+   ],
+   "location": "Inside the enclosure, page-left wall (CMU, x = 0), just page-bottom (+y) of the gray powder storage cabinet, about 0.25 m above the floor.",
+   "plan": {
+    "x": 0.04,
+    "y": 1.95,
+    "z": 0.25,
+    "pm": 0.4
+   },
+   "links": [
+    "End of the A chain: fed by EMT UXc_xKFjJfM-31 from A3."
+   ],
+   "notes": "20 A 125 V by configuration."
+  },
+  {
+   "id": "UXc_xKFjJfM-34",
+   "kind": "receptacle",
+   "description": "B3: old duplex NEMA 5-15R, ivory, both outlets empty, in a flush wall box in the CMU with a gray in-use cover (clear lid). The new EMT passes just below it without connecting.",
+   "labels": "not readable",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t122463.jpg",
+     "t": 122.463
+    },
+    {
+     "file": "UXc_xKFjJfM_t120542.jpg",
+     "t": 120.542
+    },
+    {
+     "file": "UXc_xKFjJfM_t121958.jpg",
+     "t": 121.958
+    },
+    {
+     "file": "UXc_xKFjJfM_t101665.jpg",
+     "t": 101.665
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t122463.jpg",
+   "transcript": [
+    {
+     "t": "2:00.2",
+     "quote": "oh it seems to be just wall power, like maybe what was originally there"
+    }
+   ],
+   "location": "Inside the enclosure, page-left wall (CMU, x = 0), page-bottom (+y) of B4, about 0.45 m above the floor.",
+   "plan": {
+    "x": 0.03,
+    "y": 2.3,
+    "z": 0.45,
+    "pm": 0.4
+   },
+   "links": [
+    "Not connected to EMT UXc_xKFjJfM-31, which passes beneath it."
+   ],
+   "notes": "15 A 125 V by configuration. Original building outlet (Sterling's reading); its circuit is not shown."
+  },
+  {
+   "id": "UXc_xKFjJfM-35",
+   "kind": "conduit",
+   "description": "Floor-level EMT from the bottom of C2 along the base of the page-top wall, behind the cartons, to the bottom of junction box C3.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t154318.jpg",
+     "t": 154.318
+    },
+    {
+     "file": "UXc_xKFjJfM_t154520.jpg",
+     "t": 154.52
+    },
+    {
+     "file": "UXc_xKFjJfM_t152666.jpg",
+     "t": 152.666
+    },
+    {
+     "file": "UXc_xKFjJfM_t165981.jpg",
+     "t": 165.981
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t154318.jpg",
+   "transcript": [
+    {
+     "t": "2:37.0",
+     "quote": "connects over to this up there"
+    }
+   ],
+   "location": "Inside the enclosure, base of the page-top wall (CMU) from x about 0.75 to x about 1.05, behind the cartons.",
+   "plan": {
+    "x": 0.9,
+    "y": 0.05,
+    "z": 0.1,
+    "pm": 0.4
+   },
+   "links": [
+    "Runs from C2 (UXc_xKFjJfM-11) to C3 (UXc_xKFjJfM-36)."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UXc_xKFjJfM-36",
+   "kind": "junction_box",
+   "description": "C3: square steel junction box (about 4 in.) with a flat blank cover held by four screws, surface-mounted on the CMU; EMT enters its top (compression connector, black nut, yellow ring) and leaves its bottom.",
+   "labels": "none (blank cover)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t158431.jpg",
+     "t": 158.431
+    },
+    {
+     "file": "UXc_xKFjJfM_t157992.jpg",
+     "t": 157.992
+    },
+    {
+     "file": "UXc_xKFjJfM_t165981.jpg",
+     "t": 165.981
+    },
+    {
+     "file": "UXc_xKFjJfM_t156037.jpg",
+     "t": 156.037
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t158431.jpg",
+   "transcript": [
+    {
+     "t": "2:37.0",
+     "quote": "connects over to this up there, so this might be, this might be something"
+    }
+   ],
+   "location": "Inside the enclosure, page-top wall (CMU) between the cartons and the heat exchanger's page-left side, about 0.4 m above the floor.",
+   "plan": {
+    "x": 1.05,
+    "y": 0.04,
+    "z": 0.4,
+    "pm": 0.4
+   },
+   "links": [
+    "EMT riser UXc_xKFjJfM-37 from its top to the enclosure ceiling.",
+    "EMT UXc_xKFjJfM-35 from its bottom to C2."
+   ],
+   "notes": "Feeds the C2 circuit from above; Sterling wasn't sure what it is."
+  },
+  {
+   "id": "UXc_xKFjJfM-37",
+   "kind": "conduit",
+   "description": "EMT riser from the top of C3 straight up the page-top wall (one-hole straps) and through the enclosure ceiling panel at the wall.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t160520.jpg",
+     "t": 160.52
+    },
+    {
+     "file": "UXc_xKFjJfM_t159981.jpg",
+     "t": 159.981
+    },
+    {
+     "file": "UXc_xKFjJfM_t158431.jpg",
+     "t": 158.431
+    },
+    {
+     "file": "UXc_xKFjJfM_t168509.jpg",
+     "t": 168.509
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t160520.jpg",
+   "transcript": [
+    {
+     "t": "2:37.0",
+     "quote": "connects over to this up there"
+    }
+   ],
+   "location": "Inside the enclosure, page-top wall above C3, from about 0.5 m to the enclosure ceiling (about 3.2 m).",
+   "plan": {
+    "x": 1.05,
+    "y": 0.03,
+    "z": 1.8,
+    "pm": 0.4
+   },
+   "links": [
+    "Feeds C3 (UXc_xKFjJfM-36) from above the enclosure ceiling."
+   ],
+   "notes": ""
+  },
+  {
+   "id": "UXc_xKFjJfM-38",
+   "kind": "label",
+   "description": "Black metal nameplate on the side of the heat exchanger (black AMAZEMET cabinet).",
+   "labels": "not readable (two curved marks at the bottom may be a CE mark)",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t168240.jpg",
+     "t": 168.24
+    },
+    {
+     "file": "UXc_xKFjJfM_t168509.jpg",
+     "t": 168.509
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t168240.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, on the heat exchanger cabinet next to C3, about 0.5 m above the floor.",
+   "plan": {
+    "x": 1.2,
+    "y": 0.35,
+    "z": 0.5,
+    "pm": 0.5
+   },
+   "links": [],
+   "notes": "Its rating (and so whether it is the 230 V Type F load the facility sheet describes) can't be read here; the heat exchanger's power cord and receptacle are not shown."
+  },
+  {
+   "id": "UXc_xKFjJfM-39",
+   "kind": "receptacle",
+   "description": "C4: flush wall box in the CMU with a gray in-use cover; inside, a dark device with a thin white cable plugged in (could be a receptacle with a plug-in adapter; not opened).",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t170330.jpg",
+     "t": 170.33
+    },
+    {
+     "file": "UXc_xKFjJfM_t169824.jpg",
+     "t": 169.824
+    },
+    {
+     "file": "UXc_xKFjJfM_t172588.jpg",
+     "t": 172.588
+    },
+    {
+     "file": "UXc_xKFjJfM_t173566.jpg",
+     "t": 173.566
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t170330.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, page-top wall (CMU) at the chilled-water drops, just page-right (+x) of the heat exchanger, about 0.35 m above the floor.",
+   "plan": {
+    "x": 1.8,
+    "y": 0.02,
+    "z": 0.35,
+    "pm": 0.4
+   },
+   "links": [
+    "Thin white cord UXc_xKFjJfM-40 plugged in."
+   ],
+   "notes": "Same flush style as B3 and C1 (probably original wall power)."
+  },
+  {
+   "id": "UXc_xKFjJfM-40",
+   "kind": "cord",
+   "description": "Thin white cord from C4 down the wall and across the floor between the chilled-water hoses, toward the heat exchanger.",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "UXc_xKFjJfM_t170330.jpg",
+     "t": 170.33
+    },
+    {
+     "file": "UXc_xKFjJfM_t172588.jpg",
+     "t": 172.588
+    }
+   ],
+   "clearest": "UXc_xKFjJfM_t170330.jpg",
+   "transcript": [],
+   "location": "Inside the enclosure, on the floor at the chilled-water drops.",
+   "plan": {
+    "x": 1.7,
+    "y": 0.25,
+    "z": 0.05,
+    "pm": 0.5
+   },
+   "links": [
+    "From C4 (UXc_xKFjJfM-39)."
+   ],
+   "notes": "Destination not shown; it could power a small device such as the AirGradient monitor on the heat exchanger (not verified)."
+  }
+ ],
+ "privacy": [
+  {
+   "file": "UXc_xKFjJfM_t013888.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.5,
+    0.0,
+    1.0,
+    0.7
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t014023.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.45,
+    0.0,
+    1.0,
+    0.65
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t014967.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.4,
+    0.1,
+    1.0,
+    0.85
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t015439.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.45,
+    0.1,
+    1.0,
+    0.9
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t015641.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.45,
+    0.1,
+    1.0,
+    0.9
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t016484.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.3,
+    0.35,
+    0.8,
+    0.85
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t024978.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.55,
+    0.2,
+    1.0,
+    0.65
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t025012.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.55,
+    0.2,
+    1.0,
+    0.65
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t026428.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.6,
+    0.2,
+    1.0,
+    0.65
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t026967.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.4,
+    0.15,
+    1.0,
+    0.7
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t027034.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.35,
+    0.2,
+    1.0,
+    0.75
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t061923.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.0,
+    0.1,
+    0.45,
+    0.6
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t065799.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.2,
+    0.05,
+    0.9,
+    0.5
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t066204.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.3,
+    0.15,
+    0.9,
+    0.5
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t066608.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.05,
+    0.0,
+    0.85,
+    0.6
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t067013.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.0,
+    0.0,
+    0.65,
+    0.65
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t068900.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.0,
+    0.0,
+    0.8,
+    0.35
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t069406.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.05,
+    0.0,
+    0.55,
+    0.35
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t070957.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.2,
+    0.0,
+    0.85,
+    0.4
+   ]
+  },
+  {
+   "file": "UXc_xKFjJfM_t071024.jpg",
+   "what": "blurred, unrecognizable reflection of the filmer's head and face in the galvanized sheet",
+   "box": [
+    0.2,
+    0.0,
+    0.85,
+    0.4
+   ]
+  }
+ ],
+ "wide_frames": [
+  {
+   "file": "UXc_xKFjJfM_t008798.jpg",
+   "t": 8.798,
+   "what": "Page-top-left corner from inside: powder storage cabinet (page-left wall), Nilfisk 118 EX in the corner, cartons and the black heat exchanger along the page-top wall."
+  },
+  {
+   "file": "UXc_xKFjJfM_t009641.jpg",
+   "t": 9.641,
+   "what": "Page-top wall: atomizer frame and screen, vacuum pump, three gas cylinders on their rack, trash can."
+  },
+  {
+   "file": "UXc_xKFjJfM_t010315.jpg",
+   "t": 10.315,
+   "what": "Page-right face strip door from inside: light-switch boxes on the jamb, coats on hooks, door 154-2 beyond."
+  },
+  {
+   "file": "UXc_xKFjJfM_t006472.jpg",
+   "t": 6.472,
+   "what": "Page-bottom face strip door from inside: wall-mounted power strip, light-wood desk, room beyond the strips."
+  },
+  {
+   "file": "UXc_xKFjJfM_t007719.jpg",
+   "t": 7.719,
+   "what": "Inside of the page-bottom face toward the page-left corner, over the work table (handwritten signs on the sheet)."
+  },
+  {
+   "file": "UXc_xKFjJfM_t000169.jpg",
+   "t": 0.169,
+   "what": "Light-wood desk and gray prep table along the page-bottom face, buckets under the desk."
+  },
+  {
+   "file": "UXc_xKFjJfM_t004921.jpg",
+   "t": 4.921,
+   "what": "Under the light-wood desk: A1 and A2 on the page-bottom face with their EMT runs and cords."
+  },
+  {
+   "file": "UXc_xKFjJfM_t057878.jpg",
+   "t": 57.878,
+   "what": "Page-top wall behind the vacuum pump: IEC 60309 receptacle with its EMT riser, atomizer socket bracket."
+  },
+  {
+   "file": "UXc_xKFjJfM_t079047.jpg",
+   "t": 79.047,
+   "what": "Gray prep table with A3 under it on the page-bottom face."
+  },
+  {
+   "file": "UXc_xKFjJfM_t141003.jpg",
+   "t": 141.003,
+   "what": "Page-left wall: B3 (flush) and B4 (surface box) with the floor EMT."
+  },
+  {
+   "file": "UXc_xKFjJfM_t144543.jpg",
+   "t": 144.543,
+   "what": "Page-top-left corner: Nilfisk 118 EX (asset P-3918) with C1 and C2 on the page-top wall."
+  },
+  {
+   "file": "UXc_xKFjJfM_t168509.jpg",
+   "t": 168.509,
+   "what": "Page-top wall between the cartons and the heat exchanger: C3's EMT riser, heat exchanger nameplate."
+  },
+  {
+   "file": "UXc_xKFjJfM_t172588.jpg",
+   "t": 172.588,
+   "what": "Chilled-water drops on the page-top wall: valves, braided hoses, C4 and floor cables."
+  },
+  {
+   "file": "UXc_xKFjJfM_t023832.jpg",
+   "t": 23.832,
+   "what": "View out through the page-right strip door: sink counter with EMT above the backsplash, drafting stool (blurred)."
+  }
+ ],
+ "showcase": [
+  {
+   "file": "UXc_xKFjJfM_t043046.jpg",
+   "t": 43.046,
+   "what": "Bals 16 A 3P+PE 380-415 V IP44 socket label on the atomizer bracket."
+  },
+  {
+   "file": "UXc_xKFjJfM_t047091.jpg",
+   "t": 47.091,
+   "what": "Schneider Electric PKF32F735, 32 A 3P+N+E 346-415 V IP67, on the atomizer bracket."
+  },
+  {
+   "file": "UXc_xKFjJfM_t040551.jpg",
+   "t": 40.551,
+   "what": "The atomizer's socket bracket: Bals socket with a plug inserted (top) and the Schneider 32 A device (bottom)."
+  },
+  {
+   "file": "UXc_xKFjJfM_t038259.jpg",
+   "t": 38.259,
+   "what": "Red IEC 60309 receptacle behind the vacuum pump, EMT from the ceiling, plug and cord inserted."
+  },
+  {
+   "file": "UXc_xKFjJfM_t004921.jpg",
+   "t": 4.921,
+   "what": "A1 and A2 under the light-wood desk with EMT runs."
+  },
+  {
+   "file": "UXc_xKFjJfM_t122463.jpg",
+   "t": 122.463,
+   "what": "B3: old ivory NEMA 5-15R duplex, new EMT strapped below it."
+  },
+  {
+   "file": "UXc_xKFjJfM_t152666.jpg",
+   "t": 152.666,
+   "what": "C2 opened: gray NEMA 5-20R duplex, Intermatic in-use cover."
+  },
+  {
+   "file": "UXc_xKFjJfM_t158431.jpg",
+   "t": 158.431,
+   "what": "C3 junction box with blank cover and EMT riser."
+  },
+  {
+   "file": "UXc_xKFjJfM_t021506.jpg",
+   "t": 21.506,
+   "what": "Light switch in its in-use box, opened."
+  },
+  {
+   "file": "UXc_xKFjJfM_t006472.jpg",
+   "t": 6.472,
+   "what": "Wall-mounted 12-outlet power strip beside the page-bottom strip door."
+  }
+ ]
+}

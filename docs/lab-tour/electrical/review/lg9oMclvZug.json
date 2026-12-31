@@ -1,0 +1,1073 @@
+{
+ "video": "lg9oMclvZug",
+ "summary": "Part 4 has three hard cuts (0:15.0, 1:38.3, 2:34.5). Clips 1-2 (0:00-1:38) trace EMTs from the tops of the two disconnects on the page-top wall up the galvanized sheet, over the enclosure's top edge and along the page-top wall at roof level (one EMT ends into the wall at the ceiling line), and show loose MC cables on the roof (one end capped with an orange twist-on connector outside any box) plus an EMT stub with a flex whip going down through the roof. Clip 3 (1:38-2:34) is the transformer: a floor-standing Federal Pacific T48LH40-45 dry-type unit in the corner between the page-left (north) block wall and the enclosure's page-bottom face. Its nameplate is fully legible and reads 45 KVA (sharp in 17 frames, best lg9oMclvZug_t114300.jpg), 480 V delta primary, 400Y/231 V wye secondary, 3 phase, 60 Hz, 150 C rise, IMP 4.30 %, 455 lb. That is 45 kVA, not the 30 kVA on the renovation sheet; the tap table's 54.1 A at 480 V confirms it. Two EMTs come over the enclosure top into that corner, run down the wall and change to flex into the transformer's side; Sterling finds no other connection than 'over to the breaker box' (most likely the disconnects) and that the run does not dip into the enclosure, but the roof route is not shown end to end. Clip 4 (2:34-3:00) looks up along the top of the enclosure's outer face and ends on a 4 in. box with a NEMA 5-20R duplex, its upper outlet feeding a black cord that rises toward the ceiling. Not electrical: the orange-banded braided hoses dropping to the roof are sprinkler drops; the white ducts belong to the QUEST dehumidifier on the roof. No faces, badges or phone numbers; only a featureless dark reflection of the camera operator in the galvanized sheet around 0:50-0:52.",
+ "items": [
+  {
+   "id": "lg9oMclvZug-01",
+   "kind": "other",
+   "description": "Loose MC (metal-clad, armored) cables lying on top of the enclosure roof, several runs; two carry yellow tape bands",
+   "labels": "yellow tape bands with black marker writing: not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t029633.jpg",
+     "t": 29.633
+    },
+    {
+     "file": "lg9oMclvZug_t027067.jpg",
+     "t": 27.067
+    },
+    {
+     "file": "lg9oMclvZug_t000000.jpg",
+     "t": 0.0
+    },
+    {
+     "file": "lg9oMclvZug_t071733.jpg",
+     "t": 71.733
+    }
+   ],
+   "clearest": "lg9oMclvZug_t029633.jpg",
+   "transcript": [
+    {
+     "t": 35.13,
+     "quote": "I'll need to check out to see if that dips down into something or not"
+    }
+   ],
+   "location": "On the enclosure roof deck (about 3.2 m up), between the white dehumidifier ducts and the page-top (east) wall, toward the disconnect end of the roof",
+   "plan": {
+    "x": 4.2,
+    "y": 0.8,
+    "z": 3.2,
+    "pm": 1.5
+   },
+   "links": [
+    "One cable end carries the orange twist-on connector lg9oMclvZug-07",
+    "Neither end of these cables is traced in this video"
+   ],
+   "notes": "MC cable, not conduit; kind 'other' because the schema has no cable kind. The 'dips down' remark (0:35) is made over frames of these cables and the sprinkler drop (0:35-0:41); which one he means is unclear. The orange-banded braided hose that drops to a unistrut bracket on the roof in the same frames is a flexible sprinkler drop, not electrical."
+  },
+  {
+   "id": "lg9oMclvZug-02",
+   "kind": "other",
+   "description": "Linear LED light fixtures (long white-lens strip lights under dark channels) hung above the enclosure roof",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t156300.jpg",
+     "t": 156.3
+    },
+    {
+     "file": "lg9oMclvZug_t167200.jpg",
+     "t": 167.2
+    },
+    {
+     "file": "lg9oMclvZug_t000000.jpg",
+     "t": 0.0
+    },
+    {
+     "file": "lg9oMclvZug_t025000.jpg",
+     "t": 25.0
+    }
+   ],
+   "clearest": "lg9oMclvZug_t156300.jpg",
+   "transcript": [
+    {
+     "t": 23.68,
+     "quote": "you can't really see it behind the light here"
+    }
+   ],
+   "location": "Above the enclosure roof at roughly 3.4-3.8 m; the close-ups at 2:36-2:55 show one just above the top edge of the enclosure's outer face near the free-standing pillar (most likely the page-bottom face)",
+   "plan": {
+    "x": 2.2,
+    "y": 3.0,
+    "z": 3.5,
+    "pm": 1.5
+   },
+   "links": [
+    "Power feed not shown"
+   ],
+   "notes": "Room lighting above the roof, not the LED strips on the enclosure's own ceiling (those are inside). Where they plug in or are wired is not shown; the cords lg9oMclvZug-08 and -20 rise toward this level (unverified)."
+  },
+  {
+   "id": "lg9oMclvZug-03",
+   "kind": "conduit",
+   "description": "EMT risers above the two disconnect switches: vertical EMTs on the galvanized sheet of the page-top wall that pass behind a white horizontal pipe and gooseneck over the enclosure's top edge onto the roof",
+   "labels": "one-hole strap stamped 1\" EMT with a (P) logo and a cULus mark (0:15.0); EMT printed with an INCH MARK / GUIDE LINE bending scale (0:17.6)",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t015000.jpg",
+     "t": 15.0
+    },
+    {
+     "file": "lg9oMclvZug_t007167.jpg",
+     "t": 7.167
+    },
+    {
+     "file": "lg9oMclvZug_t079533.jpg",
+     "t": 79.533
+    },
+    {
+     "file": "lg9oMclvZug_t010733.jpg",
+     "t": 10.733
+    }
+   ],
+   "clearest": "lg9oMclvZug_t015000.jpg",
+   "transcript": [
+    {
+     "t": 6.72,
+     "quote": "so the one on the right here, that's kind of looping all the way back, is the bottom one over"
+    },
+    {
+     "t": 20.72,
+     "quote": "and goes kind of up all the way back around, you can't really see it behind the light here, but it's still kind of right beneath that"
+    },
+    {
+     "t": 44.78,
+     "quote": "already traced this, this bigger one, that that's going to the itemizer [atomizer]"
+    },
+    {
+     "t": 48.54,
+     "quote": "and then these two smaller ones on the right"
+    }
+   ],
+   "location": "Page-top (east) wall just right of the enclosure's page-right corner, above the disconnects: from the switch tops (about 1.6 m) up the galvanized sheet to the enclosure top (about 3.2 m), then over the edge onto the roof",
+   "plan": {
+    "x": 5.45,
+    "y": 0.08,
+    "z": 2.4,
+    "pm": 0.4
+   },
+   "links": [
+    "Rises from the tops of lg9oMclvZug-04 (two EMTs) and lg9oMclvZug-05",
+    "Beyond the goosenecks the runs continue as lg9oMclvZug-06, -09 and -10; which EMT goes where is not resolved in this video"
+   ],
+   "notes": "At least two EMTs are seen here (part 3 shows four, two per switch). The 1 in. strap is on the left EMT of the pair at 0:15.0. Sterling says the bigger conduit goes to the atomizer (traced in an earlier part)."
+  },
+  {
+   "id": "lg9oMclvZug-04",
+   "kind": "disconnect",
+   "description": "Disconnect switch (gray safety-switch enclosure, red operating handle on its right side) seen only from above; two EMTs enter knockouts in its top through EMT connectors",
+   "labels": "not readable in this video; a torn paper or tape scrap on the right-hand EMT just above the box shows no legible text",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t017633.jpg",
+     "t": 17.633
+    },
+    {
+     "file": "lg9oMclvZug_t019000.jpg",
+     "t": 19.0
+    }
+   ],
+   "clearest": "lg9oMclvZug_t017633.jpg",
+   "transcript": [
+    {
+     "t": 146.99,
+     "quote": "is just over to the, the breaker box"
+    }
+   ],
+   "location": "Page-top (east) wall outside the enclosure, just right of its page-right corner, top of the box about 1.6 m up",
+   "plan": {
+    "x": 5.33,
+    "y": 0.08,
+    "z": 1.35,
+    "pm": 0.4
+   },
+   "links": [
+    "Its two top EMTs are part of lg9oMclvZug-03",
+    "The second switch lg9oMclvZug-05 is at the lower right of the same frames"
+   ],
+   "notes": "Probably the left switch of the pair (landmark 'Disconnect switch 1'). Make, amps, fuses and ON/OFF are not visible here (see parts 2 and 3). The 'breaker box' Sterling names at 2:33 as the transformer's only connection is most likely this pair of switches (inference)."
+  },
+  {
+   "id": "lg9oMclvZug-05",
+   "kind": "disconnect",
+   "description": "Second disconnect switch; only a corner of its gray enclosure is in frame",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t017633.jpg",
+     "t": 17.633
+    },
+    {
+     "file": "lg9oMclvZug_t019000.jpg",
+     "t": 19.0
+    }
+   ],
+   "clearest": "lg9oMclvZug_t017633.jpg",
+   "transcript": [],
+   "location": "Beside lg9oMclvZug-04 on the page-top (east) wall, outside the enclosure",
+   "plan": {
+    "x": 5.62,
+    "y": 0.08,
+    "z": 1.4,
+    "pm": 0.4
+   },
+   "links": [
+    "Its top EMTs are part of lg9oMclvZug-03"
+   ],
+   "notes": "Identified from part 3, which shows both switches; nothing about it is readable in this video."
+  },
+  {
+   "id": "lg9oMclvZug-06",
+   "kind": "conduit",
+   "description": "EMT runs along the page-top (east) block wall just above the enclosure roof: two horizontal EMTs with couplings and one-hole straps, plus EMT U-bends that loop around the two large white insulated pipes passing through the wall",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t069233.jpg",
+     "t": 69.233
+    },
+    {
+     "file": "lg9oMclvZug_t067900.jpg",
+     "t": 67.9
+    },
+    {
+     "file": "lg9oMclvZug_t021233.jpg",
+     "t": 21.233
+    },
+    {
+     "file": "lg9oMclvZug_t064867.jpg",
+     "t": 64.867
+    }
+   ],
+   "clearest": "lg9oMclvZug_t069233.jpg",
+   "transcript": [
+    {
+     "t": 62.96,
+     "quote": "but then this one is looping around, and basically is the thing that's on top, uh, through all of that"
+    }
+   ],
+   "location": "Page-top (east) wall above the enclosure roof, about 3.3-3.7 m up, from the disconnect corner toward the page-left; a copper pipe and a white PVC drop run just below",
+   "plan": {
+    "x": 4.5,
+    "y": 0.05,
+    "z": 3.5,
+    "pm": 0.8
+   },
+   "links": [
+    "Continues from the goosenecks lg9oMclvZug-03",
+    "lg9oMclvZug-09 and -10 run above it at the ceiling line"
+   ],
+   "notes": "Whether either of these is one of the transformer conduits is not resolved in this video. The white insulated pipes are not electrical."
+  },
+  {
+   "id": "lg9oMclvZug-07",
+   "kind": "other",
+   "description": "MC cable end with an orange twist-on wire connector, lying on the enclosure roof outside any box",
+   "labels": "yellow tape band with black marker writing beside it: not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t029033.jpg",
+     "t": 29.033
+    },
+    {
+     "file": "lg9oMclvZug_t027067.jpg",
+     "t": 27.067
+    },
+    {
+     "file": "lg9oMclvZug_t032900.jpg",
+     "t": 32.9
+    },
+    {
+     "file": "lg9oMclvZug_t029633.jpg",
+     "t": 29.633
+    }
+   ],
+   "clearest": "lg9oMclvZug_t029033.jpg",
+   "transcript": [],
+   "location": "On the enclosure roof (about 3.2 m), near the white PVC pipe and its unistrut supports, toward the page-top/disconnect end",
+   "plan": {
+    "x": 4.3,
+    "y": 0.7,
+    "z": 3.2,
+    "pm": 1.2
+   },
+   "links": [
+    "One of the loose MC cables lg9oMclvZug-01"
+   ],
+   "notes": "Looks like an open splice or a capped cable end with no box or cover; whether it is energized can't be told. Worth a safety check."
+  },
+  {
+   "id": "lg9oMclvZug-08",
+   "kind": "cord",
+   "description": "Two black cords hanging from above down toward the roof near the white PVC pipe",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t029033.jpg",
+     "t": 29.033
+    },
+    {
+     "file": "lg9oMclvZug_t029633.jpg",
+     "t": 29.633
+    },
+    {
+     "file": "lg9oMclvZug_t027067.jpg",
+     "t": 27.067
+    }
+   ],
+   "clearest": "lg9oMclvZug_t029033.jpg",
+   "transcript": [],
+   "location": "Above the enclosure roof near the white PVC pipe and unistrut, toward the page-top/disconnect end",
+   "plan": {
+    "x": 4.3,
+    "y": 0.6,
+    "z": 3.7,
+    "pm": 1.5
+   },
+   "links": [
+    "Plugs and loads not shown"
+   ],
+   "notes": "Possibly fixture or device cords; unverified."
+  },
+  {
+   "id": "lg9oMclvZug-09",
+   "kind": "conduit",
+   "description": "EMT run along the top of the page-top (east) block wall at the wall-ceiling line, on one-hole straps",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t056567.jpg",
+     "t": 56.567
+    },
+    {
+     "file": "lg9oMclvZug_t055900.jpg",
+     "t": 55.9
+    },
+    {
+     "file": "lg9oMclvZug_t057600.jpg",
+     "t": 57.6
+    }
+   ],
+   "clearest": "lg9oMclvZug_t056567.jpg",
+   "transcript": [],
+   "location": "Page-top (east) wall at the wall-ceiling junction (about 3.9-4.1 m), above the insulated-pipe penetrations near the disconnect corner",
+   "plan": {
+    "x": 5.0,
+    "y": 0.03,
+    "z": 4.0,
+    "pm": 0.6
+   },
+   "links": [
+    "Runs past the point where lg9oMclvZug-10 enters the wall"
+   ],
+   "notes": "Possibly 'the thing that's on top' Sterling mentions at 1:07."
+  },
+  {
+   "id": "lg9oMclvZug-10",
+   "kind": "conduit",
+   "description": "EMT that runs diagonally along the ceiling and ends into the page-top block wall at the ceiling line (dark opening at the penetration), with a set-screw coupling just before it",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t056567.jpg",
+     "t": 56.567
+    },
+    {
+     "file": "lg9oMclvZug_t055900.jpg",
+     "t": 55.9
+    },
+    {
+     "file": "lg9oMclvZug_t057600.jpg",
+     "t": 57.6
+    }
+   ],
+   "clearest": "lg9oMclvZug_t056567.jpg",
+   "transcript": [
+    {
+     "t": 54.0,
+     "quote": "one, again, just for whatever reason, is going into the wall, and I'm not seeing any place where it re-enters, necessarily"
+    }
+   ],
+   "location": "Page-top (east) wall at the wall-ceiling junction (about 4.0 m), near the insulated-pipe penetrations above the disconnect corner",
+   "plan": {
+    "x": 5.1,
+    "y": 0.0,
+    "z": 4.0,
+    "pm": 0.6
+   },
+   "links": [
+    "Leaves the room through the page-top wall; its other end is not visible"
+   ],
+   "notes": "Sterling finds no re-entry point. Inference only: it could be the 480 V feeder arriving from the panel upstream of the disconnects."
+  },
+  {
+   "id": "lg9oMclvZug-11",
+   "kind": "other",
+   "description": "MC cable hanging diagonally from the ceiling down to the enclosure roof, with a black tape band",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t069233.jpg",
+     "t": 69.233
+    },
+    {
+     "file": "lg9oMclvZug_t066733.jpg",
+     "t": 66.733
+    },
+    {
+     "file": "lg9oMclvZug_t067900.jpg",
+     "t": 67.9
+    }
+   ],
+   "clearest": "lg9oMclvZug_t069233.jpg",
+   "transcript": [],
+   "location": "In front of the page-top (east) wall above the roof, near the disconnect end",
+   "plan": {
+    "x": 4.6,
+    "y": 0.4,
+    "z": 3.7,
+    "pm": 1.0
+   },
+   "links": [
+    "Ends not traced"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lg9oMclvZug-12",
+   "kind": "conduit",
+   "description": "Short EMT stub rising out of the enclosure roof deck with a flexible metal conduit (FMC) whip on top that arcs across the roof to a box at the roof edge",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t085167.jpg",
+     "t": 85.167
+    },
+    {
+     "file": "lg9oMclvZug_t089767.jpg",
+     "t": 89.767
+    },
+    {
+     "file": "lg9oMclvZug_t093800.jpg",
+     "t": 93.8
+    },
+    {
+     "file": "lg9oMclvZug_t097767.jpg",
+     "t": 97.767
+    }
+   ],
+   "clearest": "lg9oMclvZug_t085167.jpg",
+   "transcript": [
+    {
+     "t": 75.24,
+     "quote": "head around, see if we can figure out what's, uh, where that other one's going in"
+    },
+    {
+     "t": 80.94,
+     "quote": "and then maybe just a quick kind of look here"
+    }
+   ],
+   "location": "On the enclosure roof about 1-1.5 m in from the edge near the disconnect corner, in front of the QUEST dehumidifier (visible at 1:37.8)",
+   "plan": {
+    "x": 4.5,
+    "y": 1.0,
+    "z": 3.3,
+    "pm": 1.0
+   },
+   "links": [
+    "The FMC whip runs to roof-edge box lg9oMclvZug-13",
+    "The stub goes down through the roof into the enclosure; what it feeds inside is not shown"
+   ],
+   "notes": "A place where a circuit does enter the enclosure from above; not one of the transformer conduits."
+  },
+  {
+   "id": "lg9oMclvZug-13",
+   "kind": "junction_box",
+   "description": "Small box at the roof edge where the FMC whip from lg9oMclvZug-12 and other flexible conduits meet; one flex rises toward the ceiling",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t085167.jpg",
+     "t": 85.167
+    },
+    {
+     "file": "lg9oMclvZug_t084767.jpg",
+     "t": 84.767
+    }
+   ],
+   "clearest": "lg9oMclvZug_t085167.jpg",
+   "transcript": [],
+   "location": "Top edge of the enclosure near the disconnect corner, about 3.2-3.3 m",
+   "plan": {
+    "x": 5.1,
+    "y": 0.8,
+    "z": 3.3,
+    "pm": 1.0
+   },
+   "links": [
+    "Receives the FMC from lg9oMclvZug-12",
+    "A flex from it rises toward the ceiling box lg9oMclvZug-14 (not confirmed)"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lg9oMclvZug-14",
+   "kind": "junction_box",
+   "description": "Round (octagon-style) junction box on the building ceiling with an MC cable dropping from it toward the enclosure roof",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t085167.jpg",
+     "t": 85.167
+    }
+   ],
+   "clearest": "lg9oMclvZug_t085167.jpg",
+   "transcript": [],
+   "location": "Building ceiling above the enclosure roof near the disconnect end, about 4.0 m",
+   "plan": {
+    "x": 4.5,
+    "y": 1.2,
+    "z": 4.0,
+    "pm": 1.5
+   },
+   "links": [
+    "Its MC drop heads toward the roof-edge box area lg9oMclvZug-13 (not confirmed)"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lg9oMclvZug-15",
+   "kind": "transformer",
+   "description": "Floor-standing ventilated dry-type transformer, Federal Pacific T48LH40-45: 45 kVA, 480 V delta primary to 400Y/231 V secondary, 3 phase, 60 Hz, gray steel enclosure with an overhanging lid",
+   "labels": "Nameplate (white, Federal Pacific logo with lightning bolt), verbatim: CATALOG NO. T48LH40-45 | OPTIONAL WEATHERSHIELDS CAT.# WS-18A | barcode 7 08281 06093 4 | N/P T48LH40-45 | 45 KVA  @150 C RISE  IMP 4.30 % | PRIMARY 480 (H) | SECONDARY 400Y/231 (X) | WEIGHT 455 LBS.  60HZ  3 PHASE | 220 C INSULATION SYSTEM  FH4G | AMBIENT TEMP 40 C MAX | connection diagram: primary delta H1 H2 H3, secondary wye X1 X2 X3 X0, coil taps numbered 2-8, 'COIL TAP ARRANGEMENT' | JUMPER CONNECTION table: TAP 2-8; VOLTS 506, 494, 480, 468, 456, 443, 433; AMPS 51.3, 52.6, 54.1, 55.5, 57.0, 58.6, 60.0 | c(UL)us LISTED | LISTED POWER TRANSFORMER 641H (small) | MODEL 36 B | SERIES M | FILE E37783 | MEETS 10 CFR 431 (2016) EFFICIENCY | TYPE 2 ENCLOSURE, TYPE 3R ENCLOSURE WHEN PROVIDED WITH WEATHERSHIELDS PART NO. N75TR3 | BEFORE HANDLING, INSTALLING AND OPERATING, SEE INSTRUCTION IN-7700 | ALUMINUM CONDUCTOR  PRIMARY: 10 KV BIL  SECONDARY: 10 KV BIL | FOUR INCH MINIMUM CLEARANCE IS REQUIRED FROM WALLS OR OTHER OBSTRUCTIONS FOR ALL VENTILATION OPENINGS | DRY TYPE TRANSFORMER CLASS AA | MADE IN MEXICO",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t114300.jpg",
+     "t": 114.3
+    },
+    {
+     "file": "lg9oMclvZug_t112333.jpg",
+     "t": 112.333
+    },
+    {
+     "file": "lg9oMclvZug_t098333.jpg",
+     "t": 98.333
+    },
+    {
+     "file": "lg9oMclvZug_t138433.jpg",
+     "t": 138.433
+    }
+   ],
+   "clearest": "lg9oMclvZug_t114300.jpg",
+   "transcript": [
+    {
+     "t": 104.97,
+     "quote": "and route straight over to our transformer"
+    },
+    {
+     "t": 110.11,
+     "quote": "which looks like is the 45 kVA, which is great"
+    },
+    {
+     "t": 116.11,
+     "quote": "so that's great that it's the 45, like it was supposed to be"
+    },
+    {
+     "t": 125.13,
+     "quote": "are there any other markings, really, on this, yeah, nothing, nothing else there"
+    },
+    {
+     "t": 134.15,
+     "quote": "frankly, I'm a little bit confused at what this is, what this transformer is actually doing, because the only connection is over to, from what I can tell, is just over to the, the breaker box"
+    },
+    {
+     "t": 157.74,
+     "quote": "that is the only connection being made"
+    },
+    {
+     "t": 166.29,
+     "quote": "which is transformer down, up and around, and kind of way, far away"
+    }
+   ],
+   "location": "On the floor outside the enclosure, in the corner between the page-left (north) block wall and the enclosure's page-bottom face: back against the block wall, one side about 0.2 m from the enclosure's galvanized sheet, nameplate on the front face (facing page-right, into the room) just under the lid at about 0.6-0.8 m; top about 0.9-1.0 m. A light-wood board and a dark door frame (probably sealed door 154-1) are just beyond its far side (2:05.2); a blue plastic drum or bin and a coiled black corrugated hose sit on the floor in front of it.",
+   "plan": {
+    "x": 0.35,
+    "y": 3.6,
+    "z": 0.0,
+    "pm": 0.4
+   },
+   "links": [
+    "Its only conduits are lg9oMclvZug-18 and -19, which run up the block wall and over the enclosure roof toward the disconnects (Sterling's 'breaker box')",
+    "Labels lg9oMclvZug-16 and -17 are on its front below the nameplate"
+   ],
+   "notes": "45 kVA, not the 30 kVA on sheet E1.0; the 400Y/231 V secondary and 480 V primary match the sheet. '45 KVA' is sharp in 17 frames from 1:38.3 to 1:57.2: t098333, t098667, t109967, t110333, t110933, t111100, t111500, t112333, t113000, t113633, t114300 (best), t114733, t115200, t115767, t116200, t116767, t117167. No '30' kVA appears anywhere; the only 30 on the plate is IMP 4.30 %. The tap table's 54.1 A at 480 V equals 45 kVA / (1.732 x 480), which confirms the rating (30 kVA would be 36.1 A). The sheet puts the transformer above a door; here it stands on the floor. The plate asks for 4 in. clearance at ventilation openings; the gap to the block wall behind looks small (not measured). No phone numbers on any of its labels."
+  },
+  {
+   "id": "lg9oMclvZug-16",
+   "kind": "label",
+   "description": "Reverse-feed instruction label on the transformer front, directly below the nameplate",
+   "labels": "Reverse Feed (Back-feed), or Step-Up Operation | This step-down transformer may be reverse fed for step-up operation to increase voltage. This means that the incoming power is connected to the low voltage (X's) and the load is connected to the high voltage (H's). If the low voltage is wye, the X0 terminal must NOT be connected in any way. Likewise, if the low voltage is a delta with a 120 volt lighting tap (high-leg), the X4 terminal must NOT be connected in any way. | CAUTION: Much higher than normal inrush currents may occur with reverse feed operation and may cause nuisance fuse blowing or breaker tripping. For this reason, fuses and breakers with time-delay characteristics must be used. | If a breaker is used for incoming over-current protection, it must be a thermal-magnetic type breaker, not a magnetic-only type breaker.",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t122533.jpg",
+     "t": 122.533
+    },
+    {
+     "file": "lg9oMclvZug_t112533.jpg",
+     "t": 112.533
+    },
+    {
+     "file": "lg9oMclvZug_t109400.jpg",
+     "t": 109.4
+    }
+   ],
+   "clearest": "lg9oMclvZug_t122533.jpg",
+   "transcript": [],
+   "location": "Front face of transformer lg9oMclvZug-15, below the nameplate, about 0.45-0.6 m up",
+   "plan": {
+    "x": 0.62,
+    "y": 3.6,
+    "z": 0.5,
+    "pm": 0.4
+   },
+   "links": [
+    "On transformer lg9oMclvZug-15"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lg9oMclvZug-17",
+   "kind": "label",
+   "description": "Stack of three hazard labels (English, French, Spanish) on the transformer front",
+   "labels": "DANGER | HAZARDOUS VOLTAGE. Contact will cause electric shock. Disconnect and lock out power before servicing. || DANGER | TENSION DANGEREUSE. Un contact peut causer un choc électrique. Couper et verrouiller l'alimentation électrique avant l'entretien. || PELIGRO | VOLTAJE PELIGROSO. El contacto producirá un impacto eléctrico. Desconecte y bloquee la energía antes del mantenimiento. (Spanish lines only partly sharp)",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t122533.jpg",
+     "t": 122.533
+    },
+    {
+     "file": "lg9oMclvZug_t115200.jpg",
+     "t": 115.2
+    },
+    {
+     "file": "lg9oMclvZug_t114300.jpg",
+     "t": 114.3
+    }
+   ],
+   "clearest": "lg9oMclvZug_t122533.jpg",
+   "transcript": [],
+   "location": "Front face of transformer lg9oMclvZug-15, below the reverse-feed label, about 0.2-0.45 m up",
+   "plan": {
+    "x": 0.62,
+    "y": 3.6,
+    "z": 0.32,
+    "pm": 0.4
+   },
+   "links": [
+    "On transformer lg9oMclvZug-15"
+   ],
+   "notes": "No phone number on these labels."
+  },
+  {
+   "id": "lg9oMclvZug-18",
+   "kind": "conduit",
+   "description": "Transformer conduit 1 (the one farther from the enclosure): EMT that comes over the enclosure's top edge at its page-bottom-left corner, runs down the north block wall on one-hole straps, changes to flexible metal conduit (FMC) at an EMT-to-flex coupling just above the transformer top, and the FMC drops into the gap beside the transformer and enters its enclosure-facing side near the floor",
+   "labels": "EMT printed GUIDE LINE and an INCH MARK bending scale, plus a partly legible brand word starting SILVERS... (1:42.4); strap and coupling stamps not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t102400.jpg",
+     "t": 102.4
+    },
+    {
+     "file": "lg9oMclvZug_t135500.jpg",
+     "t": 135.5
+    },
+    {
+     "file": "lg9oMclvZug_t103700.jpg",
+     "t": 103.7
+    },
+    {
+     "file": "lg9oMclvZug_t105467.jpg",
+     "t": 105.467
+    }
+   ],
+   "clearest": "lg9oMclvZug_t102400.jpg",
+   "transcript": [
+    {
+     "t": 101.47,
+     "quote": "both of those seem to just kind of continuously go down here"
+    },
+    {
+     "t": 104.97,
+     "quote": "and route straight over to our transformer"
+    },
+    {
+     "t": 166.29,
+     "quote": "which is transformer down, up and around, and kind of way, far away"
+    },
+    {
+     "t": 172.54,
+     "quote": "it's not dipping into the enclosure at any point, it looks like"
+    }
+   ],
+   "location": "Vertical on the page-left (north) block wall in the inside corner beside the enclosure's page-bottom face, from the enclosure top (about 3.2 m) down to just above the transformer (about 1.0 m); FMC from there to the transformer's side about 0.1-0.2 m above the floor",
+   "plan": {
+    "x": 0.05,
+    "y": 3.35,
+    "z": 2.0,
+    "pm": 0.4
+   },
+   "links": [
+    "Ends at transformer lg9oMclvZug-15",
+    "Other end: per Sterling 'up and around ... far away' over the enclosure roof to the 'breaker box', most likely the disconnects lg9oMclvZug-04/-05; the roof route is not shown end to end"
+   ],
+   "notes": "Which of the two conduits is the 480 V primary and which the 400Y/231 V secondary is not marked. Per sheet E1.0 one comes from the 60 A disconnect and the other goes to the 60 A disconnect fused at 40 A."
+  },
+  {
+   "id": "lg9oMclvZug-19",
+   "kind": "conduit",
+   "description": "Transformer conduit 2 (the one nearer the enclosure): same path as lg9oMclvZug-18, EMT over the enclosure's top edge and down the north block wall on one-hole straps, EMT-to-flex coupling above the transformer, then FMC into the transformer's enclosure-facing side near the floor through a 90-degree die-cast flex connector",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t106933.jpg",
+     "t": 106.933
+    },
+    {
+     "file": "lg9oMclvZug_t102400.jpg",
+     "t": 102.4
+    },
+    {
+     "file": "lg9oMclvZug_t129567.jpg",
+     "t": 129.567
+    },
+    {
+     "file": "lg9oMclvZug_t135500.jpg",
+     "t": 135.5
+    }
+   ],
+   "clearest": "lg9oMclvZug_t106933.jpg",
+   "transcript": [
+    {
+     "t": 101.47,
+     "quote": "both of those seem to just kind of continuously go down here"
+    },
+    {
+     "t": 172.54,
+     "quote": "it's not dipping into the enclosure at any point, it looks like"
+    }
+   ],
+   "location": "Vertical on the page-left (north) block wall right at the enclosure's page-bottom-left corner, from about 3.2 m down to about 1.0 m; FMC from there to the transformer's side near the floor",
+   "plan": {
+    "x": 0.05,
+    "y": 3.22,
+    "z": 2.0,
+    "pm": 0.4
+   },
+   "links": [
+    "Ends at transformer lg9oMclvZug-15",
+    "Other end: as for lg9oMclvZug-18, over the roof toward the disconnects (not shown end to end)"
+   ],
+   "notes": "The 90-degree connector at 1:46.9 is clearly visible on one flex; the other flex enters close by, partly hidden. Which flex belongs to which EMT can't be told from the frames."
+  },
+  {
+   "id": "lg9oMclvZug-20",
+   "kind": "cord",
+   "description": "Black cord plugged into the upper outlet of receptacle lg9oMclvZug-21 with a right-angle plug; it loops in front of the box and rises toward the ceiling",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t177967.jpg",
+     "t": 177.967
+    },
+    {
+     "file": "lg9oMclvZug_t179867.jpg",
+     "t": 179.867
+    },
+    {
+     "file": "lg9oMclvZug_t176900.jpg",
+     "t": 176.9
+    }
+   ],
+   "clearest": "lg9oMclvZug_t177967.jpg",
+   "transcript": [],
+   "location": "Top edge of the enclosure's outer face, rising to the ceiling",
+   "plan": {
+    "x": 2.5,
+    "y": 3.1,
+    "z": 3.6,
+    "pm": 1.5
+   },
+   "links": [
+    "Plugs into the upper outlet of lg9oMclvZug-21"
+   ],
+   "notes": "Its load is not shown (perhaps a light fixture or a camera; unverified)."
+  },
+  {
+   "id": "lg9oMclvZug-21",
+   "kind": "receptacle",
+   "description": "4 in. square steel box with a raised industrial cover holding an ivory duplex NEMA 5-20R receptacle (T-slot neutral clearly visible on the lower outlet), 20 A 125 V; upper outlet in use by a black plug, lower one empty; not GFCI",
+   "labels": "receptacle face and cover stamps not readable (a small stamp near the bottom cover screw)",
+   "status": "readable",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t179867.jpg",
+     "t": 179.867
+    },
+    {
+     "file": "lg9oMclvZug_t180000.jpg",
+     "t": 180.0
+    },
+    {
+     "file": "lg9oMclvZug_t179467.jpg",
+     "t": 179.467
+    },
+    {
+     "file": "lg9oMclvZug_t177967.jpg",
+     "t": 177.967
+    }
+   ],
+   "clearest": "lg9oMclvZug_t179867.jpg",
+   "transcript": [],
+   "location": "At the very top of the enclosure's outer galvanized face (about 3.0-3.1 m up), most likely the page-bottom face near the free-standing pillar; its EMT feed rises along a vertical seam between two panels",
+   "plan": {
+    "x": 2.5,
+    "y": 3.12,
+    "z": 3.05,
+    "pm": 1.5
+   },
+   "links": [
+    "Fed from below by EMT lg9oMclvZug-22",
+    "Cord lg9oMclvZug-20 plugs into its upper outlet",
+    "Roof-edge box lg9oMclvZug-23 sits just behind it"
+   ],
+   "notes": "Sterling doesn't mention it (the narration ends at 2:55). The 5-20R rating is read from the slot shape, not from printed text. Placement is uncertain: the cream post in the 2:35-2:55 frames is probably the free-standing pillar at (1.66, 3.38), which points to the page-bottom face."
+  },
+  {
+   "id": "lg9oMclvZug-22",
+   "kind": "conduit",
+   "description": "EMT riser feeding receptacle lg9oMclvZug-21: runs up the enclosure's outer face along a panel seam, one-hole strap, set-screw connector into the box bottom",
+   "labels": "not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t179867.jpg",
+     "t": 179.867
+    },
+    {
+     "file": "lg9oMclvZug_t179467.jpg",
+     "t": 179.467
+    }
+   ],
+   "clearest": "lg9oMclvZug_t179867.jpg",
+   "transcript": [],
+   "location": "Enclosure outer face directly below lg9oMclvZug-21, about 2.0-3.0 m (continues below the frame)",
+   "plan": {
+    "x": 2.5,
+    "y": 3.12,
+    "z": 2.4,
+    "pm": 1.5
+   },
+   "links": [
+    "Feeds lg9oMclvZug-21; its lower end is not shown"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "lg9oMclvZug-23",
+   "kind": "junction_box",
+   "description": "4 in. square steel box with knockouts on the roof edge just behind receptacle lg9oMclvZug-21, with MC cable connectors (one MC carries a yellow tag) and a metal eye on top",
+   "labels": "yellow tag on an MC cable: not readable",
+   "status": "estimate",
+   "frames": [
+    {
+     "file": "lg9oMclvZug_t178667.jpg",
+     "t": 178.667
+    },
+    {
+     "file": "lg9oMclvZug_t178467.jpg",
+     "t": 178.467
+    },
+    {
+     "file": "lg9oMclvZug_t179467.jpg",
+     "t": 179.467
+    }
+   ],
+   "clearest": "lg9oMclvZug_t178667.jpg",
+   "transcript": [],
+   "location": "On the enclosure roof at the top edge of the same face as lg9oMclvZug-21; the orange-banded sprinkler drop is just to its right",
+   "plan": {
+    "x": 2.3,
+    "y": 3.0,
+    "z": 3.25,
+    "pm": 1.5
+   },
+   "links": [
+    "MC cables from it run along the roof",
+    "Next to receptacle box lg9oMclvZug-21; the connection between them is not visible"
+   ],
+   "notes": ""
+  }
+ ],
+ "privacy": [
+  {
+   "file": "lg9oMclvZug_t050433.jpg",
+   "what": "faint, blurred dark silhouette of the camera operator's head reflected in the galvanized sheet; no facial features",
+   "box": [
+    0.2,
+    0.05,
+    0.65,
+    0.6
+   ]
+  },
+  {
+   "file": "lg9oMclvZug_t050900.jpg",
+   "what": "blurred dark silhouette of the camera operator's head and shoulders reflected in the galvanized sheet; no facial features",
+   "box": [
+    0.1,
+    0.2,
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "file": "lg9oMclvZug_t051300.jpg",
+   "what": "blurred dark silhouette of the camera operator's head and shoulders reflected in the galvanized sheet; no facial features",
+   "box": [
+    0.05,
+    0.15,
+    0.6,
+    0.85
+   ]
+  },
+  {
+   "file": "lg9oMclvZug_t051500.jpg",
+   "what": "blurred dark silhouette of the camera operator's head and shoulders reflected in the galvanized sheet; no facial features",
+   "box": [
+    0.05,
+    0.2,
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "file": "lg9oMclvZug_t052133.jpg",
+   "what": "faint, blurred dark silhouette reflected in the galvanized sheet (lower left); no facial features",
+   "box": [
+    0.0,
+    0.45,
+    0.45,
+    0.9
+   ]
+  }
+ ],
+ "wide_frames": [
+  {
+   "file": "lg9oMclvZug_t000000.jpg",
+   "t": 0.0,
+   "what": "Across the enclosure roof at roof level: white dehumidifier ducts, sprinkler drop, LED fixtures, MC cables"
+  },
+  {
+   "file": "lg9oMclvZug_t070400.jpg",
+   "t": 70.4,
+   "what": "Along the page-top (east) wall just above the roof: EMT runs, copper pipe, MC cable, insulated pipes"
+  },
+  {
+   "file": "lg9oMclvZug_t085167.jpg",
+   "t": 85.167,
+   "what": "Over the enclosure's top edge near the disconnect corner: roof, EMT stub with FMC, building ceiling with pipes and ducts"
+  },
+  {
+   "file": "lg9oMclvZug_t089767.jpg",
+   "t": 89.767,
+   "what": "Enclosure roof and building ceiling near the disconnect end"
+  },
+  {
+   "file": "lg9oMclvZug_t102400.jpg",
+   "t": 102.4,
+   "what": "Inside corner of the north block wall and the enclosure's page-bottom face, two transformer EMTs coming over the top"
+  },
+  {
+   "file": "lg9oMclvZug_t143100.jpg",
+   "t": 143.1,
+   "what": "Transformer top with the two EMTs on the block wall behind it and the enclosure face at right"
+  },
+  {
+   "file": "lg9oMclvZug_t152967.jpg",
+   "t": 152.967,
+   "what": "Transformer top, wall straps and the enclosure face"
+  },
+  {
+   "file": "lg9oMclvZug_t178667.jpg",
+   "t": 178.667,
+   "what": "Looking up at the top edge of the enclosure's outer face: roof-edge box, ceiling, far wall with conduits"
+  },
+  {
+   "file": "lg9oMclvZug_t179867.jpg",
+   "t": 179.867,
+   "what": "Receptacle box at the top of the enclosure face with its EMT riser"
+  }
+ ],
+ "showcase": [
+  {
+   "file": "lg9oMclvZug_t114300.jpg",
+   "t": 114.3,
+   "what": "Transformer nameplate: Federal Pacific T48LH40-45, 45 KVA, 480 (H) delta, 400Y/231 (X), 3 phase, IMP 4.30 %"
+  },
+  {
+   "file": "lg9oMclvZug_t138433.jpg",
+   "t": 138.433,
+   "what": "Transformer front: nameplate under the lid, labels below"
+  },
+  {
+   "file": "lg9oMclvZug_t122533.jpg",
+   "t": 122.533,
+   "what": "Reverse-feed instruction label and DANGER / DANGER / PELIGRO labels on the transformer"
+  },
+  {
+   "file": "lg9oMclvZug_t102400.jpg",
+   "t": 102.4,
+   "what": "Two EMTs come over the enclosure top into the corner above the transformer"
+  },
+  {
+   "file": "lg9oMclvZug_t135500.jpg",
+   "t": 135.5,
+   "what": "Transformer EMTs on the block wall: one-hole straps and EMT-to-flex couplings above the transformer"
+  },
+  {
+   "file": "lg9oMclvZug_t106933.jpg",
+   "t": 106.933,
+   "what": "Flex conduit entering the transformer's side through a 90-degree connector"
+  },
+  {
+   "file": "lg9oMclvZug_t179867.jpg",
+   "t": 179.867,
+   "what": "NEMA 5-20R duplex in a 4 in. box at the top of the enclosure, upper outlet in use"
+  },
+  {
+   "file": "lg9oMclvZug_t017633.jpg",
+   "t": 17.633,
+   "what": "Top of a disconnect switch with two EMTs entering"
+  },
+  {
+   "file": "lg9oMclvZug_t056567.jpg",
+   "t": 56.567,
+   "what": "EMT ending into the page-top wall at the ceiling line"
+  },
+  {
+   "file": "lg9oMclvZug_t029033.jpg",
+   "t": 29.033,
+   "what": "Loose MC cable end with an orange twist-on connector on the enclosure roof"
+  }
+ ]
+}

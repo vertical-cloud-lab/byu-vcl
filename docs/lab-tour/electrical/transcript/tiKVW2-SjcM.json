@@ -1,0 +1,1967 @@
+{
+ "video": "tiKVW2-SjcM",
+ "model": "large-v3-turbo",
+ "duration": 180.07075,
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.14,
+   "end": 9.67,
+   "text": "So I guess from here is where it gets a little bit trickier and more confusing. So this, that just goes into the wall for some reason.",
+   "avg_logprob": -0.149,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 0.14,
+     "end": 0.56,
+     "word": " So",
+     "p": 0.742
+    },
+    {
+     "start": 0.56,
+     "end": 0.62,
+     "word": " I",
+     "p": 0.873
+    },
+    {
+     "start": 0.62,
+     "end": 0.72,
+     "word": " guess",
+     "p": 0.996
+    },
+    {
+     "start": 0.72,
+     "end": 0.86,
+     "word": " from",
+     "p": 0.981
+    },
+    {
+     "start": 0.86,
+     "end": 1.04,
+     "word": " here",
+     "p": 0.998
+    },
+    {
+     "start": 1.04,
+     "end": 1.16,
+     "word": " is",
+     "p": 0.923
+    },
+    {
+     "start": 1.16,
+     "end": 1.26,
+     "word": " where",
+     "p": 0.984
+    },
+    {
+     "start": 1.26,
+     "end": 1.36,
+     "word": " it",
+     "p": 0.947
+    },
+    {
+     "start": 1.36,
+     "end": 1.48,
+     "word": " gets",
+     "p": 0.934
+    },
+    {
+     "start": 1.48,
+     "end": 1.6,
+     "word": " a",
+     "p": 0.994
+    },
+    {
+     "start": 1.6,
+     "end": 1.8,
+     "word": " little",
+     "p": 0.996
+    },
+    {
+     "start": 1.8,
+     "end": 2.02,
+     "word": " bit",
+     "p": 0.918
+    },
+    {
+     "start": 2.02,
+     "end": 2.64,
+     "word": " trickier",
+     "p": 0.999
+    },
+    {
+     "start": 2.64,
+     "end": 2.84,
+     "word": " and",
+     "p": 0.893
+    },
+    {
+     "start": 2.84,
+     "end": 2.94,
+     "word": " more",
+     "p": 0.998
+    },
+    {
+     "start": 2.94,
+     "end": 3.42,
+     "word": " confusing.",
+     "p": 0.998
+    },
+    {
+     "start": 3.8,
+     "end": 3.82,
+     "word": " So",
+     "p": 0.977
+    },
+    {
+     "start": 3.82,
+     "end": 4.34,
+     "word": " this,",
+     "p": 0.975
+    },
+    {
+     "start": 5.71,
+     "end": 6.41,
+     "word": " that",
+     "p": 0.971
+    },
+    {
+     "start": 6.41,
+     "end": 6.73,
+     "word": " just",
+     "p": 0.998
+    },
+    {
+     "start": 6.73,
+     "end": 7.19,
+     "word": " goes",
+     "p": 0.998
+    },
+    {
+     "start": 7.19,
+     "end": 7.49,
+     "word": " into",
+     "p": 0.998
+    },
+    {
+     "start": 7.49,
+     "end": 8.37,
+     "word": " the",
+     "p": 0.992
+    },
+    {
+     "start": 8.37,
+     "end": 8.63,
+     "word": " wall",
+     "p": 0.998
+    },
+    {
+     "start": 8.63,
+     "end": 9.17,
+     "word": " for",
+     "p": 0.93
+    },
+    {
+     "start": 9.17,
+     "end": 9.37,
+     "word": " some",
+     "p": 0.999
+    },
+    {
+     "start": 9.37,
+     "end": 9.67,
+     "word": " reason.",
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 11.79,
+   "end": 31.68,
+   "text": "And then this one, the shorter one, goes kind of up that way and down. And then this one, yeah, these two bigger ones go up and around as well.",
+   "avg_logprob": -0.149,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 11.79,
+     "end": 12.39,
+     "word": " And",
+     "p": 0.883
+    },
+    {
+     "start": 12.39,
+     "end": 12.63,
+     "word": " then",
+     "p": 0.997
+    },
+    {
+     "start": 12.63,
+     "end": 13.13,
+     "word": " this",
+     "p": 0.993
+    },
+    {
+     "start": 13.13,
+     "end": 13.69,
+     "word": " one,",
+     "p": 0.997
+    },
+    {
+     "start": 13.99,
+     "end": 14.25,
+     "word": " the",
+     "p": 0.846
+    },
+    {
+     "start": 14.25,
+     "end": 14.51,
+     "word": " shorter",
+     "p": 1.0
+    },
+    {
+     "start": 14.51,
+     "end": 14.99,
+     "word": " one,",
+     "p": 0.999
+    },
+    {
+     "start": 15.27,
+     "end": 16.49,
+     "word": " goes",
+     "p": 0.986
+    },
+    {
+     "start": 16.49,
+     "end": 16.75,
+     "word": " kind",
+     "p": 0.911
+    },
+    {
+     "start": 16.75,
+     "end": 16.83,
+     "word": " of",
+     "p": 1.0
+    },
+    {
+     "start": 16.83,
+     "end": 17.27,
+     "word": " up",
+     "p": 1.0
+    },
+    {
+     "start": 17.27,
+     "end": 18.35,
+     "word": " that",
+     "p": 0.887
+    },
+    {
+     "start": 18.83,
+     "end": 19.15,
+     "word": " way",
+     "p": 1.0
+    },
+    {
+     "start": 19.15,
+     "end": 19.33,
+     "word": " and",
+     "p": 0.999
+    },
+    {
+     "start": 19.33,
+     "end": 19.79,
+     "word": " down.",
+     "p": 1.0
+    },
+    {
+     "start": 22.76,
+     "end": 23.3,
+     "word": " And",
+     "p": 0.998
+    },
+    {
+     "start": 23.3,
+     "end": 23.46,
+     "word": " then",
+     "p": 0.998
+    },
+    {
+     "start": 23.46,
+     "end": 23.76,
+     "word": " this",
+     "p": 0.999
+    },
+    {
+     "start": 23.76,
+     "end": 24.32,
+     "word": " one,",
+     "p": 1.0
+    },
+    {
+     "start": 25.29,
+     "end": 25.53,
+     "word": " yeah,",
+     "p": 0.961
+    },
+    {
+     "start": 25.63,
+     "end": 25.75,
+     "word": " these",
+     "p": 0.999
+    },
+    {
+     "start": 25.75,
+     "end": 26.03,
+     "word": " two",
+     "p": 0.999
+    },
+    {
+     "start": 26.03,
+     "end": 26.47,
+     "word": " bigger",
+     "p": 0.999
+    },
+    {
+     "start": 26.47,
+     "end": 26.99,
+     "word": " ones",
+     "p": 1.0
+    },
+    {
+     "start": 26.99,
+     "end": 28.27,
+     "word": " go",
+     "p": 0.977
+    },
+    {
+     "start": 29.26,
+     "end": 29.52,
+     "word": " up",
+     "p": 1.0
+    },
+    {
+     "start": 29.52,
+     "end": 29.64,
+     "word": " and",
+     "p": 1.0
+    },
+    {
+     "start": 29.64,
+     "end": 30.0,
+     "word": " around",
+     "p": 1.0
+    },
+    {
+     "start": 30.0,
+     "end": 31.2,
+     "word": " as",
+     "p": 0.984
+    },
+    {
+     "start": 31.26,
+     "end": 31.68,
+     "word": " well.",
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 33.89,
+   "end": 46.74,
+   "text": "And this along here gets us to two, looks like they've got the ground fault, or at least one of them. At least one of them has the ground fault.",
+   "avg_logprob": -0.16,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 33.89,
+     "end": 34.37,
+     "word": " And",
+     "p": 0.435
+    },
+    {
+     "start": 34.46,
+     "end": 34.94,
+     "word": " this",
+     "p": 0.869
+    },
+    {
+     "start": 34.94,
+     "end": 35.8,
+     "word": " along",
+     "p": 0.879
+    },
+    {
+     "start": 35.8,
+     "end": 36.6,
+     "word": " here",
+     "p": 0.999
+    },
+    {
+     "start": 36.6,
+     "end": 37.84,
+     "word": " gets",
+     "p": 0.82
+    },
+    {
+     "start": 38.68,
+     "end": 38.92,
+     "word": " us",
+     "p": 0.991
+    },
+    {
+     "start": 38.92,
+     "end": 39.12,
+     "word": " to",
+     "p": 0.986
+    },
+    {
+     "start": 39.12,
+     "end": 39.46,
+     "word": " two,",
+     "p": 0.814
+    },
+    {
+     "start": 39.78,
+     "end": 40.04,
+     "word": " looks",
+     "p": 0.868
+    },
+    {
+     "start": 40.04,
+     "end": 40.2,
+     "word": " like",
+     "p": 0.997
+    },
+    {
+     "start": 40.2,
+     "end": 40.46,
+     "word": " they've",
+     "p": 0.985
+    },
+    {
+     "start": 40.46,
+     "end": 40.62,
+     "word": " got",
+     "p": 0.995
+    },
+    {
+     "start": 40.62,
+     "end": 40.74,
+     "word": " the",
+     "p": 0.994
+    },
+    {
+     "start": 40.74,
+     "end": 40.98,
+     "word": " ground",
+     "p": 0.997
+    },
+    {
+     "start": 40.98,
+     "end": 41.38,
+     "word": " fault,",
+     "p": 0.982
+    },
+    {
+     "start": 41.6,
+     "end": 41.66,
+     "word": " or",
+     "p": 0.935
+    },
+    {
+     "start": 41.66,
+     "end": 41.8,
+     "word": " at",
+     "p": 0.93
+    },
+    {
+     "start": 41.8,
+     "end": 41.86,
+     "word": " least",
+     "p": 0.998
+    },
+    {
+     "start": 41.86,
+     "end": 42.04,
+     "word": " one",
+     "p": 0.993
+    },
+    {
+     "start": 42.04,
+     "end": 42.16,
+     "word": " of",
+     "p": 0.999
+    },
+    {
+     "start": 42.16,
+     "end": 42.36,
+     "word": " them.",
+     "p": 0.999
+    },
+    {
+     "start": 44.84,
+     "end": 45.32,
+     "word": " At",
+     "p": 0.699
+    },
+    {
+     "start": 45.32,
+     "end": 45.46,
+     "word": " least",
+     "p": 0.996
+    },
+    {
+     "start": 45.46,
+     "end": 45.6,
+     "word": " one",
+     "p": 0.996
+    },
+    {
+     "start": 45.6,
+     "end": 45.68,
+     "word": " of",
+     "p": 0.998
+    },
+    {
+     "start": 45.68,
+     "end": 45.8,
+     "word": " them",
+     "p": 0.998
+    },
+    {
+     "start": 45.8,
+     "end": 46.0,
+     "word": " has",
+     "p": 0.994
+    },
+    {
+     "start": 46.0,
+     "end": 46.1,
+     "word": " the",
+     "p": 0.991
+    },
+    {
+     "start": 46.1,
+     "end": 46.32,
+     "word": " ground",
+     "p": 0.999
+    },
+    {
+     "start": 46.32,
+     "end": 46.74,
+     "word": " fault.",
+     "p": 0.66
+    }
+   ]
+  },
+  {
+   "start": 46.94,
+   "end": 64.33,
+   "text": "And then here we've got a, oh wow, for whatever reason, we've got that. I don't totally understand why that would be a 208 volt,",
+   "avg_logprob": -0.16,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 46.94,
+     "end": 47.04,
+     "word": " And",
+     "p": 0.987
+    },
+    {
+     "start": 47.04,
+     "end": 47.18,
+     "word": " then",
+     "p": 0.981
+    },
+    {
+     "start": 47.18,
+     "end": 47.56,
+     "word": " here",
+     "p": 0.991
+    },
+    {
+     "start": 47.56,
+     "end": 47.88,
+     "word": " we've",
+     "p": 0.899
+    },
+    {
+     "start": 47.88,
+     "end": 47.98,
+     "word": " got",
+     "p": 0.961
+    },
+    {
+     "start": 47.98,
+     "end": 48.16,
+     "word": " a,",
+     "p": 0.914
+    },
+    {
+     "start": 48.32,
+     "end": 48.52,
+     "word": " oh",
+     "p": 0.929
+    },
+    {
+     "start": 48.52,
+     "end": 48.76,
+     "word": " wow,",
+     "p": 0.582
+    },
+    {
+     "start": 52.41,
+     "end": 52.65,
+     "word": " for",
+     "p": 0.979
+    },
+    {
+     "start": 52.65,
+     "end": 52.95,
+     "word": " whatever",
+     "p": 0.997
+    },
+    {
+     "start": 52.95,
+     "end": 53.39,
+     "word": " reason,",
+     "p": 1.0
+    },
+    {
+     "start": 57.5,
+     "end": 58.04,
+     "word": " we've",
+     "p": 0.997
+    },
+    {
+     "start": 58.04,
+     "end": 58.16,
+     "word": " got",
+     "p": 0.999
+    },
+    {
+     "start": 58.16,
+     "end": 58.44,
+     "word": " that.",
+     "p": 1.0
+    },
+    {
+     "start": 59.04,
+     "end": 59.34,
+     "word": " I",
+     "p": 0.997
+    },
+    {
+     "start": 59.34,
+     "end": 59.72,
+     "word": " don't",
+     "p": 1.0
+    },
+    {
+     "start": 59.72,
+     "end": 60.4,
+     "word": " totally",
+     "p": 0.995
+    },
+    {
+     "start": 60.4,
+     "end": 61.1,
+     "word": " understand",
+     "p": 0.999
+    },
+    {
+     "start": 61.1,
+     "end": 61.9,
+     "word": " why",
+     "p": 0.993
+    },
+    {
+     "start": 61.9,
+     "end": 62.2,
+     "word": " that",
+     "p": 0.987
+    },
+    {
+     "start": 62.2,
+     "end": 62.32,
+     "word": " would",
+     "p": 0.991
+    },
+    {
+     "start": 62.32,
+     "end": 62.42,
+     "word": " be",
+     "p": 0.998
+    },
+    {
+     "start": 62.42,
+     "end": 62.52,
+     "word": " a",
+     "p": 0.979
+    },
+    {
+     "start": 62.52,
+     "end": 62.96,
+     "word": " 208",
+     "p": 0.68
+    },
+    {
+     "start": 63.25,
+     "end": 64.33,
+     "word": " volt,",
+     "p": 0.722
+    }
+   ]
+  },
+  {
+   "start": 64.33,
+   "end": 77.58,
+   "text": "and what exactly that means, but, sure, we've got a twist lock. Maybe, maybe that is just a normal, well, I don't know, that's interesting.",
+   "avg_logprob": -0.159,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 64.33,
+     "end": 65.03,
+     "word": " and",
+     "p": 0.2
+    },
+    {
+     "start": 65.96,
+     "end": 66.06,
+     "word": " what",
+     "p": 0.947
+    },
+    {
+     "start": 66.06,
+     "end": 66.56,
+     "word": " exactly",
+     "p": 0.997
+    },
+    {
+     "start": 66.56,
+     "end": 66.88,
+     "word": " that",
+     "p": 0.995
+    },
+    {
+     "start": 66.88,
+     "end": 67.28,
+     "word": " means,",
+     "p": 0.998
+    },
+    {
+     "start": 67.66,
+     "end": 67.82,
+     "word": " but,",
+     "p": 0.996
+    },
+    {
+     "start": 69.49,
+     "end": 70.37,
+     "word": " sure,",
+     "p": 0.979
+    },
+    {
+     "start": 70.69,
+     "end": 70.79,
+     "word": " we've",
+     "p": 0.47
+    },
+    {
+     "start": 70.79,
+     "end": 70.83,
+     "word": " got",
+     "p": 0.994
+    },
+    {
+     "start": 70.83,
+     "end": 70.93,
+     "word": " a",
+     "p": 0.981
+    },
+    {
+     "start": 70.93,
+     "end": 71.13,
+     "word": " twist",
+     "p": 0.952
+    },
+    {
+     "start": 71.13,
+     "end": 71.43,
+     "word": " lock.",
+     "p": 0.931
+    },
+    {
+     "start": 73.86,
+     "end": 74.28,
+     "word": " Maybe,",
+     "p": 0.986
+    },
+    {
+     "start": 74.28,
+     "end": 74.86,
+     "word": " maybe",
+     "p": 0.951
+    },
+    {
+     "start": 74.86,
+     "end": 75.02,
+     "word": " that",
+     "p": 0.991
+    },
+    {
+     "start": 75.02,
+     "end": 75.14,
+     "word": " is",
+     "p": 0.637
+    },
+    {
+     "start": 75.14,
+     "end": 75.3,
+     "word": " just",
+     "p": 0.999
+    },
+    {
+     "start": 75.3,
+     "end": 75.44,
+     "word": " a",
+     "p": 0.957
+    },
+    {
+     "start": 75.44,
+     "end": 75.7,
+     "word": " normal,",
+     "p": 0.999
+    },
+    {
+     "start": 75.92,
+     "end": 76.28,
+     "word": " well,",
+     "p": 0.937
+    },
+    {
+     "start": 76.34,
+     "end": 76.38,
+     "word": " I",
+     "p": 0.997
+    },
+    {
+     "start": 76.38,
+     "end": 76.5,
+     "word": " don't",
+     "p": 0.995
+    },
+    {
+     "start": 76.5,
+     "end": 76.64,
+     "word": " know,",
+     "p": 1.0
+    },
+    {
+     "start": 76.84,
+     "end": 77.12,
+     "word": " that's",
+     "p": 0.997
+    },
+    {
+     "start": 77.12,
+     "end": 77.58,
+     "word": " interesting.",
+     "p": 0.997
+    }
+   ]
+  },
+  {
+   "start": 82.2,
+   "end": 93.4,
+   "text": "Yeah, I wonder why there's a 208 volt showing right there. Okay, so then, then the question becomes, where do those route to?",
+   "avg_logprob": -0.159,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 82.2,
+     "end": 82.36,
+     "word": " Yeah,",
+     "p": 0.994
+    },
+    {
+     "start": 82.46,
+     "end": 82.48,
+     "word": " I",
+     "p": 0.987
+    },
+    {
+     "start": 82.48,
+     "end": 82.6,
+     "word": " wonder",
+     "p": 0.999
+    },
+    {
+     "start": 82.6,
+     "end": 82.76,
+     "word": " why",
+     "p": 0.999
+    },
+    {
+     "start": 82.76,
+     "end": 82.96,
+     "word": " there's",
+     "p": 0.997
+    },
+    {
+     "start": 82.96,
+     "end": 83.04,
+     "word": " a",
+     "p": 0.999
+    },
+    {
+     "start": 83.04,
+     "end": 83.5,
+     "word": " 208",
+     "p": 0.783
+    },
+    {
+     "start": 83.5,
+     "end": 83.68,
+     "word": " volt",
+     "p": 0.036
+    },
+    {
+     "start": 83.68,
+     "end": 84.74,
+     "word": " showing",
+     "p": 0.707
+    },
+    {
+     "start": 84.74,
+     "end": 84.94,
+     "word": " right",
+     "p": 0.482
+    },
+    {
+     "start": 84.94,
+     "end": 85.14,
+     "word": " there.",
+     "p": 1.0
+    },
+    {
+     "start": 86.94,
+     "end": 87.3,
+     "word": " Okay,",
+     "p": 0.99
+    },
+    {
+     "start": 87.48,
+     "end": 87.6,
+     "word": " so",
+     "p": 0.999
+    },
+    {
+     "start": 87.6,
+     "end": 87.9,
+     "word": " then,",
+     "p": 0.991
+    },
+    {
+     "start": 89.46,
+     "end": 90.56,
+     "word": " then",
+     "p": 0.981
+    },
+    {
+     "start": 90.56,
+     "end": 90.7,
+     "word": " the",
+     "p": 0.998
+    },
+    {
+     "start": 90.7,
+     "end": 90.92,
+     "word": " question",
+     "p": 1.0
+    },
+    {
+     "start": 90.92,
+     "end": 91.28,
+     "word": " becomes,",
+     "p": 0.999
+    },
+    {
+     "start": 91.98,
+     "end": 92.58,
+     "word": " where",
+     "p": 0.993
+    },
+    {
+     "start": 92.58,
+     "end": 92.7,
+     "word": " do",
+     "p": 1.0
+    },
+    {
+     "start": 92.7,
+     "end": 92.96,
+     "word": " those",
+     "p": 0.999
+    },
+    {
+     "start": 92.96,
+     "end": 93.14,
+     "word": " route",
+     "p": 0.91
+    },
+    {
+     "start": 93.14,
+     "end": 93.4,
+     "word": " to?",
+     "p": 0.995
+    }
+   ]
+  },
+  {
+   "start": 96.65,
+   "end": 104.67,
+   "text": "So let me grab a ladder and then see if I can figure out the rest here. Okay, and then just making kind of a quick note.",
+   "avg_logprob": -0.18,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 96.65,
+     "end": 97.11,
+     "word": " So",
+     "p": 0.632
+    },
+    {
+     "start": 97.11,
+     "end": 97.37,
+     "word": " let",
+     "p": 0.821
+    },
+    {
+     "start": 97.37,
+     "end": 97.47,
+     "word": " me",
+     "p": 0.999
+    },
+    {
+     "start": 97.47,
+     "end": 97.69,
+     "word": " grab",
+     "p": 0.999
+    },
+    {
+     "start": 97.69,
+     "end": 97.87,
+     "word": " a",
+     "p": 0.996
+    },
+    {
+     "start": 97.87,
+     "end": 98.25,
+     "word": " ladder",
+     "p": 0.997
+    },
+    {
+     "start": 98.25,
+     "end": 98.55,
+     "word": " and",
+     "p": 0.926
+    },
+    {
+     "start": 98.55,
+     "end": 98.77,
+     "word": " then",
+     "p": 0.926
+    },
+    {
+     "start": 98.77,
+     "end": 99.21,
+     "word": " see",
+     "p": 0.988
+    },
+    {
+     "start": 99.21,
+     "end": 99.39,
+     "word": " if",
+     "p": 0.999
+    },
+    {
+     "start": 99.39,
+     "end": 99.47,
+     "word": " I",
+     "p": 0.984
+    },
+    {
+     "start": 99.47,
+     "end": 99.59,
+     "word": " can",
+     "p": 1.0
+    },
+    {
+     "start": 99.59,
+     "end": 99.83,
+     "word": " figure",
+     "p": 0.999
+    },
+    {
+     "start": 99.83,
+     "end": 99.99,
+     "word": " out",
+     "p": 0.999
+    },
+    {
+     "start": 99.99,
+     "end": 100.09,
+     "word": " the",
+     "p": 0.999
+    },
+    {
+     "start": 100.09,
+     "end": 100.41,
+     "word": " rest",
+     "p": 1.0
+    },
+    {
+     "start": 100.41,
+     "end": 100.89,
+     "word": " here.",
+     "p": 0.366
+    },
+    {
+     "start": 102.41,
+     "end": 102.57,
+     "word": " Okay,",
+     "p": 0.928
+    },
+    {
+     "start": 102.75,
+     "end": 102.81,
+     "word": " and",
+     "p": 0.986
+    },
+    {
+     "start": 102.81,
+     "end": 102.93,
+     "word": " then",
+     "p": 0.982
+    },
+    {
+     "start": 102.93,
+     "end": 103.27,
+     "word": " just",
+     "p": 0.981
+    },
+    {
+     "start": 103.27,
+     "end": 103.71,
+     "word": " making",
+     "p": 0.996
+    },
+    {
+     "start": 103.71,
+     "end": 104.05,
+     "word": " kind",
+     "p": 0.688
+    },
+    {
+     "start": 104.05,
+     "end": 104.15,
+     "word": " of",
+     "p": 1.0
+    },
+    {
+     "start": 104.15,
+     "end": 104.21,
+     "word": " a",
+     "p": 0.867
+    },
+    {
+     "start": 104.21,
+     "end": 104.41,
+     "word": " quick",
+     "p": 0.995
+    },
+    {
+     "start": 104.41,
+     "end": 104.67,
+     "word": " note.",
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 105.25,
+   "end": 117.23,
+   "text": "For setting this up, first you have to pull that out, and you split these across, and then you pull these, all four sides, out.",
+   "avg_logprob": -0.18,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 105.25,
+     "end": 105.63,
+     "word": " For",
+     "p": 0.996
+    },
+    {
+     "start": 105.63,
+     "end": 105.91,
+     "word": " setting",
+     "p": 1.0
+    },
+    {
+     "start": 105.91,
+     "end": 106.11,
+     "word": " this",
+     "p": 1.0
+    },
+    {
+     "start": 106.11,
+     "end": 106.33,
+     "word": " up,",
+     "p": 0.998
+    },
+    {
+     "start": 106.43,
+     "end": 106.61,
+     "word": " first",
+     "p": 0.999
+    },
+    {
+     "start": 106.61,
+     "end": 106.77,
+     "word": " you",
+     "p": 0.964
+    },
+    {
+     "start": 106.77,
+     "end": 106.91,
+     "word": " have",
+     "p": 1.0
+    },
+    {
+     "start": 106.91,
+     "end": 107.03,
+     "word": " to",
+     "p": 1.0
+    },
+    {
+     "start": 107.03,
+     "end": 107.57,
+     "word": " pull",
+     "p": 0.999
+    },
+    {
+     "start": 107.57,
+     "end": 107.75,
+     "word": " that",
+     "p": 0.999
+    },
+    {
+     "start": 107.75,
+     "end": 108.11,
+     "word": " out,",
+     "p": 0.999
+    },
+    {
+     "start": 108.27,
+     "end": 108.83,
+     "word": " and",
+     "p": 0.897
+    },
+    {
+     "start": 108.83,
+     "end": 108.97,
+     "word": " you",
+     "p": 0.978
+    },
+    {
+     "start": 108.97,
+     "end": 109.27,
+     "word": " split",
+     "p": 0.999
+    },
+    {
+     "start": 109.27,
+     "end": 109.69,
+     "word": " these",
+     "p": 0.999
+    },
+    {
+     "start": 109.69,
+     "end": 110.69,
+     "word": " across,",
+     "p": 0.992
+    },
+    {
+     "start": 110.69,
+     "end": 111.87,
+     "word": " and",
+     "p": 0.999
+    },
+    {
+     "start": 111.87,
+     "end": 111.99,
+     "word": " then",
+     "p": 0.997
+    },
+    {
+     "start": 111.99,
+     "end": 112.11,
+     "word": " you",
+     "p": 0.999
+    },
+    {
+     "start": 112.11,
+     "end": 112.39,
+     "word": " pull",
+     "p": 0.999
+    },
+    {
+     "start": 112.39,
+     "end": 112.95,
+     "word": " these,",
+     "p": 0.999
+    },
+    {
+     "start": 113.11,
+     "end": 114.05,
+     "word": " all",
+     "p": 0.602
+    },
+    {
+     "start": 114.12,
+     "end": 114.34,
+     "word": " four",
+     "p": 0.996
+    },
+    {
+     "start": 114.34,
+     "end": 114.92,
+     "word": " sides,",
+     "p": 0.999
+    },
+    {
+     "start": 116.43,
+     "end": 117.23,
+     "word": " out.",
+     "p": 0.964
+    }
+   ]
+  },
+  {
+   "start": 117.23,
+   "end": 125.03,
+   "text": "And then that way you're able to fold these straight up, and then you pull these back around and lock it into place.",
+   "avg_logprob": -0.144,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 117.23,
+     "end": 118.23,
+     "word": " And",
+     "p": 0.314
+    },
+    {
+     "start": 118.23,
+     "end": 118.37,
+     "word": " then",
+     "p": 0.969
+    },
+    {
+     "start": 118.37,
+     "end": 118.55,
+     "word": " that",
+     "p": 0.984
+    },
+    {
+     "start": 118.55,
+     "end": 118.69,
+     "word": " way",
+     "p": 0.999
+    },
+    {
+     "start": 118.69,
+     "end": 118.89,
+     "word": " you're",
+     "p": 0.908
+    },
+    {
+     "start": 118.89,
+     "end": 119.03,
+     "word": " able",
+     "p": 0.983
+    },
+    {
+     "start": 119.03,
+     "end": 119.23,
+     "word": " to",
+     "p": 0.995
+    },
+    {
+     "start": 119.23,
+     "end": 120.35,
+     "word": " fold",
+     "p": 0.353
+    },
+    {
+     "start": 120.35,
+     "end": 120.77,
+     "word": " these",
+     "p": 0.993
+    },
+    {
+     "start": 120.77,
+     "end": 121.47,
+     "word": " straight",
+     "p": 0.97
+    },
+    {
+     "start": 121.47,
+     "end": 121.77,
+     "word": " up,",
+     "p": 0.995
+    },
+    {
+     "start": 121.97,
+     "end": 122.53,
+     "word": " and",
+     "p": 0.985
+    },
+    {
+     "start": 122.53,
+     "end": 122.63,
+     "word": " then",
+     "p": 0.998
+    },
+    {
+     "start": 122.63,
+     "end": 122.83,
+     "word": " you",
+     "p": 0.995
+    },
+    {
+     "start": 122.83,
+     "end": 123.29,
+     "word": " pull",
+     "p": 0.992
+    },
+    {
+     "start": 123.29,
+     "end": 123.41,
+     "word": " these",
+     "p": 0.997
+    },
+    {
+     "start": 123.41,
+     "end": 123.59,
+     "word": " back",
+     "p": 1.0
+    },
+    {
+     "start": 123.59,
+     "end": 123.89,
+     "word": " around",
+     "p": 0.998
+    },
+    {
+     "start": 123.89,
+     "end": 124.19,
+     "word": " and",
+     "p": 0.952
+    },
+    {
+     "start": 124.19,
+     "end": 124.43,
+     "word": " lock",
+     "p": 0.98
+    },
+    {
+     "start": 124.43,
+     "end": 124.53,
+     "word": " it",
+     "p": 0.978
+    },
+    {
+     "start": 124.53,
+     "end": 124.69,
+     "word": " into",
+     "p": 0.994
+    },
+    {
+     "start": 124.69,
+     "end": 125.03,
+     "word": " place.",
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 125.51,
+   "end": 146.32,
+   "text": "So let's take a look up. Okay. So this big one on top that just goes directly down there, and so that's our big atomizer one.",
+   "avg_logprob": -0.144,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 125.51,
+     "end": 125.87,
+     "word": " So",
+     "p": 0.512
+    },
+    {
+     "start": 125.87,
+     "end": 125.97,
+     "word": " let's",
+     "p": 0.951
+    },
+    {
+     "start": 125.97,
+     "end": 126.07,
+     "word": " take",
+     "p": 0.999
+    },
+    {
+     "start": 126.07,
+     "end": 126.15,
+     "word": " a",
+     "p": 0.999
+    },
+    {
+     "start": 126.15,
+     "end": 126.35,
+     "word": " look",
+     "p": 0.999
+    },
+    {
+     "start": 126.35,
+     "end": 127.49,
+     "word": " up.",
+     "p": 0.35
+    },
+    {
+     "start": 134.87,
+     "end": 135.51,
+     "word": " Okay.",
+     "p": 0.262
+    },
+    {
+     "start": 136.79,
+     "end": 137.43,
+     "word": " So",
+     "p": 0.964
+    },
+    {
+     "start": 137.43,
+     "end": 137.59,
+     "word": " this",
+     "p": 0.873
+    },
+    {
+     "start": 137.59,
+     "end": 137.91,
+     "word": " big",
+     "p": 0.994
+    },
+    {
+     "start": 137.91,
+     "end": 138.29,
+     "word": " one",
+     "p": 0.998
+    },
+    {
+     "start": 138.29,
+     "end": 138.61,
+     "word": " on",
+     "p": 0.994
+    },
+    {
+     "start": 138.61,
+     "end": 138.97,
+     "word": " top",
+     "p": 0.994
+    },
+    {
+     "start": 138.97,
+     "end": 139.37,
+     "word": " that",
+     "p": 0.771
+    },
+    {
+     "start": 139.37,
+     "end": 139.69,
+     "word": " just",
+     "p": 0.994
+    },
+    {
+     "start": 139.69,
+     "end": 140.19,
+     "word": " goes",
+     "p": 0.999
+    },
+    {
+     "start": 140.48,
+     "end": 141.86,
+     "word": " directly",
+     "p": 0.979
+    },
+    {
+     "start": 141.86,
+     "end": 143.36,
+     "word": " down",
+     "p": 0.983
+    },
+    {
+     "start": 143.74,
+     "end": 144.06,
+     "word": " there,",
+     "p": 0.999
+    },
+    {
+     "start": 144.32,
+     "end": 144.38,
+     "word": " and",
+     "p": 0.962
+    },
+    {
+     "start": 144.38,
+     "end": 144.52,
+     "word": " so",
+     "p": 0.995
+    },
+    {
+     "start": 144.52,
+     "end": 144.88,
+     "word": " that's",
+     "p": 0.997
+    },
+    {
+     "start": 144.88,
+     "end": 145.16,
+     "word": " our",
+     "p": 0.934
+    },
+    {
+     "start": 145.16,
+     "end": 145.34,
+     "word": " big",
+     "p": 0.998
+    },
+    {
+     "start": 145.34,
+     "end": 145.92,
+     "word": " atomizer",
+     "p": 0.918
+    },
+    {
+     "start": 145.92,
+     "end": 146.32,
+     "word": " one.",
+     "p": 0.989
+    }
+   ]
+  },
+  {
+   "start": 146.32,
+   "end": 165.28,
+   "text": "And then this one heads down that way on the bottom. Looks like, looks like it loops around just...",
+   "avg_logprob": -0.204,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 146.32,
+     "end": 147.2,
+     "word": " And",
+     "p": 0.329
+    },
+    {
+     "start": 147.2,
+     "end": 147.24,
+     "word": " then",
+     "p": 0.196
+    },
+    {
+     "start": 147.24,
+     "end": 147.52,
+     "word": " this",
+     "p": 0.888
+    },
+    {
+     "start": 147.52,
+     "end": 148.22,
+     "word": " one",
+     "p": 0.998
+    },
+    {
+     "start": 149.72,
+     "end": 151.0,
+     "word": " heads",
+     "p": 0.756
+    },
+    {
+     "start": 151.0,
+     "end": 151.56,
+     "word": " down",
+     "p": 0.998
+    },
+    {
+     "start": 151.56,
+     "end": 152.78,
+     "word": " that",
+     "p": 0.948
+    },
+    {
+     "start": 153.39,
+     "end": 153.91,
+     "word": " way",
+     "p": 0.999
+    },
+    {
+     "start": 153.91,
+     "end": 154.75,
+     "word": " on",
+     "p": 0.473
+    },
+    {
+     "start": 155.39,
+     "end": 155.53,
+     "word": " the",
+     "p": 0.998
+    },
+    {
+     "start": 155.53,
+     "end": 156.07,
+     "word": " bottom.",
+     "p": 1.0
+    },
+    {
+     "start": 157.5,
+     "end": 158.06,
+     "word": " Looks",
+     "p": 0.839
+    },
+    {
+     "start": 158.06,
+     "end": 158.66,
+     "word": " like,",
+     "p": 0.996
+    },
+    {
+     "start": 160.08,
+     "end": 161.0,
+     "word": " looks",
+     "p": 0.834
+    },
+    {
+     "start": 161.0,
+     "end": 161.24,
+     "word": " like",
+     "p": 0.997
+    },
+    {
+     "start": 161.24,
+     "end": 161.38,
+     "word": " it",
+     "p": 0.995
+    },
+    {
+     "start": 161.38,
+     "end": 161.66,
+     "word": " loops",
+     "p": 0.997
+    },
+    {
+     "start": 161.66,
+     "end": 162.32,
+     "word": " around",
+     "p": 0.999
+    },
+    {
+     "start": 162.86,
+     "end": 165.28,
+     "word": " just...",
+     "p": 0.363
+    }
+   ]
+  },
+  {
+   "start": 165.95,
+   "end": 173.28,
+   "text": "Okay, yeah, I can tell from looking, looking back there. So yeah, it loops straight around.",
+   "avg_logprob": -0.204,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 165.95,
+     "end": 166.73,
+     "word": " Okay,",
+     "p": 0.868
+    },
+    {
+     "start": 166.81,
+     "end": 166.89,
+     "word": " yeah,",
+     "p": 0.843
+    },
+    {
+     "start": 166.99,
+     "end": 166.99,
+     "word": " I",
+     "p": 0.998
+    },
+    {
+     "start": 166.99,
+     "end": 167.13,
+     "word": " can",
+     "p": 0.999
+    },
+    {
+     "start": 167.13,
+     "end": 167.33,
+     "word": " tell",
+     "p": 0.999
+    },
+    {
+     "start": 167.33,
+     "end": 167.55,
+     "word": " from",
+     "p": 0.996
+    },
+    {
+     "start": 167.55,
+     "end": 167.93,
+     "word": " looking,",
+     "p": 0.999
+    },
+    {
+     "start": 168.09,
+     "end": 168.73,
+     "word": " looking",
+     "p": 0.992
+    },
+    {
+     "start": 169.92,
+     "end": 170.22,
+     "word": " back",
+     "p": 0.997
+    },
+    {
+     "start": 170.22,
+     "end": 170.52,
+     "word": " there.",
+     "p": 0.981
+    },
+    {
+     "start": 170.72,
+     "end": 170.72,
+     "word": " So",
+     "p": 0.874
+    },
+    {
+     "start": 170.72,
+     "end": 170.84,
+     "word": " yeah,",
+     "p": 0.814
+    },
+    {
+     "start": 170.96,
+     "end": 170.96,
+     "word": " it",
+     "p": 0.676
+    },
+    {
+     "start": 170.96,
+     "end": 171.26,
+     "word": " loops",
+     "p": 0.855
+    },
+    {
+     "start": 171.26,
+     "end": 172.32,
+     "word": " straight",
+     "p": 0.988
+    },
+    {
+     "start": 172.7,
+     "end": 173.28,
+     "word": " around.",
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 175.6,
+   "end": 177.32,
+   "text": "Okay, and we'll get to the next video in a second.",
+   "avg_logprob": -0.204,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 175.6,
+     "end": 175.86,
+     "word": " Okay,",
+     "p": 0.699
+    },
+    {
+     "start": 175.86,
+     "end": 175.92,
+     "word": " and",
+     "p": 0.463
+    },
+    {
+     "start": 175.92,
+     "end": 176.04,
+     "word": " we'll",
+     "p": 0.983
+    },
+    {
+     "start": 176.04,
+     "end": 176.14,
+     "word": " get",
+     "p": 0.998
+    },
+    {
+     "start": 176.14,
+     "end": 176.26,
+     "word": " to",
+     "p": 0.996
+    },
+    {
+     "start": 176.26,
+     "end": 176.34,
+     "word": " the",
+     "p": 0.999
+    },
+    {
+     "start": 176.34,
+     "end": 176.5,
+     "word": " next",
+     "p": 0.999
+    },
+    {
+     "start": 176.5,
+     "end": 176.76,
+     "word": " video",
+     "p": 0.999
+    },
+    {
+     "start": 176.76,
+     "end": 177.12,
+     "word": " in",
+     "p": 0.681
+    },
+    {
+     "start": 177.12,
+     "end": 177.16,
+     "word": " a",
+     "p": 0.996
+    },
+    {
+     "start": 177.16,
+     "end": 177.32,
+     "word": " second.",
+     "p": 0.981
+    }
+   ]
+  }
+ ]
+}

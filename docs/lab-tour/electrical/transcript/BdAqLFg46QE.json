@@ -1,0 +1,1565 @@
+{
+ "video": "BdAqLFg46QE",
+ "model": "large-v3-turbo",
+ "duration": 176.4484375,
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.34,
+   "end": 40.27,
+   "text": "So kind of continuing from here, from this video, so I'm not seeing any markings on this one, for the, that's just going to be air gradient, and then here we have, I think this is the heat exchanger, which is maybe getting, yeah, looks like it's getting powered from there, which is going to, okay, yeah, that's what plugs in right over there, to that bottom.",
+   "avg_logprob": -0.152,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 0.34,
+     "end": 0.82,
+     "word": " So",
+     "p": 0.785
+    },
+    {
+     "start": 0.82,
+     "end": 1.1,
+     "word": " kind",
+     "p": 0.593
+    },
+    {
+     "start": 1.1,
+     "end": 1.2,
+     "word": " of",
+     "p": 0.999
+    },
+    {
+     "start": 1.2,
+     "end": 1.56,
+     "word": " continuing",
+     "p": 0.854
+    },
+    {
+     "start": 1.56,
+     "end": 1.78,
+     "word": " from",
+     "p": 0.995
+    },
+    {
+     "start": 1.78,
+     "end": 2.12,
+     "word": " here,",
+     "p": 0.987
+    },
+    {
+     "start": 2.14,
+     "end": 2.36,
+     "word": " from",
+     "p": 0.908
+    },
+    {
+     "start": 2.36,
+     "end": 2.56,
+     "word": " this",
+     "p": 0.946
+    },
+    {
+     "start": 2.56,
+     "end": 2.78,
+     "word": " video,",
+     "p": 0.997
+    },
+    {
+     "start": 2.84,
+     "end": 3.06,
+     "word": " so",
+     "p": 0.967
+    },
+    {
+     "start": 3.06,
+     "end": 3.18,
+     "word": " I'm",
+     "p": 0.992
+    },
+    {
+     "start": 3.18,
+     "end": 3.28,
+     "word": " not",
+     "p": 0.999
+    },
+    {
+     "start": 3.28,
+     "end": 3.44,
+     "word": " seeing",
+     "p": 0.996
+    },
+    {
+     "start": 3.44,
+     "end": 3.62,
+     "word": " any",
+     "p": 0.998
+    },
+    {
+     "start": 3.62,
+     "end": 4.02,
+     "word": " markings",
+     "p": 0.995
+    },
+    {
+     "start": 4.02,
+     "end": 4.34,
+     "word": " on",
+     "p": 0.998
+    },
+    {
+     "start": 4.34,
+     "end": 4.58,
+     "word": " this",
+     "p": 0.999
+    },
+    {
+     "start": 4.58,
+     "end": 4.94,
+     "word": " one,",
+     "p": 0.997
+    },
+    {
+     "start": 6.02,
+     "end": 6.12,
+     "word": " for",
+     "p": 0.755
+    },
+    {
+     "start": 6.12,
+     "end": 6.48,
+     "word": " the,",
+     "p": 0.991
+    },
+    {
+     "start": 8.0,
+     "end": 8.52,
+     "word": " that's",
+     "p": 0.918
+    },
+    {
+     "start": 8.52,
+     "end": 8.64,
+     "word": " just",
+     "p": 0.996
+    },
+    {
+     "start": 8.64,
+     "end": 8.92,
+     "word": " going",
+     "p": 0.997
+    },
+    {
+     "start": 8.92,
+     "end": 9.18,
+     "word": " to",
+     "p": 0.999
+    },
+    {
+     "start": 9.18,
+     "end": 9.64,
+     "word": " be",
+     "p": 0.964
+    },
+    {
+     "start": 10.02,
+     "end": 11.86,
+     "word": " air",
+     "p": 0.466
+    },
+    {
+     "start": 11.86,
+     "end": 12.28,
+     "word": " gradient,",
+     "p": 0.98
+    },
+    {
+     "start": 12.48,
+     "end": 12.98,
+     "word": " and",
+     "p": 0.936
+    },
+    {
+     "start": 12.98,
+     "end": 13.08,
+     "word": " then",
+     "p": 0.872
+    },
+    {
+     "start": 13.08,
+     "end": 13.42,
+     "word": " here",
+     "p": 0.991
+    },
+    {
+     "start": 13.42,
+     "end": 13.6,
+     "word": " we",
+     "p": 0.97
+    },
+    {
+     "start": 13.6,
+     "end": 13.92,
+     "word": " have,",
+     "p": 0.999
+    },
+    {
+     "start": 13.92,
+     "end": 14.5,
+     "word": " I",
+     "p": 0.991
+    },
+    {
+     "start": 14.5,
+     "end": 14.68,
+     "word": " think",
+     "p": 1.0
+    },
+    {
+     "start": 14.68,
+     "end": 14.9,
+     "word": " this",
+     "p": 0.987
+    },
+    {
+     "start": 14.9,
+     "end": 15.0,
+     "word": " is",
+     "p": 0.997
+    },
+    {
+     "start": 15.0,
+     "end": 15.12,
+     "word": " the",
+     "p": 0.998
+    },
+    {
+     "start": 15.12,
+     "end": 15.34,
+     "word": " heat",
+     "p": 0.996
+    },
+    {
+     "start": 15.34,
+     "end": 15.92,
+     "word": " exchanger,",
+     "p": 0.998
+    },
+    {
+     "start": 17.04,
+     "end": 17.72,
+     "word": " which",
+     "p": 0.997
+    },
+    {
+     "start": 17.72,
+     "end": 18.78,
+     "word": " is",
+     "p": 0.896
+    },
+    {
+     "start": 22.1,
+     "end": 22.4,
+     "word": " maybe",
+     "p": 0.976
+    },
+    {
+     "start": 22.4,
+     "end": 22.68,
+     "word": " getting,",
+     "p": 0.965
+    },
+    {
+     "start": 22.84,
+     "end": 23.08,
+     "word": " yeah,",
+     "p": 0.981
+    },
+    {
+     "start": 23.22,
+     "end": 23.38,
+     "word": " looks",
+     "p": 0.512
+    },
+    {
+     "start": 23.38,
+     "end": 23.5,
+     "word": " like",
+     "p": 0.998
+    },
+    {
+     "start": 23.5,
+     "end": 23.64,
+     "word": " it's",
+     "p": 0.994
+    },
+    {
+     "start": 23.64,
+     "end": 23.76,
+     "word": " getting",
+     "p": 0.991
+    },
+    {
+     "start": 23.76,
+     "end": 24.08,
+     "word": " powered",
+     "p": 0.988
+    },
+    {
+     "start": 24.08,
+     "end": 24.28,
+     "word": " from",
+     "p": 0.999
+    },
+    {
+     "start": 24.28,
+     "end": 24.72,
+     "word": " there,",
+     "p": 0.997
+    },
+    {
+     "start": 26.08,
+     "end": 27.26,
+     "word": " which",
+     "p": 0.976
+    },
+    {
+     "start": 31.29,
+     "end": 31.75,
+     "word": " is",
+     "p": 0.999
+    },
+    {
+     "start": 31.75,
+     "end": 32.13,
+     "word": " going",
+     "p": 0.999
+    },
+    {
+     "start": 32.13,
+     "end": 32.67,
+     "word": " to,",
+     "p": 0.998
+    },
+    {
+     "start": 34.73,
+     "end": 35.17,
+     "word": " okay,",
+     "p": 0.987
+    },
+    {
+     "start": 35.41,
+     "end": 35.69,
+     "word": " yeah,",
+     "p": 0.992
+    },
+    {
+     "start": 35.85,
+     "end": 36.23,
+     "word": " that's",
+     "p": 0.998
+    },
+    {
+     "start": 36.23,
+     "end": 36.33,
+     "word": " what",
+     "p": 0.999
+    },
+    {
+     "start": 36.33,
+     "end": 36.57,
+     "word": " plugs",
+     "p": 0.997
+    },
+    {
+     "start": 36.57,
+     "end": 36.79,
+     "word": " in",
+     "p": 0.998
+    },
+    {
+     "start": 36.79,
+     "end": 37.15,
+     "word": " right",
+     "p": 0.917
+    },
+    {
+     "start": 37.15,
+     "end": 37.83,
+     "word": " over",
+     "p": 0.995
+    },
+    {
+     "start": 37.83,
+     "end": 38.33,
+     "word": " there,",
+     "p": 0.997
+    },
+    {
+     "start": 39.43,
+     "end": 39.91,
+     "word": " to",
+     "p": 0.199
+    },
+    {
+     "start": 39.91,
+     "end": 40.03,
+     "word": " that",
+     "p": 0.986
+    },
+    {
+     "start": 40.03,
+     "end": 40.27,
+     "word": " bottom.",
+     "p": 0.929
+    }
+   ]
+  },
+  {
+   "start": 45.92,
+   "end": 85.75,
+   "text": "Okay, which means, that's not being used, that's got the massive breaker up there, so that's, that's basically what we're working with, in here, and then I, I'm just going to assume there's nothing but, yeah, can't really be anything back behind that, because, because they all seem to have these receptacle boxes, and I'll just check real quick over here, and back here, so that's the,",
+   "avg_logprob": -0.152,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 45.92,
+     "end": 46.48,
+     "word": " Okay,",
+     "p": 0.055
+    },
+    {
+     "start": 47.18,
+     "end": 47.3,
+     "word": " which",
+     "p": 0.95
+    },
+    {
+     "start": 47.3,
+     "end": 47.76,
+     "word": " means,",
+     "p": 0.998
+    },
+    {
+     "start": 48.54,
+     "end": 49.56,
+     "word": " that's",
+     "p": 0.982
+    },
+    {
+     "start": 49.56,
+     "end": 49.72,
+     "word": " not",
+     "p": 0.995
+    },
+    {
+     "start": 49.72,
+     "end": 49.94,
+     "word": " being",
+     "p": 0.994
+    },
+    {
+     "start": 49.94,
+     "end": 50.66,
+     "word": " used,",
+     "p": 0.999
+    },
+    {
+     "start": 53.48,
+     "end": 53.9,
+     "word": " that's",
+     "p": 0.944
+    },
+    {
+     "start": 53.9,
+     "end": 54.04,
+     "word": " got",
+     "p": 0.987
+    },
+    {
+     "start": 54.04,
+     "end": 54.2,
+     "word": " the",
+     "p": 0.995
+    },
+    {
+     "start": 54.2,
+     "end": 54.66,
+     "word": " massive",
+     "p": 0.993
+    },
+    {
+     "start": 54.66,
+     "end": 55.66,
+     "word": " breaker",
+     "p": 0.866
+    },
+    {
+     "start": 56.49,
+     "end": 56.77,
+     "word": " up",
+     "p": 0.964
+    },
+    {
+     "start": 56.77,
+     "end": 57.09,
+     "word": " there,",
+     "p": 0.995
+    },
+    {
+     "start": 58.74,
+     "end": 59.3,
+     "word": " so",
+     "p": 0.95
+    },
+    {
+     "start": 59.3,
+     "end": 59.92,
+     "word": " that's,",
+     "p": 0.988
+    },
+    {
+     "start": 60.69,
+     "end": 61.49,
+     "word": " that's",
+     "p": 0.981
+    },
+    {
+     "start": 61.49,
+     "end": 61.75,
+     "word": " basically",
+     "p": 0.993
+    },
+    {
+     "start": 61.75,
+     "end": 61.97,
+     "word": " what",
+     "p": 0.996
+    },
+    {
+     "start": 61.97,
+     "end": 62.09,
+     "word": " we're",
+     "p": 0.99
+    },
+    {
+     "start": 62.09,
+     "end": 62.37,
+     "word": " working",
+     "p": 0.998
+    },
+    {
+     "start": 62.37,
+     "end": 62.73,
+     "word": " with,",
+     "p": 0.997
+    },
+    {
+     "start": 62.85,
+     "end": 63.03,
+     "word": " in",
+     "p": 0.855
+    },
+    {
+     "start": 63.03,
+     "end": 63.29,
+     "word": " here,",
+     "p": 0.995
+    },
+    {
+     "start": 63.35,
+     "end": 63.43,
+     "word": " and",
+     "p": 0.976
+    },
+    {
+     "start": 63.43,
+     "end": 63.53,
+     "word": " then",
+     "p": 0.926
+    },
+    {
+     "start": 63.53,
+     "end": 63.65,
+     "word": " I,",
+     "p": 0.924
+    },
+    {
+     "start": 63.79,
+     "end": 64.55,
+     "word": " I'm",
+     "p": 0.994
+    },
+    {
+     "start": 64.55,
+     "end": 64.69,
+     "word": " just",
+     "p": 0.997
+    },
+    {
+     "start": 64.69,
+     "end": 64.81,
+     "word": " going",
+     "p": 0.312
+    },
+    {
+     "start": 64.81,
+     "end": 64.87,
+     "word": " to",
+     "p": 0.979
+    },
+    {
+     "start": 64.87,
+     "end": 65.09,
+     "word": " assume",
+     "p": 0.997
+    },
+    {
+     "start": 65.09,
+     "end": 65.31,
+     "word": " there's",
+     "p": 0.967
+    },
+    {
+     "start": 65.31,
+     "end": 65.59,
+     "word": " nothing",
+     "p": 0.998
+    },
+    {
+     "start": 65.59,
+     "end": 65.81,
+     "word": " but,",
+     "p": 0.535
+    },
+    {
+     "start": 65.93,
+     "end": 66.05,
+     "word": " yeah,",
+     "p": 0.974
+    },
+    {
+     "start": 67.71,
+     "end": 68.03,
+     "word": " can't",
+     "p": 0.901
+    },
+    {
+     "start": 68.03,
+     "end": 68.13,
+     "word": " really",
+     "p": 0.998
+    },
+    {
+     "start": 68.13,
+     "end": 68.27,
+     "word": " be",
+     "p": 0.997
+    },
+    {
+     "start": 68.27,
+     "end": 68.57,
+     "word": " anything",
+     "p": 0.996
+    },
+    {
+     "start": 68.57,
+     "end": 68.91,
+     "word": " back",
+     "p": 0.981
+    },
+    {
+     "start": 68.91,
+     "end": 69.31,
+     "word": " behind",
+     "p": 0.992
+    },
+    {
+     "start": 69.31,
+     "end": 69.73,
+     "word": " that,",
+     "p": 0.974
+    },
+    {
+     "start": 70.31,
+     "end": 70.91,
+     "word": " because,",
+     "p": 0.994
+    },
+    {
+     "start": 76.64,
+     "end": 77.24,
+     "word": " because",
+     "p": 0.991
+    },
+    {
+     "start": 77.24,
+     "end": 77.6,
+     "word": " they",
+     "p": 0.944
+    },
+    {
+     "start": 77.6,
+     "end": 77.8,
+     "word": " all",
+     "p": 0.996
+    },
+    {
+     "start": 77.8,
+     "end": 78.04,
+     "word": " seem",
+     "p": 0.992
+    },
+    {
+     "start": 78.04,
+     "end": 78.18,
+     "word": " to",
+     "p": 0.986
+    },
+    {
+     "start": 78.18,
+     "end": 78.26,
+     "word": " have",
+     "p": 0.995
+    },
+    {
+     "start": 78.26,
+     "end": 78.38,
+     "word": " these",
+     "p": 0.991
+    },
+    {
+     "start": 78.38,
+     "end": 78.94,
+     "word": " receptacle",
+     "p": 0.993
+    },
+    {
+     "start": 78.94,
+     "end": 79.36,
+     "word": " boxes,",
+     "p": 0.998
+    },
+    {
+     "start": 80.6,
+     "end": 80.78,
+     "word": " and",
+     "p": 0.378
+    },
+    {
+     "start": 80.78,
+     "end": 80.98,
+     "word": " I'll",
+     "p": 0.804
+    },
+    {
+     "start": 80.98,
+     "end": 81.08,
+     "word": " just",
+     "p": 0.993
+    },
+    {
+     "start": 81.08,
+     "end": 81.36,
+     "word": " check",
+     "p": 0.997
+    },
+    {
+     "start": 81.36,
+     "end": 81.64,
+     "word": " real",
+     "p": 0.923
+    },
+    {
+     "start": 81.64,
+     "end": 81.9,
+     "word": " quick",
+     "p": 0.997
+    },
+    {
+     "start": 81.9,
+     "end": 82.2,
+     "word": " over",
+     "p": 0.897
+    },
+    {
+     "start": 82.2,
+     "end": 82.6,
+     "word": " here,",
+     "p": 0.999
+    },
+    {
+     "start": 83.87,
+     "end": 84.05,
+     "word": " and",
+     "p": 0.77
+    },
+    {
+     "start": 84.05,
+     "end": 84.27,
+     "word": " back",
+     "p": 0.998
+    },
+    {
+     "start": 84.27,
+     "end": 84.63,
+     "word": " here,",
+     "p": 0.999
+    },
+    {
+     "start": 84.85,
+     "end": 85.23,
+     "word": " so",
+     "p": 0.995
+    },
+    {
+     "start": 85.23,
+     "end": 85.53,
+     "word": " that's",
+     "p": 0.994
+    },
+    {
+     "start": 85.53,
+     "end": 85.75,
+     "word": " the,",
+     "p": 0.997
+    }
+   ]
+  },
+  {
+   "start": 86.51,
+   "end": 118.24,
+   "text": "yeah, that's the same thing, with the electrical, and then over here, this is where we've got, some of the fuses, and the boxes, so, take a look, at, this, so no, both are on, probably best to just, not, do anything with this, let's see if we can find,",
+   "avg_logprob": -0.13,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 86.51,
+     "end": 86.85,
+     "word": " yeah,",
+     "p": 0.145
+    },
+    {
+     "start": 86.99,
+     "end": 87.11,
+     "word": " that's",
+     "p": 0.97
+    },
+    {
+     "start": 87.11,
+     "end": 87.23,
+     "word": " the",
+     "p": 0.978
+    },
+    {
+     "start": 87.23,
+     "end": 87.43,
+     "word": " same",
+     "p": 0.588
+    },
+    {
+     "start": 87.43,
+     "end": 87.71,
+     "word": " thing,",
+     "p": 0.831
+    },
+    {
+     "start": 87.79,
+     "end": 87.95,
+     "word": " with",
+     "p": 0.613
+    },
+    {
+     "start": 87.95,
+     "end": 88.15,
+     "word": " the",
+     "p": 0.995
+    },
+    {
+     "start": 88.15,
+     "end": 88.87,
+     "word": " electrical,",
+     "p": 0.982
+    },
+    {
+     "start": 92.72,
+     "end": 93.36,
+     "word": " and",
+     "p": 0.961
+    },
+    {
+     "start": 93.36,
+     "end": 93.48,
+     "word": " then",
+     "p": 0.977
+    },
+    {
+     "start": 93.48,
+     "end": 93.68,
+     "word": " over",
+     "p": 0.97
+    },
+    {
+     "start": 93.68,
+     "end": 94.18,
+     "word": " here,",
+     "p": 0.999
+    },
+    {
+     "start": 94.48,
+     "end": 94.76,
+     "word": " this",
+     "p": 0.992
+    },
+    {
+     "start": 94.76,
+     "end": 94.9,
+     "word": " is",
+     "p": 0.996
+    },
+    {
+     "start": 94.9,
+     "end": 95.06,
+     "word": " where",
+     "p": 0.997
+    },
+    {
+     "start": 95.06,
+     "end": 95.32,
+     "word": " we've",
+     "p": 0.985
+    },
+    {
+     "start": 95.32,
+     "end": 95.58,
+     "word": " got,",
+     "p": 0.999
+    },
+    {
+     "start": 95.84,
+     "end": 96.32,
+     "word": " some",
+     "p": 0.994
+    },
+    {
+     "start": 96.32,
+     "end": 96.42,
+     "word": " of",
+     "p": 0.998
+    },
+    {
+     "start": 96.42,
+     "end": 96.52,
+     "word": " the",
+     "p": 0.998
+    },
+    {
+     "start": 96.52,
+     "end": 97.06,
+     "word": " fuses,",
+     "p": 0.995
+    },
+    {
+     "start": 97.38,
+     "end": 97.46,
+     "word": " and",
+     "p": 0.677
+    },
+    {
+     "start": 97.46,
+     "end": 97.56,
+     "word": " the",
+     "p": 0.851
+    },
+    {
+     "start": 97.56,
+     "end": 97.86,
+     "word": " boxes,",
+     "p": 0.996
+    },
+    {
+     "start": 98.32,
+     "end": 98.5,
+     "word": " so,",
+     "p": 0.956
+    },
+    {
+     "start": 98.7,
+     "end": 99.26,
+     "word": " take",
+     "p": 0.743
+    },
+    {
+     "start": 100.66,
+     "end": 100.84,
+     "word": " a",
+     "p": 0.999
+    },
+    {
+     "start": 100.84,
+     "end": 101.22,
+     "word": " look,",
+     "p": 0.999
+    },
+    {
+     "start": 102.73,
+     "end": 103.11,
+     "word": " at,",
+     "p": 0.953
+    },
+    {
+     "start": 104.69,
+     "end": 105.23,
+     "word": " this,",
+     "p": 0.785
+    },
+    {
+     "start": 105.57,
+     "end": 105.89,
+     "word": " so",
+     "p": 0.71
+    },
+    {
+     "start": 105.89,
+     "end": 106.17,
+     "word": " no,",
+     "p": 0.841
+    },
+    {
+     "start": 108.34,
+     "end": 108.78,
+     "word": " both",
+     "p": 0.349
+    },
+    {
+     "start": 108.78,
+     "end": 108.96,
+     "word": " are",
+     "p": 0.899
+    },
+    {
+     "start": 108.96,
+     "end": 109.28,
+     "word": " on,",
+     "p": 0.998
+    },
+    {
+     "start": 110.52,
+     "end": 110.98,
+     "word": " probably",
+     "p": 0.992
+    },
+    {
+     "start": 110.98,
+     "end": 111.4,
+     "word": " best",
+     "p": 0.989
+    },
+    {
+     "start": 111.4,
+     "end": 111.68,
+     "word": " to",
+     "p": 0.949
+    },
+    {
+     "start": 111.68,
+     "end": 112.06,
+     "word": " just,",
+     "p": 0.993
+    },
+    {
+     "start": 113.89,
+     "end": 114.53,
+     "word": " not,",
+     "p": 0.998
+    },
+    {
+     "start": 115.9,
+     "end": 116.4,
+     "word": " do",
+     "p": 0.996
+    },
+    {
+     "start": 116.4,
+     "end": 116.68,
+     "word": " anything",
+     "p": 0.995
+    },
+    {
+     "start": 116.68,
+     "end": 116.92,
+     "word": " with",
+     "p": 0.983
+    },
+    {
+     "start": 116.92,
+     "end": 117.1,
+     "word": " this,",
+     "p": 0.992
+    },
+    {
+     "start": 117.16,
+     "end": 117.38,
+     "word": " let's",
+     "p": 0.753
+    },
+    {
+     "start": 117.38,
+     "end": 117.48,
+     "word": " see",
+     "p": 0.999
+    },
+    {
+     "start": 117.48,
+     "end": 117.6,
+     "word": " if",
+     "p": 0.984
+    },
+    {
+     "start": 117.6,
+     "end": 117.68,
+     "word": " we",
+     "p": 0.997
+    },
+    {
+     "start": 117.68,
+     "end": 117.8,
+     "word": " can",
+     "p": 1.0
+    },
+    {
+     "start": 117.8,
+     "end": 118.24,
+     "word": " find,",
+     "p": 0.996
+    }
+   ]
+  },
+  {
+   "start": 118.84,
+   "end": 153.85,
+   "text": "I don't know if I was kind of going on, with some of these, oh, okay, gotcha, so, those are going up, so we get to figure out what's going on with, with these, I'm not seeing anything below, so it's really just these, things in there, those three,",
+   "avg_logprob": -0.196,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 118.84,
+     "end": 119.32,
+     "word": " I",
+     "p": 0.11
+    },
+    {
+     "start": 120.47,
+     "end": 120.77,
+     "word": " don't",
+     "p": 0.88
+    },
+    {
+     "start": 120.77,
+     "end": 120.89,
+     "word": " know",
+     "p": 0.376
+    },
+    {
+     "start": 120.89,
+     "end": 120.91,
+     "word": " if",
+     "p": 0.758
+    },
+    {
+     "start": 120.91,
+     "end": 120.97,
+     "word": " I",
+     "p": 0.94
+    },
+    {
+     "start": 120.97,
+     "end": 121.21,
+     "word": " was",
+     "p": 0.917
+    },
+    {
+     "start": 121.21,
+     "end": 121.47,
+     "word": " kind",
+     "p": 0.711
+    },
+    {
+     "start": 121.47,
+     "end": 121.53,
+     "word": " of",
+     "p": 0.998
+    },
+    {
+     "start": 121.53,
+     "end": 121.67,
+     "word": " going",
+     "p": 0.997
+    },
+    {
+     "start": 121.67,
+     "end": 122.01,
+     "word": " on,",
+     "p": 0.997
+    },
+    {
+     "start": 122.11,
+     "end": 122.53,
+     "word": " with",
+     "p": 0.1
+    },
+    {
+     "start": 122.53,
+     "end": 122.69,
+     "word": " some",
+     "p": 0.982
+    },
+    {
+     "start": 122.69,
+     "end": 122.83,
+     "word": " of",
+     "p": 0.999
+    },
+    {
+     "start": 122.83,
+     "end": 123.11,
+     "word": " these,",
+     "p": 0.998
+    },
+    {
+     "start": 130.26,
+     "end": 131.9,
+     "word": " oh,",
+     "p": 0.259
+    },
+    {
+     "start": 133.06,
+     "end": 133.18,
+     "word": " okay,",
+     "p": 0.945
+    },
+    {
+     "start": 133.34,
+     "end": 133.64,
+     "word": " gotcha,",
+     "p": 0.98
+    },
+    {
+     "start": 133.96,
+     "end": 134.08,
+     "word": " so,",
+     "p": 0.962
+    },
+    {
+     "start": 134.76,
+     "end": 135.26,
+     "word": " those",
+     "p": 0.986
+    },
+    {
+     "start": 135.26,
+     "end": 135.5,
+     "word": " are",
+     "p": 0.998
+    },
+    {
+     "start": 135.5,
+     "end": 135.72,
+     "word": " going",
+     "p": 0.998
+    },
+    {
+     "start": 135.72,
+     "end": 136.28,
+     "word": " up,",
+     "p": 0.991
+    },
+    {
+     "start": 136.48,
+     "end": 136.56,
+     "word": " so",
+     "p": 0.987
+    },
+    {
+     "start": 136.56,
+     "end": 136.7,
+     "word": " we",
+     "p": 0.867
+    },
+    {
+     "start": 136.7,
+     "end": 136.8,
+     "word": " get",
+     "p": 0.992
+    },
+    {
+     "start": 136.8,
+     "end": 136.94,
+     "word": " to",
+     "p": 0.998
+    },
+    {
+     "start": 136.94,
+     "end": 137.26,
+     "word": " figure",
+     "p": 0.998
+    },
+    {
+     "start": 137.26,
+     "end": 137.44,
+     "word": " out",
+     "p": 0.997
+    },
+    {
+     "start": 137.44,
+     "end": 137.68,
+     "word": " what's",
+     "p": 0.994
+    },
+    {
+     "start": 137.68,
+     "end": 137.84,
+     "word": " going",
+     "p": 0.99
+    },
+    {
+     "start": 137.84,
+     "end": 138.0,
+     "word": " on",
+     "p": 0.994
+    },
+    {
+     "start": 138.0,
+     "end": 138.26,
+     "word": " with,",
+     "p": 0.971
+    },
+    {
+     "start": 138.46,
+     "end": 139.1,
+     "word": " with",
+     "p": 0.848
+    },
+    {
+     "start": 140.02,
+     "end": 140.36,
+     "word": " these,",
+     "p": 0.992
+    },
+    {
+     "start": 143.3,
+     "end": 143.58,
+     "word": " I'm",
+     "p": 0.931
+    },
+    {
+     "start": 143.58,
+     "end": 143.68,
+     "word": " not",
+     "p": 0.999
+    },
+    {
+     "start": 143.68,
+     "end": 143.86,
+     "word": " seeing",
+     "p": 0.995
+    },
+    {
+     "start": 143.86,
+     "end": 144.14,
+     "word": " anything",
+     "p": 0.998
+    },
+    {
+     "start": 144.14,
+     "end": 144.7,
+     "word": " below,",
+     "p": 0.999
+    },
+    {
+     "start": 145.18,
+     "end": 145.26,
+     "word": " so",
+     "p": 0.996
+    },
+    {
+     "start": 145.26,
+     "end": 145.44,
+     "word": " it's",
+     "p": 0.966
+    },
+    {
+     "start": 145.44,
+     "end": 145.64,
+     "word": " really",
+     "p": 0.994
+    },
+    {
+     "start": 145.64,
+     "end": 145.86,
+     "word": " just",
+     "p": 0.995
+    },
+    {
+     "start": 145.86,
+     "end": 146.26,
+     "word": " these,",
+     "p": 0.977
+    },
+    {
+     "start": 148.12,
+     "end": 148.24,
+     "word": " things",
+     "p": 0.38
+    },
+    {
+     "start": 148.24,
+     "end": 148.42,
+     "word": " in",
+     "p": 0.986
+    },
+    {
+     "start": 148.42,
+     "end": 148.72,
+     "word": " there,",
+     "p": 0.996
+    },
+    {
+     "start": 152.97,
+     "end": 153.45,
+     "word": " those",
+     "p": 0.963
+    },
+    {
+     "start": 153.45,
+     "end": 153.85,
+     "word": " three,",
+     "p": 0.97
+    }
+   ]
+  },
+  {
+   "start": 153.85,
+   "end": 174.97,
+   "text": "so we've got, these two thicker ones, these two thinner ones, trying to trace, this, up, and over, wait,",
+   "avg_logprob": -0.216,
+   "no_speech_prob": 0.0,
+   "words": [
+    {
+     "start": 153.85,
+     "end": 155.01,
+     "word": " so",
+     "p": 0.079
+    },
+    {
+     "start": 157.7,
+     "end": 157.92,
+     "word": " we've",
+     "p": 0.935
+    },
+    {
+     "start": 157.92,
+     "end": 158.08,
+     "word": " got,",
+     "p": 0.998
+    },
+    {
+     "start": 158.42,
+     "end": 159.26,
+     "word": " these",
+     "p": 0.972
+    },
+    {
+     "start": 159.26,
+     "end": 159.44,
+     "word": " two",
+     "p": 0.972
+    },
+    {
+     "start": 159.44,
+     "end": 159.82,
+     "word": " thicker",
+     "p": 0.996
+    },
+    {
+     "start": 159.82,
+     "end": 160.4,
+     "word": " ones,",
+     "p": 0.991
+    },
+    {
+     "start": 161.1,
+     "end": 161.8,
+     "word": " these",
+     "p": 0.925
+    },
+    {
+     "start": 161.8,
+     "end": 162.0,
+     "word": " two",
+     "p": 0.991
+    },
+    {
+     "start": 162.0,
+     "end": 162.38,
+     "word": " thinner",
+     "p": 0.991
+    },
+    {
+     "start": 162.38,
+     "end": 163.04,
+     "word": " ones,",
+     "p": 0.994
+    },
+    {
+     "start": 166.44,
+     "end": 167.02,
+     "word": " trying",
+     "p": 0.832
+    },
+    {
+     "start": 167.02,
+     "end": 167.2,
+     "word": " to",
+     "p": 0.998
+    },
+    {
+     "start": 167.2,
+     "end": 167.7,
+     "word": " trace,",
+     "p": 0.994
+    },
+    {
+     "start": 168.65,
+     "end": 169.31,
+     "word": " this,",
+     "p": 0.988
+    },
+    {
+     "start": 170.46,
+     "end": 171.02,
+     "word": " up,",
+     "p": 0.935
+    },
+    {
+     "start": 171.6,
+     "end": 172.0,
+     "word": " and",
+     "p": 0.917
+    },
+    {
+     "start": 172.0,
+     "end": 172.64,
+     "word": " over,",
+     "p": 0.985
+    },
+    {
+     "start": 174.19,
+     "end": 174.97,
+     "word": " wait,",
+     "p": 0.953
+    }
+   ]
+  }
+ ]
+}

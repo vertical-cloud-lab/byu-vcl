@@ -1,0 +1,35 @@
+{
+ "_note": "corners TL, TR, BR, BL in the 1280 x 720 frame (they may lie outside it); size in mm; see phototex.py",
+ "whiteboard_right": {
+  "frame": "t0065_B",
+  "corners": [
+   [
+    127.5,
+    117.5
+   ],
+   [
+    1183,
+    8
+   ],
+   [
+    1162,
+    974
+   ],
+   [
+    106,
+    766
+   ]
+  ],
+  "_how": "TL, TR and the side edges from t0065_B; the bottom edge is the marker tray in t0081_B mapped through a SIFT homography (22 inliers). The quadrilateral comes out square (cos 0.013) at 1.46:1, as t0485_B's whole-board view gives (1.48:1): a 6 x 4 ft board",
+  "extra": [
+   "t0081_B",
+   "t0073_B"
+  ],
+  "size": [
+   1830,
+   1220
+  ],
+  "px_per_mm": 0.6,
+  "clean_bottom": 0.3
+ }
+}

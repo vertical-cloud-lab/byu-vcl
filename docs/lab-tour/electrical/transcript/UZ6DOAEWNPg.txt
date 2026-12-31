@@ -1,0 +1,10 @@
+[0:01.55] Okay, maybe just that last note, so I'm realizing, I think it's this one that goes up and all the way around, and then I think it's also this one that goes up and all the way around, and then those connect back to this transformer over here, but I don't totally understand how that works out.
+[0:29.38] I'm assuming the transformer is being used for this, and these are 600 volts, 60 amp, 600 volts, 60 amp, 600 volts, these ones have fuses, what's, yeah, so like, what's the purpose of these ones, so is this, is that, is this the common ground, and these two are kind of connected with each other, um, and so that's just like going to building, all right, and then I, yeah, just, I can tell from the back here,
+[1:04.34] here, there's nothing going on behind it, it's just these four, so maybe that means, so I guess this is going to the atomizer, this is one of the hookups into the transformer, this is another hookup to the transformer,
+[1:23.36] so that's probably building ground, and that steps down the voltage to 400 or whatever it was, um, or things, but then that, that also kind of gets me thinking, nothing in,
+[1:42.95] that maybe nothing in here actually relates to these, yeah, I think that's kind of the takeaway, nothing relates to these two,
+[1:52.51] everything else, electrically in the enclosure is tied to some other, uh, some other system, as far as I can tell,
+[2:00.72] and then maybe last thing, so this one that was popping up and out, does not go over here, it looks like,
+[2:09.44] it's, let's see, like it, that comes down, there, and I'm assuming just goes kind of straight, down,
+[2:47.89] that way, okay, I think I see that, okay, yeah, so that one looks like it goes kind of straight
+[2:56.60] out over there.
