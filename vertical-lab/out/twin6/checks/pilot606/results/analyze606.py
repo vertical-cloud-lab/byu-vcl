@@ -33,6 +33,23 @@ sys.path.insert(0, str(VL))                # rows unpickle against twin/
 LABS = ("vertical", "conventional")
 LAB_NAME = {"vertical": "automated", "conventional": "conventional"}
 ARMS = ("gpbo7", "gpbo7_cal", "gpbo7_score", "gpbo7_ei", "bofn7", "saasbo7", "random_filtered", "random_uniform")
+# marked 2026-12-31: the pilot's two random searches drew from a region without aluminum's mineral-burden cap, which
+# every other arm's region has (stage 0's fault 2, stage0/faults/faults_s0.md). They were not rerun, so every table and
+# figure here marks them "uncapped"; stage 0 and stage 2 run them with the cap
+UNCAPPED = ("random_filtered", "random_uniform")
+UNC_NOTE = ("† uncapped: the pilot's random searches drew from a region without aluminum's mineral-burden cap, which "
+            "every other arm's region has (fault 2, found by stage 0 and fixed on 2026-12-31; stage 0's and stage 2's "
+            "random searches have the cap). Not rerun, so not like for like with the other arms.")
+
+
+def disp(a):
+    """An arm's name for a figure: the pilot's random searches are marked uncapped (fault 2)."""
+    return f"{a} (uncapped)" if a in UNCAPPED else a
+
+
+def cell(a):
+    """An arm's name for a table: the pilot's random searches get a dagger (fault 2; UNC_NOTE)."""
+    return f"`{a}` †" if a in UNCAPPED else f"`{a}`"
 MODEL = ARMS[:6]
 RANDOM = ARMS[6:]
 # the reference palette's categorical slots in fixed order, one per arm (validated: dataviz validate_palette.js)
@@ -265,12 +282,12 @@ def fig_rb(T, path):
                 ax.plot([k, k], [lo, hi], color=INK, lw=1.2, zorder=3)
                 ax.text(k, 1.04, f"{m:.2f}", ha="center", va="bottom", fontsize=7.5, color=INK)
             ax.set_xticks(range(len(arms)))
-            ax.set_xticklabels(arms, rotation=30, ha="right", fontsize=8)
+            ax.set_xticklabels([disp(a) for a in arms], rotation=30, ha="right", fontsize=8)
             ax.set_ylim(-0.04, 1.12)
             ttl = "R: confirmed recommendation, true utility" if meas == "R" else "B: best tested alloy, true utility"
             ax.set_title(f"{LAB_NAME[lab].capitalize()} lab. {ttl}", fontsize=9, color=INK, loc="left")
-    fig.suptitle("PR 606 pilot (simulated): day 365, aluminum, 8 seeds a run (automated gpbo7_cal: 7). Dots: seeds; "
-                 "bar: mean; line: 90 % t-interval", fontsize=9, color=INK2, x=0.01, ha="left")
+    fig.suptitle("PR 606 pilot (simulated), day 365, aluminum, 8 seeds. Dots: seeds; bar: mean; line: 90 % "
+                 "t-interval. Uncapped: no mineral-burden cap (fault 2)", fontsize=9, color=INK2, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -303,7 +320,7 @@ def fig_paired(W, path):
                 ax.text(x["hi"] + 0.02, y, "shown worse", fontsize=7, va="center", color=INK)
         ax.axvline(0, color=INK2, lw=1)
         ax.set_yticks([len(rr) - i for i in range(len(rr))])
-        ax.set_yticklabels([f"{a}, {LAB_NAME.get(s, s)} ({x['n']})" for a, s, _, x in rr], fontsize=7.5)
+        ax.set_yticklabels([f"{disp(a)}, {LAB_NAME.get(s, s)} ({x['n']})" for a, s, _, x in rr], fontsize=7.5)
         ax.set_title(f"{meas} minus the leader ({W['leader']}), 90 % t-interval", fontsize=9, color=INK, loc="left")
     fig.suptitle("PR 606 pilot (simulated): paired differences from section 7's leader, by lab and seed "
                  "(pairs in brackets)", fontsize=9, color=INK2, x=0.01, ha="left")
@@ -349,7 +366,7 @@ def fig_curves(T, path, xi, pilot_label=True):
                         transform=ax.transAxes)
                 ax.set_xticks([])
                 if i == 0:
-                    ax.set_title(a, fontsize=8.5, color=INK)
+                    ax.set_title(disp(a), fontsize=8.5, color=INK)
                 continue
             Y = np.array([step_on(r["curve"], grid, xi) for r in T[(lab, a)].values()])
             n = len(Y)
@@ -362,7 +379,7 @@ def fig_curves(T, path, xi, pilot_label=True):
             ax.plot(gx, m, color=COL[a], lw=2)
             ax.text(gx[-1], m[-1] + 0.03, f"{m[-1]:.2f}", ha="right", va="bottom", fontsize=7.5, color=INK)
             if i == 0:
-                ax.set_title(a, fontsize=8.5, color=INK)
+                ax.set_title(disp(a), fontsize=8.5, color=INK)
             if j == 0:
                 ax.set_ylabel(f"{LAB_NAME[lab]} lab\nbest true utility", fontsize=8, color=INK)
             if i == 1:
@@ -371,7 +388,8 @@ def fig_curves(T, path, xi, pilot_label=True):
     what = "days" if xi == 0 else "the lab's spend (to the smallest final spend among its runs)"
     fig.suptitle(("PILOT DATA (simulated), PR 606: " if pilot_label else "") +
                  f"best new aluminum alloy tested, against {what}. Line: mean over seeds; band: 90 % t-interval; "
-                 "dashed gray: filtered random search's mean", fontsize=9, color=INK2, x=0.01, ha="left")
+                 "dashed gray: filtered random search's mean (uncapped: no mineral-burden cap, fault 2)", fontsize=9,
+                 color=INK2, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -426,7 +444,7 @@ def main():
                 continue
             s = summ[k]
             R, B = s["R"], s["B"]
-            L.append(f"| {LAB_NAME[lab]} | `{a}` | {s['n']} | {R[0]:.3f} [{R[1]:.3f}, {R[2]:.3f}] | "
+            L.append(f"| {LAB_NAME[lab]} | {cell(a)} | {s['n']} | {R[0]:.3f} [{R[1]:.3f}, {R[2]:.3f}] | "
                      f"{B[0]:.3f} [{B[1]:.3f}, {B[2]:.3f}] | {s['R_zero']} | {s['R_one_test']} | {s['Rq']:.3f} | "
                      f"{f3(s['Rc'])} ({s['Rc_none']}) | {s['n_new']:.0f} | {s['cu_B']:.3f} | {s['cpu_h']:.1f} "
                      f"({s['cpu_h_min']:.1f}-{s['cpu_h_max']:.1f}) | {s['jobs']:.1f} ({s['jobs_max']}) | "
@@ -444,13 +462,13 @@ def main():
                     continue
                 cells.append(f"{x['mean']:+.3f} [{x['lo']:+.3f}, {x['hi']:+.3f}] ({x['n']})"
                              + (" **shown worse**" if x["worse"] else ""))
-            L.append(f"| `{a}` | {meas} | " + " | ".join(cells) + " |")
+            L.append(f"| {cell(a)} | {meas} | " + " | ".join(cells) + " |")
     L += ["", "**What the rule sends to the full rerun**", "", "| Lab | Arm | Goes | Why |", "|---|---|---|---|"]
     for lab in LABS:
         for a in ARMS:
             if (lab, a) not in T:
                 continue
-            L.append(f"| {LAB_NAME[lab]} | `{a}` | {'yes' if a in W['go'][lab] else 'no'} | "
+            L.append(f"| {LAB_NAME[lab]} | {cell(a)} | {'yes' if a in W['go'][lab] else 'no'} | "
                      f"{'; '.join(W['why'][lab][a]) or '–'} |")
     sd = W["seeds"]
     L += ["", "**Seeds (section 7: 80 % power, two-sided 5 %, paired; pooled paired sd among the arms that go, "
@@ -468,8 +486,9 @@ def main():
         for a in ARMS:
             k = f"{lab}|{a}"
             if k in summ:
-                L.append(f"| {LAB_NAME[lab]} | `{a}` | " + " | ".join(f"{summ[k]['R_by_day'][d]:.3f}"
+                L.append(f"| {LAB_NAME[lab]} | {cell(a)} | " + " | ".join(f"{summ[k]['R_by_day'][d]:.3f}"
                                                                         for d in REC_DAYS) + " |")
+    L = [UNC_NOTE, ""] + L
     (HERE / "table_arms606.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     print(json.dumps({k: W[k] for k in ("leader", "leader_if_saasbo7_competes", "go", "automated_order", "seeds",

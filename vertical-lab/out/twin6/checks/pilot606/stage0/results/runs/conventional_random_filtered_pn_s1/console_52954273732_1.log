@@ -1,0 +1,9 @@
+conventional_random_filtered_pn_s1: fresh; stop at 4.5 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'pilot', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [120, 240, 365], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'off'}
+conventional_random_filtered_pn_s1: kept the state at day 120 (7003252 bytes)
+conventional_random_filtered_pn_s1: kept the state at day 240 (7495048 bytes)
+confirm day 270 flaime_al: 145 (new lot), 29 (same lot), 155 (same lot)
+confirm day 300 flaime_al: 94 (same lot), 92 (same lot), 187 (same lot)
+flaime_al best_new 0.7456461014315845 tested 41
+onr_cu best_new 0.0 tested 1
+written conventional_random_filtered_pn_s1 cpu_run_s 948.8 hook 47.0 {'VmPeak_MB': 1562.9, 'VmSize_MB': 1498.9, 'VmHWM_MB': 1048.7, 'VmRSS_MB': 985.1}
+conventional_random_filtered_pn_s1: kept the finished state at day 365 (8189012 bytes)

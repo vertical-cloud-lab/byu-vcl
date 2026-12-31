@@ -2,73 +2,66 @@
  "status": "done",
  "day": 365,
  "timing": {
-  "wall_seconds": 2108.7,
-  "cpu_seconds": 2108.5,
+  "wall_seconds": 3240.1,
+  "cpu_seconds": 3239.9,
   "loadavg_start": [
-   2.16,
-   2.2,
-   2.03
+   2.01,
+   2.17,
+   2.12
   ],
   "loadavg_end": [
-   2.16,
-   2.2,
-   2.03
+   1.21,
+   1.73,
+   1.96
   ],
   "vcpus": 4,
   "segments": [
    {
     "cpu": "AMD EPYC 9V74 80-Core Processor",
     "from_day": 0.0,
-    "cpu_seconds": 243.6,
-    "wall_seconds": 243.6,
+    "cpu_seconds": 303.3,
+    "wall_seconds": 303.3,
     "to_day": 120.0
    },
    {
     "cpu": "AMD EPYC 9V74 80-Core Processor",
     "from_day": 120.0,
-    "cpu_seconds": 619.3,
-    "wall_seconds": 619.3,
+    "cpu_seconds": 853.8,
+    "wall_seconds": 853.9,
     "to_day": 240.0
    },
    {
     "cpu": "AMD EPYC 9V74 80-Core Processor",
     "from_day": 240.0,
-    "cpu_seconds": 637.8,
-    "wall_seconds": 637.9,
-    "to_day": 320.0
+    "cpu_seconds": 1256.7,
+    "wall_seconds": 1256.7,
+    "to_day": 316.0
    },
    {
     "cpu": "AMD EPYC 9V74 80-Core Processor",
-    "from_day": 320.0,
-    "cpu_seconds": 229.8,
-    "wall_seconds": 229.9,
-    "to_day": 336.0
+    "from_day": 316.0,
+    "cpu_seconds": 464.8,
+    "wall_seconds": 464.8,
+    "to_day": 348.0
    },
    {
     "cpu": "AMD EPYC 9V74 80-Core Processor",
-    "from_day": 336.0,
-    "cpu_seconds": 138.2,
-    "wall_seconds": 138.2,
-    "to_day": 352.0
+    "from_day": 348.0,
+    "cpu_seconds": 194.2,
+    "wall_seconds": 194.3,
+    "to_day": 364.0
    },
    {
     "cpu": "AMD EPYC 9V74 80-Core Processor",
-    "from_day": 352.0,
-    "cpu_seconds": 239.3,
-    "wall_seconds": 239.3,
-    "to_day": 365.0
-   },
-   {
-    "cpu": "AMD EPYC 9V74 80-Core Processor",
-    "from_day": 365.0,
-    "cpu_seconds": 0.5,
-    "wall_seconds": 0.5,
+    "from_day": 364.0,
+    "cpu_seconds": 167.1,
+    "wall_seconds": 167.1,
     "to_day": 365.0
    }
   ]
  },
- "VmPeak_MB": 1576.4,
- "VmSize_MB": 1512.4,
- "VmHWM_MB": 1049.9,
- "VmRSS_MB": 986.3
+ "VmPeak_MB": 1699.2,
+ "VmSize_MB": 1635.2,
+ "VmHWM_MB": 1192.4,
+ "VmRSS_MB": 1128.5
 }

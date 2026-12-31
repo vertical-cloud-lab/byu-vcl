@@ -2,22 +2,22 @@
  "status": "done",
  "day": 240,
  "timing": {
-  "wall_seconds": 1924.9,
-  "cpu_seconds": 1922.4,
+  "wall_seconds": 1512.6,
+  "cpu_seconds": 1511.1,
   "loadavg_start": [
-   1.47,
-   0.56,
-   0.21
+   1.1,
+   0.38,
+   0.13
   ],
   "loadavg_end": [
-   1.32,
-   1.78,
-   1.82
+   1.34,
+   1.18,
+   1.0
   ],
   "vcpus": 4
  },
- "VmPeak_MB": 1621.9,
- "VmSize_MB": 1557.9,
- "VmHWM_MB": 1110.7,
- "VmRSS_MB": 1047.1
+ "VmPeak_MB": 1625.6,
+ "VmSize_MB": 1561.6,
+ "VmHWM_MB": 1115.2,
+ "VmRSS_MB": 1051.5
 }

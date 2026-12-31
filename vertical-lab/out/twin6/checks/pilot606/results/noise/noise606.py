@@ -48,6 +48,16 @@ ARMS = ("gpbo7", "gpbo7_cal", "gpbo7_score", "gpbo7_ei", "bofn7", "saasbo7", "ra
 COL = dict(zip(ARMS, ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647")))
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 SEL, CHK = (0, 1, 2, 3), (4, 5, 6, 7)
+# marked 2026-12-31: the pilot's two random searches drew from a region without aluminum's mineral-burden cap (stage 0's
+# fault 2); not rerun, so every table and figure here marks them uncapped (results/analyze606.py has the same note)
+UNCAPPED = ("random_filtered", "random_uniform")
+UNC_NOTE = ("† uncapped: the pilot's random searches drew from a region without aluminum's mineral-burden cap, which "
+            "every other arm's region has (fault 2, found by stage 0 and fixed on 2026-12-31; stage 0's and stage 2's "
+            "random searches have the cap). Not rerun, so not like for like with the other arms.")
+
+
+def disp(a):
+    return f"{a} (uncapped)" if a in UNCAPPED else a
 
 
 def name(c):
@@ -255,11 +265,11 @@ def fig_arms(runs, chosen, path, lim=0.5):
         ax.axvline(0, color=INK2, lw=1)
         ax.set_xlim(-lim, lim)
         ax.set_yticks([len(rows) - i for i in range(len(rows))])
-        ax.set_yticklabels([f"{a}, {what}" for a, what, _ in rows], fontsize=7)
+        ax.set_yticklabels([f"{disp(a)}, {what}" for a, what, _ in rows], fontsize=7)
         ax.set_title(f"{LAB_NAME[lab]} lab, all 8 seeds", fontsize=8.5, color=INK, loc="left")
         ax.set_xlabel("difference in R (true utility), chosen rule minus recorded rule", fontsize=8, color=INK2)
     fig.suptitle(f"PR 606 pilot (simulated): replayed recommendations, '{name(chosen)}' against the recorded rule, "
-                 "paired by run, 90 % t-interval (dot: day 365; square: mean over the nine monthly dates)",
+                 "paired by run, 90 % t-interval (dot: day 365; square: the nine monthly dates). Uncapped: fault 2",
                  fontsize=8.5, color=INK2, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(path, dpi=150)
@@ -295,8 +305,9 @@ def fig_calibration(runs, chosen, path):
     ax.set_xlabel("stated probability the recommended alloy passes every rule", fontsize=8, color=INK2)
     ax.set_ylabel("share of its tested parts that truly pass", fontsize=8, color=INK2)
     ax.legend(fontsize=8, frameon=False, loc="upper left")
-    ax.set_title("PR 606 pilot (simulated): calibration of the recommendation,\nevery arm, lab and date (labels: "
-                 "recommendations in the bin;\nbins with fewer than 5 left out)", fontsize=8.5, color=INK, loc="left")
+    ax.set_title("PR 606 pilot (simulated): calibration of the recommendation,\nevery arm (the random searches "
+                 "uncapped, fault 2), lab and date\n(labels: recommendations in the bin; bins with fewer than 5 left "
+                 "out)", fontsize=8.5, color=INK, loc="left")
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -388,7 +399,7 @@ def main():
                     x = per_arm(runs, c, seeds).get(f"{lab}|{a}")
                     if not x:
                         continue
-                    L.append(f"| {LAB_NAME.get(lab, 'both')} | `{a}` | {name(c)} | {x['n']} | {x['R']:.3f} | "
+                    L.append(f"| {LAB_NAME.get(lab, 'both')} | `{a}`{' †' if a in UNCAPPED else ''} | {name(c)} | {x['n']} | {x['R']:.3f} | "
                              f"{ci_txt(x['dR'])} | {x['Rm']:.3f} | {ci_txt(x['dRm'])} | {x['zero']:.2f} | "
                              f"{x['zero_m']:.2f} | {f2(x['fail_m'])} | {f3(x['stated'])} | {f3(x['actual'])} |")
     L += ["", "**Calibration, every arm, lab and date, all seeds: stated probability of passing against the share of "
@@ -427,6 +438,7 @@ def main():
     L.append(f"| recorded rule (V0) | {sc_sw[BASE]['R']:.3f} | {sc_sw[BASE]['Rm']:.3f} | {sc[BASE]['R']:.3f} |")
     L += ["", f"Chosen this way: {name(sw)}. On seeds 0-3, R minus the recorded rule: "
           f"{ci_txt(out['swap']['check']['dR'])} (monthly {ci_txt(out['swap']['check']['dRm'])})."]
+    L = [UNC_NOTE, ""] + L
     (HERE / "noise606_tables.md").write_text("\n".join(L) + "\n")
     fig_configs(runs, sc, chosen, HERE / "fig_noise_configs606.png")
     fig_arms(runs, chosen, HERE / "fig_noise_arms606.png")

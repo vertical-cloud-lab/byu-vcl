@@ -1,0 +1,9 @@
+vertical_bofn7_s0: resuming from out/twin6/checks/pilot606/stage0/runs/vertical_bofn7_s0/vertical_bofn7_s0.ckpt.xz; stop at 4.5 h; memory restart at 0.6 of the cap (7812 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [120, 240, 365], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'off'}
+vertical_bofn7_s0: saved at day 341.708 (18880028 bytes) and carried on
+vertical_bofn7_s0: saved at day 350.417 (23290624 bytes) and carried on
+vertical_bofn7_s0: saved at day 357.208 (25959656 bytes) and carried on
+vertical_bofn7_s0: saved at day 364.458 (24318504 bytes) and carried on
+flaime_al best_new 0.8208764217972083 tested 395
+onr_cu best_new 0.0 tested 3
+written vertical_bofn7_s0 cpu_run_s 32001.5 hook 184.3 {'VmPeak_MB': 2731.1, 'VmSize_MB': 2463.7, 'VmHWM_MB': 2216.5, 'VmRSS_MB': 1949.3}
+vertical_bofn7_s0: kept the finished state at day 365 (28096924 bytes)

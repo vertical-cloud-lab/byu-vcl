@@ -2,45 +2,45 @@
  "status": "done",
  "day": 365,
  "timing": {
-  "wall_seconds": 811.1,
-  "cpu_seconds": 811.1,
+  "wall_seconds": 1217.7,
+  "cpu_seconds": 1217.6,
   "loadavg_start": [
-   2.22,
-   1.87,
-   1.04
+   2.06,
+   2.05,
+   1.32
   ],
   "loadavg_end": [
-   2.07,
-   2.05,
-   1.38
+   2.3,
+   2.2,
+   1.71
   ],
   "vcpus": 4,
   "segments": [
    {
-    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
     "from_day": 0.0,
-    "cpu_seconds": 216.6,
-    "wall_seconds": 216.6,
+    "cpu_seconds": 288.4,
+    "wall_seconds": 288.4,
     "to_day": 120.0
    },
    {
-    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
     "from_day": 120.0,
-    "cpu_seconds": 274.1,
-    "wall_seconds": 274.1,
+    "cpu_seconds": 427.6,
+    "wall_seconds": 427.6,
     "to_day": 240.0
    },
    {
-    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
     "from_day": 240.0,
-    "cpu_seconds": 320.4,
-    "wall_seconds": 320.4,
+    "cpu_seconds": 501.6,
+    "wall_seconds": 501.7,
     "to_day": 365.0
    }
   ]
  },
- "VmPeak_MB": 1535.3,
- "VmSize_MB": 1471.3,
- "VmHWM_MB": 1016.2,
- "VmRSS_MB": 952.6
+ "VmPeak_MB": 1544.8,
+ "VmSize_MB": 1480.8,
+ "VmHWM_MB": 1013.4,
+ "VmRSS_MB": 949.7
 }

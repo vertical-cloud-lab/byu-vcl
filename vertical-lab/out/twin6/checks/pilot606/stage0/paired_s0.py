@@ -103,6 +103,13 @@ def load_run(d: Path):
     return out
 
 
+def _rel(p):
+    try:
+        return str(Path(p).resolve().relative_to(VL))
+    except ValueError:
+        return str(p)
+
+
 def ci90(x):
     x = np.asarray([v for v in x if v is not None and not (isinstance(v, float) and math.isnan(v))], float)
     if len(x) < 2:
@@ -171,7 +178,13 @@ def main(argv):
         g["cpu_h"] = dict(new=float(np.mean([r.get("cpu_h") or 0 for _, r, _ in pairs])),
                           old=float(np.mean([o.get("cpu_h") or 0 for _, _, o in pairs])))
         res.append(g)
-    out = dict(runs=runs, groups=res, flags=flags)
+    paired_names = set()
+    for (l2, a2, s, d2, scr, v), r in by.items():
+        o = by.get((l2, a2, s, d2, scr, "pilot" if v == "fixed" else "fixed"))
+        if o is not None:
+            paired_names |= {r["name"], o["name"]}
+    unpaired = sorted(r["name"] for r in runs if r["name"] not in paired_names)
+    out = dict(runs=runs, groups=res, flags=flags, unpaired=unpaired)
     (HERE / "paired_s0.json").write_text(json.dumps(out, indent=1, default=str))
     L = ["# Stage 0: the noise fixes inside the planners, new against the pilot's version (paired)", "",
          "Written by `paired_s0.py`. Each row pairs the same lab, planner, seed and horizon run twice under stage 0's "
@@ -181,9 +194,15 @@ def main(argv):
          "dollars to T90 (90 % of the seed's oracle; misses count at the horizon and the lab's cap). R: the true "
          "utility of part 2's recommendation at the horizon. Fail: the share of tested new alloys whose true utility "
          "is 0. Everything is simulated.", "",
-         f"{len(runs)} runs read from `{root}`; {sum(r['status'] == 'done' for r in runs)} finished. Not in this "
+         "**Rows replaced on 2026-12-31** (`results/superseded/README.md`): the 24 `random_filtered` runs, rerun with "
+         "aluminum's mineral-burden cap (fault 2), and `vertical_bofn7_pn_s3_d240`, rerun with fault 3's fix (run "
+         "52954273732, code 0adfdbd). The table reads `results/runs/`, which holds the replacements; the old rows are "
+         "in `results/superseded/`.", "",
+         f"{len(runs)} runs read from `{_rel(root)}`; {sum(r['status'] == 'done' for r in runs)} finished. Not in this "
          f"table: {len(other)} runs whose names are not a pair's ({', '.join(f'`{n}`' for n in other)}; the speed "
-         "cut's check is `cutcheck_s0.md`).", "",
+         "cut's check is `cutcheck_s0.md`), and "
+         f"{len(unpaired)} runs with no partner of the other noise variant ({', '.join(f'`{n}`' for n in unpaired)}: "
+         "the full-year cost check, the new arms and the screen cases).", "",
          "| Lab | Planner | Day | Seeds | B: new / old / diff [90 %] | Days to T90: diff [90 %] | $k to T90: diff [90 %] "
          "| R: diff [90 %] | Fail share: new / old | Reached T90: new / old | CPU-h a run: new / old |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]

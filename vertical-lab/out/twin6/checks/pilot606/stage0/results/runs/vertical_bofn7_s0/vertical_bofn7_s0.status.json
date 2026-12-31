@@ -1,0 +1,102 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 32070.0,
+  "cpu_seconds": 32001.5,
+  "loadavg_start": [
+   1.22,
+   1.26,
+   1.21
+  ],
+  "loadavg_end": [
+   1.08,
+   1.18,
+   1.18
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 0.0,
+    "cpu_seconds": 168.7,
+    "wall_seconds": 168.7,
+    "to_day": 120.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 120.0,
+    "cpu_seconds": 1685.6,
+    "wall_seconds": 1687.7,
+    "to_day": 240.0
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 240.0,
+    "cpu_seconds": 3636.4,
+    "wall_seconds": 3641.1,
+    "to_day": 295.542
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 295.542,
+    "cpu_seconds": 3621.4,
+    "wall_seconds": 3628.9,
+    "to_day": 312.5
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 312.5,
+    "cpu_seconds": 3616.8,
+    "wall_seconds": 3626.4,
+    "to_day": 324.583
+   },
+   {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "from_day": 324.583,
+    "cpu_seconds": 3501.2,
+    "wall_seconds": 3508.0,
+    "to_day": 333.125
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 333.125,
+    "cpu_seconds": 3749.2,
+    "wall_seconds": 3754.6,
+    "to_day": 341.708
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 341.708,
+    "cpu_seconds": 3782.0,
+    "wall_seconds": 3790.5,
+    "to_day": 350.417
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 350.417,
+    "cpu_seconds": 3594.6,
+    "wall_seconds": 3603.8,
+    "to_day": 357.208
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 357.208,
+    "cpu_seconds": 3828.6,
+    "wall_seconds": 3840.9,
+    "to_day": 364.458
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 364.458,
+    "cpu_seconds": 817.0,
+    "wall_seconds": 819.4,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 2731.1,
+ "VmSize_MB": 2463.7,
+ "VmHWM_MB": 2216.5,
+ "VmRSS_MB": 1949.3
+}

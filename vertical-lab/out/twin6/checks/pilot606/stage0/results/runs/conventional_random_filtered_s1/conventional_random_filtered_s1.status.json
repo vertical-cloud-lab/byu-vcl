@@ -2,45 +2,45 @@
  "status": "done",
  "day": 365,
  "timing": {
-  "wall_seconds": 612.1,
-  "cpu_seconds": 612.0,
+  "wall_seconds": 945.3,
+  "cpu_seconds": 945.3,
   "loadavg_start": [
-   2.15,
-   1.75,
-   0.88
+   2.1,
+   1.94,
+   1.14
   ],
   "loadavg_end": [
-   2.06,
-   1.95,
-   1.17
+   2.32,
+   2.13,
+   1.5
   ],
   "vcpus": 4,
   "segments": [
    {
-    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
     "from_day": 0.0,
-    "cpu_seconds": 161.3,
-    "wall_seconds": 161.3,
+    "cpu_seconds": 237.3,
+    "wall_seconds": 237.3,
     "to_day": 120.0
    },
    {
-    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
     "from_day": 120.0,
-    "cpu_seconds": 213.8,
-    "wall_seconds": 213.8,
+    "cpu_seconds": 337.2,
+    "wall_seconds": 337.2,
     "to_day": 240.0
    },
    {
-    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
     "from_day": 240.0,
-    "cpu_seconds": 236.9,
-    "wall_seconds": 237.0,
+    "cpu_seconds": 370.8,
+    "wall_seconds": 370.8,
     "to_day": 365.0
    }
   ]
  },
- "VmPeak_MB": 1526.2,
- "VmSize_MB": 1462.2,
- "VmHWM_MB": 1016.9,
- "VmRSS_MB": 953.1
+ "VmPeak_MB": 1545.5,
+ "VmSize_MB": 1481.5,
+ "VmHWM_MB": 1031.1,
+ "VmRSS_MB": 967.5
 }
