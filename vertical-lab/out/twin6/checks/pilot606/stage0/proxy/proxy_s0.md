@@ -64,8 +64,8 @@ From the pilot's `gpbo7` traces, which made the same eight designs ([`startfit_s
     under 0.1 MPa per wt%, so the proxy ranks by the mineral-burden penalty alone.
   - In conventional seed 3 the fit has slopes, extrapolated from three designs (tin at 238 MPa per wt%).
   - Its rank correlation with the true utility is 0.22-0.58, and with the truth's coefficients it is -0.27 to -0.10.
-  - Among the designs the pilot's screen passes, its top 24 have a mean true utility of 0, 0, 0 and 0.033, against
-    0.021 for a random 24.
+  - Among the designs the pilot's screen passes, its top 24 have a mean true utility of 0 in four of the five fits
+    and 0.033 in the fifth, against about 0.021 for a random 24.
 - **Copper.** The saved traces keep only whether a large deposit had its tensile test, not the reading, so no fit can
   be shown from them. Three or more start designs had a test in 9 of 16 lab-seeds, the first on day 199-349
   (conventional: 2 of 8 seeds; automated: 7 of 8). Copper's fits will be in the stage-0 runs' logs: each refit prints
