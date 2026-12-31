@@ -1,0 +1,3 @@
+flaime_al pkgfn_authors groups {'C': ['c_kou', 'c_tl'], 'P': ['p_ox', 'p_sat'], 'R': ['log_por', 'log_crack'], 'T': ['ys', 'log_el']} caps 5 CAPS False effort reduced
+onr_cu pkgfn_authors groups {'C': ['c_fr', 'c_b9', 'c_k7', 'c_tl'], 'P': ['p_ox', 'p_sat'], 'R': ['log_por', 'log_crack'], 'T': ['ys', 'log_el', 'log_rate']} caps 1 CAPS False effort reduced
+('pkgfn_authors',)

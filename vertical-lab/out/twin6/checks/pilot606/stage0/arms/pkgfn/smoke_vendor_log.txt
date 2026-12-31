@@ -1,0 +1,14 @@
+shims:
+  botorch.fit_gpytorch_model -> botorch.fit.fit_gpytorch_mll
+  botorch.models.FixedNoiseGP -> SingleTaskGP(train_Yvar=...)
+  botorch.utils.gp_sampling.get_gp_samples -> botorch.sampling.pathwise.get_matheron_path_model (one path)
+  decoupled_gp_network.SingleTaskGP -> SingleTaskGP084 (condition_on_observations takes transformed inputs, as in 0.8.4)
+  GPyTorchPosterior.rsample(sample_shape, base_samples) -> GPyTorchPosterior084 (0.8.4's base-samples form) on the node GPs' posteriors
+  partial_kgfn.test_functions.manufacter_gp -> stand-in module (ManufacturingGPNetwork for an isinstance check)
+fit ok ['SingleTaskGP084', 'SingleTaskGP084', 'SingleTaskGP084'] 0.7s
+shim 3: path mean - posterior mean, max |diff| / sd: 0.07042461119704778  path sd / posterior sd: [1.01, 1.02, 1.01, 1.02, 1.03]
+shim 4: conditioned mean at the new point 0.33376124452363354 (target 0.3, noise-dependent); moved by 0.37593031853384606
+posterior-mean maximizer [[0.5615769534894814, 0.9129305471791839, 0.18755606348145734]] 1.820171813101205 30.4s
+pKGFN choice: node group [1] input [[0.0, 1.5272713078409526]]
+acq per cost by group [-0.00812709597471506, 0.0035854524119828257, -inf] 200.9s CPU
+total CPU 231.3s

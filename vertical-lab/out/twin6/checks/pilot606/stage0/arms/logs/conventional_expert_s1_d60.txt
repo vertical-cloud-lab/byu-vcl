@@ -1,0 +1,27 @@
+conventional_expert_s1: fresh; stop at 0.15 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'screen': 'pilot', 'pin_late': False}
+flaime_al best_new 0.0 tested 0
+onr_cu best_new 0.0 tested 0
+written conventional_expert_s1 cpu_run_s 226.6 hook 0.0 {'VmPeak_MB': 1404.6, 'VmSize_MB': 1340.6, 'VmHWM_MB': 861.2, 'VmRSS_MB': 797.7}
+	Command being timed: "python out/twin6/checks/pilot606/pilot606.py conventional expert 1 60 /tmp/s0arms/conventional_expert_s1_d60 hours=0.15"
+	User time (seconds): 280.85
+	System time (seconds): 1.06
+	Percent of CPU this job got: 50%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:21.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 881892
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 74
+	Minor (reclaiming a frame) page faults: 155314
+	Voluntary context switches: 202
+	Involuntary context switches: 104500
+	Swaps: 0
+	File system inputs: 18712
+	File system outputs: 2712
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

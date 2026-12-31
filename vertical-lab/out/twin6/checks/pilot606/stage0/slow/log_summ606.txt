@@ -1,0 +1,50 @@
+{
+ "baseline_search_s_pilot_runner": {
+  "mean": 3383,
+  "low": 2258,
+  "high": 4000,
+  "note": "the stuck run's own day-359 searches without cuts (its CPU and its late pin: no MKL_CBWR); a search's wall time there equals its CPU time (job cpu 8200 s of 8205 s wall)"
+ },
+ "baseline_search_cpu_s_here": {
+  "value": 4837,
+  "formula": "4533 acquisition evaluations x 1.035 s (BoTorch's path, measured on 16 designs) + 145 s of the rest of the decision (measured with the cuts, which leave it as it is)"
+ },
+ "cut_search_cpu_s_here": {
+  "value": 195.2,
+  "note": "measured, this machine (AMD EPYC 7763, the portable pin in effect)"
+ },
+ "speedup_per_decision_here": 24.8,
+ "searches_left": {
+  "day359": 8,
+  "days360_364": 5,
+  "source": "stand-in run (admit606.py)",
+  "history_mean_per_day": 1.75,
+  "history_days360_364": 8.8
+ },
+ "cpu_hours_359_365": {
+  "searches": 13,
+  "without_cuts": {
+   "mean": 12.2,
+   "low": 8.2,
+   "high": 14.4,
+   "formula": "13 searches x 2258-4000 s (mean 3383 s), the pilot's runners"
+  },
+  "with_cuts": {
+   "value": 0.7,
+   "formula": "13 searches x 195.2 s (this machine)"
+  },
+  "engine_and_saves_h": 0.1
+ },
+ "jobs": {
+  "step_timeout_h": 5.58,
+  "safe_hours": 4.4,
+  "without_cuts_with_inday_saves": {
+   "mean": 3,
+   "high": 4,
+   "formula": "ceil((13 searches x 3383 s, or 4000 s) / 4.4 h a job): a job with hours=4.4 does at least 4.4 h of searches and its last ends before the timeout"
+  },
+  "without_cuts_without_inday_saves": "never: day 359 alone needs 7.5 h (8 searches x 3383 s)",
+  "with_cuts": 1,
+  "note": "a job stops at the first hour's step after its hours and then saves, so it runs up to one search past them; with hours=5.0 the step's timeout (335 min) leaves 35 min, less than one uncut search at day 359"
+ }
+}

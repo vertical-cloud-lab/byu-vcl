@@ -1,0 +1,1330 @@
+{
+ "about": "PR 606 stage 0: why vertical_gpbo7_cal_s6 can't get past day 359, and fast606's cuts. Everything is simulated.",
+ "measured": {
+  "stuck_run": {
+   "last_segment": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 358.0,
+    "cpu_seconds": 8165.6,
+    "wall_seconds": 8169.5,
+    "to_day": 359.0
+   },
+   "day359_searches": [
+    {
+     "record": 256,
+     "idx": 251,
+     "hour": 4.0,
+     "pending": 50,
+     "wall_s": 2257.6
+    },
+    {
+     "record": 257,
+     "idx": 252,
+     "hour": 5.0,
+     "pending": 52,
+     "wall_s": 2687.1
+    },
+    {
+     "record": 258,
+     "idx": 253,
+     "hour": 6.0,
+     "pending": 55,
+     "wall_s": 2750.6
+    },
+    {
+     "record": 259,
+     "idx": 254,
+     "hour": 7.0,
+     "pending": 58,
+     "wall_s": 2612.8
+    },
+    {
+     "record": 260,
+     "idx": 251,
+     "hour": 4.0,
+     "pending": 50,
+     "wall_s": 2811.1
+    },
+    {
+     "record": 261,
+     "idx": 252,
+     "hour": 5.0,
+     "pending": 52,
+     "wall_s": 3361.5
+    },
+    {
+     "record": 262,
+     "idx": 253,
+     "hour": 6.0,
+     "pending": 55,
+     "wall_s": 3444.4
+    },
+    {
+     "record": 263,
+     "idx": 254,
+     "hour": 7.0,
+     "pending": 58,
+     "wall_s": 3297.3
+    },
+    {
+     "record": 264,
+     "idx": 255,
+     "hour": 8.0,
+     "pending": 60,
+     "wall_s": 4000.0
+    }
+   ],
+   "burst_days": [
+    319,
+    326,
+    337,
+    351,
+    358,
+    359
+   ],
+   "summary_days_300_359": {
+    "mean_searches_per_day": 1.75,
+    "mean_wall_per_search_s": 1673,
+    "max_searches_in_a_day": 8
+   }
+  },
+  "forward_run_with_cuts": {
+   "calls": [
+    {
+     "hour": 8616.0,
+     "what": "replan_held",
+     "cpu_s": 0.02,
+     "cpu_s_without_checks": null,
+     "pending": null,
+     "lab": {
+      "capacity": 8
+     },
+     "wip": {
+      "waiting": 17,
+      "limit": 73.2,
+      "pending_powders": 10,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "capacity"
+     ]
+    },
+    {
+     "hour": 8617.0,
+     "what": "replan_held",
+     "cpu_s": 0.02,
+     "cpu_s_without_checks": null,
+     "pending": null,
+     "lab": {
+      "capacity": 9
+     },
+     "wip": {
+      "waiting": 17,
+      "limit": 73.2,
+      "pending_powders": 9,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "capacity"
+     ]
+    },
+    {
+     "hour": 8618.0,
+     "what": "replan_held",
+     "cpu_s": 0.02,
+     "cpu_s_without_checks": null,
+     "pending": null,
+     "lab": {
+      "capacity": 9,
+      "ok": 1
+     },
+     "wip": {
+      "waiting": 17,
+      "limit": 73.2,
+      "pending_powders": 9,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "capacity"
+     ]
+    },
+    {
+     "hour": 8619.0,
+     "what": "no search",
+     "cpu_s": 0.01,
+     "cpu_s_without_checks": null,
+     "pending": null,
+     "lab": {
+      "capacity": 8,
+      "ok": 1
+     },
+     "wip": {
+      "waiting": 17,
+      "limit": 73.2,
+      "pending_powders": 9,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "ok"
+     ]
+    },
+    {
+     "hour": 8620.0,
+     "what": "full search",
+     "cpu_s": 219.44,
+     "cpu_s_without_checks": 172.49,
+     "pending": 50,
+     "lab": {
+      "capacity": 8,
+      "ok": 3
+     },
+     "wip": {
+      "waiting": 18,
+      "limit": 73.2,
+      "pending_powders": 10,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    {
+     "hour": 8621.0,
+     "what": "full search",
+     "cpu_s": 212.33,
+     "cpu_s_without_checks": 168.96,
+     "pending": 52,
+     "lab": {
+      "capacity": 8,
+      "ok": 3
+     },
+     "wip": {
+      "waiting": 21,
+      "limit": 73.2,
+      "pending_powders": 13,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    {
+     "hour": 8622.0,
+     "what": "full search",
+     "cpu_s": 217.28,
+     "cpu_s_without_checks": 169.71,
+     "pending": 55,
+     "lab": {
+      "capacity": 8,
+      "ok": 3
+     },
+     "wip": {
+      "waiting": 24,
+      "limit": 73.2,
+      "pending_powders": 16,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    {
+     "hour": 8623.0,
+     "what": "full search",
+     "cpu_s": 223.26,
+     "cpu_s_without_checks": 177.31,
+     "pending": 58,
+     "lab": {
+      "capacity": 8,
+      "ok": 4
+     },
+     "wip": {
+      "waiting": 27,
+      "limit": 73.2,
+      "pending_powders": 19,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    {
+     "hour": 8624.0,
+     "what": "full search",
+     "cpu_s": 223.63,
+     "cpu_s_without_checks": 175.09,
+     "pending": 60,
+     "lab": {
+      "capacity": 9,
+      "ok": 3
+     },
+     "wip": {
+      "waiting": 30,
+      "limit": 73.2,
+      "pending_powders": 21,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    {
+     "hour": 8625.0,
+     "what": "full search",
+     "cpu_s": 374.49,
+     "cpu_s_without_checks": 327.91,
+     "pending": 62,
+     "lab": {
+      "capacity": 9,
+      "ok": 3
+     },
+     "wip": {
+      "waiting": 33,
+      "limit": 73.2,
+      "pending_powders": 24,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "ok",
+      "ok",
+      "ok"
+     ]
+    },
+    {
+     "hour": 8626.0,
+     "what": "full search",
+     "cpu_s": 222.16,
+     "cpu_s_without_checks": 174.62,
+     "pending": 65,
+     "lab": {
+      "capacity": 10,
+      "ok": 2
+     },
+     "wip": {
+      "waiting": 36,
+      "limit": 73.2,
+      "pending_powders": 27,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "ok",
+      "ok",
+      "capacity"
+     ]
+    },
+    {
+     "hour": 8627.0,
+     "what": "replan_held",
+     "cpu_s": 0.02,
+     "cpu_s_without_checks": null,
+     "pending": null,
+     "lab": {
+      "capacity": 10
+     },
+     "wip": {
+      "waiting": 38,
+      "limit": 73.2,
+      "pending_powders": 29,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "capacity"
+     ]
+    },
+    {
+     "hour": 8628.0,
+     "what": "no search",
+     "cpu_s": 0.02,
+     "cpu_s_without_checks": null,
+     "pending": null,
+     "lab": {
+      "capacity": 10
+     },
+     "wip": {
+      "waiting": 38,
+      "limit": 73.2,
+      "pending_powders": 29,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "capacity"
+     ]
+    },
+    {
+     "hour": 8629.0,
+     "what": "replan_held",
+     "cpu_s": 0.02,
+     "cpu_s_without_checks": null,
+     "pending": null,
+     "lab": {
+      "capacity": 11,
+      "ok": 1
+     },
+     "wip": {
+      "waiting": 38,
+      "limit": 73.2,
+      "pending_powders": 28,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "capacity"
+     ]
+    },
+    {
+     "hour": 8630.0,
+     "what": "no search",
+     "cpu_s": 0.01,
+     "cpu_s_without_checks": null,
+     "pending": null,
+     "lab": {
+      "capacity": 11
+     },
+     "wip": {
+      "waiting": 38,
+      "limit": 73.2,
+      "pending_powders": 28,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "capacity"
+     ]
+    },
+    {
+     "hour": 8631.0,
+     "what": "no search",
+     "cpu_s": 0.01,
+     "cpu_s_without_checks": null,
+     "pending": null,
+     "lab": {
+      "capacity": 10,
+      "ok": 1
+     },
+     "wip": {
+      "waiting": 38,
+      "limit": 73.2,
+      "pending_powders": 28,
+      "budget_left": Infinity
+     },
+     "powders": [
+      "ok"
+     ]
+    }
+   ],
+   "full_searches": 7,
+   "search_cpu_s_without_checks": [
+    172.49,
+    168.96,
+    169.71,
+    177.31,
+    175.09,
+    327.91,
+    174.62
+   ],
+   "search_cpu_s_with_checks": [
+    219.44,
+    212.33,
+    217.28,
+    223.26,
+    223.63,
+    374.49,
+    222.16
+   ],
+   "mean_search_cpu_s_without_checks": 195.2
+  },
+  "one_acquisition_both_ways": {
+   "botorch_s_per_design": 1.035,
+   "rows_s_per_design_8": 0.0085,
+   "rows_s_per_design_64": 0.0056,
+   "rows_vs_botorch_max_abs": 2.551e-12,
+   "rows_vs_botorch_max_rel": 4.317e-14,
+   "rows_8_vs_64_max_abs": 2.675e-11,
+   "build_cpu_s": 51.0,
+   "botorch_chunks_bit_identical": true,
+   "same_order": true,
+   "speedup_per_design": 184.8
+  },
+  "baseline_profile_pyspy_share_pct": {
+   "genetic search": 97.7,
+   "qLogNEI samples and objectives": 97.4,
+   "joint posterior, all models": 93.7,
+   "joint posterior, fully Bayesian porosity model": 83.6,
+   "predictive covariance (GPyTorch)": 72.2,
+   "K(X_full, X_train) S product": 52.6,
+   "kernel evaluations": 20.1,
+   "cached-Cholesky sampling": 2.8,
+   "meta": {
+    "samples": 113411,
+    "rate_hz": 50.0
+   }
+  },
+  "replays": {
+   "replay_snap1": {
+    "snap": "snap1.pkl",
+    "cuts": [
+     "rows",
+     "chunk"
+    ],
+    "prof": "none",
+    "cpu_s": 178.19,
+    "process_cpu_s": 181.9,
+    "acq_init_s": [
+     46.504,
+     45.828,
+     47.193
+    ],
+    "prune_s": [
+     24.537,
+     20.72,
+     24.444,
+     20.205,
+     25.671,
+     20.231
+    ],
+    "optimize_s": [
+     17.2,
+     8.46,
+     9.44
+    ],
+    "acq_evals": 4533,
+    "acq_s": 32.851,
+    "update_s": 3.097,
+    "made_s": 0.463,
+    "mem": {
+     "VmPeak_MB": 3891.8,
+     "VmSize_MB": 2076.5,
+     "VmHWM_MB": 3232.1,
+     "VmRSS_MB": 1417.5
+    },
+    "fast606": {
+     "fast": 109,
+     "slow": 3,
+     "fallback": 0,
+     "checked": 3,
+     "max_abs_obj": 2.1654433801643336e-10,
+     "max_rel_obj": 2.6574705409924545e-10,
+     "max_abs_samples": 1.5430081212741698e-08,
+     "map_dup": 9,
+     "map_nodup": 0,
+     "slow_cpu_s": 5.6012055730000085,
+     "CHECK": 0,
+     "CHUNK": 64
+    }
+   }
+  },
+  "checks": {
+   "decisions": [
+    {
+     "k": 1,
+     "hour": 8620.0,
+     "day": 359.1667,
+     "cpu_s": 219.44,
+     "cpu_s_without_checks": 172.49,
+     "pending": 50,
+     "fast606": {
+      "calls_fast": 109,
+      "calls_slow": 8,
+      "fallback": 0,
+      "checked": 8,
+      "slow_cpu_s": 46.95,
+      "max_abs_obj_cum": 7.786892242123145e-10,
+      "max_rel_obj_cum": 8.943455684100237e-10,
+      "max_abs_samples_cum": 1.5430081212741698e-08,
+      "CHECK": 16
+     },
+     "orig_idx": 251,
+     "orig_wall_s": 2811.1039,
+     "state_bitwise": {
+      "base": true,
+      "Xp": true,
+      "made_X": true,
+      "made_y": true,
+      "obs": true,
+      "ys_X": true,
+      "ys_Y": true,
+      "log_el_X": true,
+      "log_el_Y": true,
+      "log_por_X": true,
+      "log_por_Y": true,
+      "log_crack_X": true,
+      "log_crack_Y": true
+     },
+     "state_maxdiff": {
+      "base": 0.0,
+      "Xp": 0.0,
+      "made_X": 0.0,
+      "made_y": 0.0,
+      "obs": 0.0,
+      "ys_X": 0.0,
+      "ys_Y": 0.0,
+      "log_el_X": 0.0,
+      "log_el_Y": 0.0,
+      "log_por_X": 0.0,
+      "log_por_Y": 0.0,
+      "log_crack_X": 0.0,
+      "log_crack_Y": 0.0
+     },
+     "n_q": {
+      "ys": 485,
+      "log_el": 485,
+      "log_por": 579,
+      "log_crack": 579
+     },
+     "orig_n_q": {
+      "ys": 485,
+      "log_el": 485,
+      "log_por": 579,
+      "log_crack": 579
+     },
+     "what": {
+      "ys": "cond",
+      "log_el": "cond",
+      "log_por": "cond",
+      "log_crack": "cond",
+      "made": "same"
+     },
+     "orig_what": {
+      "ys": "cond",
+      "log_el": "cond",
+      "log_por": "cond",
+      "log_crack": "cond",
+      "made": "same"
+     },
+     "picks": [
+      {
+       "i": 1,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -14.330373630812694,
+       "value_orig": -14.33037363081304,
+       "value_diff": 3.4638958368304884e-13
+      },
+      {
+       "i": 2,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -14.427887574298008,
+       "value_orig": -14.427887569036198,
+       "value_diff": -5.2618105428337e-09
+      },
+      {
+       "i": 3,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -15.068294231373851,
+       "value_orig": -15.068294231374352,
+       "value_diff": 5.009326287108706e-13
+      }
+     ],
+     "all_picks_equal": true
+    },
+    {
+     "k": 2,
+     "hour": 8621.0,
+     "day": 359.2083,
+     "cpu_s": 212.33,
+     "cpu_s_without_checks": 168.96,
+     "pending": 52,
+     "fast606": {
+      "calls_fast": 109,
+      "calls_slow": 8,
+      "fallback": 0,
+      "checked": 8,
+      "slow_cpu_s": 43.37,
+      "max_abs_obj_cum": 7.786892242123145e-10,
+      "max_rel_obj_cum": 8.943455684100237e-10,
+      "max_abs_samples_cum": 1.5430081212741698e-08,
+      "CHECK": 16
+     },
+     "orig_idx": 252,
+     "orig_wall_s": 3361.4504,
+     "state_bitwise": {
+      "base": true,
+      "Xp": true,
+      "made_X": true,
+      "made_y": true,
+      "obs": true,
+      "ys_X": true,
+      "ys_Y": true,
+      "log_el_X": true,
+      "log_el_Y": true,
+      "log_por_X": true,
+      "log_por_Y": true,
+      "log_crack_X": true,
+      "log_crack_Y": true
+     },
+     "state_maxdiff": {
+      "base": 0.0,
+      "Xp": 0.0,
+      "made_X": 0.0,
+      "made_y": 0.0,
+      "obs": 0.0,
+      "ys_X": 0.0,
+      "ys_Y": 0.0,
+      "log_el_X": 0.0,
+      "log_el_Y": 0.0,
+      "log_por_X": 0.0,
+      "log_por_Y": 0.0,
+      "log_crack_X": 0.0,
+      "log_crack_Y": 0.0
+     },
+     "n_q": {
+      "ys": 486,
+      "log_el": 486,
+      "log_por": 579,
+      "log_crack": 579
+     },
+     "orig_n_q": {
+      "ys": 486,
+      "log_el": 486,
+      "log_por": 579,
+      "log_crack": 579
+     },
+     "what": {
+      "ys": "cond",
+      "log_el": "cond",
+      "log_por": "same",
+      "log_crack": "same",
+      "made": "same"
+     },
+     "orig_what": {
+      "ys": "cond",
+      "log_el": "cond",
+      "log_por": "same",
+      "log_crack": "same",
+      "made": "same"
+     },
+     "picks": [
+      {
+       "i": 1,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -14.610981720791713,
+       "value_orig": -14.610981720793177,
+       "value_diff": 1.4637180356658064e-12
+      },
+      {
+       "i": 2,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -15.201256650660037,
+       "value_orig": -15.201256650660037,
+       "value_diff": 0.0
+      },
+      {
+       "i": 3,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -15.206404888202576,
+       "value_orig": -15.206404888202576,
+       "value_diff": 0.0
+      }
+     ],
+     "all_picks_equal": true
+    },
+    {
+     "k": 3,
+     "hour": 8622.0,
+     "day": 359.25,
+     "cpu_s": 217.28,
+     "cpu_s_without_checks": 169.71,
+     "pending": 55,
+     "fast606": {
+      "calls_fast": 109,
+      "calls_slow": 8,
+      "fallback": 0,
+      "checked": 8,
+      "slow_cpu_s": 47.57,
+      "max_abs_obj_cum": 7.786892242123145e-10,
+      "max_rel_obj_cum": 8.943455684100237e-10,
+      "max_abs_samples_cum": 1.5430081212741698e-08,
+      "CHECK": 16
+     },
+     "orig_idx": 253,
+     "orig_wall_s": 3444.3868,
+     "state_bitwise": {
+      "base": true,
+      "Xp": true,
+      "made_X": true,
+      "made_y": true,
+      "obs": true,
+      "ys_X": true,
+      "ys_Y": true,
+      "log_el_X": true,
+      "log_el_Y": true,
+      "log_por_X": true,
+      "log_por_Y": true,
+      "log_crack_X": true,
+      "log_crack_Y": true
+     },
+     "state_maxdiff": {
+      "base": 0.0,
+      "Xp": 0.0,
+      "made_X": 0.0,
+      "made_y": 0.0,
+      "obs": 0.0,
+      "ys_X": 0.0,
+      "ys_Y": 0.0,
+      "log_el_X": 0.0,
+      "log_el_Y": 0.0,
+      "log_por_X": 0.0,
+      "log_por_Y": 0.0,
+      "log_crack_X": 0.0,
+      "log_crack_Y": 0.0
+     },
+     "n_q": {
+      "ys": 486,
+      "log_el": 486,
+      "log_por": 579,
+      "log_crack": 579
+     },
+     "orig_n_q": {
+      "ys": 486,
+      "log_el": 486,
+      "log_por": 579,
+      "log_crack": 579
+     },
+     "what": {
+      "ys": "same",
+      "log_el": "same",
+      "log_por": "same",
+      "log_crack": "same",
+      "made": "same"
+     },
+     "orig_what": {
+      "ys": "same",
+      "log_el": "same",
+      "log_por": "same",
+      "log_crack": "same",
+      "made": "same"
+     },
+     "picks": [
+      {
+       "i": 1,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -14.982798992652206,
+       "value_orig": -14.982798992652778,
+       "value_diff": 5.719869022868806e-13
+      },
+      {
+       "i": 2,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -14.655515576807648,
+       "value_orig": -14.6555155760799,
+       "value_diff": -7.27748528106531e-10
+      },
+      {
+       "i": 3,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -14.45767899936131,
+       "value_orig": -14.457678999362368,
+       "value_diff": 1.0587086762825493e-12
+      }
+     ],
+     "all_picks_equal": true
+    },
+    {
+     "k": 4,
+     "hour": 8623.0,
+     "day": 359.2917,
+     "cpu_s": 223.26,
+     "cpu_s_without_checks": 177.31,
+     "pending": 58,
+     "fast606": {
+      "calls_fast": 109,
+      "calls_slow": 8,
+      "fallback": 0,
+      "checked": 8,
+      "slow_cpu_s": 45.95,
+      "max_abs_obj_cum": 7.786892242123145e-10,
+      "max_rel_obj_cum": 8.943455684100237e-10,
+      "max_abs_samples_cum": 1.5430081212741698e-08,
+      "CHECK": 16
+     },
+     "orig_idx": 254,
+     "orig_wall_s": 3297.2926,
+     "state_bitwise": {
+      "base": true,
+      "Xp": true,
+      "made_X": true,
+      "made_y": true,
+      "obs": true,
+      "ys_X": true,
+      "ys_Y": true,
+      "log_el_X": true,
+      "log_el_Y": true,
+      "log_por_X": true,
+      "log_por_Y": true,
+      "log_crack_X": true,
+      "log_crack_Y": true
+     },
+     "state_maxdiff": {
+      "base": 0.0,
+      "Xp": 0.0,
+      "made_X": 0.0,
+      "made_y": 0.0,
+      "obs": 0.0,
+      "ys_X": 0.0,
+      "ys_Y": 0.0,
+      "log_el_X": 0.0,
+      "log_el_Y": 0.0,
+      "log_por_X": 0.0,
+      "log_por_Y": 0.0,
+      "log_crack_X": 0.0,
+      "log_crack_Y": 0.0
+     },
+     "n_q": {
+      "ys": 486,
+      "log_el": 486,
+      "log_por": 580,
+      "log_crack": 580
+     },
+     "orig_n_q": {
+      "ys": 486,
+      "log_el": 486,
+      "log_por": 580,
+      "log_crack": 580
+     },
+     "what": {
+      "ys": "same",
+      "log_el": "same",
+      "log_por": "cond",
+      "log_crack": "cond",
+      "made": "same"
+     },
+     "orig_what": {
+      "ys": "same",
+      "log_el": "same",
+      "log_por": "cond",
+      "log_crack": "cond",
+      "made": "same"
+     },
+     "picks": [
+      {
+       "i": 1,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -15.391226888386704,
+       "value_orig": -15.391226888385859,
+       "value_diff": -8.455458555545192e-13
+      },
+      {
+       "i": 2,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -15.744662958964,
+       "value_orig": -15.744662958964533,
+       "value_diff": 5.329070518200751e-13
+      },
+      {
+       "i": 3,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -14.676841783837828,
+       "value_orig": -14.676841783836618,
+       "value_diff": -1.2096990076315706e-12
+      }
+     ],
+     "all_picks_equal": true
+    },
+    {
+     "k": 5,
+     "hour": 8624.0,
+     "day": 359.3333,
+     "cpu_s": 223.63,
+     "cpu_s_without_checks": 175.09,
+     "pending": 60,
+     "fast606": {
+      "calls_fast": 109,
+      "calls_slow": 8,
+      "fallback": 0,
+      "checked": 8,
+      "slow_cpu_s": 48.54,
+      "max_abs_obj_cum": 7.786892242123145e-10,
+      "max_rel_obj_cum": 8.943455684100237e-10,
+      "max_abs_samples_cum": 5.3890232720732456e-08,
+      "CHECK": 16
+     },
+     "orig_idx": 255,
+     "orig_wall_s": 3999.965,
+     "state_bitwise": {
+      "base": true,
+      "Xp": true,
+      "made_X": true,
+      "made_y": true,
+      "obs": true,
+      "ys_X": true,
+      "ys_Y": true,
+      "log_el_X": true,
+      "log_el_Y": true,
+      "log_por_X": true,
+      "log_por_Y": true,
+      "log_crack_X": true,
+      "log_crack_Y": true
+     },
+     "state_maxdiff": {
+      "base": 0.0,
+      "Xp": 0.0,
+      "made_X": 0.0,
+      "made_y": 0.0,
+      "obs": 0.0,
+      "ys_X": 0.0,
+      "ys_Y": 0.0,
+      "log_el_X": 0.0,
+      "log_el_Y": 0.0,
+      "log_por_X": 0.0,
+      "log_por_Y": 0.0,
+      "log_crack_X": 0.0,
+      "log_crack_Y": 0.0
+     },
+     "n_q": {
+      "ys": 487,
+      "log_el": 487,
+      "log_por": 580,
+      "log_crack": 580
+     },
+     "orig_n_q": {
+      "ys": 487,
+      "log_el": 487,
+      "log_por": 580,
+      "log_crack": 580
+     },
+     "what": {
+      "ys": "cond",
+      "log_el": "cond",
+      "log_por": "same",
+      "log_crack": "same",
+      "made": "same"
+     },
+     "orig_what": {
+      "ys": "cond",
+      "log_el": "cond",
+      "log_por": "same",
+      "log_crack": "same",
+      "made": "same"
+     },
+     "picks": [
+      {
+       "i": 1,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -15.301028565137994,
+       "value_orig": -15.301028565137994,
+       "value_diff": 0.0
+      },
+      {
+       "i": 2,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -15.715444780400606,
+       "value_orig": -15.715444772536305,
+       "value_diff": -7.864301210247504e-09
+      },
+      {
+       "i": 3,
+       "z_equal": true,
+       "z_maxdiff": 0.0,
+       "comp_equal": true,
+       "value_cut": -15.836880611198747,
+       "value_orig": -15.836880611200328,
+       "value_diff": 1.580957587066223e-12
+      }
+     ],
+     "all_picks_equal": true
+    },
+    {
+     "k": 6,
+     "hour": 8625.0,
+     "day": 359.375,
+     "cpu_s": 374.49,
+     "cpu_s_without_checks": 327.91,
+     "pending": 62,
+     "fast606": {
+      "calls_fast": 109,
+      "calls_slow": 8,
+      "fallback": 0,
+      "checked": 8,
+      "slow_cpu_s": 46.58,
+      "max_abs_obj_cum": 7.786892242123145e-10,
+      "max_rel_obj_cum": 8.943455684100237e-10,
+      "max_abs_samples_cum": 5.3890232720732456e-08,
+      "CHECK": 16
+     },
+     "orig": null
+    },
+    {
+     "k": 7,
+     "hour": 8626.0,
+     "day": 359.4167,
+     "cpu_s": 222.16,
+     "cpu_s_without_checks": 174.62,
+     "pending": 65,
+     "fast606": {
+      "calls_fast": 109,
+      "calls_slow": 8,
+      "fallback": 0,
+      "checked": 8,
+      "slow_cpu_s": 47.54,
+      "max_abs_obj_cum": 7.786892242123145e-10,
+      "max_rel_obj_cum": 8.943455684100237e-10,
+      "max_abs_samples_cum": 5.3890232720732456e-08,
+      "CHECK": 16
+     },
+     "orig": null
+    }
+   ],
+   "shadow": {
+    "max_abs_obj": 7.786892242123145e-10,
+    "max_rel_obj": 8.943455684100237e-10,
+    "max_abs_samples": 5.3890232720732456e-08,
+    "checked_calls": 56,
+    "fast_calls": 763,
+    "fallbacks": 0,
+    "CHECK": 16
+   },
+   "ranks": [
+    {
+     "run": "fast1",
+     "pick": 1,
+     "n_scored": 2526,
+     "n_distinct": 2526,
+     "min_gap": 6.643574579356937e-13,
+     "min_gap_top10": 6.643574579356937e-13
+    },
+    {
+     "run": "fast1",
+     "pick": 2,
+     "n_scored": 997,
+     "n_distinct": 997,
+     "min_gap": 1.90075510886345e-09,
+     "min_gap_top10": 1.90075510886345e-09
+    },
+    {
+     "run": "fast1",
+     "pick": 3,
+     "n_scored": 1010,
+     "n_distinct": 1010,
+     "min_gap": 6.394884621840902e-13,
+     "min_gap_top10": 6.394884621840902e-13
+    }
+   ],
+   "replay": [
+    {
+     "run": "fast1",
+     "snap": "snap1.pkl",
+     "picks_bitwise_equal_forward": [
+      true,
+      true,
+      true
+     ],
+     "cpu_s": 178.19,
+     "fast606": {
+      "fast": 109,
+      "slow": 3,
+      "fallback": 0,
+      "checked": 3,
+      "max_abs_obj": 2.1654433801643336e-10,
+      "max_rel_obj": 2.6574705409924545e-10,
+      "max_abs_samples": 1.5430081212741698e-08,
+      "map_dup": 9,
+      "map_nodup": 0,
+      "slow_cpu_s": 5.6012055730000085,
+      "CHECK": 0,
+      "CHUNK": 64
+     }
+    }
+   ]
+  },
+  "pin_gflops": {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "runs": [
+    {
+     "pin": "portable",
+     "state": "portable",
+     "late": false,
+     "MKL_CBWR": "COMPATIBLE",
+     "ATEN_CPU_CAPABILITY": "avx2",
+     "R": 4.97,
+     "sample": 5.61,
+     "chol": 4.08
+    },
+    {
+     "pin": "avx2",
+     "state": "avx2",
+     "late": false,
+     "MKL_CBWR": null,
+     "ATEN_CPU_CAPABILITY": "avx2",
+     "R": 19.58,
+     "sample": 29.05,
+     "chol": 8.67
+    },
+    {
+     "pin": "off",
+     "state": "off",
+     "late": false,
+     "MKL_CBWR": null,
+     "ATEN_CPU_CAPABILITY": null,
+     "R": 19.08,
+     "sample": 28.59,
+     "chol": 8.68
+    }
+   ]
+  },
+  "standin_admissions": {
+   "ckpt": "/tmp/slow/vertical_gpbo7_cal_s6.ckpt.xz",
+   "picks": "/tmp/slow/fw_picks_now.jsonl",
+   "n_standin": 9,
+   "from_hour": 8616.0,
+   "days": {
+    "359": {
+     "calls": 24,
+     "full": 8,
+     "hours": [
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      16.0
+     ],
+     "admitted_new": 23,
+     "rejected_new": 28
+    },
+    "360": {
+     "calls": 23,
+     "full": 1,
+     "hours": [
+      16.0
+     ],
+     "admitted_new": 3,
+     "rejected_new": 30
+    },
+    "361": {
+     "calls": 24,
+     "full": 1,
+     "hours": [
+      16.0
+     ],
+     "admitted_new": 0,
+     "rejected_new": 40
+    },
+    "362": {
+     "calls": 23,
+     "full": 1,
+     "hours": [
+      10.0
+     ],
+     "admitted_new": 3,
+     "rejected_new": 15
+    },
+    "363": {
+     "calls": 21,
+     "full": 1,
+     "hours": [
+      10.0
+     ],
+     "admitted_new": 4,
+     "rejected_new": 33
+    },
+    "364": {
+     "calls": 24,
+     "full": 1,
+     "hours": [
+      12.0
+     ],
+     "admitted_new": 2,
+     "rejected_new": 38
+    },
+    "365": {
+     "calls": 1,
+     "full": 0,
+     "hours": [],
+     "admitted_new": 0,
+     "rejected_new": 1
+    }
+   },
+   "searches_total": 13,
+   "cpu_s": 36.9,
+   "wall_s": 100.2,
+   "end": "dict"
+  }
+ },
+ "estimated": {
+  "baseline_search_s_pilot_runner": {
+   "mean": 3383,
+   "low": 2258,
+   "high": 4000,
+   "note": "the stuck run's own day-359 searches without cuts (its CPU and its late pin: no MKL_CBWR); a search's wall time there equals its CPU time (job cpu 8200 s of 8205 s wall)"
+  },
+  "baseline_search_cpu_s_here": {
+   "value": 4837,
+   "formula": "4533 acquisition evaluations x 1.035 s (BoTorch's path, measured on 16 designs) + 145 s of the rest of the decision (measured with the cuts, which leave it as it is)"
+  },
+  "cut_search_cpu_s_here": {
+   "value": 195.2,
+   "note": "measured, this machine (AMD EPYC 7763, the portable pin in effect)"
+  },
+  "speedup_per_decision_here": 24.8,
+  "searches_left": {
+   "day359": 8,
+   "days360_364": 5,
+   "source": "stand-in run (admit606.py)",
+   "history_mean_per_day": 1.75,
+   "history_days360_364": 8.8
+  },
+  "cpu_hours_359_365": {
+   "searches": 13,
+   "without_cuts": {
+    "mean": 12.2,
+    "low": 8.2,
+    "high": 14.4,
+    "formula": "13 searches x 2258-4000 s (mean 3383 s), the pilot's runners"
+   },
+   "with_cuts": {
+    "value": 0.7,
+    "formula": "13 searches x 195.2 s (this machine)"
+   },
+   "engine_and_saves_h": 0.1
+  },
+  "jobs": {
+   "step_timeout_h": 5.58,
+   "safe_hours": 4.4,
+   "without_cuts_with_inday_saves": {
+    "mean": 3,
+    "high": 4,
+    "formula": "ceil((13 searches x 3383 s, or 4000 s) / 4.4 h a job): a job with hours=4.4 does at least 4.4 h of searches and its last ends before the timeout"
+   },
+   "without_cuts_without_inday_saves": "never: day 359 alone needs 7.5 h (8 searches x 3383 s)",
+   "with_cuts": 1,
+   "note": "a job stops at the first hour's step after its hours and then saves, so it runs up to one search past them; with hours=5.0 the step's timeout (335 min) leaves 35 min, less than one uncut search at day 359"
+  }
+ }
+}

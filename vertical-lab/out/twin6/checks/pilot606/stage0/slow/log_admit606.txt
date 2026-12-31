@@ -1,0 +1,33 @@
+9 stand-in designs from /tmp/slow/fw_picks_now.jsonl
+loaded in 11.5 s at hour 8616.0 (day 359), pin {'pin': 'portable', 'late': True}
+day 359: 24 calls, 8 full searches at hours [4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 16.0], powders admitted 23, rejected 28
+day 360: 23 calls, 1 full searches at hours [16.0], powders admitted 3, rejected 30
+day 361: 24 calls, 1 full searches at hours [16.0], powders admitted 0, rejected 40
+day 362: 23 calls, 1 full searches at hours [10.0], powders admitted 3, rejected 15
+day 363: 21 calls, 1 full searches at hours [10.0], powders admitted 4, rejected 33
+day 364: 24 calls, 1 full searches at hours [12.0], powders admitted 2, rejected 38
+day 365: 1 calls, 0 full searches at hours [], powders admitted 0, rejected 1
+searches, days 359 to 365: 13; cpu 36.9 s, wall 100.2 s
+	Command being timed: "python out/twin6/checks/pilot606/stage0/slow/admit606.py /tmp/slow/vertical_gpbo7_cal_s6.ckpt.xz /tmp/slow/fw_picks_now.jsonl /tmp/slow/admit"
+	User time (seconds): 45.84
+	System time (seconds): 1.18
+	Percent of CPU this job got: 38%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:03.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1272764
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 324538
+	Voluntary context switches: 35
+	Involuntary context switches: 17646
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 7624
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

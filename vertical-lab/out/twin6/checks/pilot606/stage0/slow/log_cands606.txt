@@ -1,0 +1,95 @@
+pin {'pin': 'portable', 'late': False}
+build (data, model updates, cost line, Acq with pruning) cpu 51.0 s
+X_baseline (219, 23) baseline_L (16, 4, 219, 219) n_base 485 kept 219 pending 50 kept 40
+ model 0 SingleTaskGP train (485, 23) RBFKernel
+ model 1 SingleTaskGP train (485, 23) RBFKernel
+ model 2 FullyBayesianSingleTaskGP train (16, 579, 23) MaternKernel
+ model 3 SingleTaskGP train (579, 23) RBFKernel
+designs (32, 23)
+BoTorch's path, 16 designs, 8 a call: 16.56 s cpu (1.035 s a design)
+BoTorch's path, 16 designs, 4 a call (under cProfile): 16.00 s cpu; bit-identical to 8 a call: True
+         111550 function calls (108942 primitive calls) in 33.831 seconds
+
+   Ordered by: cumulative time
+   List reduced from 531 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   33.831   33.831 /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/stage0/slow/cands606.py:51(timed)
+        1    0.000    0.000   33.831   33.831 /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/stage0/slow/cands606.py:62(<lambda>)
+        1    0.000    0.000   33.831   33.831 /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bo7.py:746(__call__)
+        4    0.000    0.000   33.830    8.458 /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bo7.py:737(torch_unit)
+     44/8    0.000    0.000   33.763    4.220 /home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1783(_wrapped_call_impl)
+     44/8    0.000    0.000   33.763    4.220 /home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1791(_call_impl)
+        4    0.000    0.000   33.762    8.440 /home/runner/.local/lib/python3.14/site-packages/botorch/utils/transforms.py:396(decorated)
+        4    0.000    0.000   33.762    8.440 /home/runner/.local/lib/python3.14/site-packages/botorch/utils/transforms.py:279(decorated)
+        4    0.000    0.000   33.762    8.440 /home/runner/.local/lib/python3.14/site-packages/botorch/acquisition/monte_carlo.py:268(forward)
+        4    0.000    0.000   33.752    8.438 /home/runner/.local/lib/python3.14/site-packages/botorch/acquisition/monte_carlo.py:292(_non_reduced_forward)
+        4    0.000    0.000   33.738    8.435 /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/fast606.py:225(_get_samples_and_objectives)
+        4    0.000    0.000   33.738    8.435 /home/runner/.local/lib/python3.14/site-packages/botorch/acquisition/logei.py:527(_get_samples_and_objectives)
+        4    0.000    0.000   32.312    8.078 /home/runner/.local/lib/python3.14/site-packages/botorch/models/gpytorch.py:786(posterior)
+        4    0.000    0.000   32.241    8.060 /home/runner/.local/lib/python3.14/site-packages/botorch/models/model.py:448(posterior)
+       16    0.003    0.000   32.161    2.010 /home/runner/.local/lib/python3.14/site-packages/botorch/models/gpytorch.py:544(posterior)
+       16    0.001    0.000   32.090    2.006 /home/runner/.local/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:265(__call__)
+        4    0.071    0.018   28.427    7.107 /home/runner/.local/lib/python3.14/site-packages/botorch/models/fully_bayesian.py:1019(posterior)
+       16    0.065    0.004   24.406    1.525 /home/runner/.local/lib/python3.14/site-packages/gpytorch/models/exact_prediction_strategies.py:331(exact_prediction)
+       16    6.647    0.415   24.232    1.514 /home/runner/.local/lib/python3.14/site-packages/gpytorch/models/exact_prediction_strategies.py:414(exact_predictive_covar)
+       52   18.058    0.347   18.058    0.347 {method 'matmul' of 'torch._C.TensorBase' objects}
+       16    0.000    0.000   17.562    1.098 /home/runner/.local/lib/python3.14/site-packages/gpytorch/models/exact_prediction_strategies.py:118(_exact_predictive_covar_inv_quad_form_root)
+       16    0.006    0.000    7.677    0.480 /home/runner/.local/lib/python3.14/site-packages/gpytorch/models/exact_gp.py:355(_get_test_prior_mean_and_covariances)
+    80/56    0.298    0.004    7.661    0.137 /home/runner/.local/lib/python3.14/site-packages/gpytorch/module.py:82(__call__)
+   128/84    0.001    0.000    7.651    0.091 /home/runner/.local/lib/python3.14/site-packages/gpytorch/lazy/lazy_evaluated_kernel_tensor.py:24(wrapped)
+  232/216    0.007    0.000    7.637    0.035 /home/runner/.local/lib/python3.14/site-packages/gpytorch/utils/memoize.py:56(g)
+       36    0.001    0.000    7.612    0.211 /home/runner/.local/lib/python3.14/site-packages/gpytorch/lazy/lazy_evaluated_kernel_tensor.py:342(evaluate_kernel)
+       56    0.003    0.000    7.610    0.136 /home/runner/.local/lib/python3.14/site-packages/gpytorch/kernels/kernel.py:454(__call__)
+        8    2.306    0.288    7.017    0.877 /home/runner/.local/lib/python3.14/site-packages/gpytorch/kernels/matern_kernel.py:85(forward)
+       40    0.063    0.002    2.393    0.060 /home/runner/.local/lib/python3.14/site-packages/gpytorch/kernels/kernel.py:307(covar_dist)
+        8    0.000    0.000    2.110    0.264 /home/runner/.local/lib/python3.14/site-packages/gpytorch/kernels/kernel.py:52(dist)
+        4    0.065    0.016    1.420    0.355 /home/runner/.local/lib/python3.14/site-packages/botorch/acquisition/cached_cholesky.py:126(_get_f_X_samples)
+        4    0.000    0.000    1.378    0.345 /home/runner/.local/lib/python3.14/site-packages/torch/functional.py:1483(cdist)
+        4    1.378    0.345    1.378    0.345 {built-in method torch.cdist}
+        4    0.001    0.000    1.354    0.339 /home/runner/.local/lib/python3.14/site-packages/botorch/utils/low_rank.py:84(sample_cached_cholesky)
+       24    1.123    0.047    1.123    0.047 {method 'add' of 'torch._C.TensorBase' objects}
+        8    0.902    0.113    0.902    0.113 {built-in method torch._C._linalg.linalg_solve_triangular}
+       12    0.835    0.070    0.835    0.070 {built-in method torch.exp}
+       48    0.000    0.000    0.562    0.012 /home/runner/.local/lib/python3.14/site-packages/torch/_tensor.py:32(wrapped)
+       64    0.560    0.009    0.560    0.009 {method 'pow' of 'torch._C.TensorBase' objects}
+       32    0.004    0.000    0.496    0.015 /home/runner/.local/lib/python3.14/site-packages/gpytorch/kernels/kernel.py:26(sq_dist)
+
+
+
+rows, 16 designs, 8 a call: 2.439 s cpu, including the first call's check of BoTorch's path on 2 designs {'slow_cpu_s': 1.6963400679999978, 'map_dup': 3, 'map_nodup': 0}
+rows, 16 designs, 8 a call, again: 0.136 s cpu (0.0085 s a design); bit-identical to the first: True
+rows, 16 a call: 0.104 s; 32 designs at 64 a call: 0.179 s (0.0056 s a design)
+values (log acquisition x P(made) per $), BoTorch's path: [-56.83303664186293 -68.1900521392274  -54.62287271826654
+ -54.03005197983401 -67.32021688753079 -54.162306027032  ]
+values with rows:                                       [-56.83303664186299 -68.19005213922719 -54.62287271826659
+ -54.03005197983398 -67.32021688753078 -54.162306027032  ]
+rows (8 a call) vs BoTorch: max |diff| 2.551e-12, max relative 4.317e-14
+rows 8 vs 16 a call: bit-identical False, max |diff| 7.681e-12
+rows 8 vs 64 a call: bit-identical False, max |diff| 2.675e-11; 64 a call vs BoTorch: max |diff| 2.420e-11
+same order of the 16 designs both ways: True | smallest gap between two of BoTorch's values 4.229e-02
+STATS {'fast': 6, 'slow': 1, 'fallback': 0, 'checked': 1, 'max_abs_obj': 4.066191827689636e-14, 'max_rel_obj': 4.569664214820247e-13, 'max_abs_samples': 1.4267698134062812e-11, 'map_dup': 3, 'map_nodup': 0, 'slow_cpu_s': 1.6963400679999978}
+process cpu 90.8 s
+	Command being timed: "python out/twin6/checks/pilot606/stage0/slow/cands606.py /tmp/slow/fw/snap1.pkl"
+	User time (seconds): 75.26
+	System time (seconds): 17.22
+	Percent of CPU this job got: 45%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:23.38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3069948
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6257241
+	Voluntary context switches: 76
+	Involuntary context switches: 34804
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

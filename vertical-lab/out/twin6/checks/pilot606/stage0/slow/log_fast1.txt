@@ -1,0 +1,31 @@
+snap1.pkl: hour 8620.0, loaded in 3.1 s, pin {'pin': 'portable', 'late': False}, cuts ['rows', 'chunk'], {'VmPeak_MB': 1873.3, 'VmSize_MB': 1544.5, 'VmHWM_MB': 1242.5, 'VmRSS_MB': 914.2}
+{"cpu_s": 178.19, "wall_s": 472.58, "pending": 50, "n_base": 485, "what": {"ys": "cond", "log_el": "cond", "log_por": "cond", "log_crack": "cond", "made": "same"}}
+pick 1: value -14.330373630812694, z [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.4, 0.0, 0.065, 0.0, 0.0, 0.0, 0.0, 1.0, 217.88257711375866, 102.7700166719905, 0.9999782219528703, 205.5171904071844, 1050.010087211691, 60.01338315884285, 42.91598454449782, 61.044654675564075]
+pick 2: value -14.427887574298008, z [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.007, 0.0, 0.065, 0.0, 0.0, 0.0, 0.0, 1.0, 246.83318486072486, 100.0, 0.9997964999597992, 183.27152936981378, 1075.707235495844, 60.02253115195321, 42.56650933227714, 98.44997382237494]
+pick 3: value -15.068294231373851, z [0.0, 0.0, 0.913, 0.0, 0.0, 0.0, 0.0, 2.955, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 250.0, 100.50779995797369, 0.9913420501619696, 187.1212378151955, 1010.7365362116967, 60.02312831289449, 40.92493121592838, 105.77733531484678]
+timing: {"acq_init": [{"cpu_s": 46.504, "n_base": 485, "n_base_kept": 219, "n_pend0": 50, "n_pend": 40, "chunk": 64}, {"cpu_s": 45.828, "n_base": 485, "n_base_kept": 216, "n_pend0": 51, "n_pend": 40, "chunk": 64}, {"cpu_s": 47.193, "n_base": 485, "n_base_kept": 221, "n_pend0": 52, "n_pend": 41, "chunk": 64}], "prune": [24.537, 20.72, 24.444, 20.205, 25.671, 20.231], "optimize": [{"cpu_s": 17.2, "acq_s": 16.37, "acq_n": 2525, "ga_n_eval": 3200, "gens": 50, "pop": 64, "value": -14.329477110396297, "source": "ga"}, {"cpu_s": 8.46, "acq_s": 7.95, "acq_n": 996, "ga_n_eval": 1600, "gens": 25, "pop": 64, "value": -14.431447919566182, "source": "ga"}, {"cpu_s": 9.44, "acq_s": 8.46, "acq_n": 1009, "ga_n_eval": 1600, "gens": 25, "pop": 64, "value": -15.069005474824277, "source": "ga"}], "acq_call_s": 32.851, "acq_call_n": 4533, "acq_calls": 106, "made_s": 0.463, "made_n": 4536, "parts_s": 0.154, "update_s": 3.097, "data_s": 0.102, "cost_s": 0.091}
+process cpu 181.9 s, {'VmPeak_MB': 3891.8, 'VmSize_MB': 2076.5, 'VmHWM_MB': 3232.1, 'VmRSS_MB': 1417.5}
+fast606: {'fast': 109, 'slow': 3, 'fallback': 0, 'checked': 3, 'max_abs_obj': 2.1654433801643336e-10, 'max_rel_obj': 2.6574705409924545e-10, 'max_abs_samples': 1.5430081212741698e-08, 'map_dup': 9, 'map_nodup': 0, 'slow_cpu_s': 5.6012055730000085, 'CHECK': 0, 'CHUNK': 64}
+	Command being timed: "python out/twin6/checks/pilot606/stage0/slow/prof606.py /tmp/slow/s1/snap1.pkl /tmp/slow/runs/fast1 cuts=all prof=none check=0"
+	User time (seconds): 156.27
+	System time (seconds): 27.30
+	Percent of CPU this job got: 37%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:06.75
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3309664
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 9927092
+	Voluntary context switches: 62
+	Involuntary context switches: 71828
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1296
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

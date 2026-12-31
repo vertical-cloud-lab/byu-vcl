@@ -1,0 +1,695 @@
+{
+ "hour": 8616.0,
+ "day": 359.0,
+ "cache_n": 2,
+ "cache_t_h": 8604.0,
+ "cache": [
+  {
+   "kind": "powder",
+   "design": "dict",
+   "_acq_kind": "qLogNEI on the measured quantities (density bar and cracks as constraints) x P(made) per $"
+  },
+  {
+   "kind": "powder",
+   "design": "dict",
+   "_acq_kind": "qLogNEI on the measured quantities (density bar and cracks as constraints) x P(made) per $"
+  }
+ ],
+ "todo": [
+  {
+   "kind": "print",
+   "design": null,
+   "lot": 1956
+  },
+  {
+   "kind": "print",
+   "design": null,
+   "lot": 1952
+  },
+  {
+   "kind": "print",
+   "design": null,
+   "lot": 1888
+  },
+  {
+   "kind": "print",
+   "design": null,
+   "lot": 1884
+  },
+  {
+   "kind": "print",
+   "design": null,
+   "lot": 1950
+  },
+  {
+   "kind": "print",
+   "design": null,
+   "lot": 1886
+  },
+  {
+   "kind": "print",
+   "design": null,
+   "lot": 1890
+  }
+ ],
+ "counts": {
+  "decisions": 251,
+  "picks": 753,
+  "polished": 0,
+  "ga_only": 753,
+  "none": 0,
+  "off_grid": 1,
+  "evals": 1499409,
+  "failed": 156,
+  "inflight": 49,
+  "stale_private": 0,
+  "fit": 192,
+  "cond": 526,
+  "rebuild": 0,
+  "made_fit": 22,
+  "old_start": 1032,
+  "warm": 502,
+  "replan_held": 1413
+ },
+ "confirm_rejected": {
+  "763:print:capacity": 6,
+  "1131:print:capacity": 6,
+  "1064:print:capacity": 6,
+  "1369:print:capacity": 108,
+  "1371:print:capacity": 108,
+  "1367:print:capacity": 108
+ },
+ "status_log": {
+  "ok": 1779,
+  "capacity": 28052,
+  "kanban": 192
+ },
+ "wip": {
+  "waiting": 17,
+  "limit": 73.2,
+  "pending_powders": 10,
+  "budget_left": Infinity
+ },
+ "REPLAN_H": 24.0,
+ "N_PICK": 3,
+ "N_ASK": 24,
+ "DT_H": 1.0,
+ "daily": {
+  "300": {
+   "asked": 24,
+   "proposed": 176,
+   "held": 0,
+   "pending": 18,
+   "st": {
+    "capacity": 144,
+    "ok": 32
+   }
+  },
+  "301": {
+   "asked": 24,
+   "proposed": 77,
+   "held": 0,
+   "pending": 37,
+   "st": {
+    "capacity": 67,
+    "ok": 10
+   }
+  },
+  "302": {
+   "asked": 24,
+   "proposed": 116,
+   "held": 0,
+   "pending": 35,
+   "st": {
+    "ok": 6,
+    "capacity": 110
+   }
+  },
+  "303": {
+   "asked": 24,
+   "proposed": 225,
+   "held": 0,
+   "pending": 28,
+   "st": {
+    "capacity": 219,
+    "ok": 6
+   }
+  },
+  "304": {
+   "asked": 24,
+   "proposed": 339,
+   "held": 0,
+   "pending": 19,
+   "st": {
+    "capacity": 325,
+    "ok": 14
+   }
+  },
+  "305": {
+   "asked": 24,
+   "proposed": 398,
+   "held": 0,
+   "pending": 18,
+   "st": {
+    "capacity": 393,
+    "ok": 5
+   }
+  },
+  "306": {
+   "asked": 23,
+   "proposed": 450,
+   "held": 0,
+   "pending": 12,
+   "st": {
+    "capacity": 442,
+    "ok": 8
+   }
+  },
+  "307": {
+   "asked": 22,
+   "proposed": 179,
+   "held": 0,
+   "pending": 9,
+   "st": {
+    "capacity": 152,
+    "ok": 27
+   }
+  },
+  "308": {
+   "asked": 24,
+   "proposed": 61,
+   "held": 0,
+   "pending": 32,
+   "st": {
+    "ok": 5,
+    "capacity": 56
+   }
+  },
+  "309": {
+   "asked": 23,
+   "proposed": 93,
+   "held": 0,
+   "pending": 27,
+   "st": {
+    "capacity": 76,
+    "ok": 17
+   }
+  },
+  "310": {
+   "asked": 24,
+   "proposed": 169,
+   "held": 0,
+   "pending": 32,
+   "st": {
+    "capacity": 166,
+    "ok": 3
+   }
+  },
+  "311": {
+   "asked": 24,
+   "proposed": 245,
+   "held": 0,
+   "pending": 25,
+   "st": {
+    "capacity": 239,
+    "ok": 6
+   }
+  },
+  "312": {
+   "asked": 24,
+   "proposed": 359,
+   "held": 0,
+   "pending": 17,
+   "st": {
+    "capacity": 351,
+    "ok": 8
+   }
+  },
+  "313": {
+   "asked": 24,
+   "proposed": 471,
+   "held": 0,
+   "pending": 12,
+   "st": {
+    "capacity": 463,
+    "ok": 8
+   }
+  },
+  "314": {
+   "asked": 24,
+   "proposed": 189,
+   "held": 0,
+   "pending": 8,
+   "st": {
+    "capacity": 158,
+    "ok": 31
+   }
+  },
+  "315": {
+   "asked": 24,
+   "proposed": 57,
+   "held": 0,
+   "pending": 27,
+   "st": {
+    "ok": 11,
+    "capacity": 46
+   }
+  },
+  "316": {
+   "asked": 22,
+   "proposed": 54,
+   "held": 0,
+   "pending": 26,
+   "st": {
+    "ok": 9,
+    "capacity": 45
+   }
+  },
+  "317": {
+   "asked": 24,
+   "proposed": 93,
+   "held": 0,
+   "pending": 28,
+   "st": {
+    "capacity": 80,
+    "ok": 13
+   }
+  },
+  "318": {
+   "asked": 23,
+   "proposed": 195,
+   "held": 0,
+   "pending": 27,
+   "st": {
+    "capacity": 190,
+    "ok": 5
+   }
+  },
+  "319": {
+   "asked": 24,
+   "proposed": 294,
+   "held": 0,
+   "pending": 22,
+   "st": {
+    "capacity": 271,
+    "ok": 23
+   }
+  },
+  "320": {
+   "asked": 24,
+   "proposed": 405,
+   "held": 0,
+   "pending": 30,
+   "st": {
+    "capacity": 397,
+    "ok": 8
+   }
+  },
+  "321": {
+   "asked": 24,
+   "proposed": 165,
+   "held": 0,
+   "pending": 23,
+   "st": {
+    "capacity": 133,
+    "ok": 32
+   }
+  },
+  "322": {
+   "asked": 24,
+   "proposed": 79,
+   "held": 0,
+   "pending": 41,
+   "st": {
+    "capacity": 72,
+    "ok": 7
+   }
+  },
+  "323": {
+   "asked": 23,
+   "proposed": 60,
+   "held": 0,
+   "pending": 35,
+   "st": {
+    "ok": 10,
+    "capacity": 50
+   }
+  },
+  "324": {
+   "asked": 24,
+   "proposed": 139,
+   "held": 0,
+   "pending": 35,
+   "st": {
+    "capacity": 134,
+    "ok": 5
+   }
+  },
+  "325": {
+   "asked": 24,
+   "proposed": 266,
+   "held": 0,
+   "pending": 28,
+   "st": {
+    "capacity": 262,
+    "ok": 4
+   }
+  },
+  "326": {
+   "asked": 24,
+   "proposed": 382,
+   "held": 0,
+   "pending": 15,
+   "st": {
+    "capacity": 357,
+    "ok": 25
+   }
+  },
+  "327": {
+   "asked": 23,
+   "proposed": 469,
+   "held": 0,
+   "pending": 26,
+   "st": {
+    "capacity": 464,
+    "ok": 5
+   }
+  },
+  "328": {
+   "asked": 24,
+   "proposed": 204,
+   "held": 0,
+   "pending": 21,
+   "st": {
+    "capacity": 177,
+    "ok": 27
+   }
+  },
+  "329": {
+   "asked": 24,
+   "proposed": 94,
+   "held": 0,
+   "pending": 37,
+   "st": {
+    "capacity": 86,
+    "ok": 8
+   }
+  },
+  "330": {
+   "asked": 23,
+   "proposed": 228,
+   "held": 0,
+   "pending": 33,
+   "st": {
+    "capacity": 226,
+    "ok": 2
+   }
+  },
+  "331": {
+   "asked": 21,
+   "proposed": 316,
+   "held": 0,
+   "pending": 25,
+   "st": {
+    "capacity": 315,
+    "ok": 1
+   }
+  },
+  "332": {
+   "asked": 22,
+   "proposed": 458,
+   "held": 0,
+   "pending": 21,
+   "st": {
+    "capacity": 457,
+    "ok": 1
+   }
+  },
+  "333": {
+   "asked": 24,
+   "proposed": 569,
+   "held": 0,
+   "pending": 16,
+   "st": {
+    "capacity": 566,
+    "ok": 3
+   }
+  },
+  "334": {
+   "asked": 14,
+   "proposed": 336,
+   "held": 0,
+   "pending": 11,
+   "st": {
+    "capacity": 335,
+    "ok": 1
+   }
+  },
+  "335": {
+   "asked": 21,
+   "proposed": 169,
+   "held": 0,
+   "pending": 8,
+   "st": {
+    "capacity": 131,
+    "ok": 38
+   }
+  },
+  "336": {
+   "asked": 24,
+   "proposed": 49,
+   "held": 0,
+   "pending": 39,
+   "st": {
+    "capacity": 39,
+    "ok": 10
+   }
+  },
+  "337": {
+   "asked": 24,
+   "proposed": 149,
+   "held": 0,
+   "pending": 31,
+   "st": {
+    "capacity": 121,
+    "ok": 28
+   }
+  },
+  "338": {
+   "asked": 24,
+   "proposed": 268,
+   "held": 0,
+   "pending": 44,
+   "st": {
+    "capacity": 261,
+    "ok": 7
+   }
+  },
+  "339": {
+   "asked": 24,
+   "proposed": 385,
+   "held": 0,
+   "pending": 36,
+   "st": {
+    "capacity": 380,
+    "ok": 5
+   }
+  },
+  "340": {
+   "asked": 24,
+   "proposed": 467,
+   "held": 0,
+   "pending": 28,
+   "st": {
+    "capacity": 463,
+    "ok": 4
+   }
+  },
+  "341": {
+   "asked": 24,
+   "proposed": 568,
+   "held": 0,
+   "pending": 21,
+   "st": {
+    "capacity": 563,
+    "ok": 5
+   }
+  },
+  "342": {
+   "asked": 24,
+   "proposed": 212,
+   "held": 0,
+   "pending": 15,
+   "st": {
+    "capacity": 175,
+    "ok": 37
+   }
+  },
+  "343": {
+   "asked": 24,
+   "proposed": 49,
+   "held": 0,
+   "pending": 42,
+   "st": {
+    "capacity": 44,
+    "ok": 5
+   }
+  },
+  "344": {
+   "asked": 24,
+   "proposed": 193,
+   "held": 0,
+   "pending": 36,
+   "st": {
+    "capacity": 178,
+    "ok": 15
+   }
+  },
+  "345": {
+   "asked": 23,
+   "proposed": 303,
+   "held": 0,
+   "pending": 33,
+   "st": {
+    "capacity": 300,
+    "ok": 3
+   }
+  },
+  "346": {
+   "asked": 23,
+   "proposed": 410,
+   "held": 0,
+   "pending": 26,
+   "st": {
+    "capacity": 407,
+    "ok": 3
+   }
+  },
+  "347": {
+   "asked": 24,
+   "proposed": 547,
+   "held": 0,
+   "pending": 21,
+   "st": {
+    "capacity": 539,
+    "ok": 8
+   }
+  },
+  "348": {
+   "asked": 21,
+   "proposed": 504,
+   "held": 0,
+   "pending": 19,
+   "st": {
+    "capacity": 502,
+    "ok": 2
+   }
+  },
+  "349": {
+   "asked": 20,
+   "proposed": 158,
+   "held": 0,
+   "pending": 12,
+   "st": {
+    "capacity": 121,
+    "ok": 37
+   }
+  },
+  "350": {
+   "asked": 24,
+   "proposed": 72,
+   "held": 0,
+   "pending": 40,
+   "st": {
+    "capacity": 59,
+    "ok": 13
+   }
+  },
+  "351": {
+   "asked": 24,
+   "proposed": 196,
+   "held": 0,
+   "pending": 36,
+   "st": {
+    "capacity": 178,
+    "ok": 18
+   }
+  },
+  "352": {
+   "asked": 24,
+   "proposed": 287,
+   "held": 0,
+   "pending": 42,
+   "st": {
+    "capacity": 278,
+    "ok": 9
+   }
+  },
+  "353": {
+   "asked": 24,
+   "proposed": 419,
+   "held": 0,
+   "pending": 36,
+   "st": {
+    "capacity": 414,
+    "ok": 5
+   }
+  },
+  "354": {
+   "asked": 24,
+   "proposed": 521,
+   "held": 0,
+   "pending": 26,
+   "st": {
+    "capacity": 514,
+    "ok": 7
+   }
+  },
+  "355": {
+   "asked": 24,
+   "proposed": 568,
+   "held": 0,
+   "pending": 19,
+   "st": {
+    "capacity": 563,
+    "ok": 5
+   }
+  },
+  "356": {
+   "asked": 19,
+   "proposed": 141,
+   "held": 0,
+   "pending": 13,
+   "st": {
+    "capacity": 109,
+    "ok": 32
+   }
+  },
+  "357": {
+   "asked": 24,
+   "proposed": 69,
+   "held": 0,
+   "pending": 43,
+   "st": {
+    "ok": 7,
+    "capacity": 62
+   }
+  },
+  "358": {
+   "asked": 24,
+   "proposed": 182,
+   "held": 0,
+   "pending": 40,
+   "st": {
+    "capacity": 166,
+    "ok": 16
+   }
+  }
+ },
+ "loop": {
+  "g": 8616.0,
+  "step": 8616,
+  "q": 43,
+  "ends": 424
+ }
+}
