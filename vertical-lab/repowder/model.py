@@ -16,6 +16,7 @@ AMAZEMET's quoted 225 cm3). Everything else is proportioned from the training-vi
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import os
 import pickle
@@ -27,6 +28,27 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / ".cache"
+
+# ------------------------------------------------------------- dimensions: dims.json (PR 318, 2026-12-31)
+# The dimensions Audrey's readings (Dec 29) and the Dec 4 calipers touch, and the main ones from the videos, are in
+# dims.json, each with its source and status (measured, video, vendor or assumed); open readings are marked open.
+# Positions there are in Mark A's frame (the floor under the cone's axis, same axes as here): MARK_A is that origin in
+# this model's frame, so x_model = x_A + MARK_A[0]. The next readings are an edit there (then check_dims.py).
+DIMS_PATH = HERE / "dims.json"
+_DIMS_FILE = json.loads(DIMS_PATH.read_text())
+DIMS = _DIMS_FILE["dims"]
+MARK_A = np.array(_DIMS_FILE["frame"]["mark_a_in_model"]["value"], float)
+
+
+def dim(key: str):
+    """A value from dims.json: a float, or a tuple of floats."""
+    v = DIMS[key]["value"]
+    return tuple(float(x) for x in v) if isinstance(v, list) else float(v)
+
+
+def ax(x_a: float) -> float:
+    """x in Mark A's frame -> x in this model's frame."""
+    return float(x_a) + float(MARK_A[0])
 
 # ------------------------------------------------------------------------------------------ colours
 STEEL = (0.78, 0.79, 0.81)
@@ -79,9 +101,9 @@ COIL_Z0, COIL_Z1 = -28.0, 72.0
 # --------------------------------------------------------------- machine layout (see README: measured vs. assumed)
 # Envelope 1000 W x 800 D x 1600 H (O&MM), feet 714 x 600 (Facility Guide); proportions measured off the training
 # videos (720p frames) and AMAZEMET's 2025-26 renders, scaled to those numbers.
-Z_PLATFORM = (1130.0, 1150.0)       # the chamber's top plate; the furnace stands on it
-BODY_R, BODY_TOP = 135.0, 1345.0    # "BLUE POWER" furnace body
-Z_CR = 1219.2                        # crucible datum: where the straight bore meets the floor cone
+Z_PLATFORM = dim("furnace.platform_z")   # the chamber's top plate; the furnace stands on it (1130, 1150)
+BODY_R, BODY_TOP = dim("furnace.body_r"), dim("furnace.body_top")   # "BLUE POWER" furnace body (135, 1345)
+Z_CR = dim("furnace.crucible_datum_z")   # crucible datum: where the straight bore meets the floor cone (1219.2)
 RIM = Z_CR + BORE_STRAIGHT
 CRUCIBLE_BASE = Z_CR - FLOOR_CONE_H - CRUCIBLE_BOTTOM
 HOOD_Z0, HOOD_H1, HOOD_H2 = BODY_TOP, 55.0, 126.0
@@ -146,19 +168,32 @@ TC_PLUG_ANGLE, TC_PLUG_R = 52.0, 106.0              # its plug on the deck, behi
 # the top half, then the underside slopes down to the right at 45 deg to a narrow round bottom under the rounded end
 # The left face is 115 mm from the furnace axis and the chamber 240 deep: with the plate 186 mm in from a face 170 mm
 # out (draft 3), the door could not swing open with the stack in it, as it does in T5 25:00 and T7 45:00 (see README).
-CH_X, CH_Y = (-115.0, 230.0), (-120.0, 120.0)      # flat part; the half-round end (radius CH_Y[1]) is centred on x = CH_X[1]
-CH_TOP, CH_BOTTOM = Z_PLATFORM[0], 420.0
+# Audrey (Dec 29): the front face 120 ahead of the cone's axis and the underside 425 up (179 above the KF face), both
+# measured; the left face, the rounded end, the top and the 45 deg slope are the videos'.
+CH_X = (ax(dim("chamber.left_x")), ax(dim("chamber.round_c_x")))   # flat part (-115, 230); the half-round end
+CH_Y = (dim("chamber.front_y"), dim("chamber.front_y") + dim("chamber.depth"))   # (radius CH_Y[1]) centered on CH_X[1]
+CH_TOP, CH_BOTTOM = dim("chamber.top_z"), dim("chamber.underside_z")   # 1130 (videos), 425 (measured; was 420)
 CH_Z = (CH_BOTTOM, CH_TOP)
-SLOPE_C = 650.0                      # underside plane: z = SLOPE_C - x (45 deg), so the left wall is vertical down to 765
+SLOPE_C = CH_BOTTOM + CH_X[1]        # underside plane: z = SLOPE_C - x (45 deg), meeting the round bottom at CH_X[1]
 CH_RIGHT = CH_X[1] + CH_Y[1]         # rightmost point of the rounded end
 CH_WALL = 4.0
-CHUTE_X = 288.0                      # outlet, valve and container axis (x, y = 0): under the rounded end
-CHUTE_Z = (330.0, CH_BOTTOM)         # short cone under the chamber's bottom flange
-VALVE_Z = (300.0, 330.0)
-CLAMP_Z = (288.0, 300.0)
-CVALVE_Z = (262.0, 288.0)
-CONT_Z = (60.0, 262.0)
+CHUTE_X = float(MARK_A[0])           # the cone's axis (x, y = 0): under the rounded end; Mark A is the floor under it
+# The outlet as measured (Dec 4 calipers, Dec 29 readings): a water-cooled cone hangs under the chamber, its KF-50
+# flange's sealing face 246 above the floor, the cup (off since Dec 2026) on its KF clamp. Before PR 318's refinement
+# the outlet was the training videos' airlock stack (a short cone 330-420, a valve, the clamp at 294, a container),
+# 50 mm higher; the cup keeps that stack's parts, moved down so its clamp sits on the measured joint (CUP_PARTS).
+KF_FACE = dim("cone.kf_face_z")      # 246: the cone flange's sealing face (the KF face)
+KF_JOINT = KF_FACE - 2.0             # the joint's mid-plane (half the centering ring)
+CHUTE_Z = (KF_FACE, CH_BOTTOM)       # the cone, from its KF face to the chamber's underside
+CUP_DZ = KF_JOINT - 294.0            # -50: the videos' cup stack moved down onto the measured joint
+VALVE_Z = (300.0 + CUP_DZ, 330.0 + CUP_DZ)   # the videos' valve above their clamp: not on the measured machine
+CLAMP_Z = (288.0 + CUP_DZ, 300.0 + CUP_DZ)   # (238, 250): the KF clamp round the joint
+CVALVE_Z = (262.0 + CUP_DZ, 288.0 + CUP_DZ)
+CONT_Z = (60.0 + CUP_DZ, 262.0 + CUP_DZ)     # (10, 212)
 CONT_R = 65.0
+CUP_PARTS = ("valve", "valve_handle", "flange_clamp", "flange_clamp_b", "container", "container_handle",
+             "splash_plate")
+VIDEO_ONLY = ("valve", "valve_handle")       # the videos' valve between cone and clamp: the measured cone has none
 VIEWPORT = np.array([-15.0, CH_Y[0] - 8.0, 1035.0])   # front face, top left; x, z from DAL #189 (centre 100 mm in from the left edge, z 1035 +-40)
 VIEWPORT_N = np.array([-0.15, -1.0, 0.40]) / np.linalg.norm([-0.15, -1.0, 0.40])   # looks in and down at the plate
 
@@ -319,9 +354,32 @@ CLAMP_PTS = [np.array([DCLAMP_X, CH_Y[0] - 8.0, z]) for z in DCLAMP_Z]
 CLAMP_AXES = [np.array([0.0, 1.0, 0.0])] * 2
 KF_S = 36.0                                     # the door housing's KF clamp: this far back from the tube's outer end
 
-# blue frame: the machine's own cabinet, behind the chamber, with the induction generator, PLC and pneumatics inside
-FR_X, FR_Y, FR_Z = (CH_X[0], CH_X[0] + 745.0), (CH_Y[1] + 45.0, CH_Y[1] + 545.0), (175.0, 1600.0)
-FEET_X, FEET_Y = (CH_X[0] + 15.0, CH_X[0] + 15.0 + 714.0), (-90.0, 530.0)
+# blue frame: the machine's own cabinet, behind the chamber, with the induction generator, PLC and pneumatics inside.
+# Audrey (Dec 29): its front 148 behind the cone's axis and its underside 134 up (was 165 and 175); its sides and back
+# are the videos'. The base rails: inside faces 460 left and 205 right of the axis, 92-134 up, their front ends 4 mm
+# behind it (were centered at -388 and +326 from the axis, 110-175 up, ending 150 in front); the front feet under their
+# front ends (photo C). Which face the 460 and 205 were measured to is open; inside faces fit the 670 mm tape.
+FR_X = tuple(ax(x) for x in dim("cabinet.x"))
+FR_Y = (dim("cabinet.front_y"), dim("cabinet.back_y"))
+FR_Z = (dim("cabinet.underside_z"), dim("cabinet.top_z"))
+RAIL_W = dim("rails.w")
+RAIL_Z = dim("rails.z")
+RAIL_Y0 = dim("rails.front_y")
+_RAIL_IN = tuple(ax(x) for x in dim("rails.inside_x"))
+FEET_X = (_RAIL_IN[0] - RAIL_W / 2, _RAIL_IN[1] + RAIL_W / 2)    # the rails' center lines, with a foot under each end
+FEET_Y = dim("feet.y")
+FOOT_R = dim("feet.d") / 2
+
+# the cone's two toggle latches (green grips) on its frame's front edge, and the water couplings on its jacket
+HANDLE_X = tuple(CHUTE_X + s * dim("handles.x") for s in (-1.0, 1.0))
+HANDLE_Y = dim("handles.y")
+HANDLE_BOTTOM = CH_BOTTOM - dim("handles.drop")            # 335 (measured: 90 under the underside)
+HANDLE_PIVOT_Z = CH_BOTTOM - 26.0                          # on the latch's base, under the frame (assumed)
+HANDLE_OPEN_DEG = dim("handles.open_deg")
+HANDLE_NAMES = ("cone_latch_l", "cone_latch_r")
+COUPLING_X = CHUTE_X + dim("couplings.edge_r") + dim("couplings.body_d") / 2   # body's axis, on the 0 deg line
+COUPLING_Z = (KF_FACE - dim("couplings.bottom_below_face"), KF_FACE - dim("couplings.bottom_below_face") + 62.0)
+STUB_Z = dim("couplings.stub_z")
 
 
 def chamber_floor(x: float) -> float:
@@ -692,6 +750,10 @@ def joints() -> dict:
         # door clamps: swing in the front face's plane about the pin along +y, rod from pointing left to pointing right
         **{f"clamp{k}": dict(kind="hinge", point=tuple(float(c) for c in CLAMP_PTS[k]), axis=(0.0, 1.0, 0.0),
                              deg=CLAMP_OPEN_DEG, parts=(f"clamp{k}",)) for k in range(2)},
+        # the cone's toggle latches (PR 318, 2026-12-31): each swings its grip out and up, the left one to -x
+        **{name: dict(kind="hinge", point=(x, HANDLE_Y - 4.0, HANDLE_PIVOT_Z), axis=(0.0, s, 0.0), deg=HANDLE_OPEN_DEG,
+                      parts=(name, name + "_grip"))
+           for name, x, s in zip(HANDLE_NAMES, HANDLE_X, (1.0, -1.0))},
     }
 
 
@@ -846,6 +908,84 @@ def u_shape(w, z0, z1, x, thick):
             .threePointArc((0, z0), (-r, z0 + r)).close().extrude(thick)).val()
 
 
+def hose(pts, r: float) -> cq.Shape:
+    """A round hose of radius r swept along a spline through pts (model frame)."""
+    vs = [V(*map(float, p)) for p in pts]
+    path = cq.Wire.assembleEdges([cq.Edge.makeSpline(vs)])
+    t0 = path.tangentAt(0.0)
+    x0 = t0.cross(V(0, 0, 1)) if abs(t0.z) < 0.9 else t0.cross(V(1, 0, 0))
+    plane = cq.Plane(origin=vs[0], xDir=x0.normalized(), normal=t0)
+    return cq.Workplane(plane).circle(r).sweep(cq.Workplane().add(path), transition="round").val()
+
+
+def hose_paths() -> dict:
+    """The cone's two cooling-water hoses (model frame): from the coupling down to the floor and up its far leg into
+    the cabinet (Audrey's photos A and B: the Ø18 hose, the loop's far leg 166 mm from the axis), and the second hose
+    from the barbed fitting behind the elbow. Their routes past what the photos show are assumed."""
+    cx, fy = CHUTE_X, FR_Y[0]
+    far = dim("couplings.loop_far_r")
+    zf = COUPLING_Z[0] - dim("couplings.fitting_d")
+    first = [(COUPLING_X, 0, zf), (COUPLING_X, -4, zf - 60), (COUPLING_X + 8, -10, 42), (cx + 118, -14, 15),
+             (cx + 150, -8, 28), (cx + far, 0, 90), (cx + far, 22, 200), (cx + far + 4, 70, 300),
+             (cx + far + 14, fy - 10, 360), (cx + far + 18, fy + 12, 380)]
+    second = [(COUPLING_X - 16, 26, STUB_Z - 6), (COUPLING_X - 12, 40, STUB_Z - 60), (cx + 112, 62, 150),
+              (cx + 130, 100, 92), (cx + 150, fy - 8, 84), (cx + 158, fy + 12, 90)]
+    return {"first": first, "second": second}
+
+
+def cone_parts() -> list[Part]:
+    """The cone under the chamber as measured (Dec 4 calipers, Dec 29 readings), in place of the videos' short cone:
+    its KF-50 flange (75.89 OD, bore 48.88), sealing face KF_FACE = 246 above the floor; the neck (55.2) and spigot (40);
+    the Ø15.6 side port at 0 deg, 12.4 above the face, out to 48.3 from the axis; the water-jacketed funnel up to a frame
+    under the chamber's underside (425); the frame's two toggle latches with green grips, hanging to 335 (90 under the
+    underside); and the cooling-water couplings at 0 deg, closest edge 65.97 from the axis, body Ø33.64, its bottom 63
+    under the face, with their hoses looping to the floor. The funnel, jacket, frame and latch shapes are DAL's design
+    numbers (params.py, cad/parts.py cone_section), not measured: dims.json says which is which."""
+    P = []
+    cx = CHUTE_X
+    rb, rf, rn = dim("cone.bore") / 2, dim("cone.flange_od") / 2, dim("cone.neck_od") / 2
+    tf, L = dim("cone.flange_t"), dim("cone.spigot_len")
+    z1 = KF_FACE + L                                  # the spigot's top, where the funnel starts
+    rt, h = dim("cone.top_d") / 2, dim("cone.h")
+    fx, fy, ft = dim("cone.frame")
+    zt = CH_BOTTOM - ft                               # the frame's underside
+    spigot = lathe([(rb, 0), (rf, 0), (rf, tf * 0.5), (rn, tf), (rn, L + 2), (rb, L + 2)], KF_FACE, cx)
+    zp = KF_FACE + dim("cone.side_port_under") + dim("cone.side_port_od") / 2
+    a = math.radians(dim("cone.side_port_deg"))
+    d = np.array([math.cos(a), math.sin(a), 0.0])
+    port = along(cyl(dim("cone.side_port_od") / 2, dim("cone.side_port_reach") - rb - 1.0),
+                 np.array([cx, 0.0, zp]) + d * (rb + 1.0), d)
+    funnel = lathe([(rb, z1 - 2), (rn + 14, z1 - 2), (rt + 16, z1 + h - 6), (rt + 16, zt), (rt - 3, zt),
+                    (rt - 3, z1 + h - 4), (rb + 2, z1 + 3)], 0.0, cx)
+    frame = (cq.Workplane("XY").rect(fx, fy).extrude(ft).edges("|Z").fillet(18).faces(">Z").workplane()
+             .hole(rt * 2 - 4)).val().translate(V(cx, 0, zt))
+    bases = [box(x - 13, x + 13, -fy / 2 - 12, -fy / 2 + 2, CH_BOTTOM - 30, zt) for x in HANDLE_X]
+    cone = fuse(spigot, port, funnel, frame, *bases).cut(cyl(rb, L + 20, (cx, 0, KF_FACE - 5)))
+    P.append(Part("chute", cone, STEEL, "chamber", tol=0.3))
+    # the toggle latches: a bar from its pivot on the base, a green grip at the bottom; swung out by their joints
+    for name, x in zip(HANDLE_NAMES, HANDLE_X):
+        y = HANDLE_Y - 4.0
+        latch = fuse(box(x - 4, x + 4, y - 4, y + 4, HANDLE_BOTTOM + 26, HANDLE_PIVOT_Z + 4),
+                     cyl(5, 14, (x, y - 7, HANDLE_PIVOT_Z), (0, 1, 0)))
+        P.append(Part(name, latch, STEEL_DK, name, tol=0.2, cut=False))
+        P.append(Part(name + "_grip", cyl(7.0, 32.0, (x, y, HANDLE_BOTTOM)), GREEN, name, tol=0.2, cut=False))
+    # the water couplings on the 0 deg line: the jacket's stub, an elbow, a nickel fitting down to the coupling body,
+    # the 20 mm fitting under it; a barbed fitting behind the elbow for the second hose
+    zc0, zc1 = COUPLING_Z
+    fd = dim("couplings.fitting_d")
+    coup = [cyl(9.0, COUPLING_X - cx - 30.0, (cx + 30.0, 0, STUB_Z), (1, 0, 0)), sphere(11.0, (COUPLING_X, 0, STUB_Z)),
+            cyl(10.5, STUB_Z - zc1, (COUPLING_X, 0, zc1)),
+            cq.Workplane("XY").polygon(6, dim("couplings.body_d") * 1.06).extrude(zc1 - zc0).val()
+            .translate(V(COUPLING_X, 0, zc0)).intersect(cyl(dim("couplings.body_d") / 2, zc1 - zc0, (COUPLING_X, 0, zc0))),
+            cyl(fd / 2, fd, (COUPLING_X, 0, zc0 - fd)),
+            cyl(6.0, 46.0, (cx + 30.0, 26, STUB_Z - 6), (1, 0, 0))]
+    P.append(Part("cone_couplings", compound(*coup), (0.80, 0.80, 0.78), "couplings", tol=0.2, cut=False))
+    hr = dim("couplings.hose_d") / 2
+    P.append(Part("cone_hoses", compound(*[hose(p, hr) for p in hose_paths().values()]), BLACK, "couplings",
+                  tol=0.4, cut=False))
+    return P
+
+
 def chamber_parts() -> list[Part]:
     P = []
     x0 = CH_X[0]
@@ -921,12 +1061,9 @@ def chamber_parts() -> list[Part]:
     disc = lathe([(0, zt - 7), (37, zt - 7), (37, zt), (50, zt), (50, zt + 2), (35, zt + 2), (35, zt - 4.5),
                   (0, zt - 4.5)], 0.0, CHUTE_X)          # a shallow dish whose rim lies on the container's top face
     P.append(Part("splash_plate", disc, STEEL, "splash", tol=0.2))
-    # bottom flange, short cone, valve, then the airlock powder container
-    P.append(Part("chute", fuse(tube(108, 52, 10, (CHUTE_X, 0, CH_BOTTOM - 10)),
-                                cq.Solid.makeCone(44, 104, CHUTE_Z[1] - 10 - CHUTE_Z[0], V(CHUTE_X, 0, CHUTE_Z[0])).cut(
-                                    cq.Solid.makeCone(38, 98, CHUTE_Z[1] - 10 - CHUTE_Z[0] + 0.5,
-                                                      V(CHUTE_X, 0, CHUTE_Z[0] - 0.2)))),
-                  STEEL, "chamber", tol=0.4))
+    # the measured cone, its toggle latches and its water couplings (cone_parts); then the cup: the videos' valve,
+    # flange clamp and airlock container, moved down onto the measured joint (CUP_PARTS; parts(cup=False) leaves it off)
+    P += cone_parts()
     P.append(Part("valve", fuse(tube(56, 38, VALVE_Z[1] - VALVE_Z[0], (CHUTE_X, 0, VALVE_Z[0])),
                                 box(CHUTE_X - 10, CHUTE_X + 10, -95, -56, VALVE_Z[0] + 6, VALVE_Z[1] - 6)),
                   STEEL_DK, "chamber", tol=0.3))
@@ -1021,10 +1158,12 @@ def frame_parts() -> list[Part]:
     fx0, fx1 = FR_X
     fy0, fy1 = FR_Y
     P.append(Part("floor", box(-1100, 1450, -700, 1550, -6, 0), FLOOR, "static", tol=2.0, cut=False))
-    rails = [box(x - 20, x + 20, CH_Y[0] - 30, fy1, 110, FR_Z[0]) for x in FEET_X]
-    rails += [box(FEET_X[0] - 20, FEET_X[1] + 20, fy1 - 40, fy1, 110, FR_Z[0])]
-    P.append(Part("base_frame", fuse(*rails), FRAME, "static", tol=1.0, cut=False))
-    feet = [fuse(cyl(10, 112, (x, y, 0)), cyl(25, 12, (x, y, 0))) for x in FEET_X for y in FEET_Y]
+    # the base rails (blue in Audrey's photos A and C) and a leveling foot under each end (measured: dims.json)
+    w2, (rz0, rz1) = RAIL_W / 2, RAIL_Z
+    rails = [box(x - w2, x + w2, RAIL_Y0, fy1, rz0, rz1) for x in FEET_X]
+    rails += [box(FEET_X[0] - w2, FEET_X[1] + w2, fy1 - RAIL_W, fy1, rz0, rz1)]
+    P.append(Part("base_frame", fuse(*rails), BLUE, "static", tol=1.0, cut=False))
+    feet = [fuse(cyl(10, rz0 + 1, (x, y, 0)), cyl(FOOT_R, 12, (x, y, 0))) for x in FEET_X for y in FEET_Y]
     P.append(Part("feet", compound(*feet), FRAME, "static", tol=0.5, cut=False))
     body = rbox(fx0, fx1, fy0, fy1, FR_Z[0], FR_Z[1], 12)
     nx0, nx1, nz0, nz1 = fx1 - 250, fx1 - 40, FR_Z[1] - 130 - 355, FR_Z[1] - 130     # recess for the GU 500 panel
@@ -1131,11 +1270,102 @@ def pipe_routes() -> dict[str, dict]:
                                               (-340, 0, 640), tuple(cover_end + np.array([-20, 0, -8]))]),
         "vacuum": dict(color=VAC_LINE, r=17, pts=[(-500, 230, 270), (-470, 240, 420), (-380, 330, 560),
                                                   (-280, 420, 640), (fx0 - 2, 450, 660)]),
+        # the ultrasonic tower's cable (PR 318): from the stack cover's end, at its lowest TOWER_CABLE_LOW (Audrey:
+        # 620 above the floor), to the cabinet's left side; the route is assumed
+        "tower_cable": dict(color=BLACK, r=5, pts=tower_cable_pts()),
     }
 
 
-def parts() -> list[Part]:
-    return furnace_parts() + hood_parts() + chamber_parts() + stack_parts() + frame_parts() + utility_parts()
+TOWER_CABLE_LOW = dim("tower.cable_low_z")
+
+
+def tower_cable_pts() -> list:
+    """The tower cable's control points, its sag placed so the drawn spline's lowest point is TOWER_CABLE_LOW."""
+    e = on_axis(401) + np.array([-14.0, 0.0, -12.0])
+    fx0 = FR_X[0]
+    low = TOWER_CABLE_LOW + 3.9
+    return [tuple(e), (e[0] - 10, 40.0, low + 12), (-300.0, 170.0, low), (-200.0, 280.0, low + 20),
+            (fx0 - 3, 330.0, 700.0)]
+
+
+def room_parts() -> list[Part]:
+    """The surroundings, kept apart from the machine (group "room"; parts(room=True) adds them): the concrete floor
+    round Mark A with the tape cross, the antistatic mat, the walkway line 400 mm in front of Mark A, the walls left,
+    right and behind, the ceiling, the nearest outlet and the big red switch (Audrey, Dec 29; dims.json)."""
+    P = []
+    a = MARK_A
+    wl, wr, wb = ax(dim("room.wall_left_x")), ax(dim("room.wall_right_x")), dim("room.wall_back_y")
+    zc = dim("room.ceiling_z")
+    y_front = dim("room.walkway_y") - 1600.0
+    P.append(Part("room_floor", box(wl, wr, y_front, wb, -20.0, -6.0), (0.72, 0.72, 0.70), "room", tol=2.0,
+                  cut=False))
+    m0, m1, m2, m3 = dim("room.mat")
+    P.append(Part("room_mat", box(ax(m0), ax(m1), m2, m3, 0.0, dim("room.mat_t")), (0.36, 0.37, 0.40), "room",
+                  tol=1.0, cut=False))
+    yw = dim("room.walkway_y")
+    P.append(Part("room_walkway_line", box(wl, wr, yw - 25.0, yw, 0.0, 1.0), (0.85, 0.12, 0.10), "room", tol=1.0,
+                  cut=False))
+    tape = compound(box(a[0] - 60, a[0] + 60, -12, 12, 0.0, 0.4), box(a[0] - 12, a[0] + 12, -90, 90, 0.0, 0.4))
+    P.append(Part("room_mark_a", tape, (0.93, 0.89, 0.72), "room", tol=0.3, cut=False))
+    P.append(Part("room_walls", compound(box(wl - 120.0, wl, y_front, wb + 120.0, 0.0, zc),
+                                         box(wr, wr + 120.0, y_front, wb + 120.0, 0.0, zc),
+                                         box(wl, wr, wb, wb + 120.0, 0.0, zc)), (0.86, 0.85, 0.82), "room", tol=2.0,
+                  cut=False))
+    P.append(Part("room_ceiling", box(wl, wr, y_front, wb, zc, zc + 60.0), (0.80, 0.80, 0.80), "room", tol=2.0,
+                  cut=False))
+    o = dim("room.outlet")
+    P.append(Part("room_outlet", box(ax(o[0]) - 40, ax(o[0]) + 40, o[1] - 30, o[1], o[2] - 60, o[2] + 60),
+                  (0.95, 0.95, 0.93), "room", tol=0.5, cut=False))
+    s = dim("room.red_switch")
+    P.append(Part("room_red_switch", fuse(box(ax(s[0]) - 70, ax(s[0]) + 70, s[1] - 60, s[1], s[2] - 90, s[2] + 90),
+                                          cyl(32, 30, (ax(s[0]), s[1] - 60, s[2]), (0, -1, 0))),
+                  RED, "room", tol=0.5, cut=False))
+    return P
+
+
+def zone_parts() -> list[Part]:
+    """Keep-out volumes from the readings (group "zones", see-through): the handles' sweep when a person works them
+    (180 mm beyond the underside's 240, to x +-300 about the axis, above the KF face), and the 111 mm circle about
+    Mark A that the cone's swing-out path must keep clear (whether and where it swings is open)."""
+    reach = dim("chamber.depth") / 2 + dim("handles.clear_beyond")
+    hz = box(CHUTE_X - reach, CHUTE_X + reach, CH_Y[0] - 40.0, CH_Y[0] + 40.0, KF_FACE, CH_BOTTOM)
+    sw = cyl(dim("cone.swing_clear_r"), KF_FACE, (CHUTE_X, 0, 0))
+    return [Part("zone_handles", hz, (0.95, 0.75, 0.10), "zones", opacity=0.25, tol=1.0, cut=False),
+            Part("zone_cone_swing", sw, (0.95, 0.45, 0.10), "zones", opacity=0.25, tol=1.0, cut=False)]
+
+
+# How each part's place and size are known (PR 318): "measured" (from the readings at the machine), "partly" (its
+# place or main size measured, the rest from the videos or assumed), "video", "vendor" or "assumed". Parts not listed
+# are "video". The comparison is in notes/repowder_readings.md; dims.json has each number.
+PART_STATUS = {
+    "chute": "measured", "cone_couplings": "measured", "cone_hoses": "partly",
+    "cone_latch_l": "partly", "cone_latch_l_grip": "partly", "cone_latch_r": "partly", "cone_latch_r_grip": "partly",
+    "chamber": "partly", "chamber_slots": "partly", "catch_bowl": "partly", "cabinet": "partly",
+    "base_frame": "measured", "feet": "measured", "floor": "measured",
+    "argon_cylinder": "assumed", "argon_regulator": "assumed", "argon_gauges": "assumed", "vacuum_pump": "assumed",
+    "pump_sight_glass": "assumed", "heat_exchanger": "assumed", "hx_grille": "assumed", "hx_display": "assumed",
+    "air_frl": "assumed", "valve": "video", "valve_handle": "video",
+    "room_floor": "measured", "room_mat": "partly", "room_walkway_line": "measured", "room_mark_a": "measured",
+    "room_walls": "measured", "room_ceiling": "partly", "room_outlet": "measured", "room_red_switch": "measured",
+    "zone_handles": "measured", "zone_cone_swing": "measured",
+}
+
+
+def part_status(name: str) -> str:
+    return PART_STATUS.get(name, "video")
+
+
+def parts(cup: bool = True, room: bool = False, zones: bool = False) -> list[Part]:
+    """Every part, as built. cup=False leaves the cup off (CUP_PARTS; off at the machine since Dec 2026); room=True adds
+    the surroundings and zones=True the keep-out volumes, which meshes() and the scenes never include."""
+    P = furnace_parts() + hood_parts() + chamber_parts() + stack_parts() + frame_parts() + utility_parts()
+    if not cup:
+        P = [p for p in P if p.name not in CUP_PARTS]
+    if room:
+        P += room_parts()
+    if zones:
+        P += zone_parts()
+    return P
 
 
 # ------------------------------------------------------------------------ variants built per frame
@@ -1204,7 +1434,7 @@ def halve(shape: cq.Shape) -> cq.Shape:
 
 def _source_hash() -> str:
     """The model's source and the stack's set-up (VIZ3D_STACK), so each set-up has its own cached meshes."""
-    return hashlib.sha1(Path(__file__).read_bytes() + repr(SETUP).encode()).hexdigest()[:12]
+    return hashlib.sha1(Path(__file__).read_bytes() + DIMS_PATH.read_bytes() + repr(SETUP).encode()).hexdigest()[:12]
 
 
 def meshes(force: bool = False) -> dict:

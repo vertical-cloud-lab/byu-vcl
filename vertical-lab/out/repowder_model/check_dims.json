@@ -1,0 +1,302 @@
+{
+ "before": "0f56c89",
+ "rows": [
+  {
+   "key": "cone.kf_face_z",
+   "reading": 246.0,
+   "status": "measured",
+   "open": false,
+   "before": 294.0,
+   "now": 246.0,
+   "how": "the cone's lowest face",
+   "d_before": 48.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "cone.flange_od",
+   "reading": 75.89,
+   "status": "measured",
+   "open": true,
+   "before": null,
+   "now": 75.89,
+   "how": "the cone's flange across x, 1 mm above its face",
+   "d_before": null,
+   "d_now": 0.0
+  },
+  {
+   "key": "cone.side_port_reach",
+   "reading": 48.3,
+   "status": "measured",
+   "open": false,
+   "before": null,
+   "now": 48.3,
+   "how": "the side port's end from the axis",
+   "d_before": null,
+   "d_now": 0.0
+  },
+  {
+   "key": "cone.side_port_deg",
+   "reading": 0.0,
+   "status": "measured",
+   "open": false,
+   "before": null,
+   "now": 0.0,
+   "how": "its direction",
+   "d_before": null,
+   "d_now": 0.0
+  },
+  {
+   "key": "chamber.underside_z",
+   "reading": 425.0,
+   "status": "measured",
+   "open": false,
+   "before": 420.0,
+   "now": 425.0,
+   "how": "the chamber's lowest face",
+   "d_before": -5.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "chamber.front_y",
+   "reading": -120.0,
+   "status": "measured",
+   "open": false,
+   "before": -120.0,
+   "now": -120.0,
+   "how": "the chamber's front face",
+   "d_before": 0.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "chamber.depth",
+   "reading": 240.0,
+   "status": "measured",
+   "open": true,
+   "before": 240.0,
+   "now": 240.0,
+   "how": "front to back",
+   "d_before": 0.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "handles.drop",
+   "reading": 90.0,
+   "status": "measured",
+   "open": false,
+   "before": null,
+   "now": 90.0,
+   "how": "the underside to the grips' bottom",
+   "d_before": null,
+   "d_now": 0.0
+  },
+  {
+   "key": "cabinet.front_y",
+   "reading": 148.0,
+   "status": "measured",
+   "open": false,
+   "before": 165.0,
+   "now": 148.0,
+   "how": "the cabinet's front",
+   "d_before": 17.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "cabinet.underside_z",
+   "reading": 134.0,
+   "status": "measured",
+   "open": false,
+   "before": 175.0,
+   "now": 134.0,
+   "how": "the cabinet's underside",
+   "d_before": 41.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "cabinet.top_z",
+   "reading": 1600.0,
+   "status": "vendor",
+   "open": false,
+   "before": 1600.0,
+   "now": 1600.0,
+   "how": "the cabinet's top",
+   "d_before": 0.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "rails.inside_left_x",
+   "reading": -460.0,
+   "status": "measured",
+   "open": true,
+   "before": -368.0,
+   "now": -460.0,
+   "how": "the left rail's inside face",
+   "d_before": 92.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "rails.inside_right_x",
+   "reading": 205.0,
+   "status": "measured",
+   "open": true,
+   "before": 306.0,
+   "now": 205.0,
+   "how": "the right rail's inside face",
+   "d_before": 101.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "rails.top_z",
+   "reading": 134.0,
+   "status": "measured",
+   "open": false,
+   "before": 175.0,
+   "now": 134.0,
+   "how": "the rails' top",
+   "d_before": 41.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "rails.bottom_z",
+   "reading": 92.0,
+   "status": "measured",
+   "open": false,
+   "before": 110.0,
+   "now": 92.0,
+   "how": "the rails' bottom",
+   "d_before": 18.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "rails.front_y",
+   "reading": 4.0,
+   "status": "measured",
+   "open": false,
+   "before": -150.0,
+   "now": 4.0,
+   "how": "the rails' front ends",
+   "d_before": -154.0,
+   "d_now": 0.0
+  },
+  {
+   "key": "feet.lane",
+   "reading": 670.0,
+   "status": "measured",
+   "open": false,
+   "before": 664.0,
+   "now": 665.0,
+   "how": "the front feet, inside to inside",
+   "d_before": -6.0,
+   "d_now": -5.0
+  },
+  {
+   "key": "couplings.edge_r",
+   "reading": 65.97,
+   "status": "measured",
+   "open": false,
+   "before": null,
+   "now": 65.97,
+   "how": "the coupling body's closest edge from the axis",
+   "d_before": null,
+   "d_now": 0.0
+  },
+  {
+   "key": "couplings.body_d",
+   "reading": 33.64,
+   "status": "measured",
+   "open": true,
+   "before": null,
+   "now": 33.64,
+   "how": "its width",
+   "d_before": null,
+   "d_now": 0.0
+  },
+  {
+   "key": "couplings.bottom_below_face",
+   "reading": 63.0,
+   "status": "measured",
+   "open": true,
+   "before": null,
+   "now": 63.0,
+   "how": "the KF face to the coupling body's bottom",
+   "d_before": null,
+   "d_now": 0.0
+  },
+  {
+   "key": "couplings.loop_far_r",
+   "reading": 166.0,
+   "status": "measured",
+   "open": false,
+   "before": null,
+   "now": 166.09,
+   "how": "the hose loop's far leg, centre line",
+   "d_before": null,
+   "d_now": 0.09
+  },
+  {
+   "key": "couplings.hose_low_z",
+   "reading": null,
+   "status": "-",
+   "open": false,
+   "before": null,
+   "now": 5.62,
+   "how": "the hoses' lowest point (they reach the floor)",
+   "d_before": null,
+   "d_now": null
+  },
+  {
+   "key": "tower.cable_low_z",
+   "reading": 620.0,
+   "status": "measured",
+   "open": false,
+   "before": null,
+   "now": 621.11,
+   "how": "the tower cable's lowest point (as the scenes draw it)",
+   "d_before": null,
+   "d_now": 1.11
+  },
+  {
+   "key": "lid.knob_gap",
+   "reading": null,
+   "status": "-",
+   "open": false,
+   "before": 24.31,
+   "now": 24.31,
+   "how": "the reading's point to the drawn knob's surface",
+   "d_before": null,
+   "d_now": null
+  },
+  {
+   "key": "lid.knob_ball_dz",
+   "reading": null,
+   "status": "-",
+   "open": false,
+   "before": 40.92,
+   "now": 40.92,
+   "how": "the drawn knob ball's centre above the reading",
+   "d_before": null,
+   "d_now": null
+  },
+  {
+   "key": "door.swing_r",
+   "reading": 300.0,
+   "status": "measured",
+   "open": true,
+   "before": 268.27,
+   "now": 268.27,
+   "how": "the door's farthest point from its hinge, in plan",
+   "d_before": -31.73,
+   "d_now": -31.73
+  },
+  {
+   "key": "machine.height",
+   "reading": 1603.0,
+   "status": "measured",
+   "open": true,
+   "before": 1600.0,
+   "now": 1600.0,
+   "how": "the machine's top (the cabinet's)",
+   "d_before": -3.0,
+   "d_now": -3.0
+  }
+ ]
+}
