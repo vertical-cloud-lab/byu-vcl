@@ -28,8 +28,8 @@ Copy this checklist and tick it off:
 ```
 - [ ] 1. Model from sources, every dimension in one parameter block with its source
 - [ ] 2. Check the geometry: static interference, then the motion, before any render
-- [ ] 3. Preview: a contact sheet of key frames; compare it with photos or drawings
-- [ ] 4. Full render: MP4, GIF under the host's size limit, and a still
+- [ ] 3. Preview: a contact sheet of key frames; look at it and compare it with photos or drawings
+- [ ] 4. Full render: MP4, GIF under the host's size limit, and a still; look at frames from each file
 - [ ] 5. Report what was checked, what is estimated, and what was not re-rendered
 ```
 
@@ -57,12 +57,15 @@ Copy this checklist and tick it off:
    parts moving. A human figure reads as a cartoon and misstates what an operator can reach.
 7. **Say on the frame or in the caption what isn't true to life**: proportions estimated rather than measured,
    anything drawn out of scale so it can be seen, simplified or placeholder parts.
-8. **Preview, then render.** Render the last frame of each step into a contact sheet, open it and compare it
-   with photos or drawings before the full render. Write an MP4 for video and a GIF under the size limit of
+8. **Preview, then render, and look at both.** Render the last frame of each step into a contact sheet, open
+   the image and compare it with photos or drawings before the full render. Afterwards, pull a few frames from
+   the finished MP4 and GIF themselves (`ffmpeg -ss <t> -i out.mp4 -frames:v 1 f.png`) and look at them: a
+   check can pass on a model the video doesn't show. Write an MP4 for video and a GIF under the size limit of
    where it will be posted: one palette from a mosaic of frames, then `gifsicle -O3 --lossy`. Post a still
    next to the GIF; people review what they can see without pressing play.
-9. **Report** what was checked and how, what is estimated, and which existing renders were not redone after a
-   geometry change.
+9. **Report** what was checked and how (the computed checks and the frames you looked at), what is
+   estimated, and which existing renders were not redone after a geometry change. Re-run the checks and the
+   render after the last model edit, so the report describes the files you deliver.
 
 ## Scripts
 
