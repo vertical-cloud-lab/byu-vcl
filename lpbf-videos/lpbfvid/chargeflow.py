@@ -360,7 +360,11 @@ class ChargeFlow:
         d1 = self.rack_aim(i)
         c_r = cs.rack_cup(i) + (0, 0, CUP_GRASP)
         g0 = cs.rack_plug(i) + (0, 0, PLUG_GRASP)
-        step(1.2 * f, both(ap.pre(dwn(g0 + (0, 0, 120)), dwn(g0), OPEN_PLUG), rb.grip_to(OPEN_PLUG)), hold=H(0.05),
+        # the fingers open first, then the joint move: the move is planned and checked (_joint_fine) with the fingers as
+        # they are, and opening them during it put the right one 0.3 mm into the rePowder's cabinet and its right side
+        # door once PR 318's measured model (e80a925) brought the cabinet's front 17 mm forward (frames 3043-3047)
+        step(0.2 * f, rb.grip_to(OPEN_PLUG))
+        step(1.2 * f, ap.pre(dwn(g0 + (0, 0, 120)), dwn(g0), OPEN_PLUG), hold=H(0.05),
              cam=self.cam_rack() if detail else None, fov=36.0)
         step(0.7 * f, rb.line_to(dwn(g0)), hold=H(0.05))
         step(0.4 * f, rb.grip_to(GRIP_PLUG), hold=H(0.05))

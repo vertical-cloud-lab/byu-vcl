@@ -63,6 +63,9 @@ def inv(Mx):
     return np.linalg.inv(Mx)
 
 
+LET_GO = 0.10          # the widest unclamp() opens the fingers (see there)
+
+
 class Furnace:
     def __init__(self, sc, atom, arm, step, cams=True, cut=True):
         self.sc, self.atom, self.arm, self.rb, self.step = sc, atom, arm, arm.rb, step
@@ -120,7 +123,19 @@ class Furnace:
 
     # ------------------------------------------------------------------------------------------ the latch
     def unclamp(self):
-        self.work.unclamp()
+        # PR 318's latch work opens the fingers fully to let the loop fall (atom_latch.Work.unclamp, let_fall), and
+        # since PR 318's measured model (e80a925) put the blue cabinet's front 17 mm further forward, the left finger
+        # opened 0.3 mm into it there and stayed in it backing out (frames 7302-7354 of video 4a's audit). It opens only
+        # as far as it came onto the loop's legs (0.10, the same Work's approach) instead: wide enough to let them go
+        g0 = self.rb.grip_to
+
+        def grip_to(c, *a, **k):
+            return g0(max(c, LET_GO), *a, **k)
+        self.rb.grip_to = grip_to
+        try:
+            self.work.unclamp()
+        finally:
+            self.rb.grip_to = g0
 
     def clamp(self):
         self.work.clamp()

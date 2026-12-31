@@ -178,6 +178,16 @@ CLEAN_YAW = 40.0                             # turned in it so the arm takes its
 
 def main():
     sc = base.new_scene(NAME)
+    if TRACE:                                # PR 318's own steps too (atom_latch.Work calls Scene.step directly)
+        import inspect
+        _step0 = type(sc).step
+
+        def _traced(self, *a, **k):
+            fr = inspect.stack()[1]
+            if fr.function != "step":
+                print(f"  sc.step @{self.n} {Path(fr.filename).name}:{fr.function}:{fr.lineno}", flush=True)
+            return _step0(self, *a, **k)
+        type(sc).step = _traced
     st = stage.build(sc, skip_stations=("atomizer", "doser"))
     room = st.room
     sc.frame_hooks.append(room.hook())
@@ -199,7 +209,7 @@ def main():
     robots.MobileArm(sc, "arm2", powdercan.A2_WAIT)                  # on its charger all through this half
     rb = a1.rb
     # with the audit: does every grasp close on its part (lpbfvid.graspcheck: the audit allows the touch, never asks)
-    gc = graspcheck.GraspCheck(sc) if os.environ.get("ARM_AUDIT") else None
+    grasps = graspcheck.GraspCheck(sc) if os.environ.get("ARM_AUDIT") else None
     cs.carrier(a1)
     cradle_local = np.array([AA.CRADLE_AT[0], AA.CRADLE_AT[1], P.AMR_TOP - 20.0])
     ring = pv.Disc(center=(0, 0, 0), inner=powdercan.RADIUS + 3.0, outer=powdercan.RADIUS + 12.0, normal=(0, 0, 1),
@@ -284,8 +294,8 @@ def main():
         sc.save()
         if ko is not None:
             ko.save(NAME)
-        if gc is not None:
-            gc.save(NAME)
+        if grasps is not None:
+            grasps.save(NAME)
         for n, label, t in marks:
             print(f"  {n}  {t:6.1f} s  {label}")
         print("assumed or simplified:")
