@@ -163,6 +163,8 @@ def plannable(j, L, fresh=()):
         return True
     if r["state"] == "missing" and r.get("missing", 0) >= 3:
         return False
+    if r.get("lost"):                                # every save it had is gone: day 0 only by a person's fresh=
+        return False
     return r["state"] in PLANNABLE
 
 
@@ -323,10 +325,14 @@ def _merge_dir(rec_dir):
 
 
 def _older_source(r, bad):
-    """The dispatch holding a run's save before ``bad`` (its history: the newest earlier entry that left it stopped or
-    done somewhere else), for a run whose newest directory could not be restored; None: start again from day 0."""
+    """The dispatch holding a run's save before ``bad``, for a run whose artifact there is gone: the newest earlier
+    history entry that left it stopped or done, skipping every source that has already been found gone, and never
+    past a ``fresh`` restart (saves before it belong to the discarded run). None: no save is left."""
+    gone = set(r.get("gone") or ()) | {bad}
     for rid, state, _day in reversed(r.get("history") or []):
-        if rid != bad and state in ("stopped", "done"):
+        if state == "fresh":
+            return None
+        if state in ("stopped", "done") and rid not in gone:
             return rid
     return None
 
@@ -346,11 +352,17 @@ def ledger(old, rec_dir, run_id, planned, version, fresh=(), commit=None, ack=()
         if L.get("commit") not in (None, commit):
             L.setdefault("commits", []).append([str(run_id), commit])
         L["commit"] = commit
+    if ack:
+        # what the person saw: the rules holding in the previous dispatch's verdict, not what this one adds
+        A = L.setdefault("acks", {})
+        seen = verdict(L)
+        for name in ack:
+            A[name] = sorted(set(A.get(name, [])) | {rule for rule, n, _ in seen if n == name})
     st, ex, ck = _merge_dir(rec_dir)
     for name in planned:
         r = L["runs"].setdefault(name, dict(state="none", day=0.0, where=None, cpu_h=0.0, history=[]))
         if name in fresh:                                # restarted from day 0: its old CPU and states don't carry
-            r.update(cpu_h=0.0, day=0.0, where=None, missing=0, restore_errors=0)
+            r.update(cpu_h=0.0, day=0.0, where=None, missing=0, restore_errors=0, lost=False, gone=[])
             r.pop("checks", None)
             (L.get("acks") or {}).pop(name, None)
             r["history"].append([str(run_id), "fresh", 0.0])
@@ -362,11 +374,17 @@ def ledger(old, rec_dir, run_id, planned, version, fresh=(), commit=None, ack=()
             r["state"] = "refused"
             r["why"] = rc
         elif rc == "restore-error":
-            # its newest directory could not be had (an artifact lost or expired): the next dispatch tries the save
-            # before it; a second failure stops the chain (rule 1)
+            # the download kept failing (a passing fault): the next dispatch tries the same save; twice stops (rule 1)
             r["state"] = "restore-error"
             r["restore_errors"] = r.get("restore_errors", 0) + 1
+        elif rc == "restore-missing":
+            # the artifact is gone (lost or expired): the next dispatch tries the save before it; with none left the
+            # run is held for a person (rule 1), never restarted from day 0 unseen
+            r["state"] = "restore-error"
+            r["restore_errors"] = r.get("restore_errors", 0) + 1
+            r["gone"] = sorted(set(r.get("gone") or []) | ({r["where"]} if r.get("where") else set()))
             r["where"] = _older_source(r, r.get("where"))
+            r["lost"] = r["where"] is None
         elif rc not in (None, "0", "3", "skip"):
             r["state"] = "failed"
             r["why"] = f"exit {rc}"
@@ -387,11 +405,6 @@ def ledger(old, rec_dir, run_id, planned, version, fresh=(), commit=None, ack=()
         if c and (s is not None or rc is not None):     # a lost job's run has no records of this dispatch
             r["checks"] = c
         r["history"].append([str(run_id), r["state"], r.get("day")])
-    if ack:
-        A = L.setdefault("acks", {})
-        now = verdict(L)
-        for name in ack:
-            A[name] = sorted(set(A.get(name, [])) | {rule for rule, n, _ in now if n == name})
     return L
 
 
@@ -421,18 +434,20 @@ def summary(L, version=None, groups=None):
             extra = f" at day {r.get('day', 0):g}" if k == "stopped" else (f": {r.get('why')}" if r.get("why") else "")
             if k == "missing":
                 extra = f" ({r.get('missing', 1)} time{'s' if r.get('missing', 1) > 1 else ''})"
+            if k == "restore-error":
+                extra = (": every save is gone, held until restarted with fresh=" if r.get("lost") else
+                         f": tried again from dispatch {r.get('where')}")
             out.append(f"- `{n}` {LABEL[k].split(' (')[0].lower()}{extra}")
     return "\n".join(out), {k: len(v) for k, v in cnt.items()}
 
 
-def verdict(L, tests="none", ack=()):
+def verdict(L, tests="none"):
     """The stop rules (README.md, *The first wave*): any that holds stops the chain for a person to look. Returns the
-    list of (rule, run, detail). Runs a person has read and accepted (``ack``) are left out."""
+    list of (rule, run, detail), without the findings a person has acknowledged (the ledger's ``acks``: the rules
+    holding for a run when it was acknowledged)."""
     bad = []
     acked = L.get("acks") or {}
     for name, r in sorted(L["runs"].items()):
-        if name in ack:
-            continue
         c = r.get("checks") or {}
         pol, lab = c.get("policy"), c.get("lab")
         year = (c.get("horizon") or DAYS) >= DAYS          # rules 2, 3 and 7 are for year-long runs (not selftest)
@@ -442,7 +457,9 @@ def verdict(L, tests="none", ack=()):
             bad.append(("1 refused", name, r.get("why")))
         if r["state"] == "missing" and r.get("missing", 0) >= 2:
             bad.append(("1 missing twice", name, f"{r['missing']} dispatches"))
-        if r.get("restore_errors", 0) >= 2:
+        if r.get("lost"):
+            bad.append(("1 saves lost", name, "every save it had is gone; held until restarted from day 0 (fresh=)"))
+        elif r.get("restore_errors", 0) >= 2:
             bad.append(("1 could not restore twice", name, f"{r['restore_errors']} dispatches; next from "
                                                            f"{r.get('where') or 'day 0'}"))
         # stage 0's model-based runs made their first aluminum decision by day 103-141 in the automated lab and
@@ -462,12 +479,12 @@ def verdict(L, tests="none", ack=()):
                 bad.append(("4 over the cap", name, f"{c['over_cap']} tested alloys over the mineral-burden cap"))
             elif c.get("over_cap_ids") and pol not in NO_OLD_START:
                 # the old start's over-cap designs are shared by every arm that makes it: flag only designs that no
-                # other finished such run of the lab and seed tested, once at least two others can be compared
+                # other finished such run of the lab and seed tested, once another can be compared
                 seed = _seed(name)
                 peers = [p for n2, p in L["runs"].items() if n2 != name and (p.get("checks") or {}).get("state") == "done"
                          and p["checks"].get("lab") == lab and p["checks"].get("policy") not in (None,) + NO_OLD_START
                          and _seed(n2) == seed]
-                if len(peers) >= 2:
+                if peers:                                # stage 2c has one other such arm a seed
                     shared = set().union(*[set(p["checks"].get("over_cap_ids") or []) for p in peers])
                     own = sorted(set(c["over_cap_ids"]) - shared)
                     if own:
@@ -613,7 +630,7 @@ def main(argv):
         print(text)
     elif cmd == "verdict":
         L2 = json.loads(Path(pos[0]).read_text())
-        bad = verdict(L2, kv.get("tests") or "none", tuple(x for x in (kv.get("ack") or "").split(",") if x))
+        bad = verdict(L2, kv.get("tests") or "none")
         if bad:
             print(f"**Stop rules: {len(bad)} hold** (the chain stops; a person reads them before anything else runs)\n")
             for rule, n, why in bad:

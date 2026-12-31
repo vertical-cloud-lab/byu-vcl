@@ -76,10 +76,12 @@ Every dispatch of a campaign must name the same version and pin. The ledger refu
   A finished run's row is written last, whole, after the files that describe it.
 - **Resuming.** Each dispatch reads the previous dispatch's ledger (artifact `stage2-ledger`). Each run restores from
   the dispatch whose artifact holds its newest directory (the ledger's `where`), not just the one before. So a run
-  that a dispatch lost carries on from its last good save. If a run's newest directory can't be had (an artifact
-  lost or expired), the run is not restarted from day 0: the next dispatch tries the save before it, and a second
-  failure stops the chain. A pack uploads its records only if both of its run directories were uploaded. Otherwise
-  its runs count as missing and keep their last good source.
+  that a dispatch lost carries on from its last good save. If a run's directory can't be restored, it is never
+  restarted from day 0 unseen. When the download keeps failing, the next dispatch tries the same save again, and a
+  second failure stops the chain. When the artifact is gone (lost or expired), the next dispatch tries the save
+  before it, never one from before a `fresh=` restart and never one already found gone. If no save is left, the run
+  is held, and the chain stops until a person restarts it with `fresh=`. A pack uploads its records only if both of
+  its run directories were uploaded. Otherwise its runs count as missing and keep their last good source.
 - **Skipping finished runs.** A finished run is never planned again. If its directory turns up in a pack, it is
   skipped.
 - **The summary counts every run of the campaign**, planned or not: finished, stopped and saved, failed (raised),
@@ -148,8 +150,8 @@ past about day 300, which is past where stage 0's faults showed up.
 **What would stop the rest.** Any one of these holds the chain until a person has read it
 (`jobs_s2.py verdict`, in each dispatch's summary):
 
-1. A run raised, was refused, went missing in two dispatches, or could not be restored in two; or the tests job
-   failed (rule 8).
+1. A run raised, was refused, went missing in two dispatches, could not be restored in two, or lost every save it
+   had; or the tests job failed (rule 8).
 2. A model-based planner made no aluminum decision by day 200 in the automated lab, or by the year's end in the
    conventional one. Stage 0's runs made their first decision by days 103 to 141 and 61 to 239.
 3. A finished run tested no new aluminum alloy (fault 1's sign), or its row can't be read.
@@ -159,7 +161,7 @@ past about day 300, which is past where stage 0's faults showed up.
      seed. In stage 0 every such run of a lab and seed tested the same over-cap designs (conventional seed 1: designs
      49, 54, 60 and 66), and the planners' own score gives them 0.
    - For those arms the rule holds only for over-cap designs that no other such run of the lab and seed tested, once
-     two others have finished. The old start's are listed as notes.
+     another has finished (stage 2c has two such arms a seed). The old start's are listed as notes.
 5. A run's peak address space passed 90 % of its cap (stage 0's highest was 88 %, an automated `gpbo7`), or it needed
    more than 100 memory restarts (stage 0's most was 30).
 6. A `NotPSDError` or a Python traceback appeared in a console log (fault 3's sign).
@@ -169,14 +171,22 @@ past about day 300, which is past where stage 0's faults showed up.
 7. A run's CPU passed twice its method's high end (`../plan/costs_s0.md`). For a stopped slow run past day 240, the
    year is projected from the full-year check's curve, interpolated between its days.
 
-Once a person has read a finding and accepted it, `runs=ack=NAME,...` acknowledges the rules holding for that run at
-that moment. The ledger keeps them, so they don't stop later dispatches, while a new rule for the same run still does.
+Once a person has read a finding and accepted it, the next dispatch's `runs=ack=NAME,...` acknowledges the rules that
+the previous dispatch's verdict showed for that run, the ones the person read. The ledger keeps them, so they don't
+stop later dispatches. A new rule for the same run still does, even one that turns up in the dispatch carrying the
+ack.
 
 ## Reviewed before any run
 
 An independent review of the workflow and its scripts (2026-12-31, read-only, run in this session) found the
 problems below before anything ran. Each was checked against the code and fixed, with tests (`test_stage2.py`, now 9)
-and the trials above:
+and the trials above. The same reviewer then checked the fixes and found three of them incomplete: a passing download
+failure would have rewound a run, the fallback could pass a `fresh=` restart, and an acknowledgment could cover a
+finding nobody had seen. It also found that rule 4 needed only one peer, that hours of 4.75 left no margin, and that
+`chain` let leading zeros through. Those are fixed too, as the table says. By the reviewer's replay, stage 0's runs
+that share a name with a stage-2 run would have stopped the chain 51 times under the old rules and not once under the
+first fixes. The final rule 4 adds no stop on them. Checked here from their traces, every model-based run in stage 0
+tested the same over-cap designs as the other model-based runs of its lab and seed:
 
 | Finding | Fix |
 |---|---|
@@ -184,12 +194,12 @@ and the trials above:
 | Stop rule 4 would have held for most model-based runs: the old start's over-cap designs, shared within a seed | the rule as above (arms with no old start; for the others only designs no other run of the seed tested) |
 | Rule 7 projected the year with a step curve, up to 2.35 times too high just before days 300 and 330; rules 5 and 6 would have stopped on stage 0's normal runs | interpolated; 100 restarts; mismatches as notes |
 | Cancelling a dispatch didn't stop the chain | `collect`, `publish` and `next` don't run after a cancel |
-| A run whose artifact failed to upload, or expired, was stuck for good | records only with both directories uploaded; the save before is tried; a second failure stops |
+| A run whose artifact failed to upload, or expired, was stuck for good | records only with both directories uploaded; a passing failure retries the same save; a gone artifact falls back to the save before (never past a `fresh=` restart or to a save already found gone); with none left the run is held; a second failure stops |
 | The selftest never tried the chain | it runs short links now (step 2) |
 | Every job ran the branch's current head, so a push mid-campaign changed runs in flight | one commit for the campaign, kept in the ledger |
 | `publish` downloaded each run by name, listing all artifacts each time, which could pass GITHUB_TOKEN's 1,000 calls an hour | one listing, then downloads by id, retried; restores find an artifact by name in one call |
-| Acknowledgments lived only in the input | kept in the ledger, by rule |
-| Smaller ones: `chain` and `hours` unchecked; a `fresh=` run could fall past the 256-job cut; an empty record file crashed the ledger; `left` ignored `only=`; a run ended while writing its last files could count as done | checked (chain 0 to 60, hours at most 4.75); fresh runs first; such files skipped; `only=` counted; the row written last |
+| Acknowledgments lived only in the input | kept in the ledger, by rule, taken from the verdict the person read |
+| Smaller ones: `chain` and `hours` unchecked; a `fresh=` run could fall past the 256-job cut; an empty record file crashed the ledger; `left` ignored `only=`; a run ended while writing its last files could count as done | checked (chain 0 to 60, no leading zeros; hours at most 4.5, leaving about 15 minutes of the step); fresh runs first; such files skipped; `only=` counted; the row written last |
 
 ## Choices, each with one recommendation
 

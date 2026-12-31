@@ -323,8 +323,8 @@
   "max_packs": 256
  },
  "used": {
-  "runs_cpu": 192.10519444444446,
-  "core_h": 216.51722222222224,
+  "runs_cpu": 193.19519444444447,
+  "core_h": 220.73722222222224,
   "five_rows": 93.23930555555555,
   "five_runs": 180,
   "checks_cpu": 22.805194444444442,
@@ -334,8 +334,8 @@
   "checks_runner_h": 16.346388888888892,
   "checks_jobs": 22,
   "this_session": {
-   "cpu_h": null,
-   "runner_h": null
+   "cpu_h": 1.09,
+   "runner_h": 2.11
   }
  }
 }

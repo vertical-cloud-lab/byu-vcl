@@ -104,8 +104,9 @@ LINK_H, LINK_GAP_H = 4.5, 0.4
 S0SUP = PILOT / "stage0" / "results" / "superseded"
 CHECK_RUNS = {"52954273732": "the fix checks (24 capped random_filtered, bofn7_pn_s3_d240)",
               "52954277432": "the full-year check, first dispatch", "52993682767": "the full-year check, second dispatch"}
-# this session (2026-12-31 from 20:17 UTC), its runner's own CPU and time; filled in when the session ends
-THIS_SESSION = dict(cpu_h=None, runner_h=None)
+# this session (2026-12-31 from 20:17 UTC), its runner's own CPU and time (/proc/stat's busy time and the uptime),
+# measured at 22:24 UTC, near its end (the last minutes, writing the summary, are not in it)
+THIS_SESSION = dict(cpu_h=1.09, runner_h=2.11)
 
 
 def s0_runs():

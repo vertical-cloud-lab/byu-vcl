@@ -92,7 +92,12 @@ def test_the_ledger_counts_every_outcome_and_a_lost_run_as_missing(tmp_path):
     assert L2["runs"]["conventional_gpbo7_s1"]["missing"] == 2
     rules = {r[0] for r in S2.verdict(L2)}
     assert "1 missing twice" in rules and "1 raised" in rules and "1 refused" in rules
-    assert S2.verdict(L2, ack=("conventional_gpbo7_s1", "conventional_bofn7_s0", "vertical_gpbo7_cal_s1")) == []
+    # a person reads them and acknowledges all three in the next dispatch: the findings they saw are recorded
+    d3 = tmp_path / "third"
+    d3.mkdir()
+    L3 = S2.ledger(L2, _records(d3, "p003"), "333", [], "full",
+                   ack=("conventional_gpbo7_s1", "conventional_bofn7_s0", "vertical_gpbo7_cal_s1"))
+    assert S2.verdict(L3) == []
 
 
 def test_fresh_restarts_a_failed_run_from_day_0(tmp_path):
@@ -162,44 +167,62 @@ def test_the_reviews_fixes(tmp_path):
     L = S2.ledger(None, rec, "111", ["vertical_bofn7_s5"], "full", commit="a" * 40)
     r = L["runs"]["vertical_bofn7_s5"]
     assert r["state"] == "stopped" and r["where"] == "111" and L["commit"] == "a" * 40
-    # its artifact can't be had in the next dispatch: the one after tries the save before it (none: day 0), and a
-    # second failure stops the chain
+    # a passing download failure in the next dispatch: tried again from the same save, not rewound
     d2 = tmp_path / "d2"
     d2.mkdir()
     L2 = S2.ledger(L, _records(d2, "p001", exits={"vertical_bofn7_s5": "restore-error"}), "222",
                    ["vertical_bofn7_s5"], "full", commit="a" * 40)
     r = L2["runs"]["vertical_bofn7_s5"]
-    assert r["state"] == "restore-error" and r["where"] is None and r["restore_errors"] == 1
-    assert "1 could not restore twice" not in {x[0] for x in S2.verdict(L2)}
+    assert r["state"] == "restore-error" and r["where"] == "111" and r["restore_errors"] == 1 and not r.get("lost")
+    assert S2.verdict(L2) == [] and "vertical_bofn7_s5" in {j["name"] for j in S2.select("full", ledger=L2)}
     d3 = tmp_path / "d3"
     d3.mkdir()
     L3 = S2.ledger(L2, _records(d3, "p001", status={"vertical_bofn7_s5": {"status": "stopped", "day": 90.0}},
                                 exits={"vertical_bofn7_s5": "3"}), "333", ["vertical_bofn7_s5"], "full",
                    commit="b" * 40)
     assert L3["runs"]["vertical_bofn7_s5"]["where"] == "333" and L3["commits"] == [["333", "b" * 40]]
+    # its artifact at 333 is gone: the next dispatch tries the save before it (111)
     d4 = tmp_path / "d4"
     d4.mkdir()
-    L4 = S2.ledger(L3, _records(d4, "p001", exits={"vertical_bofn7_s5": "restore-error"}), "444",
+    L4 = S2.ledger(L3, _records(d4, "p001", exits={"vertical_bofn7_s5": "restore-missing"}), "444",
                    ["vertical_bofn7_s5"], "full")
-    assert L4["runs"]["vertical_bofn7_s5"]["where"] == "111"          # the save before 333's
+    r = L4["runs"]["vertical_bofn7_s5"]
+    assert r["where"] == "111" and r["gone"] == ["333"] and not r["lost"]
+    # and 111's is gone too: no save is left, so the run is held for a person, not restarted from day 0 unseen
     d5 = tmp_path / "d5"
     d5.mkdir()
-    L5 = S2.ledger(L4, _records(d5, "p001", exits={"vertical_bofn7_s5": "restore-error"}), "555",
+    L5 = S2.ledger(L4, _records(d5, "p001", exits={"vertical_bofn7_s5": "restore-missing"}), "555",
                    ["vertical_bofn7_s5"], "full")
-    assert "1 could not restore twice" in {x[0] for x in S2.verdict(L5)}
+    r = L5["runs"]["vertical_bofn7_s5"]
+    assert r["where"] is None and r["lost"] and r["gone"] == ["111", "333"]
+    assert "1 saves lost" in {x[0] for x in S2.verdict(L5)}
+    assert "vertical_bofn7_s5" not in {j["name"] for j in S2.select("full", ledger=L5)}
+    assert "vertical_bofn7_s5" in {j["name"] for j in S2.select("full", ledger=L5, fresh={"vertical_bofn7_s5"})}
+    # never back past a fresh restart: the saves before it belong to the discarded run
+    h = {"history": [["1", "stopped", 100.0], ["2", "failed", 120.0], ["3", "fresh", 0.0], ["3", "stopped", 40.0]]}
+    assert S2._older_source(h, "3") is None
+    assert S2._older_source({"history": [["1", "stopped", 5.0], ["2", "stopped", 9.0], ["3", "restore-error", 9.0]],
+                             "gone": ["2"]}, "1") is None
 
-    # acknowledgments are kept in the ledger by rule: a new rule for the same run still stops the chain
+    # acknowledgments are kept in the ledger by rule, from the verdict the person read: a new rule for the same run,
+    # even one that appears in the dispatch that carries the ack, still stops the chain
     ok = dict(lab="vertical", policy="gpbo7", state="done", day=365.0, cpu_h=1.5, peak_mb=3300.0, cap_mb=3417.0,
               restarts=0, decisions={"flaime_al": {"decisions": 280, "day": 365.0}}, warnings={}, new_al=400,
               over_cap=0)
     d6 = tmp_path / "d6"
     d6.mkdir()
-    La = S2.ledger(None, _records(d6, "p001", status={"vertical_gpbo7_s0": {"status": "done"}},
-                                  exits={"vertical_gpbo7_s0": "0"}, checks={"vertical_gpbo7_s0": ok}),
-                   "666", ["vertical_gpbo7_s0"], "full", ack=("vertical_gpbo7_s0",))
-    assert La["acks"] == {"vertical_gpbo7_s0": ["5 memory"]} and S2.verdict(La) == []
-    La["runs"]["vertical_gpbo7_s0"]["checks"]["warnings"] = {"traceback": 1}
-    assert {x[0] for x in S2.verdict(La)} == {"6 errors in the log"}
+    E1 = S2.ledger(None, _records(d6, "p001", status={"vertical_gpbo7_s3": {"status": "stopped", "day": 200.0}},
+                                  exits={"vertical_gpbo7_s3": "3"},
+                                  checks={"vertical_gpbo7_s3": dict(ok, state="stopped", day=200.0)}),
+                   "666", ["vertical_gpbo7_s3"], "full")
+    assert {x[0] for x in S2.verdict(E1)} == {"5 memory"}
+    d6b = tmp_path / "d6b"
+    d6b.mkdir()
+    E2 = S2.ledger(E1, _records(d6b, "p001", exits={"vertical_gpbo7_s3": "1"},
+                                checks={"vertical_gpbo7_s3": dict(ok, state="stopped", day=230.0)}),
+                   "667", ["vertical_gpbo7_s3"], "full", ack=("vertical_gpbo7_s3",))
+    assert E2["acks"] == {"vertical_gpbo7_s3": ["5 memory"]}
+    assert {x[0] for x in S2.verdict(E2)} == {"1 raised"}
 
     # the old start's over-cap designs are shared within a lab and seed: flagged only if no other such run tested them
     def run(pol, ids, seed=1):
@@ -212,7 +235,9 @@ def test_the_reviews_fixes(tmp_path):
     got = S2.verdict(Lo)
     assert [(x[0], x[1]) for x in got] == [("4 over the cap", "conventional_saasbo7_s1")] and "71" in got[0][2]
     assert len(S2.notes(Lo)) == 3
-    del Lo["runs"]["conventional_bofn7_s1"]                              # one peer: can't tell, so not a stop
+    del Lo["runs"]["conventional_bofn7_s1"]                              # one peer is enough (stage 2c has one)
+    assert [(x[0], x[1]) for x in S2.verdict(Lo)] == [("4 over the cap", "conventional_saasbo7_s1")]
+    del Lo["runs"]["conventional_gpbo7_s1"]                              # no peer: can't tell, so not a stop
     assert S2.verdict(Lo) == []
 
     # the cost curve is interpolated: a bofn7 run on course to 0.9 of its high end doesn't trip just before day 300

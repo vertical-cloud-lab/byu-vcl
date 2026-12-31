@@ -7,9 +7,10 @@
 # For each run NAME, in ROOT/NAME:
 #   1. restore: if SOURCES names a dispatch for it (the ledger's ``where``: the dispatch whose artifact stage2-NAME holds
 #      its newest directory), that artifact, with gh api (found by name, downloaded by id), GH_TOKEN and
-#      GITHUB_REPOSITORY. A download that fails is retried and then refuses the run (restore-error), so that a passing
-#      network fault can't restart a run from day 0; a missing artifact also refuses it, since the ledger said it was
-#      there (the ledger then points the run at its save before that one);
+#      GITHUB_REPOSITORY. A download that fails is retried and then refuses the run (restore-error; tried from the same
+#      save next time), so that a passing network fault can't restart a run from day 0; a missing artifact refuses it
+#      too (restore-missing), since the ledger said it was there, and the ledger then points the run at its save before
+#      that one, or holds it for a person if none is left;
 #   2. skip it if the directory holds the run's row (finished);
 #   3. otherwise run pilot606.py LAB POLICY SEED DAYS ROOT/NAME hours=HOURS OPTS (jobs_s2.py spec NAME) under its
 #      address-space cap (ulimit -v), one thread, its console log in the directory (one file a job, so every link's log
@@ -17,7 +18,7 @@
 #      carried on by the next dispatch; it also saves every hour (save_every), and a step still going at HOURS + 50
 #      minutes is ended, so a job always reaches its uploads.
 # ROOT/pack_exit.txt gets one line a run (NAME and its exit: 0 finished, 3 stopped and saved, skip already done,
-# pin-mismatch or restore-error refused, anything else raised). Exits 1 if any run raised or was refused.
+# pin-mismatch, restore-error or restore-missing refused, anything else raised). Exits 1 if any run raised or was refused.
 # The pin (TWIN_PIN, the workflow's ``pin`` input) is written to NAME/pin.txt when a run starts, and a run saved under
 # one pin is not carried on under another (pin-mismatch). Everything it runs is simulated.
 set -u
@@ -55,7 +56,9 @@ for NAME in "$@"; do
       cp -r "$D.restore"/. "$D"/ && echo "$NAME: restored from run $RID"
     else
       echo "$NAME: could not restore stage2-$NAME from run $RID ($got):"; tail -n 3 "$D.restore.err"
-      echo "$NAME restore-error" >> "$ROOT/pack_exit.txt"
+      # no such artifact (lost or expired): restore-missing, and the ledger points the run at its save before; a
+      # download that kept failing: restore-error, and the run is tried from the same save next time
+      if [ "$got" = none ]; then echo "$NAME restore-missing"; else echo "$NAME restore-error"; fi >> "$ROOT/pack_exit.txt"
       rm -rf "$D.restore" "$D.restore.err"
       continue
     fi

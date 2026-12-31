@@ -59,6 +59,6 @@ ORC is no longer needed for stage 2. On ORC, one batch job a run, it would take 
 | The three dispatches that checked the fixes (52954273732; 52954277432 and 52993682767, the full year), 27 runs | 22.8 | 32.7 (16.35 runner-hours, 22 jobs) | `../stage0/results/runs/` (`dispatch.txt`); `jobs_s0/` |
 | Earlier sessions' runners (to 05:05 UTC, and 06:30) | 18.8 | at least 18.8 (their busy CPU) | plan606.md section 9 |
 | The morning session's checks of faults 1 to 3 | about 5.5 | 4.6 | `../stage0/faults/` |
-| This session (collecting, re-pricing, stage 2's files and their tests) | not yet recorded | not yet recorded | this runner (`/proc/stat`, uptime) |
-| **Total** | **about 192 of 285** (about 93 left) | **at least about 217 of 285** (at most about 68 left) | |
+| This session (collecting, re-pricing, stage 2's files and their tests) | 1.09 | 4.2 | this runner (`/proc/stat`, uptime) |
+| **Total** | **about 193 of 285** (about 92 left) | **at least about 221 of 285** (at most about 64 left) | |
 

@@ -20,7 +20,8 @@
 #   2. groups=wave1, chain=0, release=stage2-606-data, with the chosen version, pin and fast: the first wave, one
 #      dispatch of about 5 hours (the tests job runs with it). Its summary applies the stop rules.
 #   3. A person reads the wave's verdict and summary (if a rule holds: fix, runs="fresh=NAME,... commit=SHA" and dispatch
-#      the wave again; or runs=ack=NAME,... for findings read and accepted). Then groups empty (everything),
+#      the wave again; or runs=ack=NAME,... in the next dispatch, for the findings read and accepted: the rules the
+#      verdict showed for those runs are kept in the ledger and left out). Then groups empty (everything),
 #      resume_run_id = the wave's dispatch, chain=25, the same version, pin and release: the wave's finished runs are
 #      skipped, its stopped runs carry on with the rest, and each dispatch starts the next until nothing is left, a
 #      dispatch moves nothing on, or a stop rule holds.
@@ -45,7 +46,8 @@
 #            checks, collected records; no checkpoints).
 #   tests    first dispatch only (tuning tests=1): the slow no-truth test and stage 0's and stage 2's tests.
 #   collect  merges the packs' records into the ledger: done, stopped, failed (raised), refused, could not restore
-#            (the next dispatch tries the save before), missing (planned, nothing came back: a lost runner, or a run
+#            (a failing download: the same save next time; an artifact gone: the save before, or held for a person if
+#            none is left), missing (planned, nothing came back: a lost runner, or a run
 #            directory that failed to upload, whose pack then uploads no records), not started. Records the commit
 #            and the acknowledgments (by rule: a new finding for the same run still stops). Writes the counts and the
 #            stop rules' verdict to the summary and uploads stage2-ledger (ledger.json, summary.md, verdict.md).
@@ -106,7 +108,7 @@ on:
         required: false
         default: ""
       tuning:
-        description: "Space-separated: hours (of running a job before a run is saved; at most 4.75), max_parallel (jobs at once), tests (1: the tests job on a first dispatch)"
+        description: "Space-separated: hours (of running a job before a run is saved; at most 4.5), max_parallel (jobs at once), tests (1: the tests job on a first dispatch)"
         required: false
         default: "hours=4.5 max_parallel=40 tests=1"
 
@@ -168,10 +170,11 @@ jobs:
           done
           [[ -z "$commit" || "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "commit= takes a full 40-character SHA"; exit 1; }
           [[ "$hours" =~ ^[0-9]+(\.[0-9]+)?$ && "$maxp" =~ ^[0-9]+$ && "$tests" =~ ^[01]$ ]] || { echo "bad tuning"; exit 1; }
-          # a run's step ends at hours + 50 min and must fit in the step's 335 minutes; max_parallel 1 to 256
-          awk -v h="$hours" -v m="$maxp" 'BEGIN { exit !(h > 0 && h <= 4.75 && m >= 1 && m <= 256) }' ||
-            { echo "hours must be above 0 and at most 4.75, max_parallel 1 to 256"; exit 1; }
-          [[ "$CHAIN" =~ ^[0-9]+$ ]] && [ "$CHAIN" -le 60 ] || { echo "chain: a whole number, 0 to 60"; exit 1; }
+          # a run is ended at hours + 50 min, which with the restores before it must fit in the step's 335 minutes:
+          # hours at most 4.5 leaves about 15 minutes; max_parallel 1 to 256
+          awk -v h="$hours" -v m="$maxp" 'BEGIN { exit !(h > 0 && h <= 4.5 && m >= 1 && m <= 256) }' ||
+            { echo "hours must be above 0 and at most 4.5, max_parallel 1 to 256"; exit 1; }
+          [[ "$CHAIN" =~ ^(0|[1-9][0-9]?)$ ]] && [ "$CHAIN" -le 60 ] || { echo "chain: a whole number, 0 to 60"; exit 1; }
           { echo "only=$only"; echo "fresh=$fresh"; echo "ack=$ack"; echo "commit=$commit"; echo "hours=$hours"
             echo "max_parallel=$maxp"; echo "tests=$tests"; } >> "$GITHUB_OUTPUT"
       - name: The previous dispatch's ledger
@@ -399,7 +402,7 @@ jobs:
             "$RUNNER_TEMP/ledger/ledger.json" --version "$VERSION" --fresh "$FRESH" --commit "$SHA" --ack "$ACK"
           python $S2/jobs_s2.py summary "$RUNNER_TEMP/ledger/ledger.json" "${g[@]}" | tee "$RUNNER_TEMP/ledger/summary.md" >> "$GITHUB_STEP_SUMMARY"
           echo >> "$GITHUB_STEP_SUMMARY"
-          if python $S2/jobs_s2.py verdict "$RUNNER_TEMP/ledger/ledger.json" --tests "$TESTS" --ack "$ACK" > "$RUNNER_TEMP/ledger/verdict.md"; then
+          if python $S2/jobs_s2.py verdict "$RUNNER_TEMP/ledger/ledger.json" --tests "$TESTS" > "$RUNNER_TEMP/ledger/verdict.md"; then
             echo "verdict=ok" >> "$GITHUB_OUTPUT"
           else
             echo "verdict=stop" >> "$GITHUB_OUTPUT"

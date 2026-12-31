@@ -30,8 +30,8 @@ ORC job starts. Everything is simulated.
 > 7. **Stage 2 re-priced again, 2026-12-31, evening, after the checks of the fixes** (section 9, *Re-priced again*).
 >    A full automated year, one seed each, replaced the extrapolation: stage 2 is now about 1,351 CPU-h in full (719
 >    to 2,935) or 808 cheaper (454 to 1,384). All of it can run on GitHub-hosted runners, with no ORC, in about a
->    week (full) or 3 to 4 days (cheaper) at 20 to 40 jobs at once. About 192 of the 285 approved CPU-hours are used
->    counting the runs' CPU, at least about 217 counting the hosted runners' time. Stage 2's workflow and job list are
+>    week (full) or 3 to 4 days (cheaper) at 20 to 40 jobs at once. About 193 of the 285 approved CPU-hours are used
+>    counting the runs' CPU, at least about 221 counting the hosted runners' time (this session's runner included). Stage 2's workflow and job list are
 >    ready ([`../stage2/`](../stage2/README.md)) and not started.
 >
 > Before these changes, sections 6 and 7 were as in commit `633ce6f`.
@@ -764,8 +764,8 @@ sets the finish. Hosted runners cost nothing for a public repository; the limits
 **Used so far against the 285 approved** (2026-12-31, evening; [`costs_s0.md`](costs_s0.md)): about 192 counting the
 runs' CPU (Sterling's 145 for the five dispatches, 22.8 for the three check dispatches, 18.8 for earlier sessions,
 5.5 for the morning's checks), or at least about 217 counting the hosted runners' time (160 + 32.7 core-hours for the
-dispatches, 18.8, 4.6). This session's own runner comes on top of both (*State* in section 12, and [`costs_s0.md`](costs_s0.md)). About 90 left by the
-first count, at most about 65 by the second.
+dispatches, 18.8, 4.6). This session's own runner adds 1.1 CPU-h, or 4.2 core-hours ([`costs_s0.md`](costs_s0.md)): about 193 and at
+least about 221 in all, so about 92 are left by the first count and at most about 64 by the second.
 
 ### Re-priced from stage 0, 2026-12-31 morning (superseded by *Re-priced again* above; kept for the record)
 
@@ -949,8 +949,8 @@ about 285 CPU-hours on GitHub's runners, and nothing else. Both have run.
 - **A hand-written rule of thumb** used by two of the methods had been built from the truth's own numbers. Claude Code
   asked for it to be refitted to the start data, and for a milder "wrong screen". Both are done, and Sterling can
   still change either (section 11, item 10).
-- **Used so far:** about 192 of the 285 CPU-hours counting the runs' own CPU, or at least about 217 counting the
-  runners' time. This session's runner adds about 1 CPU-hour, or about 4 core-hours.
+- **Used so far:** about 193 of the 285 CPU-hours counting the runs' own CPU, or at least about 221 counting the
+  runners' time, this session's runner included.
 
 **What comes next, and what it costs.** Stage 2 is the year-1 comparison of every method in both labs, the core of the
 benchmark. A full simulated year of the two costliest planners replaced the earlier extrapolation.
