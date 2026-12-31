@@ -55,6 +55,35 @@ def open_cu(truth, comp: dict) -> dict:
                 beta_900=beta, kappa_700=kappa)
 
 
+# Stage 0 (PR 606, 2026-12-31): the same node without the truth object, for a planner that runs it itself (the expert's
+# screen, twin/opt/arms_s0.py). ``open_cu`` reaches the emulator and the seed through the truth; this holds both in the
+# module, so the planner holds neither. The numbers are ``open_cu``'s (twin/tests/test_arms_s0.py)
+_FREE = {}
+
+
+def open_cu_free(seed: int, comp: dict) -> dict:
+    """``open_cu``'s numbers from the seed and the composition alone."""
+    from twin import thermo
+    from twin.truth_al import RandomField
+    from twin.truth_cu import ELEMENTS, _vec
+    if "open" not in _FREE:
+        _FREE["open"] = thermo.CuThermo("open")
+    f = _FREE.get(("field", int(seed)))
+    if f is None:
+        f = _FREE[("field", int(seed))] = RandomField(int(seed) * 104729 + 605, len(ELEMENTS))
+    r = _FREE["open"].run(comp)
+    b9, b10 = r["beta_900"], r["beta_1000"]
+    beta = float(np.clip(b9 + SHIFT_K / 100.0 * (b10 - b9), 0.0, 1.0))
+    kappa = float(np.clip(r["kappa_700"] * math.exp(KAPPA_RMS * f(_vec(comp))), 0.0, 1.0))
+    return dict(liquidus_C=r["liquidus_C"], solidus_C=r["solidus_C"], freezing_range_K=r["freezing_range_K"],
+                beta_900=beta, kappa_700=kappa)
+
+
+# Stage 0: the screen switch (twin/opt/arms_s0.py ``set_screen``) sets this to its case when it is not the pilot's node,
+# so that ``installed()``, which the pilot's job script records among its switches, names it
+SCREEN = None
+
+
 def install():
     """Make every ``CuTruth`` answer ``sim_open`` with ``open_cu``. Idempotent; ``uninstall`` restores the old node."""
     from twin import truth_cu
@@ -79,7 +108,8 @@ def uninstall():
 
 def installed() -> str | None:
     from twin import truth_cu
-    return getattr(truth_cu.CuTruth, "_calphad7", None)
+    v = getattr(truth_cu.CuTruth, "_calphad7", None)
+    return f"{v}, screen {SCREEN}" if (v and SCREEN) else v          # stage 0: the screen, when not the pilot's
 
 
 # ================================================================================================== how good it is

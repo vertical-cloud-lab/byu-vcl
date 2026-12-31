@@ -116,10 +116,10 @@ try:
     from twin.opt import arms_s0                         # noqa: E402
 except ImportError:                                      # pragma: no cover (before stage 0's arms exist)
     arms_s0 = None
-if arms_s0 is not None:
+if arms_s0 is not None and not LEGACY:                   # legacy=1: the pilot's engine as it ran, without stage 0's arms
     arms_s0.install(screen=SCREEN)
 elif SCREEN != "pilot":
-    raise SystemExit(f"screen={SCREEN} needs twin/opt/arms_s0.py")
+    raise SystemExit(f"screen={SCREEN} needs twin/opt/arms_s0.py and no legacy=1")
 if CONF_DAYS:
     CF.DAYS = {"flaime_al": tuple(int(x) for x in CONF_DAYS.split(","))}
 elif LAB == "conventional":
@@ -134,6 +134,14 @@ bo7._BO7.WARM_GENS = 25
 gpbo_ga._Opt.CU_LIQUIDUS_CAP = True
 bo7._BO7.REFIT_GROWTH_BY = {"log_por": 0.05}
 bo7.RandomFiltered.REFIT_GROWTH_BY = {"log_por": 0.05}
+# stage 0 (2026-12-31; stage0/slow/slow606.md): ``fast=1`` installs fast606's cuts to the cost of a gpbo7-family
+# decision (twin/opt/fast606.py: the candidate rows of the posterior only, 64 candidates a call). Exact in algebra,
+# different in round-off: on the pilot's vertical_gpbo7_cal_s6 at day 359 all 15 picks were the same designs bit for
+# bit, at 27x less CPU a decision. Off by default; each acquisition checks itself against BoTorch's own path
+FAST = kv.pop("fast", "0") == "1"
+if FAST:
+    from twin.opt import fast606                       # noqa: E402
+    fast606.install()
 # bofn7 asks for calculations only once its network decides, so that its old start is gpbo7's call for call (step 1:
 # one extra planner call on day 52 changed the conventional lab's whole start; bofn7.BOFN7.DEFER_SIMS)
 DEFER_SIMS = kv.pop("defer_sims", "1") == "1"
@@ -144,7 +152,8 @@ bofn7.BOFN7.RELEASE = True
 SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log_por": 0.05}, CU_CENSORED=False,
                 confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed(),
                 DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True, noise=NOISE, rule=RULE, legacy=LEGACY, inday=INDAY,
-                keep=list(KEEP), screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"))
+                keep=list(KEEP), screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
+                pin=os.environ.get("TWIN_PIN", ""))
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
     calib606.use_in_arms606()

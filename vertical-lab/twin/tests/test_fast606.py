@@ -1,0 +1,87 @@
+"""PR 606, stage 0: fast606's ``rows`` cut (twin/opt/fast606.py) on a small qLogNEI like ``bo7.Acq``'s: a fully
+Bayesian model and a MAP model in a ``ModelListGP``, the root cached, a constraint, marginalized over the MCMC draws.
+The cut's values agree with BoTorch's own path to round-off; a check that finds more than round-off sends the
+acquisition BoTorch's way. No twin is run. Everything is simulated."""
+import sys
+import warnings
+from pathlib import Path
+
+VL = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(VL))
+
+import pytest  # noqa: E402
+import torch  # noqa: E402
+
+from twin.opt import fast606  # noqa: E402
+
+warnings.simplefilter("ignore")
+
+
+def _models(seed=0, n=24, d=3, draws=4):
+    from botorch.models import ModelListGP, SingleTaskGP
+    from botorch.models.fully_bayesian import FullyBayesianSingleTaskGP
+    g = torch.Generator().manual_seed(seed)
+    X = torch.rand(n, d, generator=g, dtype=torch.double)
+    y1 = X.sin().sum(-1, keepdim=True) + 0.05 * torch.randn(n, 1, generator=g, dtype=torch.double)
+    y2 = X.cos().prod(-1, keepdim=True) + 0.05 * torch.randn(n, 1, generator=g, dtype=torch.double)
+    fb = FullyBayesianSingleTaskGP(X, y1)
+    fb.load_mcmc_samples(dict(lengthscale=0.3 + torch.rand(draws, 1, d, generator=g, dtype=torch.double),
+                              outputscale=1.0 + torch.rand(draws, generator=g, dtype=torch.double),
+                              mean=0.1 * torch.randn(draws, generator=g, dtype=torch.double),
+                              noise=1e-3 + 1e-2 * torch.rand(draws, generator=g, dtype=torch.double)))
+    mp = SingleTaskGP(X, y2)
+    return ModelListGP(fb, mp).eval(), X
+
+
+def _acq(model, X):
+    from botorch.acquisition.logei import qLogNoisyExpectedImprovement
+    from botorch.acquisition.objective import GenericMCObjective
+    from botorch.posteriors.fully_bayesian import MCMC_DIM
+    from botorch.sampling.normal import SobolQMCNormalSampler
+    return qLogNoisyExpectedImprovement(
+        model=model, X_baseline=X[:12], sampler=SobolQMCNormalSampler(torch.Size([64]), seed=0),
+        objective=GenericMCObjective(lambda Z, X=None: Z[..., 0]), constraints=[lambda Z: Z[..., 1] - 0.5],
+        prune_baseline=False, cache_root=True, marginalize_dim=MCMC_DIM)
+
+
+@pytest.fixture
+def rows():
+    fast606.install(["rows"])
+    for k in ("fast", "mismatch", "fallback"):
+        fast606.STATS[k] = 0
+    yield
+    fast606.uninstall()
+
+
+def test_rows_agree_with_botorch(rows):
+    model, X = _models()
+    Xc = torch.rand(10, 1, 3, generator=torch.Generator().manual_seed(1), dtype=torch.double)
+    with torch.no_grad():
+        v0 = _acq(model, X)(Xc)                       # BoTorch's own path (``_fast606`` unset)
+        a = _acq(model, X)
+        a._fast606 = True
+        v1 = a(Xc)
+        v2 = a(Xc[:4])                                # a later call, other candidates in the call
+    assert fast606.STATS["fast"] == 2 and fast606.STATS["mismatch"] == 0 and fast606.STATS["fallback"] == 0
+    assert torch.allclose(v1, v0, rtol=1e-10, atol=1e-10)
+    assert torch.allclose(v2, v0[:4], rtol=1e-10, atol=1e-10)
+
+
+def test_a_mismatch_goes_botorchs_way(rows, monkeypatch):
+    model, X = _models(seed=2)
+    Xc = torch.rand(6, 1, 3, generator=torch.Generator().manual_seed(3), dtype=torch.double)
+    orig = fast606._model_rows
+
+    def off(*a, **kw):                                # a model the rows would get wrong
+        mu, cxb, cxx, fb = orig(*a, **kw)
+        return mu + 1e-3, cxb, cxx, fb
+
+    monkeypatch.setattr(fast606, "_model_rows", off)
+    with torch.no_grad():
+        v0 = _acq(model, X)(Xc)
+        a = _acq(model, X)
+        a._fast606 = True
+        v1 = a(Xc)
+        v2 = a(Xc)
+    assert fast606.STATS["mismatch"] == 1 and a._fast606 is False
+    assert torch.allclose(v1, v0, rtol=1e-12, atol=1e-12) and torch.equal(v1, v2)
