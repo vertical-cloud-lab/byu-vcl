@@ -441,8 +441,24 @@ class RandomUniform(_Opt, P3.GPBO3):
     """Random search, the baseline every comparison shows (Sterling, issue 591): each new design drawn uniformly from
     the same constrained region the new planners search (``Domain.sample_uniform``: the element count, the floor, the
     caps, copper's rules, every process setting), on the lab's 0.001 wt% grid, up to ``N_PICK`` a call as the planners
-    propose, while the money allows. No model and no reference seeds; every step after the powder is GP-BO's."""
+    propose, while the money allows. No model and no reference seeds; every step after the powder is GP-BO's.
+
+    **Aluminum's mineral-burden cap** (``MBS_CAP``, stage 0 of PR 606, 2026-12-31): the region now has it, as the
+    model-based planners' has since round 8 (``bo7._BO7.MBS_CAP``, ``arms_s0.planner_domain``; plan606.md section 5,
+    the same search limits for every method). ``_Opt``'s domain had copper's liquidus cap but not aluminum's limit, so
+    both random arms drew designs that score 0 by a rule computed from the composition alone; in stage 0 that was 31 %
+    of ``random_filtered``'s tested new alloys in the conventional lab with the pilot's noise handling and 46 % with the
+    new (stage0/faults/faults_s0.md, fault 2). Added at a planner's first setup only, so a run carried on from an older
+    checkpoint keeps the region it began with. ``MBS_CAP = False`` reproduces the earlier rows."""
     name = "random_uniform"
+    MBS_CAP = True
+
+    def _setup_opt(self):
+        first = getattr(self, "dom", None) is None
+        super()._setup_opt()
+        if first and self.al and self.MBS_CAP:
+            from twin.opt import bo7 as B7
+            B7.add_cap(self.dom, B7.mbs_row(self.dom), B7.AL_MBS_MAX, f"MBS <= {B7.AL_MBS_MAX}")
 
     def propose(self, v, n):
         self._setup_opt()
