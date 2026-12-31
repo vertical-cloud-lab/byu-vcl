@@ -308,6 +308,20 @@ def _r6f(tw):
         return dict(error=repr(e))
 
 
+def _fast_log(stopped):
+    """Stage 0: fast606's counters for this process (fast and BoTorch-path calls, fallbacks, checks, mismatches,
+    the largest differences seen), one line a process in NAME.fast.jsonl, so a hosted run shows whether its cut ever
+    fell back or disagreed with BoTorch's own path."""
+    if not FAST:
+        return
+    try:
+        with (OUT / f"{NAME}.fast.jsonl").open("a") as fh:
+            fh.write(json.dumps(dict(stopped=bool(stopped), t=round(time.time(), 1), **fast606.STATS),
+                                default=float) + "\n")
+    except Exception as e:                                       # noqa: BLE001 (a record; never stops the run)
+        print(f"{NAME}: fast606 counters not written: {e!r}", flush=True)
+
+
 def main():
     cfg = B6._cfg(LAB, "parallel" if LAB == "vertical" else "external", POLICY, "generous", SEED, r6c=True,
                   **(dict(a7=A7) if A7 not in ("", "none") else {}), **kv)
@@ -339,6 +353,7 @@ def main():
             continue
         break
     wall, cpu = time.time() - t0, time.process_time() - c0
+    _fast_log(out is None)
     if out is None and _MEM["stop"] and time.time() < stop_at - 600.0:
         # saved for memory, with time left: carry on in a fresh process within this job (see Memory above)
         info = tw
