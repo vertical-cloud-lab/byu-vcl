@@ -1,0 +1,5 @@
+out/
+narration/cache/
+narration/cues.json
+narration/lines.json
+__pycache__/

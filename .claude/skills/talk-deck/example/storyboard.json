@@ -1,0 +1,71 @@
+{
+ "talk": {
+  "title": "An invented talk that shows the format",
+  "authors": [
+   "A. Speaker",
+   "B. Colleague"
+  ],
+  "meeting": "Example meeting"
+ },
+ "slides": [
+  {
+   "n": 1,
+   "id": "title",
+   "layout": "title",
+   "title": "An invented talk",
+   "say": "This short deck is an example. All of its numbers are made up."
+  },
+  {
+   "n": 2,
+   "id": "chart",
+   "layout": "full-media",
+   "title": "Scripting the setup cut it from 56 minutes to 19",
+   "tag": "SIMULATED",
+   "media": [
+    {
+     "path": "assets/chart.png",
+     "kind": "image",
+     "fit": "contain"
+    }
+   ],
+   "say": "Most of the time went into retyping settings, so we scripted that part first."
+  },
+  {
+   "n": 3,
+   "id": "clip",
+   "layout": "full-media",
+   "title": "The clip starts on a click, so the speaker sets the pace",
+   "media": [
+    {
+     "path": "assets/clip.mp4",
+     "kind": "clip",
+     "in": 0,
+     "out": 2
+    }
+   ],
+   "builds": [
+    {
+     "click": 1,
+     "what": "play the clip"
+    }
+   ],
+   "say": "Here is the setup running. Watch the counter.",
+   "notes": "Click after 'Watch the counter'"
+  },
+  {
+   "n": 4,
+   "id": "numbers",
+   "layout": "numbers",
+   "title": "Three numbers cover the whole month",
+   "onscreen": "42 runs · 3 failures · 1 fix",
+   "say": "Three failures had the same cause, so one fix covered all of them."
+  },
+  {
+   "n": 5,
+   "id": "close",
+   "layout": "statement",
+   "title": "Script the step that people retype",
+   "say": "If you take one thing away, script the step that people retype."
+  }
+ ]
+}
