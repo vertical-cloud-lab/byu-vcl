@@ -1,25 +1,25 @@
-"""Scene framework for the rePowder step animations (after #239's ``piper-camera-mount/cad/animate.py``).
+"""Scene framework for step-by-step CAD animations rendered off-screen with PyVista.
 
-A Scene holds PyVista actors for the CadQuery parts, grouped so sub-assemblies move together
-(groups can have parents: the ultrasonic stack rides on the door). Each ``step()`` is one
-sub-step: a caption, a number of frames over which ``update(u)`` is called with an eased
-u = 0 -> 1, an optional camera move, leader-line labels, then a hold. Frames are rendered once at
-1280 x 720 and written two ways:
+A Scene holds PyVista actors for CAD parts, grouped so sub-assemblies move together (groups can have parents: a
+lid's handle rides on the lid). Each ``step()`` is one sub-step: a caption, a number of frames over which
+``update(u)`` is called with an eased u = 0 -> 1, an optional camera move, leader-line labels, then a hold. Frames
+are rendered once at 1280 x 720 and written two ways:
 
-* ``out/mp4/<name>.mp4``: every frame, 15 fps, h264 yuv420p (for the narrated tutorials)
+* ``out/mp4/<name>.mp4``: every frame, 15 fps, h264 yuv420p
 * ``out/<name>.gif``: every 1.5th frame (10 fps), 800 x 450, one palette, gifsicle -O3 --lossy
 
-Text (title, step label, caption, gauge readouts, leader labels) is drawn with PIL on top of
-each output at its own resolution, so the GIF's text is drawn at GIF size rather than shrunk.
-``out/<name>.json`` records the frame range of each sub-step in the MP4, for timing narration.
+Text (title, step label, caption, gauge readouts, leader labels) is drawn with PIL on top of each output at its own
+resolution, so the GIF's text is drawn at GIF size rather than shrunk. ``out/<name>.json`` records the frame range of
+each sub-step in the MP4, for timing narration.
 
-For videos that add their own captions (``../ppt/``), ``VIZ3D_CLEAN=1`` drops every piece of text and writes only
-``out/clean/<name>.mp4`` and ``.json``, leaving the committed GIF, still and JSON alone. ``VIZ3D_SIZE=1920x1080`` and
-``VIZ3D_FPS=30`` change the frame size and rate; every move keeps its duration in seconds, so the speed is the same.
+Environment switches: ``PREVIEW=1`` renders only the last frame of each sub-step into a contact sheet in /tmp.
+``VIZ3D_SIZE=1920x1080`` and ``VIZ3D_FPS=30`` change the frame size and rate (every move keeps its duration in
+seconds). ``VIZ3D_CLEAN=1`` drops all text and writes only ``out/clean/<name>.mp4`` and ``.json``, for videos that add
+their own captions. ``VIZ3D_HD=1`` writes ``out/hd/<name>.mp4`` with text and ``out/clean/<name>.mp4`` without, from
+the same frames. ``VIZ3D_FONT_DIR`` points at a folder with DejaVuSans.ttf if the default isn't there.
 
-``VIZ3D_HD=1`` writes both from the same frames: ``out/hd/<name>.mp4`` with all the GIF's text, drawn at the same share
-of the frame as at 1280 x 720, and the clean ``out/clean/<name>.mp4`` and ``.json``. It too leaves the GIF, still and
-JSON alone. Used with ``VIZ3D_SIZE`` and ``VIZ3D_FPS`` for the MP4s in ``../ppt/videos/animations/``.
+Adapted from the scene.py of one lab's atomizer step animations (see README.md): the machine-specific loader and
+colors were removed; everything else is as it ran.
 """
 from __future__ import annotations
 
@@ -44,12 +44,17 @@ SIZE = tuple(int(v) for v in os.environ.get("VIZ3D_SIZE", "1280x720").split("x")
 CLEAN = bool(os.environ.get("VIZ3D_CLEAN"))     # no text at all; writes out/clean/ only (see the docstring)
 HD = bool(os.environ.get("VIZ3D_HD"))           # out/hd/ with the text and out/clean/ without (see the docstring)
 GIF_SIZE = (800, 450)
-FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
+FONT_DIR = Path(os.environ.get("VIZ3D_FONT_DIR", "/usr/share/fonts/truetype/dejavu"))
+if not (FONT_DIR / "DejaVuSans.ttf").exists():     # e.g. macOS or Windows: use the DejaVu copy that matplotlib ships
+    try:
+        import matplotlib
+        FONT_DIR = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
+    except ImportError:
+        pass
 PREVIEW = bool(os.environ.get("PREVIEW"))   # render only the last frame of each sub-step, to /tmp
 
 
-FLATTISH = {"cabinet", "heat_exchanger", "base_frame", "platform", "chamber", "vacuum_pump",
-            "hmi", "door"}
+FLATTISH: set[str] = set()   # part names of big flat panels: low specular, so GIFs compress. Fill per scene.
 
 
 def _wait_for_x(timeout=60.0):
@@ -78,7 +83,10 @@ _wait_for_x()
 
 def font(size, bold=False, mono=False):
     name = "DejaVuSansMono.ttf" if mono else ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")
-    return ImageFont.truetype(str(FONT_DIR / name), int(round(size)))
+    try:
+        return ImageFont.truetype(str(FONT_DIR / name), int(round(size)))
+    except OSError:                       # no DejaVu anywhere: Pillow's built-in font (Pillow >= 10.1 takes a size)
+        return ImageFont.load_default(int(round(size)))
 
 
 def size_scale(size) -> float:
@@ -138,19 +146,6 @@ def _vtk_matrix(m: np.ndarray) -> vtk.vtkMatrix4x4:
     return vm
 
 
-def temp_color(t: float, cold=(0.70, 0.72, 0.75)) -> tuple:
-    """Grey below ~450 C, then dull red, orange, yellow-orange: an incandescence ramp for the charge."""
-    stops = [(20, cold), (450, cold), (560, (0.45, 0.16, 0.12)), (680, (0.78, 0.18, 0.06)),
-             (800, (1.00, 0.42, 0.08)), (1000, (1.00, 0.68, 0.25))]
-    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
-        if t <= t1:
-            return mix(c0, c1, (max(t, t0) - t0) / (t1 - t0))
-    return stops[-1][1]
-
-
-MELT = (1.0, 0.45, 0.10)
-
-
 class Scene:
     def __init__(self, name: str, title: str, size=SIZE, gif=True, mp4=True):
         self.name, self.title, self.size = name, title, size
@@ -192,7 +187,7 @@ class Scene:
         self.mp4_dir = OUT / ("clean" if CLEAN or HD else "mp4")
         if mp4:
             self.mp4_path = self.mp4_dir / f"{name}.mp4"
-            if HD:      # the clean one is also the input of ../ppt/'s captioned clips; both are kept as delivered
+            if HD:      # both are kept: the clean one for videos that add their own captions
                 self.mp4 = encoder(self.mp4_path, size, crf=18, preset="slow")
                 self.mp4_text_path = OUT / "hd" / f"{name}.mp4"
                 self.mp4_text = encoder(self.mp4_text_path, size, crf=18, preset="slow")
@@ -499,70 +494,6 @@ def write_gif(frames, path: Path, colors=128, lossy=60, limit_mb=4.9):
 # ------------------------------------------------------------------------------ the machine
 def lighter(c, k=0.45):
     return tuple(x + (1 - x) * k for x in c)
-
-
-def load_machine(sc: Scene, cut=(), hide=(), ghost: dict | None = None, pipes=True, defer=False):
-    """Add every model part to the scene. Parts whose group is in `cut` (or all cuttable parts when
-    cut == "all") are shown halved at y = 0 with their cut faces tinted lighter. `ghost` maps part
-    names to an opacity, for see-through shells. With defer=True the machine starts closed: the halves
-    and ghosts wait until set_cut() opens them (whole copies are added as "w:<part>")."""
-    import model
-    ms = model.meshes()
-    ghost = ghost or {}
-    if defer:
-        sc.cut_f["*"] = 0.0
-    for name, m in ms.items():
-        if name in hide:
-            continue
-        wants = cut == "all" or m["group"] in cut or name in cut
-        if wants and m.get("gone"):            # entirely in the cut-away half
-            if defer:
-                sc.add("w:" + name, m["whole"], m["color"], m["group"], opacity=m["opacity"])
-                sc.cutrole["w:" + name] = "whole"
-                sc.cut_f[m["group"]] = 0.0
-            continue
-        halved = m["half"] is not None and wants
-        op = ghost.get(name, m["opacity"])
-        if op <= 0:
-            continue
-        if name == "floor":
-            sc.add(name, m["whole"], m["color"], m["group"], ambient=1.0, diffuse=0.0, specular=0.0,
-                   smooth_shading=False)
-        elif halved:
-            sc.add(name, m["half"], m["color"], m["group"], opacity=op)
-            if m["half_cut"] is not None:
-                sc.add(name + "#cut", m["half_cut"], lighter(m["color"]), m["group"], opacity=op,
-                       smooth_shading=False, ambient=0.55, diffuse=0.5, specular=0.0)
-            if defer:
-                sc.add("w:" + name, m["whole"], m["color"], m["group"], opacity=m["opacity"])
-                sc.cutrole.update({name: "half", name + "#cut": "half", "w:" + name: "whole"})
-                sc.cut_f[m["group"]] = 0.0
-        elif defer and name in ghost:
-            sc.add(name, m["whole"], m["color"], m["group"], opacity=1.0)
-            sc.ghost_of[name] = op
-        else:
-            sc.add(name, m["whole"], m["color"], m["group"], opacity=op)
-    if pipes:
-        for name, p in model.pipe_routes().items():
-            if pipes is not True and name not in pipes:
-                continue
-            sc.add("pipe_" + name, pv.Spline(np.array(p["pts"], float), 120).tube(radius=p["r"], n_sides=14),
-                   p["color"], "pipes")
-    # the stack rides on the door; the lever and the rod ride on the post's piston ("arm_base", which lifts them to pour),
-    # the lever swings up about its pivot on its own ("arm"); the nozzle in its holder, the holder on the crucible
-    # the stack slides in its housing ("stack", which has no parts of its own); the cover is bolted on and stays
-    for g in ("connector", "sonotrode", "booster", "transducer"):
-        sc.parent[g] = "stack"
-    sc.parent["stack"] = "door"
-    sc.parent["cover"] = "door"
-    sc.parent["plate"] = "connector"            # the plate and the upper sonotrode are held on the connector
-    sc.parent["upper"] = "connector"
-    sc.parent["arm"] = "arm_base"
-    sc.parent["rod"] = "arm_base"
-    sc.parent["nozzle"] = "holder"
-    sc.parent["holder"] = "crucible"
-    sc.parent["splash"] = "container"           # the splash disc sits in the container's top flange
-    return ms
 
 
 def set_cut(sc: Scene, f: float, groups=None):
