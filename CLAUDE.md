@@ -66,6 +66,11 @@ it is the org site, <https://vertical-cloud-lab.github.io/>, in
 with its YAML, `render.py`, `PROMPT.md` and the weekly refresh. Changes to the front page go there,
 not here. Its history up to the move is in this repo (issues 500 and 541, PRs 503 and 547).
 
+## Robot and machining videos
+
+Before rendering a clip of an arm, gripper or machine tool, read `.claude/skills/real-path-videos/SKILL.md`: the real
+machine, tool, fixture and parts in 3-D on the planned path, with collisions and reach checked first (issue 610).
+
 ## Edison Scientific
 
 When waiting on an Edison task in GitHub Actions, NEVER run the polling script in the background (run_in_background, nohup, &, or the Monitor tool) — the runner is destroyed the moment you post your final comment, killing background processes; Monitor counts as background and dies the same way. Also be aware that the agent harness BLOCKS the shell `sleep` builtin in foreground Bash calls (the error message suggests Monitor — do NOT follow that suggestion, it recreates the background-death failure; this killed several past sessions). The pattern that works: put the wait INSIDE a single blocking Python call — Python-side `time.sleep` is not blocked — and run it as ONE foreground Bash call with an explicit long timeout (max 3600000 ms). Run exactly this (adjust only the task-id path):
