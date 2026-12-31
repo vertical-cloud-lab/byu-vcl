@@ -247,7 +247,7 @@
     if (!o.react) reacts.style.display = "none";
 
     const targets = [txt];
-    let hero = null;
+    let hero = null, dimSlot = -1;
     if (o.hero) {
       hero = E.h("div", "item", null, S.frame);
       hero.style.cssText = "position:absolute;left:0;top:0;width:1110px;z-index:15;transform-origin:0 0;";
@@ -256,6 +256,8 @@
       targets.push(hc.querySelector(".bd > div"));
       hero.__hd = hc.querySelector(".hd"); hero.__btn = hc.querySelector(".btnrow");
       S.__dim ||= (() => { const d = E.h("div", "abs", null, S.frame); d.style.cssText = "inset:0;background:var(--bg);z-index:14;opacity:0;"; return d; })();
+      // one dim layer serves every hero: each keeps its own level and the layer shows the highest
+      dimSlot = (S.__dimv ||= []).push(0) - 1;
     }
     const ty = E.typer(targets, o.text, o.t0, o.cps || 22, o.seed || 7, { pauses: o.pauses, marks: o.marks });
     const submit = o.submit ?? ty.end + 0.6;
@@ -297,7 +299,8 @@
         setStyle(hero, "transform", `translate(${x}px,${y}px) scale(${s})`);
         setStyle(hero, "opacity", vis ? String(E.p(t, o.appear ?? o.t0 - 0.6, 0.4)) : "0");
         setStyle(card, "visibility", vis ? "hidden" : "visible");
-        setStyle(S.__dim, "opacity", String(vis ? 0.82 * (1 - u) * E.p(t, o.appear ?? o.t0 - 0.6, 0.4) : 0));
+        S.__dimv[dimSlot] = vis ? 0.82 * (1 - u) * E.p(t, o.appear ?? o.t0 - 0.6, 0.4) : 0;
+        setStyle(S.__dim, "opacity", String(Math.max(...S.__dimv)));
       });
     }
     item.__end = submit; item.__hero = hero;
