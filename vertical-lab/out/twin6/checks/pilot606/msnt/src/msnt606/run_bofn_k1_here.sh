@@ -5,7 +5,8 @@
 #   run_bofn_k1_here.sh 1,3,5,7,9,11,13,15,17,19 > logs/console_main_bofn_odd.txt 2>&1
 #   run_bofn_k1_here.sh 2,4,6,8,10,12,14,16,18 > logs/console_main_bofn_even.txt 2>&1
 # Both stopped by --stop-after-s 5400 (no new run after 90 minutes): at 04:29 and 04:30 UTC, after seeds 13 and 16.
-# Seeds 15, 17, 18 and 19 are left for ci/msnt606.yml.
+# Seeds 15, 17, 18 and 19 then ran at 04:45 UTC, one process each, and finished by 04:58:
+#   run_bofn_k1_here.sh <seed> > logs/console_main_bofn_s<seed>.txt 2>&1
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MALLOC_ARENA_MAX=2
 export XLA_FLAGS="--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
 SEEDS=$1
