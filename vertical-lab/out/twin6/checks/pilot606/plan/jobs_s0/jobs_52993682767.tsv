@@ -1,0 +1,4 @@
+plan	2026-12-31T15:48:29Z	2026-12-31T15:49:25Z	success
+tests	2026-12-31T15:48:23Z	2026-12-31T15:48:23Z	skipped
+run (fullyear-01, vertical_gpbo7_cal_s0 vertical_bofn7_s0, vertical_gpbo7_cal_s0, vertical_bofn7_s0)	2026-12-31T15:49:28Z	2026-12-31T20:15:55Z	success
+collect	2026-12-31T20:15:58Z	2026-12-31T20:16:03Z	success

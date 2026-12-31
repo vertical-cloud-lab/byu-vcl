@@ -25,7 +25,13 @@ ORC job starts. Everything is simulated.
 >    *Re-priced from stage 0*; [`../stage0/faults/faults_s0.md`](../stage0/faults/faults_s0.md)). Stage 2 is now about
 >    1,776 CPU-h in full (896 to 3,415) or 1,094 cheaper (530 to 1,748), from stage 0's measured CPU, with the
 >    authors' pKGFN on a line of its own; most of it is extrapolated past day 240. About 170 of the 285 approved
->    CPU-hours are used counting the runs' CPU, about 185 counting the hosted runners' time.
+>    CPU-hours are used counting the runs' CPU, about 185 counting the hosted runners' time. *(Superseded by 7.)*
+> 7. **Stage 2 re-priced again, 2026-12-31, evening, after the checks of the fixes** (section 9, *Re-priced again*).
+>    A full automated year, one seed each, replaced the extrapolation: stage 2 is now about 1,351 CPU-h in full (719
+>    to 2,935) or 808 cheaper (454 to 1,384). All of it can run on GitHub-hosted runners, with no ORC, in about a
+>    week (full) or 3 to 4 days (cheaper) at 20 to 40 jobs at once. About 192 of the 285 approved CPU-hours are used
+>    counting the runs' CPU, at least about 217 counting the hosted runners' time. Stage 2's workflow and job list are
+>    ready ([`../stage2/`](../stage2/README.md)) and not started.
 >
 > Before these changes, sections 6 and 7 were as in commit `633ce6f`.
 
@@ -339,18 +345,20 @@ the conventional lab's `gpbo7`, the nearest the pilot has to comparison 7.
 | B (companion) | automated | 0.029 | 0.022 / 0.026 | 0.017 / 0.021 | 0.015 / 0.018 |
 | B (companion) | conventional | 0.155 | 0.116 / 0.142 | 0.092 / 0.111 | 0.079 / 0.095 |
 | B (companion) | lab against lab | 0.063 | 0.047 / 0.058 | 0.038 / 0.045 | 0.032 / 0.039 |
-
-*Updated on 2026-12-31 with the pilot's 120th run (`vertical_gpbo7_cal_s6`, finished by stage 0): the automated
-rows moved by a day or a few thousand dollars at most; the seed counts below don't change.*
 | R, part 2's rule (companion) | automated | 0.049 | 0.037 / 0.045 | 0.029 / 0.035 | 0.025 / 0.030 |
 | R, part 2's rule (companion) | conventional | 0.372 | 0.279 / 0.341 | 0.222 / 0.267 | 0.190 / 0.227 |
+
+*Updated on 2026-12-31 with the pilot's 120th run (`vertical_gpbo7_cal_s6`, finished by stage 0): the automated
+rows moved by a day or a few thousand dollars at most; the seed counts below don't change.* *2026-12-31, evening:
+the pilot's random searches had no mineral-burden cap (fault 2), so the pairs with its `random_filtered` (†, here and
+below) compare against an uncapped arm. Stage 2's own 16 seeds re-estimate these spreads.*
 
 For scale, the pilot's own paired differences in days and dollars to T90 (8 seeds, 90 % t-interval):
 
 - automated, `bofn7` minus `gpbo7`: −3 days [−27, +20] and +$36k [−57, +128] (B: +0.001);
-- automated, `gpbo7` minus `random_filtered`: −51 days [−85, −18] and −$420k [−675, −165] (B: +0.059);
+- automated, `gpbo7` minus `random_filtered` † (uncapped): −51 days [−85, −18] and −$420k [−675, −165] (B: +0.059);
 - lab against lab, `gpbo7`: −68 days [−114, −21] (B: +0.063);
-- conventional, year 1: `bofn7` minus `gpbo7` +11 days [−7, +29]; `gpbo7` minus `random_filtered` −38 days [−85, +9]
+- conventional, year 1: `bofn7` minus `gpbo7` +11 days [−7, +29]; `gpbo7` minus `random_filtered` † −38 days [−85, +9]
   (B: −0.043 and +0.131).
 
 **Recommended: in the automated lab, 32 seeds for the four methods in comparisons 1, 3, 5 and 7, and 16 for the
@@ -358,7 +366,7 @@ others. In the conventional lab, 32 seeds at year 1 as before, and 16 to year 5,
 seeds call for it.**
 
 - **The automated lab.** 32 seeds detect 35 days and $202k after the correction. In the pilot, standard BO beat
-  feasible-only random by 51 days and $420k. Two strong planners vary less (`bofn7` against `gpbo7`: sd 35 days and
+  feasible-only random (uncapped †) by 51 days and $420k. Two strong planners vary less (`bofn7` against `gpbo7`: sd 35 days and
   $138k), so between them 32 seeds detect about 23 days and $91k. At 16 seeds the figures are 53 days and $306k. The
   16 extra seeds of standard BO, BOFN, the researchers and feasible-only random cost about 450 CPU-h, mostly
   BOFN's (24 a run, ORC).
@@ -375,7 +383,7 @@ seeds call for it.**
   automated lab's `gpbo7` reached T90 68 days before the conventional lab's.
 - **Days and dollars answer the talk's question; they don't buy power.** For every main comparison the pilot can
   stand in for, B needs as few seeds as days or dollars, or fewer. To detect the pilot's own difference at 5 %,
-  standard BO against feasible-only random takes 5 seeds on B against 10 on days and 9 on dollars in the automated
+  standard BO against feasible-only random (uncapped †) takes 5 seeds on B against 10 on days and 9 on dollars in the automated
   lab, and 11 against 29 and 18 in the conventional lab's year 1. The lab against lab takes 10 on B and 11 on days.
   **Nor do days and dollars separate the three planners B couldn't**: `bofn7` and `gpbo7_cal` each reached T90 within
   3 days and $36k of `gpbo7` on average. What they add is the answer in days and dollars and, at 32 seeds, equivalence
@@ -414,8 +422,8 @@ pilot didn't run is estimated from the stated basis. Each run holds both alloys.
 
 | Method | Automated lab: 1 year | 2 years | 3 years | 5 years | Conventional lab: 1 year | 3 years | 5 years |
 |---|---|---|---|---|---|---|---|
-| uniform random | 0.2 | 0.4 | 0.6 | 1.2 | 0.2 | 0.5 | 0.7 |
-| feasible-only random | 0.6 | 2.6 | 5.2 | 12 | 0.3 | 0.8 | 1.2 |
+| uniform random † | 0.2 | 0.4 | 0.6 | 1.2 | 0.2 | 0.5 | 0.7 |
+| feasible-only random † | 0.6 | 2.6 | 5.2 | 12 | 0.3 | 0.8 | 1.2 |
 | tiered CALPHAD screening \* | 0.3 | 0.6 | 1.0 | 1.7 | 0.2 | 0.7 | 1.1 |
 | researcher-led campaign \* | 0.2 | 0.3 | 0.5 | 0.8 | 0.2 | 0.5 | 0.8 |
 | **standard BO** | 3.5 | 121 | 581 | 3,438 | 0.3 | 5.8 | 31 |
@@ -428,7 +436,9 @@ pilot didn't run is estimated from the stated basis. Each run holds both alloys.
 | pKGFN, the twin's own \* | 36 | 951 | 3,923 | 19,347 | 0.7 | 21 | 98 |
 | pKGFN, the authors' \* | 728 | 10,781 | 38,682 | 172,444 | 13 | 191 | 796 |
 
-CPU-hours a run (mean over seeds). \* estimated, not run in the pilot (basis in [`costs606.md`](costs606.md)). The
+CPU-hours a run (mean over seeds). \* estimated, not run in the pilot (basis in [`costs606.md`](costs606.md)). †
+uncapped: the pilot's random searches had no mineral-burden cap (fault 2; marked 2026-12-31, evening); with the cap,
+stage 0's reruns of `random_filtered` cost 1.2 to 1.5 times as much (*Re-priced again* below). The
 uncertainty is in the exponent: at the high end of its 90 % interval, automated `gpbo7_cal` costs about 10,000 CPU-h a
 run for 3 years and 73,000 for 5.
 
@@ -684,7 +694,73 @@ used only for later years, labeled. A cap at 500 rows is the main lever. It hold
 end, so five automated years of `gpbo7_cal` would cost about 1,200 CPU-h a run instead of 39,000, `bofn7` about 590
 instead of 12,900, and `gpbo7` about 130 instead of 3,400 (`cost_plan606.py`, `y5_h_cap500`).
 
-### Re-priced from stage 0, 2026-12-31 (supersedes stage 2's price above)
+### Re-priced again, 2026-12-31 evening, after the checks of the fixes (supersedes the morning's prices below)
+
+**Added on 2026-12-31, evening.** Two checks ran inside the 285 approved: the fixes of faults 2 and 3 (run
+52954273732: the 24 `random_filtered` runs with the cap, and `vertical_bofn7_pn_s3_d240` with fault 3's fix), and a
+full automated year of `gpbo7_cal` and `bofn7`, seed 0, day 0 to 365 (runs 52954277432 and 52993682767). The full
+year replaces the extrapolation past day 240, and the capped reruns price the cap. Every price and its basis:
+[`costs_s0.md`](costs_s0.md) ([`reprice_s0.py`](reprice_s0.py)); the full year against the pilot:
+[`fullyear_s0.md`](fullyear_s0.md). Everything is simulated.
+
+**Reading one seed's year.** Sterling read a full automated year as 1.8 CPU-h for `gpbo7_cal` and 8.9 for `bofn7`.
+That is seed 0 alone, so it is compared with the pilot's seed 0 first: `gpbo7_cal` 1.82 against 25.81 CPU-h (x0.070),
+`bofn7` 8.89 against 12.54 (x0.709). The price is that ratio times the pilot's mean over its 8 seeds (35.8 and 23.9
+CPU-h). The range runs from the lower of seed 0's own year and the ratio times the low end of the pilot mean's 90 %
+interval, up to the ratio times its high end and then x1.25 for a slower CPU. One seed's ratio is not every seed's.
+To day 240, stage 0's seeds 0 to 3 ran at 0.22 to 0.63 times the pilot's same seeds for `gpbo7_cal` and 0.44 to 1.21
+for `bofn7`, and two draws of one seed differed by a factor of 2 on other CPUs. The pilot's costliest seeds were not
+costly in proportion under the new code, so scaling to the pilot's mean leans high.
+
+**A run, year 1** (CPU-h a run, mean, with the range of the mean; the morning's price in brackets where it changed):
+
+| Method | Automated lab | Conventional lab | Basis | Still an estimate? |
+|---|---|---|---|---|
+| standard BO (`gpbo7`) | 1.5 (1.3 to 2.1) | 0.34 | stage 0, less the cut's fallback (fault 5) | no |
+| standard BO, calibrated (`gpbo7_cal`) | **2.5 (1.8 to 4.1)** [11.3] | 0.43 | automated: the full-year check | one seed, scaled to the pilot's mean |
+| SAASBO | **6.3 (2.9 to 16.3)** [22.6] | 0.68 | automated: 2.5 times `gpbo7_cal` (1.6 to 4) | **yes**, in the automated lab: never run there |
+| BOFN with powder reuse | **16.9 (8.9 to 28.1)** [16.8] | 0.60 | automated: the full-year check | one seed, scaled to the pilot's mean |
+| BOFN without reuse | 9.1 (4.8 to 28.1) [9.0] | 0.37 | automated: BOFN's price times its one run's CPU to day 240 over BOFN's there (0.54) | **yes**, in the automated lab |
+| pKGFN, the twin's own | 16.9 (6.0 to 56.1) [16.8] | 0.66 | automated: as BOFN (fault 1's check run to day 240 at 0.67 times BOFN's; round 6f's laws 1.4 to 1.5 times late); conventional: one check run | **yes**, in the automated lab; conventional one run |
+| score only, EI | 0.67, 0.86 | 0.21, 0.29 | stage 0 | no |
+| feasible-only random | **0.71** [1.24] | **0.36** [0.51] | stage 0's capped reruns (4 and 8 runs) | no |
+| uniform random | **0.23** [0.38] | **0.23** [0.32] | the pilot's year times the cap's measured cost in `random_filtered` (1.3, 1.5) | the cap's factor |
+| tiered, researcher-led | 0.18, 0.17 | 0.17, 0.16 | stage 0, one run each | one run |
+
+The cap costs 1.2 to 1.5 times the uncapped CPU, measured (fault 2's estimate was 2.1). SAASBO's basis: fits were
+35 % of a `gpbo7_cal` decision with the cut in the full year (0.49 of 1.39 h), and SAASBO fits all four models fully
+Bayesian, so up to about four times the fits plus a costlier search; stage 2's first wave measures it.
+
+**Stage 2, year 1, re-priced** (the authors' pKGFN is a line of its own, as before):
+
+| Version | Runs | CPU-h | Range | Longest run (high end) | Hosted runners only, 20 jobs at once | 40 jobs at once |
+|---|---|---|---|---|---|---|
+| **Full** (2, 2b and 2c) | 640 | **1,351** [1,776] | 719 to 2,935 | 74 CPU-h (automated pKGFN, estimated), 17 links of 4.5 h | 4.4 days at the prices, 5.1 at the high ends | 3.6 and 3.7 days |
+| **Cheaper** (the core methods) | 400 | **808** [1,094] | 454 to 1,384 | 37 CPU-h (automated BOFN), 9 links | 2.0 and 2.5 days | 1.7 and 1.8 days |
+
+Automated BOFN is 40 % of the full version (32 runs, 541 CPU-h). The three estimated automated prices (pKGFN, BOFN
+without reuse, SAASBO) are 38 % of it (517 CPU-h) and over half of its range's high end.
+
+**All of stage 2 can run on GitHub-hosted runners, with no ORC.** A run that needs more than one job runs as a chain of
+4.5-hour links, each saving a checkpoint the next resumes; the longest needs 17. Stage 2's workflow
+([`../stage2/`](../stage2/README.md), `ci/stage2_606.yml`) re-dispatches itself after each dispatch until nothing is
+left, or until a dispatch makes no progress. The wall times above are simulated dispatch by dispatch
+(`reprice_s0.simulate`): 20 or 40 jobs at once, since other work shares the organization's runners (stage 0 reached
+57); two runs a job; one CPU-hour a run per hour, as the full-year check ran; 0.15 h of set-up a job, 0.25 h between
+dispatches; the runs with the most left first. *At the prices* puts every run at its method's price, except one run
+per method and lab at a run's high end; *at the high ends* puts every run at the high end of its range. Queue waits,
+lost runners, reruns and the first wave's review come on top. **Allow about a week for the full version and 3 to 4
+days for the cheaper one.** At the prices, the full version's bulk is done in 1 to 2 days, and one estimated tail run
+sets the finish. Hosted runners cost nothing for a public repository; the limits are jobs at once, 6 hours a job and
+256 jobs a dispatch.
+
+**Used so far against the 285 approved** (2026-12-31, evening; [`costs_s0.md`](costs_s0.md)): about 192 counting the
+runs' CPU (Sterling's 145 for the five dispatches, 22.8 for the three check dispatches, 18.8 for earlier sessions,
+5.5 for the morning's checks), or at least about 217 counting the hosted runners' time (160 + 32.7 core-hours for the
+dispatches, 18.8, 4.6). This session's own runner comes on top of both (*State* in section 12). About 90 left by the
+first count, at most about 65 by the second.
+
+### Re-priced from stage 0, 2026-12-31 morning (superseded by *Re-priced again* above; kept for the record)
 
 **Added on 2026-12-31, after stage 0 and the MS&T level ran on hosted runners.** Measured CPU, from the committed
 rows; [`costs_s0.md`](costs_s0.md) has every method's price and basis ([`reprice_s0.py`](reprice_s0.py)). Stage 0 ran
