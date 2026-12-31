@@ -13,12 +13,14 @@ did, and why the result can be believed. Build the clip around those three thing
 - **Evidence convinces; conversation doesn't.** A thread is mostly text, and text on a screen is the weakest
   proof. Put the photo, plot, video or log next to the step it supports, large enough to read. A screenshot's
   own labels are usually far too small, so crop or zoom to the part that matters and add your own large label
-  saying what to look at. When someone doubts a result, show the result they doubt, even if it was posted
-  earlier. If the record has no evidence for a claim, say so; don't draw a stand-in.
+  saying what to look at, styled so it can't pass for part of the original. When someone doubts a result,
+  show the result they doubt, even if it was posted earlier. If the record has no evidence for a claim, say
+  so; don't draw a stand-in.
 - **Quote exactly and show the cuts.** Copy prompts and replies verbatim and mark every cut with "…". A tidied
   prompt or an invented step makes the whole clip untrustworthy once someone checks it against the thread.
-- **Show real time, compressed openly.** Keep a real clock on screen and label the speed (×30, "skipping
-  ahead"), so a two-minute wait and a two-hour one don't look alike. Time is where clips mislead most easily.
+- **Show real time, compressed openly.** Keep a real clock on screen and label the speed or the time skipped
+  ("×30", "skipping 2 h"), so a two-minute wait and a two-hour one don't look alike. Time is where clips
+  mislead most easily.
 - **Size text for the back of the room.** In a full-screen 1080p clip on a 13.33 in slide, 2 px ≈ 1 pt, so
   nothing under 48 px (24 pt). That holds about a third of a typical thread: choose the lines that carry
   the story.
