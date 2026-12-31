@@ -78,6 +78,10 @@ KEEP = tuple(int(x) for x in kv.pop("keep", "").split(",") if x.strip())
 # at most that much. 0: off. A save and its reload change nothing (twin/ckpt6.py; stage0/cmp_inday_s0.txt)
 SAVE_EVERY = float(kv.pop("save_every", "1.0"))
 STOP_H = float(kv.pop("stop_h", "nan"))                # tests only: stop (and save) at the first step at this hour
+# stage 2 (2026-12-31): ``models=K`` saves the planners' fitted models every K simulated days and at the run's end
+# (``NAME.models.dDDD.pt.xz``: each model's class, state_dict and training data, found by walking the planner; see
+# ``_save_models``). It reads the models and changes nothing in the run. 0: off
+MODELS_EVERY = int(kv.pop("models", "0"))
 CONFIRM = kv.pop("confirm", "on") == "on"
 CONF_DAYS = kv.pop("confirm_days", None)               # tests only: e.g. confirm_days=150,160 (aluminum)
 REC_DAYS = kv.pop("rec_days", None)                    # tests only: e.g. rec_days=150,175
@@ -156,7 +160,7 @@ bofn7.BOFN7.RELEASE = True
 SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log_por": 0.05}, CU_CENSORED=False,
                 confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed(),
                 DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True, noise=NOISE, rule=RULE, legacy=LEGACY, inday=INDAY,
-                keep=list(KEEP), save_every=SAVE_EVERY, screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
+                keep=list(KEEP), save_every=SAVE_EVERY, models=MODELS_EVERY, screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
                 pin=os.environ.get("TWIN_PIN", ""))
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
@@ -191,6 +195,12 @@ def _counts(tw):
     return out
 
 
+def _save_models(tw, day):
+    """Stage 2: the planners' fitted models at a day's boundary (``models=K``; ``models606.py``)."""
+    import models606
+    return models606.save_models(tw.campaigns, OUT / f"{NAME}.models.d{int(day):03d}.pt.xz", NAME, day)
+
+
 def hooks(tw, g):
     """The lab's protocol at hour ``g`` (a day's boundary): the memory record, the confirmations, the
     recommendations. State lives on the twin (``tw._p606``), so a resumed run carries it on."""
@@ -205,6 +215,11 @@ def hooks(tw, g):
                                  **_status(), counts=_counts(tw))) + "\n")
     st = CF._rng_state()
     try:
+        if MODELS_EVERY and day > 0 and float(day) == int(day) and int(day) % MODELS_EVERY == 0:
+            try:
+                _save_models(tw, day)
+            except Exception as e:                               # noqa: BLE001 (a record; never stops the run)
+                print(f"{NAME}: models at day {day:g} not saved: {e!r}", flush=True)
         if CONFIRM:
             for k, days in CF.DAYS.items():
                 if k in tw.campaigns and int(day) in days and float(day) == int(day):
@@ -406,6 +421,11 @@ def main():
                                                               **_status()), indent=1))
     print("written", NAME, "cpu_run_s", round(cpu_run, 1), "hook", round(S.get("hook_cpu", 0.0), 1), _status(),
           flush=True)
+    if MODELS_EVERY and not (OUT / f"{NAME}.models.d{DAYS:03d}.pt.xz").exists():
+        try:
+            _save_models(tw, DAYS)
+        except Exception as e:                                   # noqa: BLE001
+            print(f"{NAME}: models at the end not saved: {e!r}", flush=True)
     if DAYS in KEEP and DAYS not in _RUN["kept"]:
         # the year's end: the finished twin, for the checks on saved states (not resumable: the run is over)
         from twin import ckpt6

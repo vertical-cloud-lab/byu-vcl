@@ -1,0 +1,471 @@
+# PR 606 stage 2 of the digital twin's benchmark (year 1, both labs), on plain GitHub-hosted runners. NOT APPROVED:
+# Sterling has approved stage 0 and the MS&T level only (2026-12-30). Do not install or dispatch this until he approves
+# stage 2. No Claude, no secrets beyond GITHUB_TOKEN. Everything it runs is simulated.
+# Started by hand only (workflow_dispatch); after that, a dispatch may start the next one itself (input `chain`).
+#
+# To install: copy this file to .github/workflows/stage2_606.yml (the Claude app can't write there).
+#
+# The runs: vertical-lab/out/twin6/checks/pilot606/stage2/jobs_s2.py (`jobs_s2.py table` prints them and their CPU at
+# stage 2's prices, plan/costs_s0.md). Version `full`: 640 runs, about 1,351 CPU-h (719 to 2,935); `cheaper`: 400
+# runs, about 808 (454 to 1,384). Groups: wave1 (seeds 0 and 1 of every method in both labs: 48 runs in the full
+# version, about 121 CPU-h to the year's end, about 59 in its first 4.5-hour link), stage2 (seeds 2-15), stage2b (the
+# conventional lab's seeds 16-31), stage2c (the automated lab's seeds 16-31 of gpbo7, bofn7, expert, random_filtered),
+# selftest (only when named: two 20-day runs to try the machinery).
+#
+# How to run it (stage2/README.md):
+#   1. groups=selftest, release empty, chain=1: a few minutes; check the summary counts, the artifacts and the
+#      chained second dispatch (it should plan nothing and stop).
+#   2. groups=wave1, chain=12, release=stage2-606-data: the first wave, carried to its year's end by its own chain.
+#      Every dispatch's summary applies the stop rules; any that holds stops the chain.
+#   3. A person reads the wave's verdict and summary. Then groups empty (everything), resume_run_id = the wave's last
+#      dispatch, chain=25: the wave's finished runs are skipped, the rest run.
+# Every dispatch of a campaign must name the same version and pin: the ledger refuses another version, run_pack_s2.sh
+# another pin (pin-mismatch).
+#
+# Each dispatch:
+#   plan     reads the previous dispatch's ledger (artifact stage2-ledger of resume_run_id; none on a first dispatch),
+#            and plans every selected run not done, failed or refused, the most CPU left first, two a job, at most 256
+#            jobs (the rest wait for the next dispatch). Each run restores from the dispatch holding its newest
+#            directory (the ledger's `where`), so a run a dispatch lost carries on from its last good save.
+#   run      a matrix of packs (stage2/run_pack_s2.sh): restore, skip if done, else run pilot606.py under its
+#            address-space cap with hours=HOURS; a run still going then stops at its next hour's step and is saved
+#            (NAME.ckpt.xz), and it saves every hour, so a lost job costs at most an hour. Each run's directory is
+#            uploaded as stage2-NAME (90 days): its row, trace, recommendations and confirmations, memory log, the
+#            planners' decision logs (logs_NAME/), the fitted models every 30 simulated days (NAME.models.dDDD.pt.xz),
+#            every job's console log, the CPU model of every job (cpus.txt), the kept states for seeds 0 and 1 (days
+#            120, 240, 365) and any checkpoint to carry on. Each pack also uploads stage2rec-PACK (status, exits,
+#            checks, collected records; no checkpoints).
+#   tests    first dispatch only (tuning tests=1): the slow no-truth test and stage 0's and stage 2's tests.
+#   collect  merges the packs' records into the ledger: done, stopped, failed (raised), refused, could not restore,
+#            missing (planned, nothing came back: a lost runner), not started. Writes the counts and the stop rules'
+#            verdict to the summary and uploads stage2-ledger (ledger.json, summary.md, verdict.md).
+#   publish  (input `release` set) adds the runs finished or failed in this dispatch to that release, as tar files
+#            under 2 GB, with the ledger, so that they outlast the artifacts' 90 days. Only this job can write
+#            (contents: write), and it runs no code from the branch.
+#   next     (input `chain` above 0) starts the next dispatch with resume_run_id = this one and chain - 1, if runs are
+#            left, this dispatch moved at least one on, and no stop rule holds. Only this job can dispatch
+#            (actions: write), and it runs no code from the branch. The next dispatch waits for this one to end
+#            (concurrency group).
+
+name: twin stage2 606
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to run (its vertical-lab/twin is the engine)"
+        required: true
+        default: claude/issue-605-20261225-1556
+      version:
+        description: "full (the twin's 12 methods) or cheaper (the 7 core ones); the same for every dispatch of a campaign"
+        required: false
+        type: choice
+        options: ["full", "cheaper"]
+        default: "full"
+      groups:
+        description: "Groups, comma-separated (empty: all but selftest): wave1, stage2, stage2b, stage2c, selftest"
+        required: false
+        default: ""
+      resume_run_id:
+        description: "The previous dispatch's run id: its ledger is carried on (finished runs skipped, stopped and missing ones carried on)"
+        required: false
+        default: ""
+      chain:
+        description: "How many more dispatches this one may start after itself, one after another (0: none). Each stops the chain if a stop rule holds or nothing moved"
+        required: false
+        default: "0"
+      pin:
+        description: "Floating-point kernels: off (recommended; rows depend on the CPU model) or portable (rows repeat on any CPU, about 3x the automated lab's CPU). Same for every dispatch"
+        required: false
+        type: choice
+        options: ["off", "portable"]
+        default: "off"
+      fast:
+        description: "fast606's cut for the fully Bayesian planners (1, recommended; picks kept to round-off) or BoTorch's own path (0)"
+        required: false
+        type: choice
+        options: ["1", "0"]
+        default: "1"
+      release:
+        description: "A release tag to keep finished runs past 90 days, e.g. stage2-606-data (empty: artifacts only)"
+        required: false
+        default: ""
+      runs:
+        description: "Optional, space-separated: only=NAME,... (just these runs) fresh=NAME,...|failed (restart from day 0 after a fix; this dispatch only) ack=NAME,... (stop-rule findings read and accepted; carried down the chain)"
+        required: false
+        default: ""
+      tuning:
+        description: "Space-separated: hours (of running a job before a run is saved), max_parallel (jobs at once), tests (1: the tests job on a first dispatch)"
+        required: false
+        default: "hours=4.5 max_parallel=40 tests=1"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: twin-stage2-606-${{ inputs.branch }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.14.4"
+  TWIN_PIN: ${{ inputs.pin }}
+  S2_FAST: ${{ inputs.fast }}
+  PYTHONHASHSEED: "0"
+  PIP_TIMEOUT: "600"
+  PIP_RETRIES: "2"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  MALLOC_ARENA_MAX: "2"
+  ROOT: out/twin6/checks/pilot606/stage2/runs
+  S2: out/twin6/checks/pilot606/stage2
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      packs: ${{ steps.plan.outputs.packs }}
+      only: ${{ steps.opts.outputs.only }}
+      fresh: ${{ steps.opts.outputs.fresh }}
+      ack: ${{ steps.opts.outputs.ack }}
+      hours: ${{ steps.opts.outputs.hours }}
+      max_parallel: ${{ steps.opts.outputs.max_parallel }}
+      tests: ${{ steps.opts.outputs.tests }}
+    steps:
+      - name: The options (inputs runs and tuning)
+        id: opts
+        env:
+          RUNS: ${{ inputs.runs }}
+          TUNING: ${{ inputs.tuning }}
+        run: |
+          only=""; fresh=""; ack=""; hours=4.5; maxp=40; tests=1
+          for kv in $RUNS $TUNING; do
+            case "$kv" in
+              only=*) only=${kv#only=};; fresh=*) fresh=${kv#fresh=};; ack=*) ack=${kv#ack=};;
+              hours=*) hours=${kv#hours=};; max_parallel=*) maxp=${kv#max_parallel=};; tests=*) tests=${kv#tests=};;
+              *) echo "unknown option $kv"; exit 1;;
+            esac
+          done
+          for x in "$only" "$fresh" "$ack"; do
+            [[ "$x" =~ ^[A-Za-z0-9_,]*$ ]] || { echo "bad run list: $x"; exit 1; }
+          done
+          [[ "$hours" =~ ^[0-9]+(\.[0-9]+)?$ && "$maxp" =~ ^[0-9]+$ && "$tests" =~ ^[01]$ ]] || { echo "bad tuning"; exit 1; }
+          { echo "only=$only"; echo "fresh=$fresh"; echo "ack=$ack"; echo "hours=$hours"
+            echo "max_parallel=$maxp"; echo "tests=$tests"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own (as in stage0_606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The previous dispatch's ledger
+        if: inputs.resume_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+        run: |
+          # a resumed dispatch without its ledger must not start the campaign over: fail instead
+          gh run download "$RESUME_RUN_ID" -R "$GITHUB_REPOSITORY" -n stage2-ledger -D "$RUNNER_TEMP/prev"
+          test -s "$RUNNER_TEMP/prev/ledger.json"
+      - name: The packs
+        id: plan
+        working-directory: vertical-lab
+        env:
+          VERSION: ${{ inputs.version }}
+          RUN_GROUPS: ${{ inputs.groups }}
+          ONLY: ${{ steps.opts.outputs.only }}
+          FRESH: ${{ steps.opts.outputs.fresh }}
+        run: |
+          args=(--version "$VERSION")
+          [ -n "$RUN_GROUPS" ] && args+=(--groups "$RUN_GROUPS")
+          [ -n "$ONLY" ] && args+=(--only "$ONLY")
+          [ -n "$FRESH" ] && args+=(--fresh "$FRESH")
+          [ -s "$RUNNER_TEMP/prev/ledger.json" ] && args+=(--ledger "$RUNNER_TEMP/prev/ledger.json")
+          mkdir -p "$RUNNER_TEMP/plan"
+          python $S2/jobs_s2.py packs "${args[@]}" > "$RUNNER_TEMP/plan/packs.json"
+          python $S2/jobs_s2.py names "${args[@]}" > "$RUNNER_TEMP/plan/planned.json"
+          [ -s "$RUNNER_TEMP/prev/ledger.json" ] && cp "$RUNNER_TEMP/prev/ledger.json" "$RUNNER_TEMP/plan/ledger_prev.json"
+          echo "packs=$(cat "$RUNNER_TEMP/plan/packs.json")" >> "$GITHUB_OUTPUT"
+          python $S2/jobs_s2.py table "${args[@]}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage2-plan
+          path: ${{ runner.temp }}/plan/
+          retention-days: 90
+          overwrite: true
+
+  run:
+    needs: plan
+    if: needs.plan.outputs.packs != '[]'
+    runs-on: ubuntu-latest
+    # a hosted job's limit is 6 h: set-up (about 5 min), the hours of running, the last hour's step, the save, uploads
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.packs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own (as in stage0_606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The pinned environment
+        working-directory: vertical-lab
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          python -m pip install -r out/twin6/requirements.txt
+          nproc
+          free -g
+          grep -m1 "model name" /proc/cpuinfo
+      - name: The pack's runs (restored, skipped if done, else run and saved at the hours)
+        id: run
+        timeout-minutes: 335
+        working-directory: vertical-lab
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ needs.plan.outputs.hours }}
+          MEMBERS: ${{ matrix.members }}
+          SOURCES: ${{ matrix.sources }}
+        run: |
+          set +e
+          bash $S2/run_pack_s2.sh "$ROOT" "$HOURS" $MEMBERS
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/rec"
+          python $S2/jobs_s2.py status "$ROOT" > "$RUNNER_TEMP/rec/status_${{ matrix.pack }}.json"
+          python $S2/jobs_s2.py checks "$ROOT" "$RUNNER_TEMP/rec/checks_${{ matrix.pack }}.json"
+          python $S2/jobs_s2.py collect "$ROOT" "$RUNNER_TEMP/rec/collected_${{ matrix.pack }}.json"
+          cp "$ROOT/pack_exit.txt" "$RUNNER_TEMP/rec/exit_${{ matrix.pack }}.txt"
+      - name: Upload run 1's directory
+        if: always() && matrix.m1 != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage2-${{ matrix.m1 }}
+          path: vertical-lab/${{ env.ROOT }}/${{ matrix.m1 }}/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+          overwrite: true
+      - name: Upload run 2's directory
+        if: always() && matrix.m2 != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage2-${{ matrix.m2 }}
+          path: vertical-lab/${{ env.ROOT }}/${{ matrix.m2 }}/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+          overwrite: true
+      - name: Upload the pack's records (no checkpoints)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage2rec-${{ matrix.pack }}
+          path: ${{ runner.temp }}/rec/
+          if-no-files-found: warn
+          retention-days: 90
+          overwrite: true
+      - name: Fail if a run raised or was refused (exit 3 is a run stopped and saved, to be carried on)
+        if: steps.run.outputs.exit != '0'
+        run: |
+          echo "run_pack_s2.sh exited ${{ steps.run.outputs.exit }}"
+          exit 1
+
+  tests:
+    needs: plan
+    if: needs.plan.outputs.tests == '1' && inputs.resume_run_id == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own (as in stage0_606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The pinned environment
+        working-directory: vertical-lab
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          python -m pip install -r out/twin6/requirements.txt pytest
+          grep -m1 "model name" /proc/cpuinfo
+      - name: The tests
+        working-directory: vertical-lab
+        run: |
+          set +e
+          mkdir -p "$RUNNER_TEMP/tests"
+          rc=0
+          NO_TRUTH_SLOW=1 python -m pytest twin/tests/test_no_truth.py -q -rA -p no:cacheprovider \
+            > "$RUNNER_TEMP/tests/test_no_truth_slow.txt" 2>&1 || rc=1
+          python -m pytest twin/tests/test_fast606.py twin/tests/test_arms_s0.py twin/tests/test_noisefix606.py \
+            twin/tests/test_faults_s0.py twin/tests/test_bofn7_centered.py twin/tests/test_bofn7.py \
+            out/twin6/checks/pilot606/stage2/test_stage2.py \
+            -q -rA -p no:cacheprovider > "$RUNNER_TEMP/tests/test_stage2.txt" 2>&1 || rc=1
+          tail -n 25 "$RUNNER_TEMP/tests/"*.txt
+          for f in "$RUNNER_TEMP/tests/"*.txt; do echo "- $(basename "$f"): $(grep -E '[0-9]+ (passed|failed)' "$f" | tail -n 1)" >> "$GITHUB_STEP_SUMMARY"; done
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-tests
+          path: ${{ runner.temp }}/tests/
+          retention-days: 90
+          overwrite: true
+
+  collect:
+    needs: [plan, run, tests]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.packs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      verdict: ${{ steps.ledger.outputs.verdict }}
+      progress: ${{ steps.ledger.outputs.progress }}
+      left: ${{ steps.ledger.outputs.left }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own (as in stage0_606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: stage2rec-*
+          path: ${{ runner.temp }}/rec
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage2-plan
+          path: ${{ runner.temp }}/plan
+      - name: The ledger, its counts and the stop rules
+        id: ledger
+        working-directory: vertical-lab
+        env:
+          VERSION: ${{ inputs.version }}
+          RUN_GROUPS: ${{ inputs.groups }}
+          FRESH: ${{ needs.plan.outputs.fresh }}
+          ACK: ${{ needs.plan.outputs.ack }}
+          TESTS: ${{ needs.tests.result == 'failure' && 'failed' || (needs.tests.result == 'success' && 'ok' || 'none') }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ledger"
+          prev="$RUNNER_TEMP/plan/ledger_prev.json"; [ -s "$prev" ] || prev=-
+          g=(); [ -n "$RUN_GROUPS" ] && g=(--groups "$RUN_GROUPS")
+          python $S2/jobs_s2.py ledger "$prev" "$RUNNER_TEMP/rec" "$GITHUB_RUN_ID" "$RUNNER_TEMP/plan/planned.json" \
+            "$RUNNER_TEMP/ledger/ledger.json" --version "$VERSION" --fresh "$FRESH"
+          python $S2/jobs_s2.py summary "$RUNNER_TEMP/ledger/ledger.json" "${g[@]}" | tee "$RUNNER_TEMP/ledger/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          if python $S2/jobs_s2.py verdict "$RUNNER_TEMP/ledger/ledger.json" --tests "$TESTS" --ack "$ACK" > "$RUNNER_TEMP/ledger/verdict.md"; then
+            echo "verdict=ok" >> "$GITHUB_OUTPUT"
+          else
+            echo "verdict=stop" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$RUNNER_TEMP/ledger/verdict.md" >> "$GITHUB_STEP_SUMMARY"
+          if python $S2/jobs_s2.py progress "$prev" "$RUNNER_TEMP/ledger/ledger.json"; then
+            echo "progress=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "progress=no" >> "$GITHUB_OUTPUT"
+          fi
+          left=$(python $S2/jobs_s2.py names --version "$VERSION" "${g[@]}" --ledger "$RUNNER_TEMP/ledger/ledger.json" \
+                 | python -c 'import json, sys; print(len(json.load(sys.stdin)))')
+          echo "left=$left" >> "$GITHUB_OUTPUT"
+          python - "$RUNNER_TEMP/ledger/ledger.json" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/ledger/publish.txt" <<'EOF'
+          import json, sys
+          L = json.load(open(sys.argv[1]))
+          for n, r in sorted(L["runs"].items()):
+              if r.get("where") == sys.argv[2] and r["state"] in ("done", "failed"):
+                  print(n)
+          EOF
+          echo "runs to publish: $(wc -l < "$RUNNER_TEMP/ledger/publish.txt"); runs left: $left" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage2-ledger
+          path: ${{ runner.temp }}/ledger/
+          retention-days: 90
+          overwrite: true
+
+  publish:
+    needs: collect
+    if: always() && needs.collect.result == 'success' && inputs.release != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage2-ledger
+          path: ${{ runner.temp }}/ledger
+      - name: Add this dispatch's finished and failed runs to the release (no code from the branch runs here)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$BRANCH" \
+              --title "PR 606 stage 2 data (simulated)" \
+              --notes "Finished and failed runs of PR 606's stage 2, added by each dispatch of stage2_606.yml (one tar file or more a dispatch, each run's whole directory), with each dispatch's ledger. Everything is simulated."
+          fi
+          cp ledger/ledger.json "stage2_${GITHUB_RUN_ID}_ledger.json"
+          cp ledger/summary.md "stage2_${GITHUB_RUN_ID}_summary.md"
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber "stage2_${GITHUB_RUN_ID}_ledger.json" "stage2_${GITHUB_RUN_ID}_summary.md"
+          k=1; size=0; mkdir -p bundle
+          flush() {
+            if [ -n "$(ls -A bundle)" ]; then
+              tar -cf "stage2_${GITHUB_RUN_ID}_runs_${k}.tar" -C bundle .
+              gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber "stage2_${GITHUB_RUN_ID}_runs_${k}.tar"
+              rm -rf bundle "stage2_${GITHUB_RUN_ID}_runs_${k}.tar"; mkdir -p bundle
+              k=$((k + 1)); size=0
+            fi
+          }
+          while read -r NAME; do
+            [ -n "$NAME" ] || continue
+            gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n "stage2-$NAME" -D "bundle/$NAME"
+            size=$((size + $(du -sb "bundle/$NAME" | cut -f1)))
+            # release files must be under 2 GiB each
+            if [ "$size" -gt 1800000000 ]; then flush; fi
+          done < ledger/publish.txt
+          flush
+          echo "release $TAG: $((k - 1)) tar file(s) from this dispatch" >> "$GITHUB_STEP_SUMMARY"
+
+  next:
+    needs: [plan, collect, publish]
+    if: >-
+      always() && needs.collect.result == 'success' && inputs.chain != '' && inputs.chain != '0' &&
+      needs.collect.outputs.verdict == 'ok' && needs.collect.outputs.progress == 'yes' &&
+      needs.collect.outputs.left != '0' && needs.publish.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Start the next dispatch (no code from the branch runs here)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ inputs.chain }}
+          BRANCH: ${{ inputs.branch }}
+          VERSION: ${{ inputs.version }}
+          RUN_GROUPS: ${{ inputs.groups }}
+          ONLY: ${{ needs.plan.outputs.only }}
+          HOURS: ${{ needs.plan.outputs.hours }}
+          MAXP: ${{ needs.plan.outputs.max_parallel }}
+          PIN: ${{ inputs.pin }}
+          FAST: ${{ inputs.fast }}
+          RELEASE: ${{ inputs.release }}
+          ACK: ${{ needs.plan.outputs.ack }}
+        run: |
+          set -euo pipefail
+          n=$((CHAIN - 1))
+          # fresh= applies to one dispatch only; only= and ack= carry down the chain
+          runs=""; [ -n "$ONLY" ] && runs="only=$ONLY"; [ -n "$ACK" ] && runs="$runs ack=$ACK"
+          gh workflow run stage2_606.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
+            -f branch="$BRANCH" -f version="$VERSION" -f groups="$RUN_GROUPS" -f resume_run_id="$GITHUB_RUN_ID" \
+            -f chain="$n" -f pin="$PIN" -f fast="$FAST" -f release="$RELEASE" -f runs="$runs" \
+            -f tuning="hours=$HOURS max_parallel=$MAXP tests=0"
+          echo "started the next dispatch: resume_run_id=$GITHUB_RUN_ID, chain=$n" >> "$GITHUB_STEP_SUMMARY"
