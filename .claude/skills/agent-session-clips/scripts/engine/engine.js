@@ -261,7 +261,7 @@
     const submit = o.submit ?? ty.end + 0.6;
     item.__submit = submit; item.__typedEnd = ty.end; item.__ty = ty;
     // The box holds the finished text's height from the start, as a comment box does, so the composer (and the hero
-    // centred on it, and everything under it in the thread) never moves while the text is typed. Measured on the
+    // centered on it, and everything under it in the thread) never moves while the text is typed. Measured on the
     // first frame, after the fonts have loaded (S.lazy runs then).
     S.lazy.push(() => {
       for (const el of targets) {
@@ -705,7 +705,9 @@
   };
 
   // ---------- timeline ----------
-  // map: [[sceneT, realISO], ...] piecewise linear; marks: [{t, label}]
+  // map: [[sceneT, realISO], ...] piecewise linear; marks: [{t, label}]. A third element names the stretch that
+  // ends there ([9.3, "2026-03-04T12:31:00Z", "2 hours later"]); otherwise the label is the speed, or, for a
+  // jump too fast to read as a speed, "skipping" and the real time skipped.
   E.timeline = (S, o) => {
     const tl = E.h("div", "tl", null, S.frame);
     const clock = E.h("div", "clock", "", tl);
@@ -719,10 +721,9 @@
       for (let i = 1; i < map.length; i++) if (t <= map[i][0]) return E.lerp(map[i - 1][1], map[i][1], (t - map[i - 1][0]) / (map[i][0] - map[i - 1][0]));
       return map[map.length - 1][1];
     };
-    const rate = (t) => {
-      for (let i = 1; i < map.length; i++) if (t < map[i][0]) return (map[i][1] - map[i - 1][1]) / 1000 / (map[i][0] - map[i - 1][0]);
-      return 0;
-    };
+    const seg = (t) => { for (let i = 1; i < map.length; i++) if (t < map[i][0]) return i; return 0; };
+    const rate = (t) => { const i = seg(t); return i ? (map[i][1] - map[i - 1][1]) / 1000 / (map[i][0] - map[i - 1][0]) : 0; };
+    const named = o.map.map((m) => m[2]);
     (o.marks || []).forEach((m) => (S.cues ||= []).push({ kind: "mark", t0: m.t, text: m.label }));
     const marks = (o.marks || []).map((m) => {
       const mk = E.h("div", "mk", null, tl), ml = E.h("div", "ml", m.label, tl);
@@ -747,9 +748,12 @@
       const r = real(t);
       const html = `<b>${E.fmtClock(r, o.tz)}</b>&nbsp;&nbsp;<span style="color:var(--muted)">elapsed ${E.fmtDur((r - r0) / 1000)}</span>`;
       if (clock.__h !== html) { clock.__h = html; clock.innerHTML = html; }
-      const k = rate(t);
+      let i = seg(t), k = rate(t);
+      // a jump is over in a few frames, so its label stays up for 0.8 s into the next stretch
+      if (i > 1 && !named[i] && k <= 5400 && t - map[i - 1][0] < 0.8 && rate(map[i - 1][0] - 1e-6) > 5400) { i -= 1; k = rate(map[i][0] - 1e-6); }
       let txt, bg, fg;
-      if (k > 86400 * 0.5) { txt = "⏭ skipping ahead"; bg = "#EADFF5"; fg = "#5B3A8A"; }
+      if (i && named[i]) { txt = `⏭ ${named[i]}`; bg = "#EADFF5"; fg = "#5B3A8A"; }
+      else if (k > 5400) { txt = `⏭ skipping ${E.fmtDur((map[i][1] - map[i - 1][1]) / 1000)}`; bg = "#EADFF5"; fg = "#5B3A8A"; }
       else if (k > 1.6) {
         // label steps no more than ~1.5x apart, so a scene can run a stretch at exactly the speed it shows
         const nice = [2, 3, 5, 10, 15, 20, 30, 40, 60, 90, 120, 180, 240, 300, 400, 500, 600, 900, 1200, 1800, 2400, 3600];
