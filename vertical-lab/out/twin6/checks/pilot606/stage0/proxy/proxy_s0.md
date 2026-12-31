@@ -178,8 +178,10 @@ the rest.
 ## Tests (part 3)
 
 - `test_proxy_s0.py` 23 and `test_arms_s0.py` 26 pass;
-- the no-truth suite's checks on the changed arms pass ([`no_truth_proxy_s0.txt`](no_truth_proxy_s0.txt)), and so
-  does its new check 4;
+- the no-truth suite's checks on the changed arms pass: both arms' campaigns, the old funnel still caught
+  ([`no_truth_proxy_s0.txt`](no_truth_proxy_s0.txt)), and `pkgfn3_ga`'s model decision on an informative view
+  (`NO_TRUTH_SLOW=1`, [`no_truth_slow_pkgfn3_ga_s0.txt`](no_truth_slow_pkgfn3_ga_s0.txt)). Its new check 4 passes
+  too;
 - `test_fast606.py`, `test_noisefix606.py`, `test_mbs606.py` and `test_arms606.py`, with the two above: 89 of 91
   pass ([`tests_fast_s0.txt`](tests_fast_s0.txt)).
 
