@@ -1,0 +1,185 @@
+{
+  "round": 3,
+  "units": "m",
+  "room": {
+    "width": 8.4,
+    "depth": 6.6,
+    "door": {
+      "x0": 0.7,
+      "x1": 1.7,
+      "hinge_x": 0.7,
+      "leaf": 1.0
+    },
+    "window": {
+      "wall": "N",
+      "x0": 1.0,
+      "x1": 3.2,
+      "sill": 0.9
+    },
+    "sink": {
+      "x": 7.8,
+      "y": 1.0,
+      "w": 0.6,
+      "d": 0.8,
+      "zone": 0.6,
+      "front": "W"
+    },
+    "duct_riser": [
+      8.4,
+      6.6
+    ],
+    "receptacles_208v": [
+      [
+        0.0,
+        4.4
+      ],
+      [
+        0.0,
+        5.2
+      ],
+      [
+        3.4,
+        0.0
+      ]
+    ],
+    "argon_penetration": [
+      5.0,
+      0.0
+    ]
+  },
+  "items": [
+    {
+      "num": "1",
+      "id": "GB",
+      "name": "Argon glovebox",
+      "x": 3.6,
+      "y": 0.0,
+      "w": 2.1,
+      "d": 0.95,
+      "h": 1.95,
+      "front": "N",
+      "zone": 0.6,
+      "power": "208V"
+    },
+    {
+      "num": "2a",
+      "id": "VO-1",
+      "name": "Vacuum oven",
+      "x": 3.5,
+      "y": 2.55,
+      "w": 0.65,
+      "d": 0.6,
+      "h": 0.7,
+      "front": "N",
+      "zone": 0.0,
+      "on": "BN-A",
+      "power": "120V"
+    },
+    {
+      "num": "2b",
+      "id": "VO-2",
+      "name": "Vacuum oven",
+      "x": 4.3,
+      "y": 2.55,
+      "w": 0.65,
+      "d": 0.6,
+      "h": 0.7,
+      "front": "N",
+      "zone": 0.0,
+      "on": "BN-A",
+      "power": "120V"
+    },
+    {
+      "num": "3",
+      "id": "FH",
+      "name": "Fume hood",
+      "x": 7.54,
+      "y": 2.9,
+      "w": 0.86,
+      "d": 1.83,
+      "h": 2.4,
+      "front": "W",
+      "zone": 1.0,
+      "power": "120V"
+    },
+    {
+      "num": "4a",
+      "id": "CY-1",
+      "name": "Cycler rack",
+      "x": 5.0,
+      "y": 5.65,
+      "w": 0.6,
+      "d": 0.8,
+      "h": 1.8,
+      "front": "S",
+      "zone": 0.9,
+      "power": "120V"
+    },
+    {
+      "num": "4b",
+      "id": "CY-2",
+      "name": "Cycler rack",
+      "x": 5.7,
+      "y": 5.65,
+      "w": 0.6,
+      "d": 0.8,
+      "h": 1.8,
+      "front": "S",
+      "zone": 0.9,
+      "power": "120V"
+    },
+    {
+      "num": "5",
+      "id": "BM",
+      "name": "Ball mill (size TBD)",
+      "x": 0.0,
+      "y": 3.4,
+      "w": 0.6,
+      "d": 0.9,
+      "h": 0.8,
+      "front": "E",
+      "zone": 0.6,
+      "power": "208V",
+      "placeholder": true
+    },
+    {
+      "num": "6",
+      "id": "BN-A",
+      "name": "Center bench",
+      "x": 3.4,
+      "y": 2.5,
+      "w": 1.8,
+      "d": 0.75,
+      "h": 0.9,
+      "front": "N",
+      "zone": 0.45,
+      "power": "120V"
+    },
+    {
+      "num": "7",
+      "id": "BN-B",
+      "name": "West bench",
+      "x": 0.0,
+      "y": 1.2,
+      "w": 0.75,
+      "d": 1.8,
+      "h": 0.9,
+      "front": "E",
+      "zone": 0.45,
+      "power": "120V"
+    },
+    {
+      "num": "8",
+      "id": "DK",
+      "name": "Desk",
+      "x": 1.2,
+      "y": 6.0,
+      "w": 1.2,
+      "d": 0.6,
+      "h": 0.75,
+      "front": "S",
+      "zone": 0.6,
+      "power": "120V"
+    }
+  ]
+}
