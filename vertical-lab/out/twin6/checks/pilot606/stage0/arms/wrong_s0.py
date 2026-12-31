@@ -1,5 +1,6 @@
-"""PR 606 stage 0 (decision 10, second half; Sterling, 2026-12-31): the milder "wrong" CALPHAD screen, chosen without
-running any planner.
+"""PR 606 stage 0 (decision 10, second half, 2026-12-31): the milder "wrong" CALPHAD screen, chosen without
+running any planner. Requested by Claude Code in the PR thread (a comment written for Sterling), not decided by
+him; he can still change it (the plan's section 11, item 10).
 
     cd vertical-lab
     python out/twin6/checks/pilot606/stage0/arms/wrong_s0.py sample [N=5000] [seeds=0-7] [jobs=4]   # -> wrong_s0_arrays.npz

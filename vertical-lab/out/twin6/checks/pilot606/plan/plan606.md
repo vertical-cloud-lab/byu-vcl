@@ -17,9 +17,10 @@ ORC job starts. Everything is simulated.
 > 3. **Stage 0 and the MS&T level** (section 9, *Stage 0, 2026-12-31* and *The MS&T level, 2026-12-31*): what ran,
 >    what it cost, and what is left for hosted runners, with the workflow inputs.
 > 4. **New prices** (section 9, *Totals*): stage 2, and the recommended and cheaper versions.
-> 5. **Decision 10, decided by Sterling on 2026-12-31 before `new_arms` and `screen` ran** (sections 2, 4, 5, 9 and
->    11). The funnel's proxy is fitted to the start data, and the default wrong screen is a milder one; the old wrong
->    screen is now the extreme case.
+> 5. **Decision 10, made on 2026-12-31 before `new_arms` and `screen` ran** (sections 2, 4, 5, 9 and 11). The
+>    funnel's proxy is fitted to the start data, and the default wrong screen is a milder one; the old wrong screen is
+>    now the extreme case. *Corrected in the evening:* Sterling didn't decide these. Claude Code requested both in
+>    [the PR thread](https://github.com/vertical-cloud-lab/byu-vcl/pull/606#issuecomment-8244897489), and they are choices he can still change (section 11, item 10).
 >
 > 6. **Stage 0's faults fixed and stage 2 re-priced, 2026-12-31, after stage 0 and the MS&T level ran** (section 9,
 >    *Re-priced from stage 0*; [`../stage0/faults/faults_s0.md`](../stage0/faults/faults_s0.md)). Stage 2 is now about
@@ -58,20 +59,22 @@ figures are drawn from the pilot's runs by [`mock606.py`](mock606.py).
 - **Seeds** (changed on 2026-12-31). 32 in the automated lab for the four methods in the main comparisons and 16 for
   the rest; 32 in the conventional lab, where a year is only about 50 tests. Days and dollars to T90 are noisier than
   B (section 7).
-- **Cost** (changed on 2026-12-31). About 19,100 CPU-hours as recommended, nearly all on ORC, or about 3,800 for a
-  cheaper core. Stage 2, year 1 in both labs with every method, is about 4,100. It comes in stages, each useful
-  alone, and each launched only with Sterling's approval. Two things are priced but not planned: the slow planners
-  beyond year 1 in the automated lab, and the authors' pKGFN in the automated lab, about 730 CPU-hours a run for one
-  year.
+- **Cost** (changed again on the evening of 2026-12-31). Stage 2, year 1 in both labs with every method but the
+  authors' pKGFN, is about 1,351 CPU-hours (719 to 2,935), or 808 (454 to 1,384) for the core methods. All of it can
+  run on GitHub-hosted runners in about a week, or 3 to 4 days. The stages after it are still at the pilot's prices,
+  about 13,000, mostly on ORC. The whole benchmark comes to about 16,800 as recommended, or about 2,500 for a cheaper
+  core (section 11, item 4). It comes in stages, each useful alone, and each launched only with Sterling's approval.
+  Two things are priced but not planned: the slow planners beyond year 1 in the automated lab, and the authors'
+  pKGFN in the automated lab, about 730 CPU-hours a run for one year (estimated from PR 656's step time).
 - **Stage 0 and the MS&T level** (approved 2026-12-30, run 2026-12-31, section 9): the planners now use the noise
   fixes inside their own choices; a test fails if a planner holds the truth or calls it while deciding (section 9
   says what it can't see); the new methods are in; a speed cut makes the slowest planner's late decisions many times
   cheaper (about 27 times at day 359, against an estimate of the uncut decision) and kept every pick it was checked
   on; and the pilot's stuck run is finished: carried on with the cut, it reached day 365, so the pilot has all 120 runs.
-  At the MS&T level (283 of its 600 runs so far; BOFN with powder reuse against standard BO on 20 paired seeds at
-  κ = 1), BOFN reaches 90 % of the optimum for $26.2k less (p = 0.007), as in PR 656's runs of the same code and seeds; at
-  $100k the means match the talk and PR 656 (90 against 83 %), but the paired gap, 7.0 points (-2.1 to 16.1), is not
-  clear of zero.
+  At the MS&T level (all 600 runs; BOFN with powder reuse against standard BO on 20 paired seeds at each κ), BOFN
+  reaches 90 % of the optimum for $29.4k, $20.7k and $26.2k less at κ = 0, 0.5 and 1 (exploratory, since that measure
+  was chosen after some runs were seen); at $100k and κ = 1 the means match the talk and PR 656 (90 against 83 %), but
+  the paired gap, 7.0 points (-2.1 to 16.1), is not clear of zero.
   The rest runs on hosted runners from two workflow files, with their inputs given below. An independent review's findings, and what changed for them, are in section 9.
 
 ## 1. What it asks, at two levels
@@ -100,7 +103,7 @@ one part of standard BO; it is reported apart from the methods.
 |---|---|---|---|---|---|
 | Uniform random | baseline | `random` | `random_uniform` | yes | |
 | Feasible-only random | baseline | random among the designs the CALPHAD screen passes (the only check before building; density also depends on laser settings the screen doesn't see) | `random_filtered` (draws kept only if the planner's own models give P(made), P(density bar) and P(crack-free) ≥ 0.5) | twin yes; MS&T new, a few lines | the two levels' versions differ, since only the twin has failures to filter |
-| Tiered CALPHAD screening | baseline | `tiered_lib.py` (PR 656) | `tiered` | needs a round 8 check | **fix first:** the plain funnel's copper proxy reads the truth's own coefficients (`twin/policies.py`, `TieredMis`'s docstring). Use a proxy not taken from the truth (`tiered_mis`'s lognormal error, or published coefficients). *2026-12-31:* stage 0 took the lognormal error, which is still centered on the truth (review 2; section 5's differences and decision 10). *2026-12-31, decision 10 (Sterling):* fitted instead to the lab's own readings of the old start, which rarely support a fit ([`../stage0/proxy/proxy_s0.md`](../stage0/proxy/proxy_s0.md)); the lognormal version stays only as the labeled upper bound `tiered_knowstruth` |
+| Tiered CALPHAD screening | baseline | `tiered_lib.py` (PR 656) | `tiered` | needs a round 8 check | **fix first:** the plain funnel's copper proxy reads the truth's own coefficients (`twin/policies.py`, `TieredMis`'s docstring). Use a proxy not taken from the truth (`tiered_mis`'s lognormal error, or published coefficients). *2026-12-31:* stage 0 took the lognormal error, which is still centered on the truth (review 2; section 5's differences and decision 10). *2026-12-31, decision 10 (requested by Claude Code in the PR thread; Sterling's to change, section 11):* fitted instead to the lab's own readings of the old start, which rarely support a fit ([`../stage0/proxy/proxy_s0.md`](../stage0/proxy/proxy_s0.md)); the lognormal version stays only as the labeled upper bound `tiered_knowstruth` |
 | Researcher-led campaign | baseline | new: one factor at a time from the best known alloy, with the screen (round 6g's rules without time) | `expert` (round 6g: known systems first, one factor at a time, the screen, batches at the weekly meeting, `decide_h` hours a composition) | needs a round 8 check | its decision time is the lab's; see section 3 |
 | Standard BO | **primary** | Ax (`ax_standard_bo.py`, PR 656) | `gpbo7` | yes | always kept |
 | Standard BO, calibrated | ablation | not applicable (no noise to calibrate) | `gpbo7_cal` (fully Bayesian porosity) | yes | |
@@ -463,7 +466,7 @@ previous stage's day-365 checkpoints, so a longer horizon costs only its extra y
 |---|---|---|---|---|
 | **0. Prepare** | Part 2's rule in `confirm606` for every arm, with a test that it reproduces the replay's picks. The noise fixes inside the planners (change 1), checked on the pilot's saved data, and a paired check of old against new. The new arms (`tiered` with a proxy no longer the truth's exact one, `expert`, `bofn7` without reuse, `pkgfn3_ga`, the authors' pKGFN adapter), each checked on round 8's engine. The screen switch, and a measurement of the pilot's node. The no-truth test. The portable pin moved before numpy. Checkpoints at days 120/240/365, and saves inside a day. The slow planners' cost cut, verified | the improved rule can re-score the pilot at once; the leak test and arm checks are needed whatever is run | **approved 2026-12-30**, about 200. Run here about 15; the rest about 150 (from the pilot's CPU; up to 270) in `ci/stage0_606.yml` (*Stage 0, 2026-12-31* below) | hosted |
 | **1. MS&T level** | Every method that runs there, 20 seeds, κ = 0, 0.5 and 1, $100k: the talk's figure with paired intervals | the like-for-like successor of the talk's figure, in a day | **approved 2026-12-30 without the authors' pKGFN**, about 85. Run here about 7; the rest about 48 in `ci/msnt606.yml`. The authors' pKGFN about 1,740 (850–2,700), not approved | hosted; the authors' pKGFN on ORC |
-| **2. Twin, year 1** | Both labs, every method but the authors' pKGFN in the automated lab, 16 seeds; 2b: 16 more seeds in the conventional lab; 2c: 16 more automated seeds for the four methods in the main comparisons (sections 6 and 7, changed on 2026-12-31) | the main twin comparisons, and the four-way at day 365 | **4,076** (2: 3,338; 2b: 288; 2c: 450), from the pilot's CPU, unpinned and without the speed cut (re-priced on 2026-12-31) | hosted 754, ORC 3,323 |
+| **2. Twin, year 1** | Both labs, every method but the authors' pKGFN in the automated lab, 16 seeds; 2b: 16 more seeds in the conventional lab; 2c: 16 more automated seeds for the four methods in the main comparisons (sections 6 and 7, changed on 2026-12-31) | the main twin comparisons, and the four-way at day 365 | **4,076** (2: 3,338; 2b: 288; 2c: 450), from the pilot's CPU, unpinned and without the speed cut (re-priced on 2026-12-31). *Evening of 2026-12-31:* 1,351 (719 to 2,935), 808 cheaper, without the authors' pKGFN (*Re-priced again*) | hosted 754, ORC 3,323; now all hosted |
 | **3. Conventional lab to year 5** | Every method but the authors' pKGFN to day 1,826, the ablations to day 1,095 | the conventional lab's own answer, and the four-way on days to target | 9,490 | mostly ORC |
 | **4. Automated lab to year 2** | The planners that can: random, tiered, researcher-led, `gpbo7`, `gpbo7_score`, `gpbo7_ei` | whether the ranking holds as the data doubles | 2,330 | mostly ORC |
 | **5. The screen right and wrong** | `tiered`, `expert`, `gpbo7`, `random_uniform`; year 1 automated, year 5 conventional | question 3 in the twin | 1,210 | mostly ORC |
@@ -473,6 +476,10 @@ The longest single run sets the wall-clock: a five-year conventional `saasbo7` r
 on one core. An automated year of `gpbo7_cal` is 17–60 CPU-h.
 
 ### Totals
+
+*Evening of 2026-12-31:* stage 2 is re-priced at 1,351 CPU-h in full and 808 cheaper, all on hosted runners
+(*Re-priced again* below). With the other stages still at the pilot's prices, the totals are about 16,800 and 2,500
+(section 11, item 4). The table keeps the pilot's prices.
 
 | Version | What | CPU-h | Hosted | ORC |
 |---|---|---|---|---|
@@ -757,7 +764,7 @@ sets the finish. Hosted runners cost nothing for a public repository; the limits
 **Used so far against the 285 approved** (2026-12-31, evening; [`costs_s0.md`](costs_s0.md)): about 192 counting the
 runs' CPU (Sterling's 145 for the five dispatches, 22.8 for the three check dispatches, 18.8 for earlier sessions,
 5.5 for the morning's checks), or at least about 217 counting the hosted runners' time (160 + 32.7 core-hours for the
-dispatches, 18.8, 4.6). This session's own runner comes on top of both (*State* in section 12). About 90 left by the
+dispatches, 18.8, 4.6). This session's own runner comes on top of both (*State* in section 12, and [`costs_s0.md`](costs_s0.md)). About 90 left by the
 first count, at most about 65 by the second.
 
 ### Re-priced from stage 0, 2026-12-31 morning (superseded by *Re-priced again* above; kept for the record)
@@ -848,33 +855,57 @@ Sterling's decisions, each separate (updated on 2026-12-31; stage 0 and the MS&T
 were approved on 2026-12-30):
 
 1. The method list and roles (section 2), including leaving the authors' pKGFN out of the automated lab, and
-   running SAASBO there for year 1 (about 67 CPU-h a run, estimated).
+   running SAASBO there for year 1 (about 6.3 CPU-h a run, 2.9 to 16.3; still an estimate, since SAASBO has never run
+   in the automated lab. It was 67 before the speed cut and the full-year check).
 2. The primary measure, now days and dollars to T90 with B and R as companions, the main comparisons (section 6),
    and the seeds: 32 in the automated lab for the four main methods and 16 for the rest, 32 in the conventional
-   lab's year 1 (section 7). Changed after seeing the pilot.
+   lab's year 1 (section 7). Changed after seeing the pilot. Stage 2's analysis is written down before any of its
+   runs ([`../stage2/analysis_s2.md`](../stage2/analysis_s2.md)), with two settings to confirm (item 11).
 3. The horizons: year 1 for both labs, year 5 for the conventional lab, year 2 for the automated lab's cheaper
    planners.
-4. Which version: recommended (about 19,100 CPU-h, mostly ORC) or cheaper (about 3,800). Stage 2 alone is about
-   4,100. **Re-priced from stage 0 on 2026-12-31** (section 9, *Re-priced from stage 0*): stage 2 is about
-   1,776 CPU-h in full (896 to 3,415) or 1,094 cheaper (530 to 1,748), most of it extrapolated past day 240,
-   without the authors' pKGFN, which is priced on its own line; stages 3 to 5 are still at the pilot's prices.
-5. **New:** the pin for stage 2 and later. Unpinned, a run's rows depend on its runner's CPU model but each
-   comparison is across seeds anyway; pinned, every row repeats on any CPU, at about 3 times the automated lab's CPU
-   (stage 2 about 11,000 instead of 4,100). Stage 0 runs unpinned.
-6. **New:** the speed cut (`fast=1`) for stage 2 and later, once stage 0's `cutcheck` runs confirm it over a full
-   year. It kept the picks in all 31 decisions it was checked on (5 at day 359, 26 in short runs on small data) and
-   could take most of the cost out of the automated lab's slow planners. **Checked on 2026-12-31**
-   ([`../stage0/slow/cutcheck_s0.md`](../stage0/slow/cutcheck_s0.md)): one pair each on one CPU model. Where the cut
-   engaged, `gpbo7_cal` to day 240, it was 43 % cheaper with the same tested designs, B and R; days 241 to 365, where
-   most of that planner's CPU falls, were not checked. In the year-long `gpbo7` pair it never engaged, and the
-   fallback cost 16 % in that pair; `gpbo7` and `gpbo7_score` now stay on BoTorch's own path (fault 5). Recommended:
-   keep it on, and check it late in the year in the 25 CPU-h continuation above.
+4. Which version of stage 2 (**re-priced on the evening of 2026-12-31**, section 9, *Re-priced again*): **full**,
+   the twin's 12 methods (every one but the authors' pKGFN), 640 runs, about **1,351 CPU-h (719 to 2,935)**; or
+   **cheaper**, the 7 core methods, 400 runs, about **808 (454 to 1,384)**. Either runs on GitHub-hosted runners
+   alone, with no ORC: about a week for the full version, 3 to 4 days for the cheaper one. **Recommended: the full
+   version, starting with its first wave** (seeds 0 and 1 of every method in both labs, 48 runs, about 121 CPU-h to
+   finish them) and its stop rules ([`../stage2/README.md`](../stage2/README.md)). The ablations and the twin's pKGFN, which the cheaper
+   version drops, say why a planner wins or loses; they add about 540 CPU-h and about 3 days. Stage 2's earlier
+   prices were 4,076 from the pilot and 1,776 (896 to 3,415) from stage 0 in the morning.
+   - *The whole benchmark at these prices:* about **16,800 CPU-h** as recommended and about **2,500** cheaper (they
+     were about 19,100 and 3,800). Recommended: stage 0 and the MS&T level, about 285; the authors' pKGFN, about
+     2,140 on ORC (item 7, and about 400 in the conventional lab's year 1); stage 2, 1,351; stages 3 to 5, about
+     13,000 (9,490, 2,330 and 1,210). Cheaper: 285; a 3-seed spot check of the authors' pKGFN, 90; stage 2's core
+     methods, 808; the conventional lab to year 3, 1,328. **Stages 3 to 5 are still at the pilot's prices**, from
+     before the speed cut, mostly on ORC. They are likely high for the slow planners, and they will be re-priced
+     from stage 2's own runs before any of them is proposed.
+5. The pin for stage 2 and later. **Recommended: off.** Pinned, every row repeats on any CPU, but the automated
+   lab's late decisions run 2 to 5 times slower: at 3 times, the full version of stage 2 would cost about 3,800 CPU-h
+   instead of 1,351 (the automated lab is 1,208 of them), and the cheaper one about 2,300 instead of 808. Unpinned, a
+   run's rows depend on the CPU models it ran on. Every comparison is across seeds, and GitHub assigns machines to
+   jobs regardless of method, so that acts as more seed-to-seed noise, not a bias. Each run records the CPU model of
+   every job, so the effect can be checked afterwards. Stage 0 ran unpinned.
+6. The speed cut (`fast=1`) for stage 2 and later. **Recommended: on; the full-year check settled it** (2026-12-31,
+   evening, [`fullyear_s0.md`](fullyear_s0.md)). With the cut, a full automated year of `gpbo7_cal` cost 1.82 CPU-h,
+   against 25.81 for the pilot's same seed without it, and its days 241 to 365, the part the morning's check left
+   open, cost 0.06 times as much. It kept the picks wherever it was checked: the same tested designs, B and R in the
+   `cutcheck` pair to day 240 ([`../stage0/slow/cutcheck_s0.md`](../stage0/slow/cutcheck_s0.md)), and all 31 decisions
+   checked before that. Since fault 5 it engages only for fully Bayesian models, and every acquisition checks itself
+   against BoTorch's own path: the full-year runs had no mismatch, and in stage 2 one would stop the chain (stop rule
+   6). Without it, `gpbo7_cal` and SAASBO would cost about ten times more in the automated lab.
 7. The authors' pKGFN at the MS&T level: all 60 runs (850 to 2,700 CPU-h on ORC) or a 3-seed spot check at κ = 1
    (about 90).
 8. Whether a capped GP may be used past year 1 in the automated lab.
-9. Then each stage's launch, one at a time. This session launched nothing on GitHub: stage 0's and the MS&T level's
-   remaining runs wait for their two workflow files to be installed and dispatched.
-10. **Decided (Sterling, 2026-12-31), both halves done before `new_arms` and `screen` ran:**
+9. Then each stage's launch, one at a time. Stage 0 and the MS&T level ran on hosted runners on 2026-12-31 (section
+   9), and two checks of the fixes ran inside the same approval. Stage 2's workflow is written and tested but not
+   installed or dispatched ([`../stage2/README.md`](../stage2/README.md)). Once approved, a person installs it, runs its self-test and
+   dispatches the first wave; the rest runs only after the wave's verdict has been read.
+10. **Requested by Claude Code, not decided by Sterling; both halves done before `new_arms` and `screen` ran.** The
+    request was [a comment in this PR's thread](https://github.com/vertical-cloud-lab/byu-vcl/pull/606#issuecomment-8244897489) (2026-12-31, 05:06 UTC), written by Claude Code for Sterling.
+    His own prompt was "Yes" to running the preparation stage, which included fixing the CALPHAD baseline that sees
+    some of the true answers. The two choices below are Claude Code's, and **Sterling can still change either one**.
+    Both versions of each are in the code, so a change needs no new code. Going back to the old proxy would change
+    `tiered` and `pkgfn3_ga` in stage 2, which hasn't run. The wrong screen is used only in stage 0's `screen` group
+    and in stage 5.
     - *Its strength proxy:* fitted to the start data ([`../stage0/proxy/proxy_s0.md`](../stage0/proxy/proxy_s0.md)).
       The start data rarely support a fit, so the funnel ranks by its screen alone for most of the year; nothing was
       added to make up for it. The previous version (the truth's coefficients with lognormal error) is the labeled
@@ -887,22 +918,51 @@ were approved on 2026-12-30):
     - *Still open:* whether stage 1 or 5 should also run the upper bound `tiered_knowstruth`, and whether the funnel
       should refit its proxy on all of its own readings rather than the start's alone. That would be a learning
       funnel, a different method.
+11. **New:** two settings of stage 2's analysis ([`../stage2/analysis_s2.md`](../stage2/analysis_s2.md)), fixed before
+    any run unless Sterling changes them. *The misses' caps:* $1.4M in the automated lab and $0.3M in the conventional
+    one, the plan's rule applied to the pilot, raised by the same rule if a stage-2 run spends more. *Comparison 1's
+    equivalence margins:* ±30 days and ±$150k (section 6). Recommended: both as written.
 
 ## 12. In plain language
+
+*Brought up to date on the evening of 2026-12-31. Everything here is simulated.*
 
 We want to know three things: which ways of choosing the next experiment find a good alloy soonest and for the least
 money; how much of the gain comes from the automated lab itself rather than from the AI; and whether the answers hold
 when the computer screen that filters alloys is wrong. The plan runs every method many times, with the same start
 data and the same rules, on two simulated problems: the simple one from the MS&T talk and the full twin of both labs.
-Since the pilot, the main yardstick is how many days and dollars a method needs to reach a good alloy (90 % of the
-best possible), because by the end of a year the three leading methods all reach about the same alloy. The planners
-now judge their own experiments with the better crack model the pilot's analysis found, and a test checks that none
-of them holds or asks for the simulated truth while deciding. An independent review found that one hand-written rule
-of thumb, used by two of the methods, is still built from the truth's own numbers with some error added; that is now
-said everywhere and is a choice for Sterling. The preparation stage and the quick MS&T comparison are approved and partly
-done; the rest of them is ready to start from two workflow files. On the MS&T problem so far (20 paired runs, with the nucleant strong), BOFN with powder reuse
-reached 90 % of the best possible for about $26k less than standard Bayesian optimization. By the end of the $100k
-budget its average was where the talk's figure had it, but standard BO had closed enough of the gap that 20 runs
-can't tell the two apart there. The whole benchmark would cost about 19,100
-CPU-hours, mostly on ORC, in stages that are each worth having on their own, and nothing more runs until Sterling
-approves each stage.
+The main yardstick is how many days and dollars a method needs to reach a good alloy (90 % of the best possible),
+because by the end of a year the three leading methods all reach about the same alloy.
+
+**State, 2026-12-31, evening.** Sterling approved the preparation stage and the quick MS&T comparison on 2026-12-30,
+about 285 CPU-hours on GitHub's runners, and nothing else. Both have run.
+
+- **The preparation stage** put the planners' noise fixes into their own choices and added the new methods. It added
+  a test that fails if a planner holds or asks for the simulated truth, and a speed cut for the slowest planners. It
+  turned up five faults, each now fixed, with tests and check runs ([`../stage0/faults/faults_s0.md`](../stage0/faults/faults_s0.md)).
+- **On the MS&T problem** (all 600 runs, 20 paired seeds at each of three nucleant strengths), BOFN with powder reuse
+  reached 90 % of the best possible for $21k to $29k less than standard Bayesian optimization at every strength. By
+  the talk's own measure, the best alloy found within $100k, its lead shrinks as the screen misses more, to 7 points
+  that 20 runs can't separate from zero. Both are exploratory: the first measure was chosen after some runs were
+  seen.
+- **A hand-written rule of thumb** used by two of the methods had been built from the truth's own numbers. Claude Code
+  asked for it to be refitted to the start data, and for a milder "wrong screen". Both are done, and Sterling can
+  still change either (section 11, item 10).
+- **Used so far:** about 192 of the 285 CPU-hours counting the runs' own CPU, or at least about 217 counting the
+  runners' time. This session's runner adds about 1 CPU-hour, or about 4 core-hours.
+
+**What comes next, and what it costs.** Stage 2 is the year-1 comparison of every method in both labs, the core of the
+benchmark. A full simulated year of the two costliest planners replaced the earlier extrapolation.
+- **Price:** about 1,350 CPU-hours (720 to 2,940) for all 12 of the twin's methods, or about 810 (450 to 1,380) for
+  the 7 core ones. The earlier estimates were 4,100 and then 1,780.
+- **Where and how long:** it needs no ORC. It can run on GitHub's own runners in about a week, or 3 to 4 days for the
+  cheaper version, at 20 to 40 jobs at once.
+- **Ready, not started:** its workflow, job list and analysis are written and tested here, and nothing has been
+  started. It would begin with a small first wave (two seeds of every method in both labs, about 5 hours), which
+  stops the rest if anything looks wrong.
+
+The later stages are the conventional lab to year 5, the automated lab to year 2, and the screen right and wrong.
+They are still at the pilot's prices, about 13,000 CPU-hours, mostly on ORC. Those prices predate the speed cut, so
+they are likely high, and they will be re-priced from stage 2's runs before any of them is proposed. At these prices,
+the whole benchmark comes to about 16,800 CPU-hours, or about 2,500 for the cheaper version (it was 19,100 and 3,800).
+Nothing more runs until Sterling approves each stage.

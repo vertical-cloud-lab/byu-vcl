@@ -1,4 +1,5 @@
-"""PR 606 stage 0, decision 10 (Sterling, 2026-12-31): what the start data can support, seed by seed.
+"""PR 606 stage 0, decision 10 (2026-12-31; requested by Claude Code in the PR thread, not decided by Sterling, who
+can still change it): what the start data can support, seed by seed.
 
     cd vertical-lab
     python out/twin6/checks/pilot606/stage0/proxy/startfit_s0.py      # -> startfit_s0.json, startfit_s0.md

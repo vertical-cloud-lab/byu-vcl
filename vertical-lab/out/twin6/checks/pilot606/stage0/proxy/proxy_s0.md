@@ -1,6 +1,7 @@
 # Decision 10, first half: the funnel's strength proxy fitted to the start data (simulated)
 
-PR 606, stage 0, 2026-12-31. Sterling: "Stage 0 was approved with a proxy not taken from the truth, and 0.96 rank
+PR 606, stage 0, 2026-12-31. The request, in [a comment in the PR thread](https://github.com/vertical-cloud-lab/byu-vcl/pull/606#issuecomment-8244897489) written by Claude Code for
+Sterling (not his decision; he can still change it, the plan's section 11, item 10): "Stage 0 was approved with a proxy not taken from the truth, and 0.96 rank
 correlation with the truth's coefficients doesn't meet that. Fit the proxy of `tiered` and `pkgfn3_ga` to the start
 data every method gets." Everything here is simulated.
 

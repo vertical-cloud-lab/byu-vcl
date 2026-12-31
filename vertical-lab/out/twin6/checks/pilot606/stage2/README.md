@@ -162,7 +162,8 @@ acknowledgment is carried down the chain.
     These test files passed on this runner: `test_bofn7`, `test_mbs606`, `test_faults_s0`, `test_noisefix606` and
     `test_arms_s0`, 96 tests in all with the 5 new ones.
 - **The numeric pin: off.** Pinned kernels make the automated lab's late decisions 2 to 5 times slower (priced at 3
-  times), which would take the full version from about 1,351 to about 3,500 CPU-h.
+  times), which would take the full version from about 1,351 to about 3,800 CPU-h (2,600 to 6,200 at 2 to 5 times;
+  the automated lab is 1,208 of the 1,351), and the cheaper one from 808 to about 2,300.
   - Unpinned, a run's rows depend on the CPU models it ran on. Every comparison is across seeds, though, so that dependence acts like
     more seed-to-seed noise, not a bias: GitHub assigns machines to jobs regardless of method.
   - Each run records the CPU model of every job (`cpus.txt` and the row's timing segments), so a CPU effect can be
