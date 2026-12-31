@@ -209,11 +209,20 @@ def test_fault3_the_baseline_covariance_factors(monkeypatch):
         assert float(f.bounds[1, -1] - f.bounds[0, -1]) == 1.0
         assert torch.linalg.eigvalsh(cov).min().item() > -1e-10
         BF._chol(cov)                                                     # no NotPSDError
-    # the old rule (range clamped to 1e-6) on the same node: the covariance is wrong by far more than the 1e-3 of
-    # jitter ``_chol`` allows, so the test catches the fault
+    # the old rule (range clamped to 1e-6) on the same node, with stage 0's uncentered distances: the constant column
+    # is stretched by more than 1e6, so the baseline's crack values land millions of lengthscales from the rows and
+    # from each other, where |a|^2 + |b|^2 - 2 a.b keeps none of a near pair's digits. That is the cause, and it is
+    # checked on any CPU. Whether the lost digits made this covariance indefinite depended on the CPU's kernels
+    # (2026-12-31): on stage 0's hosted runners its smallest eigenvalue was below -0.01 and ``_chol`` raised; on an
+    # Intel Xeon Platinum 8573C, with the same libraries, round-off happened to cancel (-7e-16). So the failure is
+    # checked where it occurs, and the stretch everywhere.
     monkeypatch.setattr(BF.NodeFit, "FLAT_AS_IS", False)
+    monkeypatch.setattr(BF, "CENTERED", False)
     f, cov = _flat_node(0)
     assert float(f.bounds[1, -1] - f.bounds[0, -1]) < 1e-6
-    assert torch.linalg.eigvalsh(cov).min().item() < -1e-2
-    with pytest.raises(NotPSDError):
-        BF._chol(cov)
+    part = BF._GPPart(f.model)
+    zc = torch.tensor([[0.5] * 5 + [-7.6]], dtype=torch.double)
+    assert part.scaled(zc)[0, -1].abs().item() > 1e5                     # millions of lengthscales away
+    if torch.linalg.eigvalsh(cov).min().item() < -1e-2:                  # the fault as stage 0's runner showed it
+        with pytest.raises(NotPSDError):
+            BF._chol(cov)

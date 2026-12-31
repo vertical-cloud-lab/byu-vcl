@@ -137,9 +137,29 @@ def spec(dom, al: bool):
     return nodes, (B7.AL_OUT if al else B7.CU_OUT)
 
 
+# PR 606, before stage 2 (2026-12-31): the kernel's squared distances are computed centered, as gpytorch's own
+# ``sq_dist`` computes them for the GP being fitted. Exact in algebra; it keeps the digits that |a|^2 + |b|^2 - 2 a.b
+# loses when the inputs sit far from the origin against their spread, as a parent column stretched by a narrow range
+# does (stage 0's fault 3: centered, the failing baseline covariance's smallest eigenvalue is +0.031, not negative).
+# It moves every run by round-off, so ``CENTERED = False`` restores stage 0's formula for replays of its rows.
+CENTERED = True
+
+
 def _rbf(A, B):
-    """gpytorch's ``RBFKernel`` on inputs already divided by the lengthscale: exp(-|a - b|^2 / 2)."""
+    """gpytorch's ``RBFKernel`` on inputs already divided by the lengthscale: exp(-|a - b|^2 / 2).
+
+    With ``CENTERED`` (the default since stage 2) both inputs are first shifted by one mean row, the unbatched input's
+    (so neither input gains a batch dimension), or ``A``'s if both are alike, as ``sq_dist`` takes ``x1``'s; and a set's
+    kernel with itself gets exact zeros on its diagonal's distances, as ``sq_dist`` sets them when no gradient is
+    needed."""
+    same = A is B
+    if CENTERED:
+        c = (B if B.dim() < A.dim() else A).mean(-2, keepdim=True)
+        A = A - c
+        B = A if same else B - c
     d2 = (A * A).sum(-1).unsqueeze(-1) + (B * B).sum(-1).unsqueeze(-2) - 2.0 * A @ B.transpose(-1, -2)
+    if CENTERED and same and not d2.requires_grad:
+        d2.diagonal(dim1=-2, dim2=-1).fill_(0.0)
     return (-0.5 * d2.clamp_min(0.0)).exp()
 
 
