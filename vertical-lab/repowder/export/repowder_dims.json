@@ -1,0 +1,2908 @@
+{
+ "_about": "The AMAZEMET rePowder at BYU as PR 318's model draws it (vertical-lab/repowder/model.py), refined with Audrey Christiansen's Dec 29 2026 readings. Lengths in mm; positions in Mark A's frame: the floor (bare concrete) under the cone's axis, x to the operator's right, y back into the machine, z up. See README.md here.",
+ "built_from_commit": "c0ca714",
+ "model_sha1": "0a929f3f3942",
+ "frames": {
+  "mark_a": "origin: the floor under the cone's axis; x right, y back (away from the operator), z up; mm",
+  "model": "repowder/model.py's own: origin on the floor under the furnace axis, the same axes; mm",
+  "model_from_mark_a": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    288.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "mark_a_from_model": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    -288.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "gltf_from_mark_a": [
+   [
+    0.001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.001,
+    0.0
+   ],
+   [
+    0.0,
+    -0.001,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "gltf_note": "repowder.glb follows glTF: metres, +Y up, +Z towards the operator (Mark A's -y). Its root node 'repowder' carries gltf_from_mark_a, so glTF loaders that apply node transforms (three.js, Blender, trimesh's Scene.dump) give glTF coordinates; the meshes inside are in Mark A's mm."
+ },
+ "groups": {
+  "machine": [
+   "crucible",
+   "nozzle_holder",
+   "nozzle",
+   "nozzle_white",
+   "graphite_seal",
+   "nut",
+   "bottom_insulation",
+   "side_insulation",
+   "top_insulation",
+   "coil",
+   "furnace_body",
+   "oring",
+   "sealing_rod",
+   "rod_adapter",
+   "holder_arm",
+   "lever_clevis",
+   "lever_pin",
+   "lift_post",
+   "thermocouple",
+   "tc_plug",
+   "connector_plate",
+   "coil_lead0",
+   "coil_lead1",
+   "slug0",
+   "slug1",
+   "slug2",
+   "slug3",
+   "furnace_ext",
+   "hood",
+   "hood_window",
+   "hood_window_plate",
+   "hood_hot_label",
+   "hood_knob",
+   "hood_hinge",
+   "hood_hinge_leaf",
+   "latch_foot",
+   "latch_base",
+   "latch_pin",
+   "latch_lever",
+   "latch_loop",
+   "latch_keeper",
+   "latch_bolt",
+   "bolt_housing",
+   "chamber",
+   "chamber_slots",
+   "viewport_flange",
+   "viewport_glass",
+   "door",
+   "door_kf_clamp",
+   "door_glass",
+   "door_hinge",
+   "clamp_body0",
+   "clamp0",
+   "clamp_body1",
+   "clamp1",
+   "catch_bowl",
+   "chute",
+   "cone_latch_l",
+   "cone_latch_l_grip",
+   "cone_latch_r",
+   "cone_latch_r_grip",
+   "cone_couplings",
+   "cone_hoses",
+   "plate",
+   "connector",
+   "upper_sonotrode",
+   "sonotrode",
+   "booster",
+   "transducer",
+   "stack_cover",
+   "base_frame",
+   "feet",
+   "cabinet",
+   "side_door_l",
+   "side_door_r",
+   "control_panel",
+   "panel_lcd",
+   "panel_keys",
+   "main_switch",
+   "main_switch_handle",
+   "hmi_arm",
+   "hmi",
+   "hmi_screen",
+   "hmi_widgets",
+   "cabinet_ports",
+   "platform",
+   "argon_cylinder",
+   "argon_regulator",
+   "argon_gauges",
+   "vacuum_pump",
+   "pump_sight_glass",
+   "heat_exchanger",
+   "hx_grille",
+   "hx_display",
+   "air_frl",
+   "pipe_water_supply",
+   "pipe_water_return",
+   "pipe_argon",
+   "pipe_air",
+   "pipe_vacuum",
+   "pipe_tower_cable"
+  ],
+  "cup": [
+   "splash_plate",
+   "container",
+   "container_handle",
+   "flange_clamp",
+   "flange_clamp_b"
+  ],
+  "room": [
+   "room_floor",
+   "room_mat",
+   "room_walkway_line",
+   "room_mark_a",
+   "room_walls",
+   "room_ceiling",
+   "room_outlet",
+   "room_red_switch"
+  ],
+  "zones": [
+   "zone_handles",
+   "zone_cone_swing"
+  ]
+ },
+ "parts": {
+  "crucible": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.18,
+    0.18,
+    0.2
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -325.78,
+    -250.22,
+    -37.67,
+    37.67,
+    1184.87,
+    1300.43
+   ]
+  },
+  "nozzle_holder": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.18,
+    0.18,
+    0.2
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -303.04,
+    -272.96,
+    -15.0,
+    15.0,
+    1107.97,
+    1185.04
+   ]
+  },
+  "nozzle": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.18,
+    0.18,
+    0.2
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -296.02,
+    -279.98,
+    -8.0,
+    8.0,
+    1179.98,
+    1184.02
+   ]
+  },
+  "nozzle_white": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.95,
+    0.94,
+    0.9
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -296.02,
+    -279.98,
+    -8.0,
+    8.0,
+    1183.98,
+    1185.02
+   ]
+  },
+  "graphite_seal": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.18,
+    0.18,
+    0.2
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -318.08,
+    -257.92,
+    -30.0,
+    30.0,
+    1121.92,
+    1126.08
+   ]
+  },
+  "nut": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.24,
+    0.24,
+    0.27
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -318.07,
+    -257.93,
+    -29.9,
+    29.9,
+    1109.93,
+    1122.07
+   ]
+  },
+  "bottom_insulation": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.95,
+    0.94,
+    0.9
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -347.16,
+    -228.84,
+    -59.0,
+    59.0,
+    1156.84,
+    1185.16
+   ]
+  },
+  "side_insulation": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.95,
+    0.94,
+    0.9
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -347.16,
+    -228.84,
+    -59.0,
+    59.0,
+    1184.84,
+    1300.46
+   ]
+  },
+  "top_insulation": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.95,
+    0.94,
+    0.9
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -386.27,
+    -189.73,
+    -98.0,
+    98.0,
+    1299.97,
+    1341.66
+   ]
+  },
+  "coil": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.45,
+    0.25
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -356.25,
+    -219.75,
+    -68.25,
+    68.25,
+    1186.95,
+    1295.45
+   ]
+  },
+  "furnace_body": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -423.38,
+    -152.62,
+    -135.0,
+    135.0,
+    1149.62,
+    1345.38
+   ]
+  },
+  "oring": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.15,
+    0.4,
+    0.85
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -417.37,
+    -158.63,
+    -129.01,
+    129.01,
+    1339.64,
+    1346.36
+   ]
+  },
+  "sealing_rod": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.18,
+    0.18,
+    0.2
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -294.35,
+    -281.65,
+    -6.33,
+    6.33,
+    1200.15,
+    1318.62
+   ]
+  },
+  "rod_adapter": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.8,
+    0.65,
+    0.32
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -298.88,
+    -277.12,
+    -10.85,
+    10.85,
+    1318.57,
+    1408.02
+   ]
+  },
+  "holder_arm": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -299.03,
+    -167.98,
+    -11.0,
+    11.0,
+    1388.97,
+    1405.03
+   ]
+  },
+  "lever_clevis": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -184.0,
+    -168.0,
+    -12.0,
+    12.0,
+    1348.98,
+    1404.0
+   ]
+  },
+  "lever_pin": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -179.01,
+    -172.99,
+    -12.01,
+    12.01,
+    1394.0,
+    1400.0
+   ]
+  },
+  "lift_post": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -191.04,
+    -160.96,
+    -15.0,
+    15.0,
+    1344.96,
+    1367.03
+   ]
+  },
+  "thermocouple": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.93,
+    0.92,
+    0.88
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -264.56,
+    -225.99,
+    19.36,
+    76.98,
+    1260.29,
+    1352.92
+   ]
+  },
+  "tc_plug": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -231.77,
+    -213.71,
+    74.53,
+    92.53,
+    1331.97,
+    1358.03
+   ]
+  },
+  "connector_plate": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -430.21,
+    -386.55,
+    36.69,
+    102.31,
+    1227.0,
+    1273.0
+   ]
+  },
+  "coil_lead0": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -494.03,
+    -424.97,
+    -44.01,
+    263.04,
+    1141.59,
+    1204.03
+   ]
+  },
+  "coil_lead1": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -494.03,
+    -424.97,
+    -14.01,
+    293.04,
+    1153.59,
+    1216.03
+   ]
+  },
+  "slug0": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.7,
+    0.72,
+    0.75
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -289.7,
+    -272.62,
+    10.28,
+    27.31,
+    1219.36,
+    1319.44
+   ]
+  },
+  "slug1": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.7,
+    0.72,
+    0.75
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -312.92,
+    -295.85,
+    2.96,
+    19.99,
+    1219.36,
+    1319.44
+   ]
+  },
+  "slug2": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.7,
+    0.72,
+    0.75
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -311.86,
+    -294.78,
+    -21.37,
+    -4.34,
+    1219.36,
+    1319.44
+   ]
+  },
+  "slug3": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.7,
+    0.72,
+    0.75
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -288.09,
+    -271.01,
+    -26.64,
+    -9.61,
+    1219.36,
+    1319.44
+   ]
+  },
+  "furnace_ext": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -423.0,
+    -153.0,
+    -0.34,
+    154.0,
+    1149.66,
+    1345.25
+   ]
+  },
+  "hood": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -428.0,
+    -148.0,
+    -140.0,
+    160.0,
+    1345.0,
+    1526.0
+   ]
+  },
+  "hood_window": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.12,
+    0.13,
+    0.15
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -318.0,
+    -258.0,
+    -115.01,
+    -74.49,
+    1432.46,
+    1485.07
+   ]
+  },
+  "hood_window_plate": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.86,
+    0.87,
+    0.89
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -344.0,
+    -232.0,
+    -130.15,
+    -63.74,
+    1417.3,
+    1503.55
+   ]
+  },
+  "hood_hot_label": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.98,
+    0.8,
+    0.1
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -201.63,
+    -188.57,
+    24.5,
+    41.0,
+    1455.09,
+    1471.51
+   ]
+  },
+  "hood_knob": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -167.65,
+    -139.15,
+    -38.93,
+    4.09,
+    1411.92,
+    1460.25
+   ]
+  },
+  "hood_hinge": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -450.0,
+    -415.0,
+    -75.02,
+    75.02,
+    1290.0,
+    1359.02
+   ]
+  },
+  "hood_hinge_leaf": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -451.01,
+    -425.0,
+    -75.0,
+    75.0,
+    1347.0,
+    1407.0
+   ]
+  },
+  "latch_foot": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -153.0,
+    -138.98,
+    44.0,
+    100.0,
+    1143.98,
+    1192.0
+   ]
+  },
+  "latch_base": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.7,
+    0.71,
+    0.73
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -153.0,
+    -137.0,
+    49.99,
+    94.01,
+    1259.0,
+    1339.0
+   ]
+  },
+  "latch_pin": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -141.0,
+    -135.0,
+    42.99,
+    101.01,
+    1326.99,
+    1333.01
+   ]
+  },
+  "latch_lever": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -147.0,
+    -123.0,
+    45.99,
+    98.01,
+    1188.0,
+    1344.0
+   ]
+  },
+  "latch_loop": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -145.6,
+    -138.39,
+    48.29,
+    95.71,
+    1310.39,
+    1371.4
+   ]
+  },
+  "latch_keeper": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -148.0,
+    -138.5,
+    46.0,
+    98.0,
+    1363.0,
+    1409.0
+   ]
+  },
+  "latch_bolt": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -145.0,
+    -139.0,
+    41.99,
+    222.01,
+    1270.79,
+    1276.81
+   ]
+  },
+  "bolt_housing": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -150.0,
+    -133.0,
+    186.0,
+    198.0,
+    1259.8,
+    1287.8
+   ]
+  },
+  "chamber": {
+   "group": "machine",
+   "status": "partly",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -403.3,
+    62.0,
+    -120.34,
+    120.34,
+    424.66,
+    1130.34
+   ]
+  },
+  "chamber_slots": {
+   "group": "machine",
+   "status": "partly",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -332.0,
+    -84.0,
+    -121.5,
+    -119.5,
+    500.0,
+    960.0
+   ]
+  },
+  "viewport_flange": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.33,
+    0.34,
+    0.37
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -391.35,
+    -219.34,
+    -196.85,
+    -90.42,
+    955.55,
+    1126.96
+   ]
+  },
+  "viewport_glass": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.62,
+    0.83,
+    0.94
+   ],
+   "opacity": 0.8,
+   "box_mark_a": [
+    -335.62,
+    -272.31,
+    -149.66,
+    -119.22,
+    1007.17,
+    1067.98
+   ]
+  },
+  "door": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -480.16,
+    -368.28,
+    -140.0,
+    135.01,
+    774.91,
+    1115.0
+   ]
+  },
+  "door_kf_clamp": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -496.71,
+    -385.59,
+    -60.27,
+    60.27,
+    788.28,
+    899.39
+   ]
+  },
+  "door_glass": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.62,
+    0.83,
+    0.94
+   ],
+   "opacity": 0.8,
+   "box_mark_a": [
+    -437.06,
+    -432.94,
+    -67.0,
+    -23.0,
+    1037.94,
+    1082.06
+   ]
+  },
+  "door_hinge": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -430.01,
+    -395.0,
+    120.0,
+    135.01,
+    886.98,
+    1075.02
+   ]
+  },
+  "clamp_body0": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -394.0,
+    -362.0,
+    -134.02,
+    -120.0,
+    1019.0,
+    1051.0
+   ]
+  },
+  "clamp0": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -462.05,
+    -371.98,
+    -143.53,
+    -109.99,
+    1017.62,
+    1052.38
+   ]
+  },
+  "clamp_body1": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -394.0,
+    -362.0,
+    -134.02,
+    -120.0,
+    824.0,
+    856.0
+   ]
+  },
+  "clamp1": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -462.05,
+    -371.98,
+    -143.53,
+    -109.99,
+    822.62,
+    857.38
+   ]
+  },
+  "catch_bowl": {
+   "group": "machine",
+   "status": "partly",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -56.6,
+    56.6,
+    -56.45,
+    56.45,
+    428.4,
+    451.6
+   ]
+  },
+  "chute": {
+   "group": "machine",
+   "status": "measured",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -140.05,
+    140.05,
+    -137.0,
+    125.05,
+    245.89,
+    425.29
+   ]
+  },
+  "cone_latch_l": {
+   "group": "machine",
+   "status": "partly",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -100.01,
+    -89.99,
+    -138.02,
+    -123.98,
+    361.0,
+    404.02
+   ]
+  },
+  "cone_latch_l_grip": {
+   "group": "machine",
+   "status": "partly",
+   "color": [
+    0.1,
+    0.55,
+    0.25
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -102.02,
+    -87.98,
+    -138.0,
+    -124.0,
+    334.98,
+    367.02
+   ]
+  },
+  "cone_latch_r": {
+   "group": "machine",
+   "status": "partly",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    89.99,
+    100.01,
+    -138.02,
+    -123.98,
+    361.0,
+    404.02
+   ]
+  },
+  "cone_latch_r_grip": {
+   "group": "machine",
+   "status": "partly",
+   "color": [
+    0.1,
+    0.55,
+    0.25
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    87.98,
+    102.02,
+    -138.0,
+    -124.0,
+    334.98,
+    367.02
+   ]
+  },
+  "cone_couplings": {
+   "group": "machine",
+   "status": "measured",
+   "color": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    29.97,
+    99.61,
+    -15.45,
+    32.0,
+    162.97,
+    311.26
+   ]
+  },
+  "cone_hoses": {
+   "group": "machine",
+   "status": "partly",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    55.61,
+    193.77,
+    -23.89,
+    167.21,
+    4.79,
+    387.35
+   ]
+  },
+  "plate": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.13,
+    0.13,
+    0.15
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -349.86,
+    -263.48,
+    -10.42,
+    10.42,
+    849.15,
+    935.52
+   ]
+  },
+  "connector": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.66,
+    0.64,
+    0.6
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -356.11,
+    -331.62,
+    -4.0,
+    4.0,
+    913.39,
+    937.88
+   ]
+  },
+  "upper_sonotrode": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.47,
+    0.48,
+    0.51
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -348.11,
+    -294.73,
+    -9.99,
+    9.99,
+    921.39,
+    974.77
+   ]
+  },
+  "sonotrode": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.66,
+    0.64,
+    0.6
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -451.09,
+    -335.7,
+    -37.0,
+    37.0,
+    818.41,
+    933.8
+   ]
+  },
+  "booster": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.72,
+    0.73,
+    0.76
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -533.78,
+    -420.53,
+    -34.0,
+    34.0,
+    735.72,
+    848.97
+   ]
+  },
+  "transducer": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.25,
+    0.27,
+    0.3
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -621.43,
+    -494.02,
+    -36.0,
+    36.0,
+    648.07,
+    775.48
+   ]
+  },
+  "stack_cover": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -666.09,
+    -462.84,
+    -62.0,
+    62.0,
+    603.41,
+    806.66
+   ]
+  },
+  "base_frame": {
+   "group": "machine",
+   "status": "measured",
+   "color": [
+    0.08,
+    0.24,
+    0.62
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -500.0,
+    245.0,
+    4.0,
+    665.0,
+    92.0,
+    134.0
+   ]
+  },
+  "feet": {
+   "group": "machine",
+   "status": "measured",
+   "color": [
+    0.25,
+    0.26,
+    0.28
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -500.06,
+    245.06,
+    9.0,
+    649.0,
+    -0.06,
+    93.03
+   ]
+  },
+  "cabinet": {
+   "group": "machine",
+   "status": "partly",
+   "color": [
+    0.08,
+    0.24,
+    0.62
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -403.03,
+    342.03,
+    147.97,
+    665.03,
+    133.97,
+    1600.03
+   ]
+  },
+  "side_door_l": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.05,
+    0.14,
+    0.4
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -410.5,
+    -404.0,
+    188.0,
+    625.0,
+    194.0,
+    1540.0
+   ]
+  },
+  "side_door_r": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.05,
+    0.14,
+    0.4
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    343.0,
+    349.5,
+    188.0,
+    625.0,
+    194.0,
+    1540.0
+   ]
+  },
+  "control_panel": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.95,
+    0.95,
+    0.96
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    126.99,
+    267.01,
+    175.99,
+    188.01,
+    1249.99,
+    1445.01
+   ]
+  },
+  "panel_lcd": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.25,
+    0.55,
+    0.95
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    141.0,
+    253.0,
+    173.0,
+    176.0,
+    1365.0,
+    1423.0
+   ]
+  },
+  "panel_keys": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.35,
+    0.36,
+    0.4
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    141.0,
+    251.0,
+    171.98,
+    176.02,
+    1264.98,
+    1334.0
+   ]
+  },
+  "main_switch": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.98,
+    0.8,
+    0.1
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    192.0,
+    272.0,
+    138.0,
+    148.0,
+    1055.0,
+    1145.0
+   ]
+  },
+  "main_switch_handle": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.8,
+    0.1,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    210.0,
+    254.0,
+    108.0,
+    138.06,
+    1065.0,
+    1137.0
+   ]
+  },
+  "hmi_arm": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    342.0,
+    477.13,
+    28.5,
+    198.0,
+    1380.0,
+    1440.0
+   ]
+  },
+  "hmi": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    327.43,
+    696.57,
+    -54.6,
+    134.6,
+    1318.98,
+    1581.02
+   ]
+  },
+  "hmi_screen": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.04,
+    0.06,
+    0.09
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    335.82,
+    675.08,
+    -54.92,
+    106.82,
+    1338.0,
+    1562.0
+   ]
+  },
+  "hmi_widgets": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.55,
+    0.7,
+    0.85
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    349.48,
+    649.82,
+    -45.75,
+    96.44,
+    1410.0,
+    1512.0
+   ]
+  },
+  "cabinet_ports": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -417.08,
+    -402.92,
+    420.0,
+    532.0,
+    629.92,
+    1192.03
+   ]
+  },
+  "platform": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -443.0,
+    62.0,
+    -120.34,
+    120.34,
+    1129.66,
+    1150.34
+   ]
+  },
+  "argon_cylinder": {
+   "group": "machine",
+   "status": "assumed",
+   "color": [
+    0.3,
+    0.42,
+    0.36
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -964.07,
+    -731.93,
+    644.25,
+    875.75,
+    -0.32,
+    1440.08
+   ]
+  },
+  "argon_regulator": {
+   "group": "machine",
+   "status": "assumed",
+   "color": [
+    0.8,
+    0.65,
+    0.32
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -914.06,
+    -781.94,
+    729.92,
+    790.08,
+    1439.95,
+    1525.08
+   ]
+  },
+  "argon_gauges": {
+   "group": "machine",
+   "status": "assumed",
+   "color": [
+    0.95,
+    0.95,
+    0.96
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -910.0,
+    -786.0,
+    731.94,
+    734.06,
+    1447.94,
+    1492.06
+   ]
+  },
+  "vacuum_pump": {
+   "group": "machine",
+   "status": "assumed",
+   "color": [
+    0.3,
+    0.36,
+    0.44
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -1168.03,
+    -707.97,
+    119.97,
+    340.03,
+    -0.03,
+    260.05
+   ]
+  },
+  "pump_sight_glass": {
+   "group": "machine",
+   "status": "assumed",
+   "color": [
+    0.95,
+    0.7,
+    0.15
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -896.0,
+    -860.0,
+    122.95,
+    127.05,
+    91.95,
+    128.05
+   ]
+  },
+  "heat_exchanger": {
+   "group": "machine",
+   "status": "assumed",
+   "color": [
+    0.9,
+    0.91,
+    0.92
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    391.96,
+    872.04,
+    139.96,
+    700.04,
+    -0.04,
+    900.04
+   ]
+  },
+  "hx_grille": {
+   "group": "machine",
+   "status": "assumed",
+   "color": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    452.0,
+    812.0,
+    137.0,
+    140.0,
+    120.0,
+    456.0
+   ]
+  },
+  "hx_display": {
+   "group": "machine",
+   "status": "assumed",
+   "color": [
+    0.04,
+    0.06,
+    0.09
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    532.0,
+    732.0,
+    136.0,
+    140.0,
+    700.0,
+    800.0
+   ]
+  },
+  "air_frl": {
+   "group": "machine",
+   "status": "assumed",
+   "color": [
+    0.35,
+    0.36,
+    0.4
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -608.0,
+    -518.0,
+    959.93,
+    1000.0,
+    1350.0,
+    1520.0
+   ]
+  },
+  "pipe_water_supply": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.15,
+    0.35,
+    0.85
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    267.03,
+    485.31,
+    273.27,
+    438.71,
+    120.31,
+    939.45
+   ]
+  },
+  "pipe_water_return": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.85,
+    0.2,
+    0.15
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    276.26,
+    488.51,
+    336.97,
+    493.21,
+    145.82,
+    991.36
+   ]
+  },
+  "pipe_argon": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.1,
+    0.62,
+    0.35
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -954.47,
+    -403.25,
+    514.23,
+    759.61,
+    1141.87,
+    1474.57
+   ]
+  },
+  "pipe_air": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.35,
+    0.72,
+    0.95
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -652.24,
+    -550.17,
+    -9.16,
+    963.44,
+    626.35,
+    1436.78
+   ]
+  },
+  "pipe_vacuum": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.45,
+    0.46,
+    0.5
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -805.79,
+    -401.03,
+    206.53,
+    471.09,
+    265.88,
+    680.57
+   ]
+  },
+  "pipe_tower_cable": {
+   "group": "machine",
+   "status": "video",
+   "color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -656.26,
+    -401.51,
+    -3.14,
+    335.66,
+    617.44,
+    704.56
+   ]
+  },
+  "splash_plate": {
+   "group": "cup",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -50.14,
+    50.14,
+    -50.0,
+    50.0,
+    230.9,
+    240.14
+   ]
+  },
+  "container": {
+   "group": "cup",
+   "status": "video",
+   "color": [
+    0.78,
+    0.79,
+    0.81
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -65.51,
+    65.51,
+    -88.0,
+    65.33,
+    9.52,
+    238.15
+   ]
+  },
+  "container_handle": {
+   "group": "cup",
+   "status": "video",
+   "color": [
+    0.8,
+    0.1,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -4.0,
+    85.0,
+    -100.0,
+    -88.0,
+    219.0,
+    231.0
+   ]
+  },
+  "flange_clamp": {
+   "group": "cup",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -64.2,
+    64.2,
+    -105.14,
+    0.2,
+    233.8,
+    254.2
+   ]
+  },
+  "flange_clamp_b": {
+   "group": "cup",
+   "status": "video",
+   "color": [
+    0.58,
+    0.6,
+    0.63
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -64.18,
+    64.18,
+    -0.18,
+    64.0,
+    233.82,
+    254.18
+   ]
+  },
+  "room_floor": {
+   "group": "room",
+   "status": "measured",
+   "color": [
+    0.72,
+    0.72,
+    0.7
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -3685.0,
+    1730.0,
+    -2000.0,
+    1150.0,
+    -20.0,
+    -6.0
+   ]
+  },
+  "room_mat": {
+   "group": "room",
+   "status": "partly",
+   "color": [
+    0.36,
+    0.37,
+    0.4
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -110.0,
+    1400.0,
+    -1300.0,
+    -70.0,
+    -0.0,
+    8.86
+   ]
+  },
+  "room_walkway_line": {
+   "group": "room",
+   "status": "measured",
+   "color": [
+    0.85,
+    0.12,
+    0.1
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -3685.0,
+    1730.0,
+    -425.0,
+    -400.0,
+    -0.0,
+    1.0
+   ]
+  },
+  "room_mark_a": {
+   "group": "room",
+   "status": "measured",
+   "color": [
+    0.93,
+    0.89,
+    0.72
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -60.0,
+    60.0,
+    -90.0,
+    90.0,
+    -0.0,
+    0.4
+   ]
+  },
+  "room_walls": {
+   "group": "room",
+   "status": "measured",
+   "color": [
+    0.86,
+    0.85,
+    0.82
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -3805.0,
+    1850.0,
+    -2000.0,
+    1270.0,
+    -0.0,
+    2743.0
+   ]
+  },
+  "room_ceiling": {
+   "group": "room",
+   "status": "partly",
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -3685.0,
+    1730.0,
+    -2000.0,
+    1150.0,
+    2743.0,
+    2803.0
+   ]
+  },
+  "room_outlet": {
+   "group": "room",
+   "status": "measured",
+   "color": [
+    0.95,
+    0.95,
+    0.93
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -1140.0,
+    -1060.0,
+    1120.0,
+    1150.0,
+    340.0,
+    460.0
+   ]
+  },
+  "room_red_switch": {
+   "group": "room",
+   "status": "measured",
+   "color": [
+    0.8,
+    0.1,
+    0.08
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -1270.0,
+    -1130.0,
+    879.91,
+    970.0,
+    420.0,
+    600.0
+   ]
+  },
+  "zone_handles": {
+   "group": "zones",
+   "status": "measured",
+   "color": [
+    0.95,
+    0.75,
+    0.1
+   ],
+   "opacity": 0.25,
+   "box_mark_a": [
+    -300.0,
+    300.0,
+    -160.0,
+    -80.0,
+    246.0,
+    425.0
+   ]
+  },
+  "zone_cone_swing": {
+   "group": "zones",
+   "status": "measured",
+   "color": [
+    0.95,
+    0.45,
+    0.1
+   ],
+   "opacity": 0.25,
+   "box_mark_a": [
+    -111.31,
+    111.31,
+    -111.0,
+    111.0,
+    -0.31,
+    246.31
+   ]
+  }
+ },
+ "joints": {
+  "lid": {
+   "kind": "hinge",
+   "parts": [
+    "hood",
+    "hood_window",
+    "hood_window_plate",
+    "hood_hot_label",
+    "hood_knob",
+    "hood_hinge_leaf",
+    "latch_keeper"
+   ],
+   "parent": null,
+   "point": [
+    -442.0,
+    0.0,
+    1351.0
+   ],
+   "axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "deg": 105.0
+  },
+  "latch": {
+   "kind": "hinge",
+   "parts": [
+    "latch_lever"
+   ],
+   "parent": null,
+   "point": [
+    -138.0,
+    72.0,
+    1330.0
+   ],
+   "axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "deg": 150.0
+  },
+  "loop": {
+   "kind": "hinge",
+   "parts": [
+    "latch_loop"
+   ],
+   "parent": "latch",
+   "point": [
+    -142.0,
+    72.0,
+    1314.0
+   ],
+   "axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "deg": 180.0
+  },
+  "bolt": {
+   "kind": "slide",
+   "parts": [
+    "latch_bolt"
+   ],
+   "parent": null,
+   "vec": [
+    0.0,
+    60.0,
+    0.0
+   ]
+  },
+  "door": {
+   "kind": "hinge",
+   "parts": [
+    "door",
+    "door_glass",
+    "door_kf_clamp"
+   ],
+   "parent": null,
+   "point": [
+    -423.0,
+    128.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "deg": 100.0
+  },
+  "clamp0": {
+   "kind": "hinge",
+   "parts": [
+    "clamp0"
+   ],
+   "parent": null,
+   "point": [
+    -378.0,
+    -128.0,
+    1035.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "deg": 180.0
+  },
+  "clamp1": {
+   "kind": "hinge",
+   "parts": [
+    "clamp1"
+   ],
+   "parent": null,
+   "point": [
+    -378.0,
+    -128.0,
+    840.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "deg": 180.0
+  },
+  "cone_latch_l": {
+   "kind": "hinge",
+   "parts": [
+    "cone_latch_l",
+    "cone_latch_l_grip"
+   ],
+   "parent": null,
+   "point": [
+    -95.0,
+    -131.0,
+    399.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "deg": 90.0
+  },
+  "cone_latch_r": {
+   "kind": "hinge",
+   "parts": [
+    "cone_latch_r",
+    "cone_latch_r_grip"
+   ],
+   "parent": null,
+   "point": [
+    95.0,
+    -131.0,
+    399.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "deg": 90.0
+  }
+ },
+ "named_points_mark_a": {
+  "kf_face_center": [
+   0.0,
+   0.0,
+   246.0
+  ],
+  "furnace_axis_floor": [
+   -288.0,
+   0.0,
+   0.0
+  ],
+  "crucible_datum": [
+   -288.0,
+   0.0,
+   1219.2
+  ],
+  "lid_knob_ball": [
+   -153.4,
+   -10.2,
+   1445.92
+  ],
+  "chamber_underside": [
+   0.0,
+   0.0,
+   425.0
+  ]
+ },
+ "dims": {
+  "cone.kf_face_z": {
+   "value": 246.0,
+   "status": "measured",
+   "source": "audrey (item 2a: 'distance from bottom of flange to floor')",
+   "note": "the cone flange's sealing face above the concrete; the joint's mid-plane is 2 mm under it. Dec 4 used 240, a photo 243.7"
+  },
+  "cone.flange_od": {
+   "value": 75.89,
+   "status": "measured",
+   "source": "dec4 (calipers, IMG_0611)",
+   "note": "Audrey read 74.0, 73.71 and 73.7 at 0, 60 and 120 deg, 2 mm under: perhaps a chord. KF-50 nominal 75.0",
+   "open": true
+  },
+  "cone.flange_t": {
+   "value": 12.0,
+   "status": "assumed",
+   "source": "ISO-KF collar, under the side port (12.4 above the face)"
+  },
+  "cone.bore": {
+   "value": 48.88,
+   "status": "measured",
+   "source": "dec4 (calipers, IMG_0612)"
+  },
+  "cone.neck_od": {
+   "value": 55.2,
+   "status": "measured",
+   "source": "dec4 (photo IMG_0613 scaled by the flange, +-1.5)"
+  },
+  "cone.spigot_len": {
+   "value": 40.0,
+   "status": "measured",
+   "source": "dec4 (IMG_0613: about 42 visible below the cone body)"
+  },
+  "cone.side_port_deg": {
+   "value": 0.0,
+   "status": "measured",
+   "source": "audrey (item 4): 0 deg, to the right, like the couplings"
+  },
+  "cone.side_port_od": {
+   "value": 15.6,
+   "status": "measured",
+   "source": "dec4 (photo, +-3)"
+  },
+  "cone.side_port_under": {
+   "value": 12.4,
+   "status": "measured",
+   "source": "dec4 (photo): its underside above the sealing face"
+  },
+  "cone.side_port_reach": {
+   "value": 48.3,
+   "status": "measured",
+   "source": "dec4 (photo): its closed end from the axis"
+  },
+  "cone.top_d": {
+   "value": 210.0,
+   "status": "assumed",
+   "source": "dal_design CONE_TOP_D (photos)"
+  },
+  "cone.h": {
+   "value": 120.0,
+   "status": "assumed",
+   "source": "dal_design CONE_H: the funnel from the spigot up to the frame"
+  },
+  "cone.frame": {
+   "value": [
+    280.0,
+    250.0,
+    14.0
+   ],
+   "status": "assumed",
+   "source": "dal_design: the frame under the chamber, x by y by thickness, a 206 hole"
+  },
+  "cone.swing_clear_r": {
+   "value": 111.0,
+   "status": "measured",
+   "source": "audrey (item 10): nothing within a 111 mm circle about Mark A on the swing-out path",
+   "note": "whether the cone swings out at all, and which way, is not known",
+   "open": true
+  },
+  "cone.kf_level": {
+   "value": 0.0,
+   "status": "measured",
+   "source": "audrey (item 9): mostly level; no dial indicator"
+  },
+  "handles.drop": {
+   "value": 90.0,
+   "status": "measured",
+   "source": "audrey (item 11): the handles hang 90 mm below the chamber's underside"
+  },
+  "handles.x": {
+   "value": 95.0,
+   "status": "assumed",
+   "source": "dal_design: the toggle latches at x +-95, on the frame's front edge"
+  },
+  "handles.y": {
+   "value": -127.0,
+   "status": "assumed",
+   "source": "dal_design"
+  },
+  "handles.clear_beyond": {
+   "value": 180.0,
+   "status": "measured",
+   "source": "audrey (item 11): in use they need another 180 mm beyond the underside's edges, left and right",
+   "note": "drawn as a keep-out to x +-300, not as the handles' own reach"
+  },
+  "handles.open_deg": {
+   "value": 90.0,
+   "status": "assumed",
+   "source": "a toggle latch swung out to horizontal"
+  },
+  "couplings.edge_r": {
+   "value": 65.97,
+   "status": "measured",
+   "source": "audrey (item 1; photo A2): the axis to the coupling's closest edge, on the 0 deg line"
+  },
+  "couplings.deg": {
+   "value": 0.0,
+   "status": "measured",
+   "source": "audrey (item 1): right of Mark A"
+  },
+  "couplings.body_d": {
+   "value": 33.64,
+   "status": "measured",
+   "source": "audrey_photos B2 (probably the coupling body's diameter)",
+   "open": true
+  },
+  "couplings.bottom_below_face": {
+   "value": 63.0,
+   "status": "measured",
+   "source": "audrey_photos B1 (probably the KF face down to the coupling's metal bottom)",
+   "open": true
+  },
+  "couplings.fitting_d": {
+   "value": 20.0,
+   "status": "measured",
+   "source": "audrey_photos B3"
+  },
+  "couplings.hose_d": {
+   "value": 18.0,
+   "status": "measured",
+   "source": "audrey_photos B4"
+  },
+  "couplings.loop_far_r": {
+   "value": 166.0,
+   "status": "measured",
+   "source": "audrey_photos A1: the axis to the hose loop's far leg"
+  },
+  "couplings.stub_z": {
+   "value": 300.0,
+   "status": "assumed",
+   "source": "the jacket's stub and elbow, from photo A by eye; the fit to photo A checks it (notes/repowder_readings.md)"
+  },
+  "couplings.second_hose": {
+   "value": 1,
+   "status": "assumed",
+   "source": "audrey_photos: a second hose from a barbed fitting behind the elbow"
+  },
+  "chamber.front_y": {
+   "value": -120.0,
+   "status": "measured",
+   "source": "audrey (item 11)"
+  },
+  "chamber.depth": {
+   "value": 240.0,
+   "status": "measured",
+   "source": "audrey (item 11): the underside is 240 wide, read as front to back",
+   "open": true
+  },
+  "chamber.underside_z": {
+   "value": 425.0,
+   "status": "measured",
+   "source": "audrey (item 11): 179 above the KF face"
+  },
+  "chamber.left_x": {
+   "value": -403.0,
+   "status": "video",
+   "source": "videos: the left face 115 mm left of the furnace axis"
+  },
+  "chamber.round_c_x": {
+   "value": -58.0,
+   "status": "video",
+   "source": "videos: the rounded right end's center (radius = depth / 2)"
+  },
+  "chamber.top_z": {
+   "value": 1130.0,
+   "status": "video",
+   "source": "videos (the top plate's underside)"
+  },
+  "chamber.slope_deg": {
+   "value": 45.0,
+   "status": "video",
+   "source": "videos: the underside rises to the left at 45 deg from the rounded end"
+  },
+  "furnace.axis_x": {
+   "value": -288.0,
+   "status": "video",
+   "source": "videos (the frame transform above)"
+  },
+  "furnace.platform_z": {
+   "value": [
+    1130.0,
+    1150.0
+   ],
+   "status": "video",
+   "source": "videos"
+  },
+  "furnace.body_r": {
+   "value": 135.0,
+   "status": "video",
+   "source": "videos"
+  },
+  "furnace.body_top": {
+   "value": 1345.0,
+   "status": "video",
+   "source": "videos"
+  },
+  "furnace.crucible_datum_z": {
+   "value": 1219.2,
+   "status": "video",
+   "source": "videos; the crucible from Indutherm's section scaled to AMAZEMET's 225 cm3"
+  },
+  "lid.knob": {
+   "value": [
+    -180.0,
+    -50.0,
+    1405.0
+   ],
+   "status": "measured",
+   "source": "audrey (F7): 98 cm above the underside, 7 cm back from the front face, 18 cm left of Mark A",
+   "note": "kept from the videos, not moved: the drawn knob's nearest surface is within 13 mm on each axis, its ball's center 41 mm higher. Which point was measured is open",
+   "open": true
+  },
+  "door.swing_r": {
+   "value": 300.0,
+   "status": "measured",
+   "source": "audrey (F7): the side door, hinged on its back edge, swings on a radius of about 30 cm",
+   "note": "the drawn door (236 wide, from the videos) reaches 246 from its hinge, 268 to its ears; what the 30 cm was measured to is open",
+   "open": true
+  },
+  "cabinet.front_y": {
+   "value": 148.0,
+   "status": "measured",
+   "source": "audrey (item 12)",
+   "note": "the lid's back (videos) reaches y 160 above it: listed"
+  },
+  "cabinet.underside_z": {
+   "value": 134.0,
+   "status": "measured",
+   "source": "audrey (item 12)"
+  },
+  "cabinet.top_z": {
+   "value": 1600.0,
+   "status": "vendor",
+   "source": "vendor envelope, 1600 H",
+   "note": "Audrey's F3 reads 6.603 m, probably 1.603"
+  },
+  "cabinet.x": {
+   "value": [
+    -403.0,
+    342.0
+   ],
+   "status": "video",
+   "source": "videos: its left side flush with the chamber's left face, 745 wide",
+   "note": "its sides weren't measured; with the measured rails it is no longer centered on them"
+  },
+  "cabinet.back_y": {
+   "value": 665.0,
+   "status": "video",
+   "source": "videos and the vendor envelope (800 deep with the chamber)"
+  },
+  "rails.inside_x": {
+   "value": [
+    -460.0,
+    205.0
+   ],
+   "status": "measured",
+   "source": "audrey (item 13): left 460, right 205 from the axis",
+   "note": "which face (inside, outside, center) is open; inside faces agree with the 670 mm 'inside to inside' tape (665)",
+   "open": true
+  },
+  "rails.z": {
+   "value": [
+    92.0,
+    134.0
+   ],
+   "status": "measured",
+   "source": "audrey (item 13)"
+  },
+  "rails.front_y": {
+   "value": 4.0,
+   "status": "measured",
+   "source": "audrey (item 13; photo C1: 144 from the cabinet's face)"
+  },
+  "rails.w": {
+   "value": 40.0,
+   "status": "assumed",
+   "source": "photo C, by eye"
+  },
+  "feet.d": {
+   "value": 40.0,
+   "status": "assumed",
+   "source": "photo C: a leveling foot under each rail's end, about the rail's width"
+  },
+  "feet.y": {
+   "value": [
+    29.0,
+    629.0
+   ],
+   "status": "assumed",
+   "source": "front: under the rails' front ends (photo C); back: the vendor's 600 mm"
+  },
+  "feet.lane": {
+   "value": 670.0,
+   "status": "measured",
+   "source": "audrey (item 3): 670 mm between the frame's feet, inside to inside"
+  },
+  "tower.cable_low_z": {
+   "value": 620.0,
+   "status": "measured",
+   "source": "audrey (item 14): the ultrasonic tower's cable at its lowest",
+   "note": "its route is assumed"
+  },
+  "machine.height": {
+   "value": 1603.0,
+   "status": "measured",
+   "source": "audrey (F3): written 6.603 m",
+   "note": "probably 1.603 m (the vendor envelope is 1.6 m)",
+   "open": true
+  },
+  "machine.touchscreen": {
+   "value": 0,
+   "status": "measured",
+   "source": "audrey (F7): 'not installed yet'; photo E6 shows a screen",
+   "note": "drawn from the videos",
+   "open": true
+  },
+  "room.mat_t": {
+   "value": 8.86,
+   "status": "measured",
+   "source": "audrey (item 2): antistatic mat"
+  },
+  "room.mat": {
+   "value": [
+    -110.0,
+    1400.0,
+    -1300.0,
+    -70.0
+   ],
+   "status": "assumed",
+   "source": "audrey_photos A and D: Mark A on bare concrete, the mat's edge in front of it and to its right (x0, x1, y0, y1)",
+   "open": true
+  },
+  "room.walkway_y": {
+   "value": -400.0,
+   "status": "measured",
+   "source": "audrey (F1): nothing fixed more than 400 mm in front of Mark A"
+  },
+  "room.wall_left_x": {
+   "value": -3685.0,
+   "status": "measured",
+   "source": "audrey (F2)"
+  },
+  "room.wall_right_x": {
+   "value": 1730.0,
+   "status": "measured",
+   "source": "audrey (F2)"
+  },
+  "room.wall_back_y": {
+   "value": 1150.0,
+   "status": "assumed",
+   "source": "the outlet on the back wall (F5, photo E5); the wall itself has too many cords to use"
+  },
+  "room.ceiling_z": {
+   "value": 2743.0,
+   "status": "measured",
+   "source": "audrey (F3): the top about 1.14 m under the ceiling, with the height 1.603",
+   "note": "open with machine.height; the ceiling photo's block courses suggest 2.6-2.7 m",
+   "open": true
+  },
+  "room.outlet": {
+   "value": [
+    -1100.0,
+    1150.0,
+    400.0
+   ],
+   "status": "measured",
+   "source": "audrey (F5): the nearest outlet"
+  },
+  "room.red_switch": {
+   "value": [
+    -1200.0,
+    970.0,
+    510.0
+   ],
+   "status": "measured",
+   "source": "audrey (F7): the big red switch, about 0.97 m back, 1.2 m left, 0.51 m up",
+   "note": "which side it is on is open: x may be +1200",
+   "open": true
+  }
+ },
+ "sources": {
+  "audrey": "Audrey Christiansen at the machine, Dec 29 2026: digital-alloy-lab PR 647, atomizer-collection-cup/robot/readings.md and readings.py at 9f93493",
+  "audrey_photos": "Audrey's five photos (8176, 8177, 8178, 8180, 8182), read in atomizer-collection-cup/robot/photo_readings_2026-12-29.md at 9f93493; the zip on digital-alloy-lab PR 647 issuecomment-8206314163",
+  "dec4": "Gage, Dec 4 2026: calipers and a tape on the cone (digital-alloy-lab issue 269; atomizer-collection-cup/dims/dims.json at 9f93493)",
+  "dal_design": "digital-alloy-lab atomizer-collection-cup/params.py and cad/parts.py cone_section() at 9f93493: design numbers, not measured",
+  "videos": "AMAZEMET's training videos T1-T7 and the lab's own (refs/repowder, fit.json; notes/repowder_refine.md)",
+  "vendor": "AMAZEMET rePowder O&MM and Facility Guide: envelope 1000 W x 800 D x 1600 H, feet 714 x 600"
+ }
+}

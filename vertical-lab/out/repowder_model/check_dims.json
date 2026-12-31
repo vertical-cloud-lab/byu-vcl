@@ -228,7 +228,7 @@
    "open": false,
    "before": null,
    "now": 166.09,
-   "how": "the hose loop's far leg, centre line",
+   "how": "the hose loop's far leg, center line",
    "d_before": null,
    "d_now": 0.09
   },
@@ -249,10 +249,10 @@
    "status": "measured",
    "open": false,
    "before": null,
-   "now": 621.11,
+   "now": 620.11,
    "how": "the tower cable's lowest point (as the scenes draw it)",
    "d_before": null,
-   "d_now": 1.11
+   "d_now": 0.11
   },
   {
    "key": "lid.knob_gap",
