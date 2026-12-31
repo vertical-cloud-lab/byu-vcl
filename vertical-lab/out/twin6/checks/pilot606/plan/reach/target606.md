@@ -1,5 +1,12 @@
 # PR 606 plan: days and dollars to a fixed target as the main measure
 
+**Updated on 2026-12-31: the pilot's 120th run is in.** `vertical_gpbo7_cal_s6` finished in stage 0 ([`../../stage0/finish/`](../../stage0/finish/)), and
+[`target606.py`](target606.py) was rerun, so its tables ([`target_tables606.md`](target_tables606.md)), `target606.json` and the figure now
+cover all 120 runs. The text below quotes the 119-run numbers; the changes are small. In the automated lab: T90 is
+reached in 36 of 56 run-campaigns (was 35 of 55); the paired sd of days to T90 is 53 days (was 54) and of dollars $304k
+(was $307k); the smallest detectable difference at 32 seeds, corrected, is still 35 days and now $200k (was $202k). The
+seed recommendation doesn't change. Everything is simulated.
+
 **Changed on 2026-12-31, after seeing the pilot.** Sterling asked for time and money to reach a target to be a main
 measure of the benchmark, since B at one year can't separate the leading planners in the automated lab, and the talk's
 claim was about reaching a good alloy for less. This note fixes the target first (section 1), then measures days and

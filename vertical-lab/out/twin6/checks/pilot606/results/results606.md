@@ -1,8 +1,26 @@
 # PR 606's pilot: the results
 
 The pilot ran 120 runs: one simulated year each, both labs, 8 paired seeds, round 8's engine with every switch on, from
-commit `c061f9c`. **119 have finished.** The 120th, `vertical_gpbo7_cal_s6`, had reached day 359 by run 52504447820 and is
-being carried on by run 52562755416, which this session left alone. Everything here is simulated. The truth is read
+commit `c061f9c`. **All 120 have finished.** The 120th, `vertical_gpbo7_cal_s6`, stuck at day 359 in the pilot's own
+jobs, was carried on from its day-358 save in stage 0 with the speed cut and reached day 365 on 2026-12-31
+([`../stage0/finish/`](../stage0/finish/)): every decision the pilot's attempts had logged came out with the same picks.
+
+**Updated on 2026-12-31 with the 120th run.** [`analyze606.py`](analyze606.py) was rerun, so `results606.json`,
+[`table_arms606.md`](table_arms606.md) and the figures cover all 120 runs. The text below was written on 119 and its
+numbers are those, except where marked. What the 120th run changes:
+
+- automated `gpbo7_cal` now has 8 seeds: R at day 365 0.729 [0.532, 0.927] (was 0.713 on 7), B 0.853 (was 0.852).
+  Seed 6's own: B 0.856, from 504 tested builds.
+- **The rule's outcome changes for one arm.** `gpbo7_ei`'s pooled interval on B against the leader now ends at
+  +0.001 (−0.027 [−0.055, +0.001], 16 pairs), so it is no longer shown worse pooled: the rule now keeps it in the
+  conventional lab and still drops it in the automated lab, where it is shown worse on B within the lab (−0.018
+  [−0.034, −0.003], 8 pairs). Point 2 below was a hair's breadth on 119 runs, and the hair went the other way. The
+  plan runs `gpbo7_ei` as an ablation in every stage either way, so no price changes.
+- Plain `gpbo7` is still shown worse on R pooled (−0.235 [−0.409, −0.061], 16 pairs).
+- Seeds: R's pooled paired sd is 0.388 (475 seeds for 0.05); B's 0.085 (25 seeds for 0.05).
+
+The noise replay ([`noise/noise606.md`](noise/noise606.md)) and the model checks were made on the 119 runs and were
+not redone. Everything here is simulated. The truth is read
 only for scoring.
 
 Files:
@@ -134,7 +152,8 @@ Rule 5's cap of three model-based arms in the automated lab does not bind: two p
    deficit comes from 5 of 15 pairs in which its day-365 recommendation failed: −0.75 to −0.84 each. The other 10
    differ by at most 0.14. R is the measure the noise work in part 2 is meant to fix. So this drop says more about the
    recommendation rule than about `gpbo7`'s search.
-2. **`gpbo7_ei` is dropped by a hair.** Its pooled interval on B ends at −0.0003.
+2. **`gpbo7_ei` is dropped by a hair.** Its pooled interval on B ends at −0.0003. *(With the 120th run it ends at
+   +0.001, and the rule keeps it in the conventional lab: see the update at the top.)*
 3. **Seeds.** Among the arms that go, R's pooled paired sd is 0.401. At that spread R would need 508 seeds to detect
    0.05, and 16 seeds detect about 0.30. B's sd is 0.083, so B needs 24 seeds for 0.05, and 16 seeds detect 0.062.
    By the rule the full rerun would take the cap, 16 seeds.

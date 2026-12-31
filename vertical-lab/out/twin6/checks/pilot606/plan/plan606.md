@@ -300,14 +300,17 @@ the conventional lab's `gpbo7`, the nearest the pilot has to comparison 7.
 
 | Measure | Lab | Paired sd | 16 seeds: unadjusted / corrected | 24 seeds | 32 seeds |
 |---|---|---|---|---|---|
-| **days to T90** | automated | 54 d | 40 / **53** d | 32 / 42 d | 27 / **35** d |
-| **dollars to T90** | automated | $307k | $230k / **$306k** | $183k / $239k | $157k / **$202k** |
+| **days to T90** | automated | 53 d | 40 / **53** d | 32 / 41 d | 27 / **35** d |
+| **dollars to T90** | automated | $304k | $228k / **$303k** | $182k / $236k | $156k / **$200k** |
 | **days to T90** | lab against lab, day 365 | 70 d | 52 / 69 d | 42 / 54 d | 36 / **46** d |
 | days to T90, year 1 (too censored) | conventional | 54 d | 41 / 54 d | 32 / 42 d | 28 / 36 d |
 | dollars to T90, year 1 (too censored) | conventional | $52k | $39k / $52k | $31k / $40k | $27k / $34k |
-| B (companion) | automated | 0.029 | 0.021 / 0.026 | 0.017 / 0.021 | 0.015 / 0.017 |
+| B (companion) | automated | 0.029 | 0.022 / 0.026 | 0.017 / 0.021 | 0.015 / 0.018 |
 | B (companion) | conventional | 0.155 | 0.116 / 0.142 | 0.092 / 0.111 | 0.079 / 0.095 |
 | B (companion) | lab against lab | 0.063 | 0.047 / 0.058 | 0.038 / 0.045 | 0.032 / 0.039 |
+
+*Updated on 2026-12-31 with the pilot's 120th run (`vertical_gpbo7_cal_s6`, finished by stage 0): the automated
+rows moved by a day or a few thousand dollars at most; the seed counts below don't change.*
 | R, part 2's rule (companion) | automated | 0.049 | 0.037 / 0.045 | 0.029 / 0.035 | 0.025 / 0.030 |
 | R, part 2's rule (companion) | conventional | 0.372 | 0.279 / 0.341 | 0.222 / 0.267 | 0.190 / 0.227 |
 

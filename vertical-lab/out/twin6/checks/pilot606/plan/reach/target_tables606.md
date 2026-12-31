@@ -16,7 +16,7 @@
 | Lab | Arm | Runs | Reached by day 365 | Restricted mean days [90 % CI] | Median days [90 % CI] | Restricted mean dollars, $k [90 % CI] | Median dollars, $k [90 % CI] | B, mean (companion) |
 |---|---|---|---|---|---|---|---|---|
 | automated | `gpbo7` | 8 | 8/8 | 259 [233, 285] | 240 [217, 291] | 648 [585, 712] | 619 [574, 706] | 0.852 |
-| automated | `gpbo7_cal` | 7 | 7/7 | 260 [222, 297] | 239 [205, 361] | 653 [538, 769] | 611 [502, 922] | 0.852 |
+| automated | `gpbo7_cal` | 8 | 8/8 | 257 [225, 290] | 239 [227, 279] | 661 [563, 759] | 611 [515, 791] | 0.853 |
 | automated | `gpbo7_score` | 8 | 1/8 (censoring dominates) | 360 [350, 370] | never [never, never] | 1316 [1157, 1475] | never [never, never] | 0.781 |
 | automated | `gpbo7_ei` | 8 | 7/8 | 291 [250, 331] | 290 [220, 341] | 806 [625, 988] | 706 [605, 932] | 0.834 |
 | automated | `bofn7` | 8 | 8/8 | 256 [216, 295] | 237 [228, 307] | 684 [610, 758] | 654 [626, 765] | 0.853 |
@@ -39,16 +39,16 @@ Unadjusted: two-sided 5 %. Main: Bonferroni over the 7 main comparisons at a 10 
 
 | Measure | Scope | Paired sd | Pairs (with no difference at all) | 8 seeds | 16: unadj. / 7 / 13 | 24: unadj. / 7 / 13 | 32: unadj. / 7 / 13 |
 |---|---|---|---|---|---|---|---|
-| days to T90 | automated | 54 d | 15 (0) | 62 d | 40 d / 49 d / 53 d | 32 d / 39 d / 42 d | 27 d / 33 d / 35 d |
+| days to T90 | automated | 53 d | 15 (0) | 62 d | 40 d / 49 d / 53 d | 32 d / 38 d / 41 d | 27 d / 33 d / 35 d |
 | days to T90 | conventional | 54 d | 21 (1) | 63 d | 41 d / 50 d / 54 d | 32 d / 39 d / 42 d | 28 d / 33 d / 36 d |
 | days to T90 | lab against lab | 70 d | 1 (gpbo7) | 80 d | 52 d / 64 d / 69 d | 42 d / 50 d / 54 d | 36 d / 43 d / 46 d |
-| dollars to T90 | automated | $307k | 15 (0) | $355k | $230k / $281k / $306k | $183k / $221k / $239k | $157k / $188k / $202k |
+| dollars to T90 | automated | $304k | 15 (0) | $352k | $228k / $279k / $303k | $182k / $219k / $236k | $156k / $186k / $200k |
 | dollars to T90 | conventional | $52k | 21 (1) | $60k | $39k / $48k / $52k | $31k / $37k / $40k | $27k / $32k / $34k |
 | dollars to T90 | lab against lab | $597k | 1 (gpbo7) | $690k | $448k / $547k / $595k | $357k / $430k / $464k | $305k / $365k / $393k |
-| reached T90 (0/1) | automated | 42 pp | 15 (3) | 49 pp | 32 pp / 39 pp / 42 pp | 25 pp / 30 pp / 33 pp | 22 pp / 26 pp / 28 pp |
+| reached T90 (0/1) | automated | 42 pp | 15 (3) | 49 pp | 31 pp / 38 pp / 42 pp | 25 pp / 30 pp / 33 pp | 21 pp / 26 pp / 28 pp |
 | reached T90 (0/1) | conventional | 42 pp | 21 (4) | 48 pp | 31 pp / 38 pp / 42 pp | 25 pp / 30 pp / 33 pp | 21 pp / 26 pp / 28 pp |
 | reached T90 (0/1) | lab against lab | 52 pp | 1 (gpbo7) | 60 pp | 39 pp / 47 pp / 52 pp | 31 pp / 37 pp / 40 pp | 26 pp / 32 pp / 34 pp |
-| B (companion) | automated | 0.029 | 15 (0) | 0.033 | 0.021 / 0.026 / 0.029 | 0.017 / 0.021 / 0.022 | 0.015 / 0.017 / 0.019 |
+| B (companion) | automated | 0.029 | 15 (0) | 0.033 | 0.022 / 0.026 / 0.029 | 0.017 / 0.021 / 0.022 | 0.015 / 0.018 / 0.019 |
 | B (companion) | conventional | 0.155 | 21 (0) | 0.179 | 0.116 / 0.142 / 0.154 | 0.092 / 0.111 / 0.120 | 0.079 / 0.095 / 0.102 |
 | B (companion) | lab against lab | 0.063 | 1 (gpbo7) | 0.073 | 0.047 / 0.058 / 0.063 | 0.038 / 0.045 / 0.049 | 0.032 / 0.039 / 0.041 |
 
@@ -64,8 +64,8 @@ Seeds: how many paired seeds a two-sided t-test needs for 80 % power against the
 | 2 | conventional | `bofn7` minus `gpbo7` | +11 [-7, +29] (27) | 48 / 66 / 75 | ±14 d | +30 [-6, +65] (53) | 27 / 38 / 43 | -25 [-56, +6] | -0.043 [-0.080, -0.005] (0.056) | 16 / 23 / 26 |
 | 5 | automated | `gpbo7` minus `random_filtered` | -51 [-85, -18] (50) | 10 / 14 / 16 | ±27 d | -420 [-675, -165] (381) | 9 / 13 / 14 | +50 [+14, +86] | +0.059 [+0.037, +0.081] (0.033) | 5 / 7 / 8 |
 | 6 | conventional | `gpbo7` minus `random_filtered` | -38 [-85, +9] (70) | 29 / 40 / 46 | ±37 d | -50 [-98, -2] (72) | 18 / 26 / 29 | +38 [+3, +72] | +0.131 [+0.042, +0.219] (0.133) | 11 / 15 / 17 |
-| expl. | automated | `gpbo7_cal` minus `gpbo7` (n 7) | -3 [-23, +16] (27) | 479 / 662 / 751 | ±14 d | -2 [-88, +85] (118) | >2000 / >2000 / >2000 | +0 [+0, +0] | +0.005 [-0.009, +0.019] (0.019) | 104 / 143 / 162 |
-| expl. | automated | `bofn7` minus `gpbo7_cal` (n 7) | +0 [-34, +35] (47) | >2000 / >2000 / >2000 | ±25 d | +35 [-86, +156] (165) | 176 / 243 / 276 | +0 [+0, +0] | -0.005 [-0.016, +0.007] (0.016) | 100 / 139 / 157 |
+| expl. | automated | `gpbo7_cal` minus `gpbo7` | -2 [-19, +15] (25) | 1313 / 1812 / >2000 | ±13 d | +13 [-65, +90] (116) | 669 / 923 / 1048 | +0 [+0, +0] | +0.001 [-0.014, +0.016] (0.022) | >2000 / >2000 / >2000 |
+| expl. | automated | `bofn7` minus `gpbo7_cal` | -2 [-31, +28] (44) | >2000 / >2000 / >2000 | ±23 d | +23 [-81, +128] (156) | 361 / 498 / 566 | +0 [+0, +0] | +0.000 [-0.013, +0.013] (0.020) | – / – / – |
 | expl. | conventional | `gpbo7_cal` minus `gpbo7` | +9 [-11, +29] (30) | 83 / 115 / 131 | ±16 d | +27 [-10, +64] (55) | 35 / 48 / 55 | -25 [-56, +6] | -0.035 [-0.073, +0.003] (0.057) | 23 / 32 / 36 |
 | expl. | conventional | `saasbo7` minus `gpbo7` | +13 [-7, +32] (29) | 44 / 60 / 68 | ±15 d | +10 [-40, +61] (75) | 432 / 596 / 677 | +0 [-51, +51] | +0.006 [-0.014, +0.025] (0.029) | 216 / 298 / 339 |
 | 7 (stand-in) | both | `automated gpbo7` minus `conventional gpbo7` | -68 [-114, -21] (70) | 11 / 15 / 17 | ±37 d | -289 [-689, +111] (597) | 36 / 50 / 57 | +62 [+28, +97] | +0.063 [+0.021, +0.105] (0.063) | 10 / 14 / 16 |
@@ -74,22 +74,22 @@ Seeds: how many paired seeds a two-sided t-test needs for 80 % power against the
 
 | Target | Lab | Runs reaching by day 365 (all arms) | Arms reaching in at most 2 runs | Days: paired sd | 16 / 32 seeds | Dollars: paired sd | 16 / 32 seeds |
 |---|---|---|---|---|---|---|---|
-| T90 (main) | automated | 35/55 | `gpbo7_score`, `random_uniform` | 54 d | 53 / 35 d | $307k | $306k / $202k |
+| T90 (main) | automated | 36/56 | `gpbo7_score`, `random_uniform` | 53 d | 53 / 35 d | $304k | $303k / $200k |
 | T90 (main) | conventional | 9/64 | `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `random_filtered`, `random_uniform` | 54 d | 54 / 36 d | $52k | $52k / $34k |
-| T85 | automated | 43/55 | `random_uniform` | 43 d | 43 / 28 d | $272k | $271k / $179k |
+| T85 | automated | 44/56 | `random_uniform` | 43 d | 43 / 28 d | $271k | $270k / $179k |
 | T85 | conventional | 25/64 | `gpbo7_score`, `gpbo7_ei`, `random_filtered`, `random_uniform` | 79 d | 78 / 52 d | $73k | $73k / $48k |
-| T95 | automated | 18/55 | `gpbo7_score`, `random_filtered`, `random_uniform` | 46 d | 46 / 31 d | $281k | $280k / $185k |
+| T95 | automated | 19/56 | `gpbo7_score`, `random_filtered`, `random_uniform` | 47 d | 47 / 31 d | $278k | $277k / $183k |
 | T95 | conventional | 1/64 | `gpbo7`, `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `saasbo7`, `random_filtered`, `random_uniform` | 37 d | 36 / 24 d | $32k | $32k / $21k |
-| T1 | automated | 39/55 | `random_uniform` | 63 d | 63 / 41 d | $301k | $300k / $198k |
+| T1 | automated | 40/56 | `random_uniform` | 63 d | 62 / 41 d | $301k | $300k / $198k |
 | T1 | conventional | 23/64 | `gpbo7_score`, `random_filtered`, `random_uniform` | 73 d | 73 / 48 d | $69k | $69k / $46k |
-| T2 | automated | 23/55 | `gpbo7_score`, `random_filtered`, `random_uniform` | 49 d | 49 / 32 d | $284k | $283k / $187k |
+| T2 | automated | 23/56 | `gpbo7_score`, `random_filtered`, `random_uniform` | 51 d | 51 / 34 d | $300k | $299k / $197k |
 | T2 | conventional | 4/64 | `gpbo7`, `gpbo7_cal`, `gpbo7_score`, `gpbo7_ei`, `bofn7`, `saasbo7`, `random_filtered`, `random_uniform` | 37 d | 36 / 24 d | $40k | $40k / $26k |
 
 ### Had the lab's own readings been used (aluminum, T90; the trace's observed utility of each test)
 
 | Lab | Runs | Same day | Readings earlier (median, max days early) | Readings later | Readings only (truth never) | Truth only (readings never) | Neither |
 |---|---|---|---|---|---|---|---|
-| automated | 55 | 0 | 29 (22, 143) | 5 | 8 | 1 | 12 |
+| automated | 56 | 0 | 30 (20, 143) | 5 | 8 | 1 | 12 |
 | conventional | 64 | 0 | 7 (35, 70) | 2 | 14 | 0 | 41 |
 
 ### Copper (exploratory): runs reaching each target by day 365
@@ -97,7 +97,7 @@ Seeds: how many paired seeds a two-sided t-test needs for 80 % power against the
 | Lab | Arm | T85 | T90 | T95 | T1 | T2 |
 |---|---|---|---|---|---|---|
 | automated | `gpbo7` | 3/8 | 2/8 | 1/8 | 4/8 | 2/8 |
-| automated | `gpbo7_cal` | 4/7 | 2/7 | 1/7 | 5/7 | 2/7 |
+| automated | `gpbo7_cal` | 4/8 | 2/8 | 1/8 | 5/8 | 2/8 |
 | automated | `gpbo7_score` | 1/8 | 1/8 | 0/8 | 4/8 | 1/8 |
 | automated | `gpbo7_ei` | 3/8 | 1/8 | 0/8 | 4/8 | 1/8 |
 | automated | `bofn7` | 2/8 | 1/8 | 0/8 | 5/8 | 1/8 |

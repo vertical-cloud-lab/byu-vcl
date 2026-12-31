@@ -1,6 +1,7 @@
 # PR 606: the pilot that chooses the full rerun's arms, prepared and not dispatched
 
-**Update, 2026-12-29: the pilot has run** (119 of its 120 runs finished). Its results are in section 9, how it
+**Update, 2026-12-29: the pilot has run** (119 of its 120 runs finished then; the 120th finished in stage 0 on
+2026-12-31). Its results are in section 9, how it
 handles noise in section 10, and the full benchmark's plan, for approval, in section 11. The rest of this file
 describes the pilot as prepared.
 
@@ -971,9 +972,13 @@ rule as committed. At day 365 it is unlikely to arise. Every finished run here h
 
 ## 9. The pilot's results ([`results/results606.md`](results/results606.md))
 
-The pilot ran from `c061f9c` in `pilot606.yml`'s runs 51904188544 to 52504447820. **119 of its 120 runs have
-finished.** The last, `vertical_gpbo7_cal_s6`, was at day 359 and is being carried on by run 52562755416. Everything
-here is simulated.
+The pilot ran from `c061f9c` in `pilot606.yml`'s runs 51904188544 to 52504447820. **119 of its 120 runs finished
+there.** The last, `vertical_gpbo7_cal_s6`, stuck at day 359, was finished on 2026-12-31 by stage 0: carried on from
+its day-358 save with the speed cut, its decisions matched the pilot's logged ones
+([`stage0/finish/`](stage0/finish/)). The pilot's tables now cover all 120 runs, and one close call changed:
+`gpbo7_ei` is no longer shown worse on B pooled, so the selection rule now keeps it in the conventional lab
+([`results/results606.md`](results/results606.md), top). The numbers quoted in this section are from the 119 runs.
+Everything here is simulated.
 
 **What was committed.** [`results/runs/`](results/runs/) holds each finished run's row, recommendations, status,
 logs and the trace's tested designs: 19 MB, fetched by [`results/fetch606.py`](results/fetch606.py). The full traces

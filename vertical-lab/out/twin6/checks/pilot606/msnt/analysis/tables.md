@@ -44,7 +44,7 @@ B is the best alloy printed and tested so far, as % of each kappa's optimum. Int
 | Standard BO (Ax) | 20 | 48.2 (36.3 to 60.2) | 64.0 (54.3 to 73.7) | 83.2 (75.7 to 90.6) | 80% (16/20) | 56.4 (44.0 to 68.8) | 50% (10/20) | 85.2 (77.2 to 93.1) |
 | Plain EI (ablation) *(partial: 11 of 20)* | 11 | 47.1 (30.2 to 64.1) | 60.0 (42.2 to 77.9) | 72.7 (56.1 to 89.3) | 64% (7/11) | 55.9 (33.5 to 78.3) | 45% (5/11) | 84.8 (72.4 to 97.2) |
 | SAASBO *(partial: 1 of 20)* | 1 | 32.9 | 61.9 | 61.9 | 0% (0/1) | 100.0 | 0% (0/1) | 100.0 |
-| BOFN with powder reuse *(partial: 1 of 20)* | 1 | 76.9 | 93.3 | 99.9 | 100% (1/1) | 29.1 | 100% (1/1) | 38.8 |
+| BOFN with powder reuse *(partial: 5 of 20)* | 5 | 51.0 (18.6 to 83.4) | 70.5 (48.1 to 92.9) | 93.6 (86.8 to 100.4) | 100% (5/5) | 46.7 (22.9 to 70.5) | 60% (3/5) | 66.7 (29.3 to 104.1) |
 | BOFN without reuse (ablation) *(partial: 1 of 20)* | 1 | 39.4 | 91.0 | 96.6 | 100% (1/1) | 42.1 | 100% (1/1) | 46.3 |
 | pKGFN, hand-written stand-in (not the authors') *(partial: 1 of 20)* | 1 | 78.2 | 78.2 | 84.9 | 100% (1/1) | 99.4 | 0% (0/1) | 100.0 |
 
@@ -90,7 +90,7 @@ Method minus Ax on the seeds both have: B in points of the optimum (positive: be
 | Researcher-led, one factor at a time | 20 | 2.5 (-6.3 to 11.3) | -9.1 (-18.0 to -0.2) | -26.3 (-34.1 to -18.5) (5%/95%; p=8.4e-05) | 33.6 (22.7 to 44.5); p=0.00012 | 14.8 (6.9 to 22.8); p=0.002 |
 | Plain EI (ablation) | 11 | 3.4 (-4.9 to 11.7) | 2.2 (-5.7 to 10.1) | -3.3 (-10.1 to 3.4) (45%/55%; p=0.38) | -8.4 (-29.7 to 12.9); p=0.48 | -9.5 (-25.3 to 6.4); p=0.33 |
 | SAASBO | 1 | 0.0 | -19.3 | -23.2 (0%/100%; p=1) | 53.7; p=1 | 0.0; p=1 |
-| BOFN with powder reuse | 1 | 44.0 | 12.2 | 14.8 (100%/0%; p=1) | -17.2; p=1 | -61.2; p=1 |
+| BOFN with powder reuse | 5 | 15.6 (-15.5 to 46.8) | 11.5 (-12.0 to 35.0) | 10.3 (-4.2 to 24.7) (60%/40%; p=0.25) | -21.1 (-60.6 to 18.5); p=0.38 | -22.8 (-73.3 to 27.7); p=0.38 |
 | BOFN without reuse (ablation) | 1 | 6.5 | 9.9 | 11.5 (100%/0%; p=1) | -4.2; p=1 | -53.7; p=1 |
 | pKGFN, hand-written stand-in (not the authors') | 1 | 45.3 | -2.9 | -0.2 (0%/100%; p=1) | 53.0; p=1 | 0.0; p=1 |
 
@@ -119,10 +119,10 @@ Method minus Ax on the seeds both have: B in points of the optimum (positive: be
 | SAASBO | 0 | 1 | 478 | 478 | 478 | 0.13 | AMD EPYC 7763 64-Core Processor |
 | SAASBO | 0.5 | 1 | 453 | 453 | 453 | 0.13 | AMD EPYC 7763 64-Core Processor |
 | SAASBO | 1 | 1 | 463 | 463 | 463 | 0.13 | AMD EPYC 7763 64-Core Processor |
-| BOFN with powder reuse | 1 | 1 | 854 | 854 | 854 | 0.24 | AMD EPYC 7763 64-Core Processor |
+| BOFN with powder reuse | 1 | 5 | 853 | 759 | 1012 | 1.18 | AMD EPYC 7763 64-Core Processor |
 | BOFN without reuse (ablation) | 0 | 1 | 85 | 85 | 85 | 0.02 | AMD EPYC 7763 64-Core Processor |
 | BOFN without reuse (ablation) | 0.5 | 1 | 91 | 91 | 91 | 0.03 | AMD EPYC 7763 64-Core Processor |
 | BOFN without reuse (ablation) | 1 | 1 | 95 | 95 | 95 | 0.03 | AMD EPYC 7763 64-Core Processor |
 | pKGFN, hand-written stand-in (not the authors') | 1 | 1 | 1957 | 1957 | 1957 | 0.54 | AMD EPYC 7763 64-Core Processor |
-| **total** | | | | | | **2.03** | |
+| **total** | | | | | | **2.98** | |
 

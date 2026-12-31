@@ -1,0 +1,171 @@
+{
+ "name": "vertical_gpbo7_cal_s6",
+ "run_dir": "/tmp/s0/finish/vertical_gpbo7_cal_s6",
+ "decisions": [
+  {
+   "campaign": "flaime_al",
+   "idx": 251,
+   "day": 359.1667,
+   "wall_s": 353.3781,
+   "n_base": 485
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 252,
+   "day": 359.2083,
+   "wall_s": 431.8156,
+   "n_base": 486
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 253,
+   "day": 359.25,
+   "wall_s": 276.9526,
+   "n_base": 486
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 254,
+   "day": 359.2917,
+   "wall_s": 227.0464,
+   "n_base": 486
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 255,
+   "day": 359.3333,
+   "wall_s": 194.072,
+   "n_base": 487
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 256,
+   "day": 359.375,
+   "wall_s": 492.2664,
+   "n_base": 488
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 257,
+   "day": 359.4167,
+   "wall_s": 218.7429,
+   "n_base": 488
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 258,
+   "day": 359.6667,
+   "wall_s": 688.489,
+   "n_base": 488
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 259,
+   "day": 360.6667,
+   "wall_s": 263.8876,
+   "n_base": 494
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 260,
+   "day": 361.6667,
+   "wall_s": 376.0754,
+   "n_base": 498
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 261,
+   "day": 362.5,
+   "wall_s": 200.4672,
+   "n_base": 501
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 262,
+   "day": 363.5,
+   "wall_s": 195.1355,
+   "n_base": 502
+  },
+  {
+   "campaign": "flaime_al",
+   "idx": 263,
+   "day": 364.5,
+   "wall_s": 202.2068,
+   "n_base": 507
+  }
+ ],
+ "compared": [
+  {
+   "idx": 251,
+   "day": 359.1667,
+   "same_picks": true,
+   "wall_s_pilot": 2257.6406,
+   "wall_s_cut": 353.3781
+  },
+  {
+   "idx": 251,
+   "day": 359.1667,
+   "same_picks": true,
+   "wall_s_pilot": 2811.1039,
+   "wall_s_cut": 353.3781
+  },
+  {
+   "idx": 252,
+   "day": 359.2083,
+   "same_picks": true,
+   "wall_s_pilot": 2687.1369,
+   "wall_s_cut": 431.8156
+  },
+  {
+   "idx": 252,
+   "day": 359.2083,
+   "same_picks": true,
+   "wall_s_pilot": 3361.4504,
+   "wall_s_cut": 431.8156
+  },
+  {
+   "idx": 253,
+   "day": 359.25,
+   "same_picks": true,
+   "wall_s_pilot": 2750.6372,
+   "wall_s_cut": 276.9526
+  },
+  {
+   "idx": 253,
+   "day": 359.25,
+   "same_picks": true,
+   "wall_s_pilot": 3444.3868,
+   "wall_s_cut": 276.9526
+  },
+  {
+   "idx": 254,
+   "day": 359.2917,
+   "same_picks": false,
+   "wall_s_pilot": 2612.8386,
+   "wall_s_cut": 227.0464
+  },
+  {
+   "idx": 254,
+   "day": 359.2917,
+   "same_picks": true,
+   "wall_s_pilot": 3297.2926,
+   "wall_s_cut": 227.0464
+  },
+  {
+   "idx": 255,
+   "day": 359.3333,
+   "same_picks": true,
+   "wall_s_pilot": 3999.965,
+   "wall_s_cut": 194.072
+  }
+ ],
+ "status": "done",
+ "cpu_run_s_all_segments": 190091.6,
+ "last_segment": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "from_day": 361.0,
+  "cpu_seconds": 1244.2,
+  "wall_seconds": 1334.0,
+  "to_day": 365.0
+ }
+}

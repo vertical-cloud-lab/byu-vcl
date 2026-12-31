@@ -1,2 +1,3 @@
 03:13:55 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k1/bofn_reuse_s1.json cpu 1011.5s wall 1460.4s
 03:29:01 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k1/bofn_reuse_s3.json cpu 827.1s wall 905.6s
+03:41:29 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k1/bofn_reuse_s5.json cpu 693.8s wall 747.7s

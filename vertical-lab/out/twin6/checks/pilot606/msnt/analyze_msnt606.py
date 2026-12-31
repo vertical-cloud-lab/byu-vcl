@@ -202,6 +202,55 @@ def figure_spend(runs, out: Path):
     plt.close(fig)
 
 
+def figure_reach(runs, out: Path):
+    """Spend to reach each target, misses counted: the share of a method's runs whose best tested alloy has reached
+    T80 (top row) or T90 (bottom row) by each new spend. A run that never reaches the target by $100k keeps its
+    method's curve below 100 %. Added on 2026-12-31 (review 2: the plan's primary measure at this level)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    fig, axes = plt.subplots(len(TARGETS), 3, figsize=(16.5, 8.6), sharex=True, sharey=True)
+    for i, t in enumerate(TARGETS):
+        for j, k in enumerate(KAPPAS):
+            ax = axes[i, j]
+            for m in ORDER:
+                seeds = runs.get((m, k), {})
+                if not seeds:
+                    continue
+                C = np.array([curve(seeds[s]["rows"], k) for s in sorted(seeds)])
+                share = 100.0 * (C >= 100.0 * t - 1e-9).mean(0)
+                lw = 2.6 if m in (REF, "bofn_reuse") else 1.8
+                ax.plot(GRID / 1e3, share, color=STYLE[m][1], lw=lw, ls=STYLE[m][2], drawstyle="steps-post", zorder=3)
+            if i == 0:
+                ax.set_title(f"κ = {k:g}  (optimum {OPT[k]:.4f})", fontsize=11, color=INK, loc="left")
+            if i == len(TARGETS) - 1:
+                ax.set_xlabel("New spend ($k)", color=INK)
+            if j == 0:
+                ax.set_ylabel(f"Runs that have reached T{int(100 * t)} (%)", color=INK)
+            ax.set_xlim(0, 100)
+            ax.set_ylim(-2, 102)
+            ax.grid(color=GRIDC, lw=0.6)
+            for sp in ("top", "right"):
+                ax.spines[sp].set_visible(False)
+            for sp in ("left", "bottom"):
+                ax.spines[sp].set_color(INK2)
+            ax.tick_params(colors=INK2)
+    keep = [(Line2D([], [], color=STYLE[m][1], ls=STYLE[m][2], lw=2.6 if m in (REF, "bofn_reuse") else 1.8),
+             label(m, runs)) for m in ORDER if any(runs.get((m, k)) for k in KAPPAS)]
+    fig.legend([x[0] for x in keep], [x[1] for x in keep], loc="lower center", ncol=2, fontsize=8.6, frameon=False,
+               bbox_to_anchor=(0.5, -0.01))
+    fig.suptitle("MS&T level (simulated, noise-free): spend to reach the target, every method. Each line: the share of "
+                 "the method's seeds whose best tested alloy has reached T80 (top) or T90 (bottom) by that new spend;\n"
+                 "a run that never reaches it by $100k keeps the line below 100 %. Restricted mean spend with intervals: "
+                 "analysis/tables.md", fontsize=10.5, color=INK, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.13, 1, 0.94))
+    fig.savefig(out / "fig_reach_vs_spend.png", dpi=130, bbox_inches="tight")
+    plt.close(fig)
+
+
 def figure_paired(pairs, out: Path):
     import matplotlib
 
@@ -270,6 +319,7 @@ def main(argv=None):
     (out / "tables.md").write_text("\n".join(L) + "\n")
     (out / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
     figure_spend(runs, out)
+    figure_reach(runs, out)
     figure_paired(pairs, out)
     print(f"{sum(len(v) for v in runs.values())} runs; tables, figures and summary in {out}")
     if a.ref:
