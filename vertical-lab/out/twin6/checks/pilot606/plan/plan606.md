@@ -510,8 +510,13 @@ V3 into them is a change to the method, not a fix. It is a stand-in for the auth
    the pilot's costliest seed); the speed cut should bring it lower.
 3. Again with `resume_run_id` set to the previous dispatch's run id, until its summary says nothing is waiting.
 
-With this session's runner (about 15 CPU-h of stage-0 work, helpers included), stage 0 comes to about 160 of the
-approved 200 CPU-h. `pin=portable` would make it about 320; I recommend unpinned for stage 0, since every compared
+With this session's runner (16.3 busy CPU-h in all at 04:36 UTC, helpers included: about 6 for the MS&T level and
+about 10.5 for stage 0), stage 0 comes to about 157 of the approved 200 CPU-h. **Staying inside the 285 approved
+even at worst** (updated 04:35 UTC): expected, this runner's 16.3 plus stage 0's 146 plus the MS&T workflow's 49 is
+about 212; if every run cost as much as the pilot's costliest seed, 16.3 + 266 + 74 = about 356. Dispatching every
+group but `paired_auto_slow` first (192.9 CPU-h at worst) alongside the MS&T workflow (73.5 at worst) keeps the
+total under 285 whatever happens; then `paired_auto_slow` (23.8 expected, 73.2 at worst) once the first jobs' CPU is
+known. `pin=portable` would make it about 320; I recommend unpinned for stage 0, since every compared
 pair shares a runner.
 
 ### The MS&T level, 2026-12-31
@@ -526,7 +531,7 @@ hand-written pKGFN, labeled everywhere as a different implementation from the au
 run:** about 326 CPU s a step in PR 656 with its search cut down, 14 to 44 CPU-h a run, 850 to 2,700 CPU-h for 60
 runs, on ORC. It needs Sterling's approval.
 
-**Where it stands** (04:45 UTC). 279 of the 600 runs ran here: all 20 seeds at every κ of uniform random,
+**Where it stands** (04:35 UTC). 279 of the 600 runs ran here: all 20 seeds at every κ of uniform random,
 feasible-only random, the researcher-led method and Ax; 16 seeds of BOFN with powder reuse at κ = 1 (0-14 and 16;
 time ran out for the other four); 11 seeds of plain EI at κ = 1; one seed of each other method at each κ that fit.
 SAASBO's seed-0 runs were re-run with each fit's own random key (review 2, finding 9f). About 5.8 CPU-h so far.
@@ -565,7 +570,7 @@ here.
 done. The workflow skips the runs committed in `msnt/results`: 30 jobs, 321 runs, about 49 CPU-h expected (no job
 over 2.6; about 74 at 1.5 times the measured rate). Each run now starts in a process of its own, since SAASBO's
 memory grew from run to run in one process (found and fixed 2026-12-31, tested on the workflow's own step scripts).
-With this session's runs, the level comes to about 55 of the 85 CPU-h approved. (Corrected 04:45 UTC, review 2's
+With this session's runs, the level comes to about 55 of the 85 CPU-h approved. (Corrected 04:35 UTC, review 2's
 finding 9h: the earlier 53 CPU-h counted this session's BOFN runs a second time.)
 
 ### Cutting the slow planners' cost without changing their picks
@@ -692,6 +697,8 @@ now judge their own experiments with the better crack model the pilot's analysis
 of them holds or asks for the simulated truth while deciding. An independent review found that one hand-written rule
 of thumb, used by two of the methods, is still built from the truth's own numbers with some error added; that is now
 said everywhere and is a choice for Sterling. The preparation stage and the quick MS&T comparison are approved and partly
-done; the rest of them is ready to start from two workflow files. The whole benchmark would cost about 19,100
+done; the rest of them is ready to start from two workflow files. On the MS&T problem so far (16 of 20 paired runs,
+with the nucleant strong), BOFN with powder reuse found better alloys than standard Bayesian optimization for the
+same money and reached 90 % of the best possible for about $34k less, as the talk's figure suggested. The whole benchmark would cost about 19,100
 CPU-hours, mostly on ORC, in stages that are each worth having on their own, and nothing more runs until Sterling
 approves each stage.

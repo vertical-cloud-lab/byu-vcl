@@ -1,6 +1,6 @@
 # PR 606, MS&T level: the talk's benchmark with every method (partial)
 
-**Status (2026-12-31, about 04:45 UTC): partial; the rest is a workflow ready to dispatch.** Run here: all 60 runs
+**Status (2026-12-31, about 04:35 UTC): partial; the rest is a workflow ready to dispatch.** Run here: all 60 runs
 (20 seeds at κ = 0, 0.5 and 1) of uniform random, feasible-only random, the researcher-led method and standard BO
 (Ax); 16 seeds of BOFN with powder reuse at κ = 1 (seeds 0-14 and 16); 11 seeds of plain EI at κ = 1; and seed 0 of
 every other method at every κ that fit (tiered screening, plain EI, SAASBO and BOFN without reuse at all three; the
@@ -31,7 +31,7 @@ is not run ([below](#not-run-the-authors-pkgfn): 850-2,700 CPU-hours, ORC). Figu
   against Ax's 8, with a restricted mean spend to T90 $34.0k lower (18.1 to 49.8; p = 0.003). One seed carries much
   of the mean (seed 8: Ax 22 % of the optimum, BOFN 93 %); without it the gap is 8.6 points (4.3 to 12.8; p = 0.004).
   That matches PR 656's runs of the same code in direction and size (8.8 points, 1.3 to 16.4, 20 seeds, p = 0.044;
-  T90 $25k sooner) and the talk's figure (90 % against standard BO's 84 %, not paired). (Added 04:45 UTC.)
+  T90 $25k sooner) and the talk's figure (90 % against standard BO's 84 %, not paired). (Added 04:35 UTC.)
 - **Against Ax, 20 paired seeds (comparisons planned before the runs; see the rules below):** uniform random ends 27, 21 and 15 points behind at κ = 0, 0.5 and
   1 (every p < 0.01); feasible-only random 11, 24 and 31 behind; the researcher-led method is level at κ = 0 (+1.6,
   p = 0.76) after leading by 42 points at $25k, and 11 and 26 behind at κ = 0.5 and 1.
@@ -416,7 +416,7 @@ jobs), BOFN with reuse 10.4 (5 jobs; planned at seed 0's 854 CPU-s a run, above 
 hosted runners turn out 1.5 times slower, about 79. Each job also spends a few minutes installing the environment
 (about 2 runner-hours over the 30 jobs), and since `--process-per-run` each run also starts its own Python (a few
 CPU-seconds a run, under half a CPU-hour over 321 runs).
-(Updated 04:45 UTC: before this session's 15 more BOFN runs were committed, 336 runs and 52.6 CPU-hours in 31 jobs.)
+(Updated 04:35 UTC: before this session's 15 more BOFN runs were committed, 336 runs and 52.6 CPU-hours in 31 jobs.)
 
 **Tested here end to end on a one-run grid** ([`src/msnt606/test_workflow_local.py`](src/msnt606/test_workflow_local.py);
 logs in [`logs/workflow_test/`](logs/workflow_test/)). Each step's own script ran with the workflow's environment
@@ -450,7 +450,7 @@ authors' method.
 
 ## CPU-hours used here
 
-About **5.8 CPU-hours**, all on this session's runner (updated 04:45 UTC; it was 2.3 at 03:00):
+About **5.8 CPU-hours**, all on this session's runner (updated 04:35 UTC; it was 2.3 at 03:00):
 
 | What | CPU-h |
 |---|---|
