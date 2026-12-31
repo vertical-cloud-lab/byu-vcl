@@ -1,7 +1,8 @@
 """The narrated preview of the deck: each main slide drawn from index.html, its clips playing in place, and
 its `say` voiced by Kokoro, joined into out/narrated-preview.mp4. Steps (Kokoro lives in its own venv):
 
-    python scripts/narrated.py render                 # stills per build step + the over-clip layer (Playwright)
+    python scripts/narrated.py render                 # stills per build step + the over-clip layer (Playwright);
+                                                      # warns about text that overflows its box or is under 24 pt
     <tts venv python> scripts/narrated.py tts         # Kokoro: out/say/NN-P.wav, one per voice part
     python scripts/narrated.py compose                # ffmpeg: one segment per slide, then the joined preview
     python scripts/narrated.py sheet                  # contact sheet of the live slides (posters, all builds)
@@ -27,6 +28,15 @@ _SAY = DECK / "say.json"
 SAY = json.loads(_SAY.read_text(encoding="utf-8")) if _SAY.exists() else []
 
 
+# Text that doesn't fit its box, or is smaller than 48 px (24 pt on the slide), in the fonts this machine has.
+FIT_JS = """() => [...document.querySelectorAll('.slide.on .tx, .slide.on .title')].flatMap(e => {
+  const out = [], t = e.innerText.trim().slice(0, 60), fs = parseFloat(getComputedStyle(e).fontSize);
+  if (e.scrollHeight > e.clientHeight + 2) out.push(`overflows its box by ${e.scrollHeight - e.clientHeight} px: "${t}"`);
+  if (e.scrollWidth > e.clientWidth + 2) out.push(`is ${e.scrollWidth - e.clientWidth} px too wide: "${t}"`);
+  if (fs < 47.5) out.push(`is ${fs / 2} pt (under 24 pt): "${t}"`);
+  return out; })"""
+
+
 def steps_of(s):
     return sorted({e["click"] for e in L.elements(s) if e.get("click")})
 
@@ -44,6 +54,8 @@ def render():
                 pg.wait_for_function("document.title === 'ready'", timeout=30000)
                 pg.wait_for_timeout(250)
                 pg.screenshot(path=str(OUT / f"slide-{n:02d}-s{st}.png"))
+            for w in pg.evaluate(FIT_JS):                      # checked at the last build step
+                print(f"  slide {n} ({s['id']}): text {w}")
             if any(e.get("top") for e in L.elements(s)):
                 pg.goto(f"{url}?slide={k}&layer=top")
                 pg.wait_for_function("document.title === 'ready'", timeout=30000)
@@ -104,7 +116,8 @@ def tts():
             a = np.concatenate([r.audio.numpy() for r in pipe(text, voice=VOICE, speed=1.08)])
             sf.write(f, a, 24000)
             dur[s["n"]].append(len(a) / 24000)
-        print(f"say {s['n']:02d}: {' + '.join(f'{d:.1f}' for d in dur[s['n']])} s (planned {s.get('seconds')})")
+        plan_s = f" (planned {s['seconds']})" if s.get("seconds") else ""
+        print(f"say {s['n']:02d}: {' + '.join(f'{d:.1f}' for d in dur[s['n']])} s{plan_s}")
     dfile.write_text(json.dumps(dur, indent=1), encoding="utf-8")
 
 
@@ -191,7 +204,7 @@ def compose():
         seg_list.append(seg)
         timing.append({"n": n, "id": s["id"], "start": round(t_all, 2), "seconds": round(D, 2), "planned": s.get("seconds"), "events": sched})
         t_all += D
-        print(f"segment {n:02d} {s['id']}: {D:.1f} s (planned {s.get('seconds')})")
+        print(f"segment {n:02d} {s['id']}: {D:.1f} s" + (f" (planned {s['seconds']})" if s.get("seconds") else ""))
     lst = OUT / "segments.txt"
     lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in seg_list), encoding="utf-8")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(OUT / "narrated-preview.mp4")], check=True)

@@ -33,13 +33,15 @@ def duration(p):
     return float(r.stdout.strip())
 
 
-lines = json.loads((HERE / "lines.json").read_text(encoding="utf-8"))
+if not (HERE / "cues.json").exists():
+    sys.exit("no narration/cues.json: run `python cues.py` first")
+lines = json.loads((HERE / "lines.json").read_text(encoding="utf-8")) if (HERE / "lines.json").exists() else {}
 cues = json.loads((HERE / "cues.json").read_text(encoding="utf-8"))
 # --no-voice: only the tiles' own sound (for a slide deck, where the speaker talks); --dir D: mix into D/<clip>.mp4 instead of out/
 NO_VOICE = "--no-voice" in sys.argv
 OUTDIR = Path(sys.argv[sys.argv.index("--dir") + 1]) if "--dir" in sys.argv else ROOT / "out"
 argv = [a for i, a in enumerate(sys.argv[1:], start=1) if a not in ("--no-voice", "--dir") and sys.argv[i - 1] != "--dir"]
-clips = argv or [k for k in lines if not k.startswith("_")]
+clips = argv or [k for k in (cues if NO_VOICE else lines) if not k.startswith("_")]
 for clip in clips:
     video = OUTDIR / f"{clip}.mp4"
     dur = duration(video)
@@ -54,6 +56,9 @@ for clip in clips:
         span = c["to"] - c["from"]
         chain = f"{ROOM_CHAIN},afade=t=in:d={FADE_IN},afade=t=out:st={span - FADE_OUT:.3f}:d={FADE_OUT}"
         els.append((["-ss", f"{c['from']:.3f}", "-t", f"{span:.3f}", "-i", str(ROOT / c["src"])], chain, ROOM_LUFS + c.get("gain", 0), c["t0"], c["t0"] + span, f"tile {Path(c['src']).stem}"))
+    if not els:
+        print(f"{clip}: no voice lines and no tile audio, nothing to mix")
+        continue
     voice = [e for e in els if e[5].startswith("voice")]
     for e in els:
         if e[5].startswith("tile"):

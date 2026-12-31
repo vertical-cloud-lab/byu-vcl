@@ -152,6 +152,11 @@ html, body { margin: 0; background: #111; }
 /* hidden-until-revealed units keep their layout box */
 .u { visibility: hidden; }
 
+/* evidence pictures (E.image) */
+.evidence .ev-box { position: absolute; overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 10px 34px rgba(0,0,0,.2); }
+.evidence .ev-box img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; }
+.evidence .ev-cap { position: absolute; font-size: 48px; color: var(--muted); line-height: 1.2; white-space: nowrap; }
+
 /* log tail */
 .logtail { background: #1C1D21; border-radius: 18px; padding: 18px 24px 20px; box-shadow: 0 10px 40px rgba(0,0,0,.18); }
 .logtail .lt-title { font-size: 48px; color: #B4B2AA; margin-bottom: 10px; font-family: var(--sans); }

@@ -15,6 +15,9 @@ import layout as L  # noqa: E402
 
 DECK = L.DECK
 E = html.escape
+_FALLBACK = '"Segoe UI",Arial,"Liberation Sans",sans-serif'
+BODY_CSS = f'"{L.FONT}",{_FALLBACK}'
+TITLE_CSS = f'"{L.TITLE_FONT}","{L.FONT}",{_FALLBACK}'
 
 
 def box_css(b):
@@ -57,13 +60,13 @@ def el_html(e):
     if t == "text":
         al = {"l": "left", "c": "center", "r": "right"}[e["align"]]
         va = {"t": "flex-start", "m": "center", "b": "flex-end"}[e["valign"]]
-        fam = '"Aptos Display",Aptos' if e["font"] == "display" else "Aptos"
+        fam = TITLE_CSS if e["font"] == "display" else BODY_CSS
         gap = e.get("gap", 0)
         ps = "".join(f'<p style="margin:0 0 {gap}px">{E(x)}</p>' for x in e["text"])
-        st = box_css(e["box"]) + f";font-size:{e['size']}px;color:{e['color']};text-align:{al};justify-content:{va};font-family:{fam},'Segoe UI',Arial,sans-serif;line-height:{e.get('lh', 1.15)}"
+        st = box_css(e["box"]) + f";font-size:{e['size']}px;color:{e['color']};text-align:{al};justify-content:{va};font-family:{fam};line-height:{e.get('lh', 1.15)}"
         if e.get("bg"):     # a chip that hugs its text
             x, y, _, h = e["box"]
-            st = f"left:{x}px;top:{y}px;height:{h}px;padding:0 {e.get('pad', 10)}px;background:{e['bg']};border-radius:8px;font-size:{e['size']}px;color:{e['color']};justify-content:center;font-family:Aptos,'Segoe UI',Arial"
+            st = f"left:{x}px;top:{y}px;height:{h}px;padding:0 {e.get('pad', 10)}px;background:{e['bg']};border-radius:8px;font-size:{e['size']}px;color:{e['color']};justify-content:center;font-family:{BODY_CSS}"
         return f'<div class="tx"{common(e)} style="{st}">{ps}</div>'
     if t == "media":
         st = box_css(e["box"])
@@ -115,10 +118,10 @@ html,body{margin:0;height:100%;background:#111;overflow:hidden}
 body.layer{background:transparent}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#fff;overflow:hidden}
 body.layer #stage{background:transparent}
-.slide{position:absolute;inset:0;display:none;font-family:Aptos,"Segoe UI",Arial,sans-serif;color:#000}
+.slide{position:absolute;inset:0;display:none;font-family:BODYFONT;color:#000}
 .slide.on{display:block}
 .slide>*{position:absolute}
-.title{font-family:"Aptos Display",Aptos,"Segoe UI",Arial,sans-serif;font-size:64px;line-height:.98;display:flex;align-items:flex-start}
+.title{font-family:TITLEFONT;font-size:64px;line-height:.98;display:flex;align-items:flex-start}
 .tx{display:flex;flex-direction:column;box-sizing:border-box}
 .media img,.media video{width:100%;height:100%;display:block}
 .media .poster{position:absolute;inset:0}
@@ -158,5 +161,5 @@ st.addEventListener('click',next); addEventListener('resize',fit); fit(); show(f
 if __name__ == "__main__":
     body = "".join(slide_html(s) for s in L.SB["slides"])
     title = E(L.SB["talk"]["title"])
-    (DECK / "index.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{CSS}</style></head><body><div id="stage">{body}</div><script>{JS}</script></body></html>', encoding="utf-8")
+    (DECK / "index.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{CSS.replace('BODYFONT', BODY_CSS).replace('TITLEFONT', TITLE_CSS)}</style></head><body><div id="stage">{body}</div><script>{JS}</script></body></html>', encoding="utf-8")
     print("wrote index.html,", len(L.SB["slides"]), "slides,", sum(1 for s in L.SB["slides"] if s.get("backup")), "backups")

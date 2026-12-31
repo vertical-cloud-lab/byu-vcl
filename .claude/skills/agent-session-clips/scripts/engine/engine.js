@@ -34,16 +34,11 @@
   };
   E.esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
-  // Session types. Colors are the
-  // reference palette's slots 1-5 and 7 in a validated adjacent order; a type
-  // is always shown with its name, never by color alone.
+  // Optional category chips (E.stage chips: [{type: "CHECK"}], E.endcard type). Rename or replace them with
+  // your own; a category is always shown with its name, never by color alone.
   E.TYPES = {
-    ASK: { color: "#2a78d6", def: "Look something up, or check the state of the lab" },
-    RUN: { color: "#eb6834", def: "Operate an instrument, with a person's go-ahead" },
-    BUILD: { color: "#1baf7a", def: "Write code, CAD or a document, and open a pull request" },
-    CHECK: { color: "#eda100", def: "Have a second tool or agent audit a result" },
-    CONNECT: { color: "#e87ba4", def: "Route work to the person who can do it" },
-    INVESTIGATE: { color: "#6250d6", def: "Read logs, videos and threads to explain what happened" },
+    ASK: { color: "#2a78d6" }, RUN: { color: "#eb6834" }, BUILD: { color: "#1baf7a" },
+    CHECK: { color: "#eda100" }, CONNECT: { color: "#e87ba4" }, INVESTIGATE: { color: "#6250d6" },
   };
   E.dot = (k, size = 16) => `<i class="tdot" style="width:${size}px;height:${size}px;background:${E.TYPES[k].color}"></i>`;
 
@@ -549,13 +544,44 @@
     });
   };
 
-  // A video tile played from a folder of JPEG frames made by a prep script, so every
-  // rendered frame is exact: frame k = floor((t - t0) * fps) + 1, held on the last one.
+  // ---------- evidence: a photo, plot or screenshot ----------
+  // o: {src, x, y, w, h, t0, t1, fit: 'contain' (default) | 'cover', crop: [x, y, w, h] in source pixels (show only
+  // that region, e.g. the plot inside a screenshot), zoom: {to: [x, y, w, h], t0, dur} (move from crop to `to`: a
+  // slow push-in on the detail that matters), caption (drawn under the picture), z}. With 'contain' the picture
+  // takes the region's shape, centered in the x/y/w/h area. Keep src local (download it first).
+  E.image = (S, o) => {
+    const el = E.h("div", "abs evidence", null, S.frame);
+    el.style.cssText += `left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;z-index:${o.z ?? 6}`;
+    const box = E.h("div", "ev-box", null, el);
+    const img = E.h("img", "", null, box);
+    img.src = o.src;
+    const cap = o.caption ? E.h("div", "ev-cap", o.caption, el) : null;
+    S.on((t) => {
+      setStyle(el, "opacity", String(E.env(t, o.t0, o.t1 ?? Infinity, 0.5, 0.4)));
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      if (!iw) return;
+      let r = o.crop || [0, 0, iw, ih];
+      if (o.zoom) { const u = E.p(t, o.zoom.t0, o.zoom.dur ?? 1.5); r = r.map((v, i) => E.lerp(v, o.zoom.to[i], u)); }
+      const cover = o.fit === "cover", k = (cover ? Math.max : Math.min)(o.w / r[2], o.h / r[3]);
+      const bw = cover ? o.w : r[2] * k, bh = cover ? o.h : r[3] * k, bx = (o.w - bw) / 2, by = (o.h - bh) / 2;
+      setStyle(box, "left", `${bx.toFixed(1)}px`); setStyle(box, "top", `${by.toFixed(1)}px`);
+      setStyle(box, "width", `${bw.toFixed(1)}px`); setStyle(box, "height", `${bh.toFixed(1)}px`);
+      setStyle(img, "width", `${(iw * k).toFixed(1)}px`); setStyle(img, "height", `${(ih * k).toFixed(1)}px`);
+      setStyle(img, "transform", `translate(${((bw - r[2] * k) / 2 - r[0] * k).toFixed(1)}px,${((bh - r[3] * k) / 2 - r[1] * k).toFixed(1)}px)`);
+      if (cap) { setStyle(cap, "left", `${bx.toFixed(1)}px`); setStyle(cap, "top", `${(by + bh + 14).toFixed(1)}px`); }
+    });
+    return el;
+  };
+
+  // A video tile played from a folder of JPEG frames, so every rendered frame is exact:
+  // frame k = floor((t - t0) * fps) + 1, held on the last one. Make the frames with ffmpeg, e.g.
+  //   ffmpeg -ss 12.0 -t 6 -i run.mp4 -vf "fps=30,scale=960:-2" -q:v 3 frames/run/%04d.jpg
+  // and pass dir: "../frames/run" (relative to engine/stage.html), n: the number of files.
   // o: {x, y, w, h, dir, n, t0, t1, fps}
   // o.t0/o.t1: on screen; o.play: when frame 1 starts playing (default t0), holding frame 1
   // before and the last frame after. o.dim greys the tile while it isn't playing.
   // o.audio = {src, srcAt, from, to}: the source file's audio from..to (seconds in src), where
-  // srcAt is the source time of frame 1 (same offset footage/prep_*.py cut the frames at). It is
+  // srcAt is the source time of frame 1 (the -ss the frames were cut at). It is
   // recorded as a cue for narration/mix.py, placed so the sound stays in sync with the frames.
   E.videoTile = (S, o) => {
     const el = E.h("div", "abs", null, S.frame);

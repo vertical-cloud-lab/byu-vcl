@@ -1,8 +1,8 @@
 """Slide geometry shared by build_html.py, build_pptx.py and narrated.py, so the click-through deck, the
 narrated preview and the PowerPoint put every element in the same place.
 
-Stage: 1920 x 1080 px = 13.333 x 7.5 in, 2 px per pt (style.json). `elements(s)` turns one storyboard
-slide into a list of dicts, drawn in order (later ones on top):
+Stage: 1920 x 1080 px = 13.333 x 7.5 in, so 2 px = 1 pt. `elements(s)` turns one storyboard slide into a
+list of dicts, drawn in order (later ones on top):
 
     title      text, box; PowerPoint uses the "Title Only" placeholder
     text       text (a list of paragraphs), box, size (px), color, align l|c|r, valign t|m|b, font body|display
@@ -25,6 +25,12 @@ SB = json.loads((DECK / "storyboard.json").read_text(encoding="utf-8"))
 _MF = DECK / "media" / "manifest.json"
 MAN = json.loads(_MF.read_text(encoding="utf-8")) if _MF.exists() else {}
 W, H, TOP, M = 1920, 1080, 210, 60
+# Fonts: storyboard "talk": {"font": ..., "title_font": ...}. Aptos is Office's default; where it is missing (Linux,
+# older Office) the HTML falls back to Segoe UI, Arial or Liberation Sans, so check the renders where the talk is shown.
+_T = SB.get("talk", {})
+FONT_SET = bool(_T.get("font") or _T.get("title_font"))
+FONT = _T.get("font") or "Aptos"
+TITLE_FONT = _T.get("title_font") or (_T["font"] if _T.get("font") else "Aptos Display")
 MH = 775                                  # media boxes end at y = 985, above the tag
 BLEED = (54, 0, 1812, 1019)               # "full-bleed": the frame, inset so the tag gets a band below it
 FULL = (0, 0, 1920, 1080)                 # a slide of clips: the video is the whole slide, no band, no tag
@@ -52,10 +58,8 @@ def items(on):
 def kind(s):
     media = s.get("media") or []
     lay = s.get("layout", "full-media")
-    if media and all(m["kind"] == "clip" for m in media):
-        return "full-bleed"      # a video fills the whole slide, no title area
-    if lay in ("full-media", "title-only") and media and all(m.get("fit") == "cover" for m in media) and (len(media) == 1 or all(m["kind"] == "clip" for m in media)):
-        return "full-bleed"      # the title is burned into the media, which fills the slide
+    if lay == "full-bleed":
+        return "full-bleed" if media else "title-only"   # the media fill the slide; the title goes to the notes
     if lay == "two-media" and len(media) == 1:
         return "media-left"
     if lay == "full-media" and len(media) > 2:

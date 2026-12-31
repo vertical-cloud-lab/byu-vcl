@@ -47,6 +47,8 @@ def norm(s):
 
 bad = 0
 for clip in clips:
+    if clip not in cues:
+        sys.exit(f"{clip}: no cues; run `python cues.py {clip}` first (after every change to the scene's timing)")
     c = cues[clip]
     end = min([q["t0"] for q in c["cues"] if q["kind"] == "end"] + [c["duration"]])
     out = R / "cache" / clip
