@@ -1,0 +1,267 @@
+{
+ "check": "cut_gpbo7",
+ "what": "automated gpbo7 s0, a year: fast_map=1 against 0 (decision by decision; no hourly save)",
+ "started_utc": "2027-01-01T05:37:46Z",
+ "cpu": "AMD EPYC 9V45 96-Core Processor",
+ "nproc": 4,
+ "env": {
+  "TWIN_PIN": null,
+  "OMP_NUM_THREADS": null,
+  "PYTHONHASHSEED": null,
+  "MALLOC_ARENA_MAX": null
+ },
+ "quick": false,
+ "commit": "c318d81d282b0a21043f14fa0a0233607cf89e42",
+ "runs": {
+  "fm1": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py",
+    "vertical",
+    "gpbo7",
+    "0",
+    "365",
+    "/tmp/c606/cut_gpbo7/fm1",
+    "fast=1",
+    "models=30",
+    "prune=1",
+    "fit_max=0",
+    "node_cap=0",
+    "gate_rows=900",
+    "hours=5.0",
+    "fast_map=1",
+    "save_every=0",
+    "name=vertical_gpbo7_s0_fm1"
+   ],
+   "rc": 4,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 1212.9,
+   "children_cpu_s_so_far": 1212.3,
+   "children_maxrss_mb_so_far": 3185.8,
+   "cap_gb": 5.72,
+   "limit_s": 19440,
+   "log": "console_fm1.log",
+   "tail": [
+    "# cap 5.7 GB, limit 19440 s",
+    "vertical_gpbo7_s0_fm1: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (5859 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 0.0, 'rec_days': [120, 150, 180, 210, 240, 270, 300, 330, 365], 'models': 30, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'fast_map': True, 'prune': True, 'fit_max': 0, 'gate_rows': 900, 'pin': '', 'threads': 1, 'node_cap': 0}",
+    "confirm day 300 flaime_al: 552 (new lot), 343 (same lot), 364 (same lot)",
+    "confirm day 330 flaime_al: 972 (same lot), 1039 (same lot), 932 (same lot)",
+    "vertical_gpbo7_s0_fm1: day 364: address space 3622.3 MB of the 5859.4 MB cap (over 0.6); saved (20774016 bytes, 1210 s in this process) and carried on in a fresh one (restart 1)",
+    "vertical_gpbo7_s0_fm1: REFUSED: this link would change the run under way (commit: c318d81d282b -> 24529f8b5fa3). Resume it with the options and commit it started with (NAME.pin.json), restart it from day 0, or set P606_REPIN=1 to accept the change on the record"
+   ],
+   "tag": "fm1",
+   "name": "vertical_gpbo7_s0_fm1",
+   "status": {
+    "status": "stopped",
+    "day": 364.0,
+    "bytes": 20774016,
+    "segments": [
+     {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "from_day": 0.0,
+      "cpu_seconds": 1203.8,
+      "wall_seconds": 1204.3,
+      "to_day": 364.0
+     }
+    ],
+    "job_wall_s": 1209.6,
+    "job_cpu_s": 1209.1,
+    "VmPeak_MB": 3699.5,
+    "VmSize_MB": 3506.4,
+    "VmHWM_MB": 3185.8,
+    "VmRSS_MB": 2996.6
+   },
+   "mem": {
+    "peak": {
+     "VmPeak_MB": 3695.2,
+     "VmHWM_MB": 3185.8,
+     "VmRSS_MB": 3113.1,
+     "VmSize_MB": 3622.3
+    },
+    "last_day": 364.0,
+    "last_cpu_s": 1204.9
+   },
+   "row": false
+  },
+  "fm0": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py",
+    "vertical",
+    "gpbo7",
+    "0",
+    "365",
+    "/tmp/c606/cut_gpbo7/fm0",
+    "fast=1",
+    "models=30",
+    "prune=1",
+    "fit_max=0",
+    "node_cap=0",
+    "gate_rows=900",
+    "hours=5.0",
+    "fast_map=0",
+    "save_every=0",
+    "name=vertical_gpbo7_s0_fm0"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 4154.4,
+   "children_cpu_s_so_far": 5361.7,
+   "children_maxrss_mb_so_far": 3185.8,
+   "cap_gb": 5.72,
+   "limit_s": 19440,
+   "log": "console_fm0.log",
+   "tail": [
+    "vertical_gpbo7_s0_fm0: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (5859 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 0.0, 'rec_days': [120, 150, 180, 210, 240, 270, 300, 330, 365], 'models': 30, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'fast_map': False, 'prune': True, 'fit_max': 0, 'gate_rows': 900, 'pin': '', 'threads': 1, 'node_cap': 0}",
+    "confirm day 300 flaime_al: 552 (new lot), 343 (same lot), 364 (same lot)",
+    "confirm day 330 flaime_al: 1051 (same lot), 840 (new lot), 1016 (same lot)",
+    "flaime_al best_new 0.8165645667151351 tested 406",
+    "onr_cu best_new 0.0 tested 1",
+    "written vertical_gpbo7_s0_fm0 cpu_run_s 4130.6 hook 75.2 {'VmPeak_MB': 3495.0, 'VmSize_MB': 3299.9, 'VmHWM_MB': 2986.4, 'VmRSS_MB': 2789.9}"
+   ],
+   "tag": "fm0",
+   "name": "vertical_gpbo7_s0_fm0",
+   "status": {
+    "status": "done",
+    "day": 365,
+    "timing": {
+     "wall_seconds": 4135.5,
+     "cpu_seconds": 4130.6,
+     "loadavg_start": [
+      0.27,
+      0.87,
+      1.19
+     ],
+     "loadavg_end": [
+      1.19,
+      1.18,
+      1.21
+     ],
+     "vcpus": 4
+    },
+    "VmPeak_MB": 3495.0,
+    "VmSize_MB": 3299.9,
+    "VmHWM_MB": 2986.4,
+    "VmRSS_MB": 2789.9
+   },
+   "mem": {
+    "peak": {
+     "VmPeak_MB": 3495.0,
+     "VmHWM_MB": 2986.4,
+     "VmRSS_MB": 2798.8,
+     "VmSize_MB": 3307.1
+    },
+    "last_day": 365.0,
+    "last_cpu_s": 4101.8
+   },
+   "row": true
+  }
+ },
+ "compare": {
+  "cmd": [
+   "/tmp/venv606/bin/python",
+   "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/stage0/cut/cut_s0.py",
+   "/tmp/c606/cut_gpbo7/fm1",
+   "/tmp/c606/cut_gpbo7/fm0",
+   "/tmp/c606/cut_gpbo7/cmp.json"
+  ],
+  "rc": 0,
+  "timed_out": false,
+  "out_of_memory": false,
+  "wall_s": 1.0,
+  "children_cpu_s_so_far": 5363.0,
+  "children_maxrss_mb_so_far": 3185.8,
+  "cap_gb": 12.0,
+  "limit_s": 3600,
+  "log": "compare.log",
+  "tail": [
+   "   \"spent\": false,",
+   "   \"demonstrated\": false,",
+   "   \"spend_curve\": false",
+   "  }",
+   " }",
+   "}"
+  ],
+  "result": {
+   "a": "/tmp/c606/cut_gpbo7/fm1",
+   "b": "/tmp/c606/cut_gpbo7/fm0",
+   "campaigns": {
+    "flaime_al": {
+     "decisions_a": 256,
+     "decisions_b": 264,
+     "compared": 256,
+     "same_before_first_difference": 179,
+     "within_1e9_before_first_difference": 0,
+     "first_difference": {
+      "i": 179,
+      "day_a": 311.4583,
+      "day_b": 311.4583
+     },
+     "wall_s_a": 657.6,
+     "wall_s_b": 3127.9,
+     "wall_s_a_before": 398.4,
+     "wall_s_b_before": 931.0
+    }
+   },
+   "row_same": {
+    "flaime_al": {
+     "best_new": false,
+     "n_new_alloys": false,
+     "spent": false,
+     "demonstrated": false,
+     "spend_curve": false
+    },
+    "onr_cu": {
+     "best_new": true,
+     "n_new_alloys": true,
+     "spent": false,
+     "demonstrated": false,
+     "spend_curve": false
+    }
+   }
+  }
+ },
+ "verdict": {
+  "ok": false,
+  "campaigns": {
+   "flaime_al": {
+    "decisions": [
+     256,
+     264
+    ],
+    "same": 179,
+    "within_1e9": 0,
+    "first_difference": {
+     "i": 179,
+     "day_a": 311.4583,
+     "day_b": 311.4583
+    },
+    "planner_wall_s": [
+     657.6,
+     3127.9
+    ]
+   }
+  },
+  "row_same": {
+   "flaime_al": {
+    "best_new": false,
+    "n_new_alloys": false,
+    "spent": false,
+    "demonstrated": false,
+    "spend_curve": false
+   },
+   "onr_cu": {
+    "best_new": true,
+    "n_new_alloys": true,
+    "spent": false,
+    "demonstrated": false,
+    "spend_curve": false
+   }
+  },
+  "aluminum_decisions": 256
+ },
+ "ok": false,
+ "ended_utc": "2027-01-01T06:47:02Z"
+}

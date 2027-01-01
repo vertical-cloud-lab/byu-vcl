@@ -96,10 +96,13 @@ approx1's while the dispatch says `gate` or `0` is stop rule 9.
    `gh workflow run` are tried before the campaign needs them. The last summary should show 2 finished runs, and the
    last dispatch should plan nothing and start nothing.
 4. **The first set.** Inputs: `branch` as given, `version=full`, `groups=wave1,approx1`, `resume_run_id` empty,
-   `chain=0`, `pin=off`, `fast=1` (`fast=0` if a speed-cut check of step 2 failed), `release=y5-606-data`,
+   `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`,
    `runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`. 272 runs
    in 136 jobs, one dispatch of about 5 hours, with the tests job. The ledger keeps the commit for every later
-   dispatch, so later dispatches leave `runs` empty unless they move it after a fix.
+   dispatch, so later dispatches leave `runs` empty unless they move it after a fix. First, Sterling's choice on the
+   MAP cut ([`../y5/README.md`](../y5/README.md) section 10 item 9): `cut_gpbo7` failed its rule on the Claude
+   session's runner. `fast=0` is not the fallback for it, since it also turns off stage 0's cut for the fully
+   Bayesian planners.
 5. **Read the verdict** (the dispatch summary, and `verdict.md` in its `stage2-ledger` artifact). If a stop rule
    holds, fix the fault, then dispatch the same groups again with `runs="fresh=NAME,... commit=SHA"` (or
    `fresh=failed`): the affected runs restart from day 0 on the fixed commit. A finding read and accepted is

@@ -15,7 +15,7 @@ table below says what each part is now. A part is called done only once its file
 | Part | Where | State now |
 |---|---|---|
 | 1. One campaign to day 1,826 | [`../stage2/`](../stage2/) (job list, workflow, ledger), this file section 1 | job list and workflow committed; each run pinned to its options and commit; horizon check 1 of 4 committed (automated `gpbo7` s0, identical); the other 3 are jobs of [`../../../../../ci/checks606.yml`](../../../../../ci/checks606.yml), not yet run |
-| 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`, uncapped network nodes); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of the cuts: `cut_gpbo7_score` run here at the campaign's code and passed (260 of 260 aluminum decisions identical), `cut_gpbo7` and `cut_gpbo7_cal` **not yet run** (checks606); `approx1` (the approximation's check) designed and revised after the review (32 pairs, `fit_max=100`, one-sided), not run; costs projected with the lab's own protocol fits, measured only in year 1 and in single fits |
+| 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`, uncapped network nodes); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of the cuts: `cut_gpbo7_score` run here at the campaign's code and passed (260 of 260 aluminum decisions identical); `cut_gpbo7` run here and **failed its rule** (identical decisions): 179 of 256 identical, then the arms part inside one decision's search, with inputs and fits bit-identical (section 3; Sterling's choice, section 10 item 9); `cut_gpbo7_cal` **not yet run** (checks606); `approx1` (the approximation's check) designed and revised after the review (32 pairs, `fit_max=100`, one-sided), not run; costs projected with the lab's own protocol fits, measured only in year 1 and in single fits |
 | 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | committed; the oracles for seeds 8 to 31 computed and committed (`../oracle/oracle606.md`: no run beats its seed's oracle) |
 | 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | the screen cases are in the job list (committed); the authors' pKGFN for ORC: their code copied (`msnt/SOURCES.md`) and its 60 runs packaged (`orc/pkgfn_msnt.sbatch`), **not run** |
 | 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review done, 10 findings, each fixed or listed, then a second review of the fixes, 7 findings, each fixed or listed (section 9); the campaign's commit is `b4b113d` (section 8) |
@@ -108,10 +108,20 @@ Two exact speed cuts, each on by default in every run that can use it, and each 
 
 | Pair | Decisions compared | Identical | Planner CPU, cut against none |
 |---|---|---|---|
-| automated `gpbo7`, seed 0, `fast_map=1` against `0` | not run yet (checks606 `cut_gpbo7`) | | |
+| automated `gpbo7`, seed 0, `fast_map=1` against `0`, to day 365 | aluminum 256 and 264 | **179, then they part.** At decision 179 (day 311) both arms' inputs and all four models' hyperparameters are bit-identical and the batch's first pick is the same; the genetic search's path then parts and the batch's other two picks differ. Until then the same designs' acquisition values agree to about 1e-11 | aluminum planner 658 s against 3,128 s (4.8 times less) ([`checks/local/cut_gpbo7/`](checks/local/cut_gpbo7/), `analysis.txt`; this session's runner, code of `b4b113d`) |
 | automated `gpbo7_score`, seed 0, `fast_map=1` against `0`, to day 365 (the one-model list, finding 5) | aluminum 260, copper 9 | **all**, and the runs' rows (best new alloy, new alloys, spend, demonstrated, spend curve) | aluminum planner 322 s against 1,220 s (3.8 times less); whole run 832 s against 1,709 s ([`checks/local/cut_gpbo7_score/`](checks/local/cut_gpbo7_score/), this session's runner, code of `b4b113d`) |
 | automated `gpbo7_cal`, seed 0, `prune=1` against `0` | not run yet (checks606 `cut_gpbo7_cal`) | | |
 
+- **What "exact" means, after `cut_gpbo7`.** Each cut gives the values of the path it replaces to about 1e-11, from
+  the same fits: exact to floating point, not bit for bit. Over a year, `gpbo7_score`'s 260 decisions came out
+  identical, while `gpbo7`'s parted at its 180th, where a near-tie in the genetic search went the other way (the
+  batch's second pick: -13.197296 against -13.197205). After that the two runs are two realizations of the same
+  method. The campaign already accepts differences at this level: it runs with `pin=off`, so runs are not promised
+  bit-identical across CPU models, and stage 0 adopted its own cut for the fully Bayesian planners as "exact in
+  algebra, different in round-off" (`pilot606.py`; 15 picks the same at one day). But the check's rule, fixed before it ran, is identical decisions, and by that rule
+  `cut_gpbo7` failed. Keeping the cut means revising the rule after seeing the result, so it is Sterling's choice
+  (section 10 item 9). It is not settled by dispatching `fast=0`, which would also turn off stage 0's cut for the
+  fully Bayesian planners.
 - **Tried or weighed, and not used.** Larger candidate chunks: already 256 on the MAP path. Pruning MAP lists the
   lean way: BoTorch already samples a list of MAP models block by block. More threads and GPUs: they change no
   number, so they are left to the ORC timing test (section 6), which measures them before any run depends on them.
@@ -322,7 +332,9 @@ dispatch (the stage 2 workflow's `branch` input must name a branch).
 4. First set, once step 2's checks have been read: `branch=claude/issue-605-20261225-1556`, `version=full`,
    `groups=wave1,approx1`, `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`,
    `runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"` (272 runs in
-   136 jobs). If a speed-cut check failed, dispatch with `fast=0` instead. With `gh`:
+   136 jobs). Before it, Sterling's choice on the MAP cut (section 10 item 9): `cut_gpbo7` has already failed its rule
+   here. Keeping the cut, this dispatch is as written; going back to BoTorch's path needs a one-line change to the job
+   list and a new campaign commit first. Don't use `fast=0` for it. With `gh`:
    `gh workflow run stage2_606.yml -f version=full -f groups=wave1,approx1 -f chain=0 -f pin=off -f fast=1 -f release=y5-606-data -f runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3" -f tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`
 5. Read its verdict, then everything else on hosted: `groups` empty, `resume_run_id` = the first set's dispatch,
    `chain=60`, `runs` empty (the ledger has the commit), `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`.
@@ -433,6 +445,22 @@ dispatch inputs.
    from one commit.
 8. The analysis plan's own items (caps' valve, T95 margins, `expert` once it runs out of moves, the closing date):
    [`analysis/analysis_y5.md`](analysis/analysis_y5.md) section 9, each with a recommendation.
+9. **The MAP cut (`fast_map`), after `cut_gpbo7` failed its rule** (section 3). Over a year, `gpbo7` with the cut
+   made the same 179 decisions as BoTorch's path, then parted at a near-tie in one decision's search, with inputs
+   and fits bit-identical and values agreeing to about 1e-11. Two choices:
+   - **Keep the cut** and revise the check's rule to what the campaign can promise. The proposed rule: identical
+     fits and values agreeing to 1e-9 on identical inputs, and identical decisions up to the first near-tie. This is
+     revised after seeing the result, so it should be said so in the analysis. The campaign starts at `b4b113d` as
+     is, and `gpbo7`'s planner stays about 4.8 times faster.
+   - **Go back to BoTorch's path** for the MAP planners (`gpbo7`, `gpbo7_score`, `gpbo7_ei`). This takes a one-line
+     change (`fast_map=0` in the job list's options), the projection's `gpbo7` speedup removed (`NEW_PATH`), and a
+     new campaign commit, all in a follow-up session. It costs about 60,000 more core-hours on ORC at the mean,
+     `gpbo7` going back to stage 0's pace (about 7 % more in all).
+
+   Recommended: **keep the cut**, with the rule revised and labeled as revised. The difference is at the level of
+   floating point, which `pin=off` already allows between machines, and the runs it parts are equally valid runs of
+   the same method. If the analysis must stand on rules fixed in advance alone, take the second choice; the budget
+   allows it.
 
 ## Files
 

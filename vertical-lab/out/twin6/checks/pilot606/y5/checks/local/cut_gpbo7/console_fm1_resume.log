@@ -1,0 +1,5 @@
+vertical_gpbo7_s0_fm1: resuming from /tmp/c606/cut_gpbo7/fm1/vertical_gpbo7_s0_fm1.ckpt.xz; stop at 5.0 h; memory restart at 0.6 of the cap (5859 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 0.0, 'rec_days': [120, 150, 180, 210, 240, 270, 300, 330, 365], 'models': 30, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'fast_map': True, 'prune': True, 'fit_max': 0, 'gate_rows': 900, 'pin': '', 'threads': 1, 'node_cap': 0}
+flaime_al best_new 0.8008801849702158 tested 387
+onr_cu best_new 0.0 tested 1
+written vertical_gpbo7_s0_fm1 cpu_run_s 1241.8 hook 87.6 {'VmPeak_MB': 1740.2, 'VmSize_MB': 1676.2, 'VmHWM_MB': 1229.4, 'VmRSS_MB': 1165.6}
+rc=0
