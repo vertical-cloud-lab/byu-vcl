@@ -1,0 +1,2296 @@
+{
+ "note": "PR 606 five years: CPU-h by readout day (365 measured or priced in stage 0; later days projected) and wall hours (hosted, ORC CPU, ORC GPU: projected). Simulated.",
+ "readouts": [
+  365,
+  730,
+  1096,
+  1826
+ ],
+ "fit_max": 1000,
+ "components": {
+  "prune_map": [
+   [
+    443,
+    1.333
+   ],
+   [
+    493,
+    1.567
+   ],
+   [
+    1328,
+    13.585
+   ],
+   [
+    1378,
+    15.912500000000001
+   ]
+  ],
+  "fb_prune_x": 6.2760811903448275,
+  "cand_map": [
+   [
+    500,
+    0.00068
+   ]
+  ],
+  "cand_fb": [
+   [
+    500,
+    0.00488
+   ]
+  ],
+  "cand_exp": 2.0,
+  "fit_map_500": 94.8,
+  "nuts_500": 233.75,
+  "nuts_pts": [
+   [
+    500,
+    233.75
+   ],
+   [
+    1500,
+    3606.03
+   ]
+  ],
+  "fit_map_pts": [
+   [
+    500,
+    94.8
+   ]
+  ]
+ },
+ "base_cpu_s_day": {
+  "vertical": 2.0224,
+  "conventional": 1.7428000000000001
+ },
+ "anchors": {
+  "vertical|random_filtered": {
+   "cpu_day": 15.459345454545453,
+   "n": 348.32191780821915,
+   "runs": 2
+  },
+  "vertical|tiered": {
+   "cpu_day": 2.2184,
+   "n": 55.41095890410959,
+   "runs": 1
+  },
+  "vertical|expert": {
+   "cpu_day": 1.8264,
+   "n": 127.3013698630137,
+   "runs": 1
+  },
+  "vertical|gpbo7": {
+   "cpu_day": 59.16212031558185,
+   "n": 382.22146118721463,
+   "runs": 6
+  },
+  "vertical|gpbo7_cal": {
+   "cpu_day": 61.972307692307695,
+   "n": 360.2054794520548,
+   "runs": 1
+  },
+  "vertical|gpbo7_score": {
+   "cpu_day": 16.324800000000003,
+   "n": 362.986301369863,
+   "runs": 2
+  },
+  "vertical|gpbo7_ei": {
+   "cpu_day": 19.57050109330792,
+   "n": 378.82191780821915,
+   "runs": 4
+  },
+  "vertical|bofn7": {
+   "cpu_day": 393.21213967539705,
+   "n": 427.6027397260274,
+   "runs": 1
+  },
+  "conventional|random_filtered": {
+   "cpu_day": 3.4896,
+   "n": 32.705479452054796,
+   "runs": 2
+  },
+  "conventional|tiered": {
+   "cpu_day": 1.8352000000000002,
+   "n": 8.67123287671233,
+   "runs": 1
+  },
+  "conventional|expert": {
+   "cpu_day": 1.6504,
+   "n": 83.9041095890411,
+   "runs": 1
+  },
+  "conventional|gpbo7": {
+   "cpu_day": 5.0092,
+   "n": 51.3013698630137,
+   "runs": 2
+  },
+  "conventional|gpbo7_cal": {
+   "cpu_day": 5.598534210792594,
+   "n": 51.76027397260274,
+   "runs": 8
+  },
+  "conventional|gpbo7_score": {
+   "cpu_day": 3.582,
+   "n": 55.897260273972606,
+   "runs": 2
+  },
+  "conventional|gpbo7_ei": {
+   "cpu_day": 3.3716,
+   "n": 53.726027397260275,
+   "runs": 2
+  },
+  "conventional|saasbo7": {
+   "cpu_day": 9.645983768953224,
+   "n": 51.61986301369863,
+   "runs": 8
+  },
+  "conventional|bofn7": {
+   "cpu_day": 9.4208,
+   "n": 60.554794520547944,
+   "runs": 2
+  },
+  "conventional|bofn7_noreuse": {
+   "cpu_day": 5.381600000000001,
+   "n": 53.56164383561644,
+   "runs": 1
+  }
+ },
+ "runs": {
+  "vertical|random_uniform": {
+   "rows": {
+    "730": 1240,
+    "1096": 2098,
+    "1826": 3810,
+    "365": 384
+   },
+   "cpu_h": {
+    "365": 0.23,
+    "730": 0.43,
+    "1096": 0.64,
+    "1826": 1.05
+   },
+   "cpu_h_hi": {
+    "365": 0.41,
+    "730": 0.62,
+    "1096": 0.83,
+    "1826": 1.24
+   },
+   "day_cpu_s": {
+    "730": 2.0,
+    "1096": 2.0,
+    "1826": 2.0
+   },
+   "basis_y1": "*estimated* for the cap: the pilot, 8 runs (not in stage 0), x1.29 (the cap's measured cost in `random_filtered`, this lab; range x1 to x1.49)",
+   "rows_basis": "stage 0 `random_filtered` (2 runs): 384 tests at day 365, 2.35 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.2,
+      "orc16_h": 0.2,
+      "gpu_h": 0.2
+     },
+     "730": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.4,
+      "orc16_h": 0.4,
+      "gpu_h": 0.4
+     },
+     "1096": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.6,
+      "gpu_h": 0.6
+     },
+     "1826": {
+      "hosted_h": 1.6,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 1.0,
+      "gpu_h": 1.0
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.4,
+      "orc16_h": 0.4,
+      "gpu_h": 0.4
+     },
+     "730": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.6,
+      "gpu_h": 0.6
+     },
+     "1096": {
+      "hosted_h": 1.4,
+      "hosted_links": 1,
+      "orc8_h": 0.8,
+      "orc16_h": 0.8,
+      "gpu_h": 0.8
+     },
+     "1826": {
+      "hosted_h": 1.8,
+      "hosted_links": 1,
+      "orc8_h": 1.2,
+      "orc16_h": 1.2,
+      "gpu_h": 1.2
+     }
+    }
+   }
+  },
+  "vertical|random_filtered": {
+   "rows": {
+    "730": 1240,
+    "1096": 2098,
+    "1826": 3810,
+    "365": 384
+   },
+   "cpu_h": {
+    "365": 0.71,
+    "730": 7.44,
+    "1096": 20.62,
+    "1826": 85.3
+   },
+   "cpu_h_hi": {
+    "365": 0.84,
+    "730": 7.95,
+    "1096": 22.8,
+    "1826": 101.13
+   },
+   "day_cpu_s": {
+    "730": 96.4,
+    "1096": 173.9,
+    "1826": 498.4
+   },
+   "basis_y1": "stage 0, 4 runs",
+   "rows_basis": "stage 0 `random_filtered` (2 runs): 384 tests at day 365, 2.35 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 1.3,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "730": {
+      "hosted_h": 10.2,
+      "hosted_links": 2,
+      "orc8_h": 2.1,
+      "orc16_h": 1.4,
+      "gpu_h": 1.0
+     },
+     "1096": {
+      "hosted_h": 25.5,
+      "hosted_links": 5,
+      "orc8_h": 5.0,
+      "orc16_h": 3.0,
+      "gpu_h": 1.7
+     },
+     "1826": {
+      "hosted_h": 96.9,
+      "hosted_links": 19,
+      "orc8_h": 18.8,
+      "orc16_h": 10.1,
+      "gpu_h": 4.7
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.4,
+      "hosted_links": 1,
+      "orc8_h": 0.8,
+      "orc16_h": 0.8,
+      "gpu_h": 0.8
+     },
+     "730": {
+      "hosted_h": 10.2,
+      "hosted_links": 2,
+      "orc8_h": 3.0,
+      "orc16_h": 2.0,
+      "gpu_h": 1.9
+     },
+     "1096": {
+      "hosted_h": 30.6,
+      "hosted_links": 6,
+      "orc8_h": 7.2,
+      "orc16_h": 4.2,
+      "gpu_h": 3.9
+     },
+     "1826": {
+      "hosted_h": 117.3,
+      "hosted_links": 23,
+      "orc8_h": 29.3,
+      "orc16_h": 15.5,
+      "gpu_h": 14.1
+     }
+    }
+   }
+  },
+  "vertical|tiered": {
+   "rows": {
+    "730": 197,
+    "1096": 333,
+    "1826": 605,
+    "365": 61
+   },
+   "cpu_h": {
+    "365": 0.18,
+    "730": 0.39,
+    "1096": 0.59,
+    "1826": 1.0
+   },
+   "cpu_h_hi": {
+    "365": 0.18,
+    "730": 0.39,
+    "1096": 0.59,
+    "1826": 1.0
+   },
+   "day_cpu_s": {
+    "730": 2.0,
+    "1096": 2.0,
+    "1826": 2.0
+   },
+   "basis_y1": "stage 0, 1 run",
+   "rows_basis": "stage 0 `tiered` (1 run): 61 tests at day 365, 0.37 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.1,
+      "orc16_h": 0.1,
+      "gpu_h": 0.1
+     },
+     "730": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "1096": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "1826": {
+      "hosted_h": 1.6,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 1.0,
+      "gpu_h": 1.0
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.2,
+      "orc16_h": 0.2,
+      "gpu_h": 0.2
+     },
+     "730": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.4,
+      "orc16_h": 0.4,
+      "gpu_h": 0.4
+     },
+     "1096": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.6,
+      "gpu_h": 0.6
+     },
+     "1826": {
+      "hosted_h": 1.6,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 1.0,
+      "gpu_h": 1.0
+     }
+    }
+   }
+  },
+  "vertical|expert": {
+   "rows": {
+    "730": 373,
+    "1096": 610,
+    "1826": 1082,
+    "365": 137
+   },
+   "cpu_h": {
+    "365": 0.17,
+    "730": 0.38,
+    "1096": 0.58,
+    "1826": 0.99
+   },
+   "cpu_h_hi": {
+    "365": 0.17,
+    "730": 0.38,
+    "1096": 0.58,
+    "1826": 0.99
+   },
+   "day_cpu_s": {
+    "730": 2.0,
+    "1096": 2.0,
+    "1826": 2.0
+   },
+   "basis_y1": "stage 0, 1 run",
+   "rows_basis": "stage 0 `expert` (1 run): 137 tests at day 365, 0.65 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.1,
+      "orc16_h": 0.1,
+      "gpu_h": 0.1
+     },
+     "730": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "1096": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "1826": {
+      "hosted_h": 1.6,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 1.0,
+      "gpu_h": 1.0
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.2,
+      "orc16_h": 0.2,
+      "gpu_h": 0.2
+     },
+     "730": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.4,
+      "orc16_h": 0.4,
+      "gpu_h": 0.4
+     },
+     "1096": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.6,
+      "gpu_h": 0.6
+     },
+     "1826": {
+      "hosted_h": 1.6,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 1.0,
+      "gpu_h": 1.0
+     }
+    }
+   }
+  },
+  "vertical|gpbo7": {
+   "rows": {
+    "730": 1546,
+    "1096": 2667,
+    "1826": 4903,
+    "365": 428
+   },
+   "cpu_h": {
+    "365": 1.54,
+    "730": 19.62,
+    "1096": 91.24,
+    "1826": 582.41
+   },
+   "cpu_h_hi": {
+    "365": 1.99,
+    "730": 37.8,
+    "1096": 217.28,
+    "1826": 1645.63
+   },
+   "day_cpu_s": {
+    "730": 368.4,
+    "1096": 1116.1,
+    "1826": 4055.6
+   },
+   "basis_y1": "stage 0, 4 runs, less the cut's fallback (/1.16, one automated `gpbo7` pair; high end not)",
+   "rows_basis": "stage 0 `gpbo7` (6 runs): 428 tests at day 365, 3.06 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 2.1,
+      "hosted_links": 1,
+      "orc8_h": 1.2,
+      "orc16_h": 1.2,
+      "gpu_h": 1.2
+     },
+     "730": {
+      "hosted_h": 25.5,
+      "hosted_links": 5,
+      "orc8_h": 5.1,
+      "orc16_h": 3.3,
+      "gpu_h": 2.1
+     },
+     "1096": {
+      "hosted_h": 107.1,
+      "hosted_links": 21,
+      "orc8_h": 20.2,
+      "orc16_h": 10.9,
+      "gpu_h": 5.2
+     },
+     "1826": {
+      "hosted_h": 663.0,
+      "hosted_links": 130,
+      "orc8_h": 122.8,
+      "orc16_h": 62.4,
+      "gpu_h": 25.2
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 2.6,
+      "hosted_links": 1,
+      "orc8_h": 2.0,
+      "orc16_h": 2.0,
+      "gpu_h": 2.0
+     },
+     "730": {
+      "hosted_h": 45.9,
+      "hosted_links": 9,
+      "orc8_h": 12.1,
+      "orc16_h": 7.1,
+      "gpu_h": 6.6
+     },
+     "1096": {
+      "hosted_h": 249.9,
+      "hosted_links": 49,
+      "orc8_h": 62.1,
+      "orc16_h": 32.2,
+      "gpu_h": 29.3
+     },
+     "1826": {
+      "hosted_h": 1866.6,
+      "hosted_links": 366,
+      "orc8_h": 459.1,
+      "orc16_h": 231.0,
+      "gpu_h": 208.2
+     }
+    }
+   }
+  },
+  "vertical|gpbo7_cal": {
+   "rows": {
+    "730": 1647,
+    "1096": 2886,
+    "1826": 5358,
+    "365": 411
+   },
+   "cpu_h": {
+    "365": 2.52,
+    "730": 39.03,
+    "1096": 197.84,
+    "1826": 1323.88
+   },
+   "cpu_h_hi": {
+    "365": 5.25,
+    "730": 60.54,
+    "1096": 343.83,
+    "1826": 2602.73
+   },
+   "day_cpu_s": {
+    "730": 787.5,
+    "1096": 2514.0,
+    "1826": 9362.7
+   },
+   "basis_y1": "the full-year check (`fullyear_s0.md`): seed 0's year 1.82 CPU-h is x0.070 the pilot's seed 0, times the pilot's mean of 35.8; range: seed 0 itself or that ratio on the pilot mean's 90 % interval, the high end x1.25 for a slower CPU",
+   "rows_basis": "stage 0 `gpbo7_cal` (1 run): 411 tests at day 365, 3.39 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 3.1,
+      "hosted_links": 1,
+      "orc8_h": 1.9,
+      "orc16_h": 1.9,
+      "gpu_h": 1.9
+     },
+     "730": {
+      "hosted_h": 45.9,
+      "hosted_links": 9,
+      "orc8_h": 9.7,
+      "orc16_h": 5.9,
+      "gpu_h": 3.6
+     },
+     "1096": {
+      "hosted_h": 224.4,
+      "hosted_links": 44,
+      "orc8_h": 43.0,
+      "orc16_h": 22.7,
+      "gpu_h": 10.1
+     },
+     "1826": {
+      "hosted_h": 1504.5,
+      "hosted_links": 295,
+      "orc8_h": 277.9,
+      "orc16_h": 140.3,
+      "gpu_h": 55.6
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 10.2,
+      "hosted_links": 2,
+      "orc8_h": 5.2,
+      "orc16_h": 5.2,
+      "gpu_h": 5.2
+     },
+     "730": {
+      "hosted_h": 71.4,
+      "hosted_links": 14,
+      "orc8_h": 20.8,
+      "orc16_h": 13.1,
+      "gpu_h": 12.3
+     },
+     "1096": {
+      "hosted_h": 392.7,
+      "hosted_links": 77,
+      "orc8_h": 99.6,
+      "orc16_h": 52.6,
+      "gpu_h": 47.9
+     },
+     "1826": {
+      "hosted_h": 2952.9,
+      "hosted_links": 579,
+      "orc8_h": 727.4,
+      "orc16_h": 366.7,
+      "gpu_h": 330.7
+     }
+    }
+   }
+  },
+  "vertical|gpbo7_score": {
+   "rows": {
+    "730": 1402,
+    "1096": 2403,
+    "1826": 4399,
+    "365": 404
+   },
+   "cpu_h": {
+    "365": 0.67,
+    "730": 8.26,
+    "1096": 34.49,
+    "1826": 205.43
+   },
+   "cpu_h_hi": {
+    "365": 0.97,
+    "730": 10.04,
+    "1096": 47.9,
+    "1826": 329.71
+   },
+   "day_cpu_s": {
+    "730": 142.7,
+    "1096": 399.1,
+    "1826": 1395.3
+   },
+   "basis_y1": "stage 0, 4 runs, less the cut's fallback (/1.16, one automated `gpbo7` pair; high end not)",
+   "rows_basis": "stage 0 `gpbo7_score` (2 runs): 404 tests at day 365, 2.73 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 1.3,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "730": {
+      "hosted_h": 10.2,
+      "hosted_links": 2,
+      "orc8_h": 2.3,
+      "orc16_h": 1.5,
+      "gpu_h": 1.0
+     },
+     "1096": {
+      "hosted_h": 40.8,
+      "hosted_links": 8,
+      "orc8_h": 7.9,
+      "orc16_h": 4.4,
+      "gpu_h": 2.3
+     },
+     "1826": {
+      "hosted_h": 234.6,
+      "hosted_links": 46,
+      "orc8_h": 43.8,
+      "orc16_h": 22.6,
+      "gpu_h": 9.5
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.6,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 1.0,
+      "gpu_h": 1.0
+     },
+     "730": {
+      "hosted_h": 15.3,
+      "hosted_links": 3,
+      "orc8_h": 3.6,
+      "orc16_h": 2.4,
+      "gpu_h": 2.3
+     },
+     "1096": {
+      "hosted_h": 56.1,
+      "hosted_links": 11,
+      "orc8_h": 14.3,
+      "orc16_h": 7.8,
+      "gpu_h": 7.2
+     },
+     "1826": {
+      "hosted_h": 377.4,
+      "hosted_links": 74,
+      "orc8_h": 92.9,
+      "orc16_h": 47.3,
+      "gpu_h": 42.8
+     }
+    }
+   }
+  },
+  "vertical|gpbo7_ei": {
+   "rows": {
+    "730": 1422,
+    "1096": 2427,
+    "1826": 4431,
+    "365": 420
+   },
+   "cpu_h": {
+    "365": 0.86,
+    "730": 9.79,
+    "1096": 40.5,
+    "1826": 239.68
+   },
+   "cpu_h_hi": {
+    "365": 1.01,
+    "730": 15.1,
+    "1096": 81.99,
+    "1826": 606.99
+   },
+   "day_cpu_s": {
+    "730": 167.4,
+    "1096": 466.5,
+    "1826": 1623.4
+   },
+   "basis_y1": "stage 0, 4 runs",
+   "rows_basis": "stage 0 `gpbo7_ei` (4 runs): 420 tests at day 365, 2.75 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 1.5,
+      "hosted_links": 1,
+      "orc8_h": 0.7,
+      "orc16_h": 0.7,
+      "gpu_h": 0.7
+     },
+     "730": {
+      "hosted_h": 15.3,
+      "hosted_links": 3,
+      "orc8_h": 2.7,
+      "orc16_h": 1.8,
+      "gpu_h": 1.2
+     },
+     "1096": {
+      "hosted_h": 45.9,
+      "hosted_links": 9,
+      "orc8_h": 9.2,
+      "orc16_h": 5.2,
+      "gpu_h": 2.6
+     },
+     "1826": {
+      "hosted_h": 275.4,
+      "hosted_links": 54,
+      "orc8_h": 51.1,
+      "orc16_h": 26.3,
+      "gpu_h": 11.0
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.6,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 1.0,
+      "gpu_h": 1.0
+     },
+     "730": {
+      "hosted_h": 20.4,
+      "hosted_links": 4,
+      "orc8_h": 5.1,
+      "orc16_h": 3.1,
+      "gpu_h": 3.0
+     },
+     "1096": {
+      "hosted_h": 96.9,
+      "hosted_links": 19,
+      "orc8_h": 23.8,
+      "orc16_h": 12.6,
+      "gpu_h": 11.5
+     },
+     "1826": {
+      "hosted_h": 688.5,
+      "hosted_links": 135,
+      "orc8_h": 169.9,
+      "orc16_h": 85.9,
+      "gpu_h": 77.5
+     }
+    }
+   }
+  },
+  "vertical|saasbo7": {
+   "rows": {
+    "730": 1647,
+    "1096": 2886,
+    "1826": 5358,
+    "365": 411
+   },
+   "cpu_h": {
+    "365": 6.3,
+    "730": 84.05,
+    "1096": 399.1,
+    "1826": 2605.19
+   },
+   "cpu_h_hi": {
+    "365": 21.0,
+    "730": 211.19,
+    "1096": 1138.15,
+    "1826": 8467.17
+   },
+   "day_cpu_s": {
+    "730": 1593.0,
+    "1096": 4953.7,
+    "1826": 18303.0
+   },
+   "basis_y1": "*estimated*: `gpbo7_cal` x2.5 (x1.6 to x4): it fits all four models fully Bayesian, and fits were 35 % of a `gpbo7_cal` decision with the cut (`fullyear_s0.md` section 4); never run here",
+   "rows_basis": "stage 0 `gpbo7_cal` (1 run): 411 tests at day 365, 3.39 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 10.2,
+      "hosted_links": 2,
+      "orc8_h": 4.8,
+      "orc16_h": 4.8,
+      "gpu_h": 4.8
+     },
+     "730": {
+      "hosted_h": 96.9,
+      "hosted_links": 19,
+      "orc8_h": 21.2,
+      "orc16_h": 13.1,
+      "gpu_h": 8.2
+     },
+     "1096": {
+      "hosted_h": 453.9,
+      "hosted_links": 89,
+      "orc8_h": 87.0,
+      "orc16_h": 46.1,
+      "gpu_h": 21.0
+     },
+     "1826": {
+      "hosted_h": 2952.9,
+      "hosted_links": 579,
+      "orc8_h": 546.9,
+      "orc16_h": 276.3,
+      "gpu_h": 109.6
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 25.5,
+      "hosted_links": 5,
+      "orc8_h": 21.0,
+      "orc16_h": 21.0,
+      "gpu_h": 21.0
+     },
+     "730": {
+      "hosted_h": 239.7,
+      "hosted_links": 47,
+      "orc8_h": 74.0,
+      "orc16_h": 47.6,
+      "gpu_h": 45.0
+     },
+     "1096": {
+      "hosted_h": 1290.3,
+      "hosted_links": 253,
+      "orc8_h": 331.6,
+      "orc16_h": 176.5,
+      "gpu_h": 161.0
+     },
+     "1826": {
+      "hosted_h": 9598.2,
+      "hosted_links": 1882,
+      "orc8_h": 2367.8,
+      "orc16_h": 1194.8,
+      "gpu_h": 1077.5
+     }
+    }
+   }
+  },
+  "vertical|bofn7": {
+   "rows": {
+    "730": 1831,
+    "1096": 3183,
+    "1826": 5879,
+    "365": 483
+   },
+   "cpu_h": {
+    "365": 16.92,
+    "730": 232.18,
+    "1096": 948.44,
+    "1826": 4847.85
+   },
+   "cpu_h_hi": {
+    "365": 37.03,
+    "730": 364.74,
+    "1096": 1766.65,
+    "1826": 11036.73
+   },
+   "day_cpu_s": {
+    "730": 4122.2,
+    "1096": 10364.1,
+    "1826": 29429.7
+   },
+   "basis_y1": "the full-year check (`fullyear_s0.md`): seed 0's year 8.89 CPU-h is x0.709 the pilot's seed 0, times the pilot's mean of 23.9; range: seed 0 itself or that ratio on the pilot mean's 90 % interval, the high end x1.25 for a slower CPU",
+   "rows_basis": "stage 0 `bofn7` (1 run): 483 tests at day 365, 3.69 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 20.4,
+      "hosted_links": 4,
+      "orc8_h": 13.0,
+      "orc16_h": 13.0,
+      "gpu_h": 13.0
+     },
+     "730": {
+      "hosted_h": 265.2,
+      "hosted_links": 52,
+      "orc8_h": 58.0,
+      "orc16_h": 35.6,
+      "gpu_h": 21.8
+     },
+     "1096": {
+      "hosted_h": 1076.1,
+      "hosted_links": 211,
+      "orc8_h": 207.4,
+      "orc16_h": 110.4,
+      "gpu_h": 50.7
+     },
+     "1826": {
+      "hosted_h": 5497.8,
+      "hosted_links": 1078,
+      "orc8_h": 1020.1,
+      "orc16_h": 517.0,
+      "gpu_h": 207.0
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 45.9,
+      "hosted_links": 9,
+      "orc8_h": 37.0,
+      "orc16_h": 37.0,
+      "gpu_h": 37.0
+     },
+     "730": {
+      "hosted_h": 418.2,
+      "hosted_links": 82,
+      "orc8_h": 128.2,
+      "orc16_h": 82.7,
+      "gpu_h": 78.2
+     },
+     "1096": {
+      "hosted_h": 2004.3,
+      "hosted_links": 393,
+      "orc8_h": 517.8,
+      "orc16_h": 277.6,
+      "gpu_h": 253.6
+     },
+     "1826": {
+      "hosted_h": 12510.3,
+      "hosted_links": 2453,
+      "orc8_h": 3093.1,
+      "orc16_h": 1565.5,
+      "gpu_h": 1412.7
+     }
+    }
+   }
+  },
+  "vertical|bofn7_noreuse": {
+   "rows": {
+    "730": 1831,
+    "1096": 3183,
+    "1826": 5879,
+    "365": 483
+   },
+   "cpu_h": {
+    "365": 9.09,
+    "730": 125.43,
+    "1096": 512.3,
+    "1826": 2618.17
+   },
+   "cpu_h_hi": {
+    "365": 37.03,
+    "730": 214.08,
+    "1096": 971.21,
+    "1826": 5977.24
+   },
+   "day_cpu_s": {
+    "730": 2226.9,
+    "1096": 5597.5,
+    "1826": 15893.0
+   },
+   "basis_y1": "*estimated*: `bofn7`'s price x0.54, its one run's CPU to day 240 over `bofn7`'s mean there (4 runs); range `bofn7`'s, x0.54 at the low end",
+   "rows_basis": "stage 0 `bofn7` (1 run): 483 tests at day 365, 3.69 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 15.3,
+      "hosted_links": 3,
+      "orc8_h": 7.0,
+      "orc16_h": 7.0,
+      "gpu_h": 7.0
+     },
+     "730": {
+      "hosted_h": 142.8,
+      "hosted_links": 28,
+      "orc8_h": 31.4,
+      "orc16_h": 19.3,
+      "gpu_h": 11.8
+     },
+     "1096": {
+      "hosted_h": 581.4,
+      "hosted_links": 114,
+      "orc8_h": 112.2,
+      "orc16_h": 59.8,
+      "gpu_h": 27.5
+     },
+     "1826": {
+      "hosted_h": 2968.2,
+      "hosted_links": 582,
+      "orc8_h": 551.2,
+      "orc16_h": 279.5,
+      "gpu_h": 112.1
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 45.9,
+      "hosted_links": 9,
+      "orc8_h": 37.0,
+      "orc16_h": 37.0,
+      "gpu_h": 37.0
+     },
+     "730": {
+      "hosted_h": 244.8,
+      "hosted_links": 48,
+      "orc8_h": 86.4,
+      "orc16_h": 61.8,
+      "gpu_h": 59.3
+     },
+     "1096": {
+      "hosted_h": 1101.6,
+      "hosted_links": 216,
+      "orc8_h": 296.8,
+      "orc16_h": 167.1,
+      "gpu_h": 154.2
+     },
+     "1826": {
+      "hosted_h": 6777.9,
+      "hosted_links": 1329,
+      "orc8_h": 1687.7,
+      "orc16_h": 862.8,
+      "gpu_h": 780.3
+     }
+    }
+   }
+  },
+  "vertical|pkgfn3_ga": {
+   "rows": {
+    "730": 1831,
+    "1096": 3183,
+    "1826": 5879,
+    "365": 483
+   },
+   "cpu_h": {
+    "365": 16.92,
+    "730": 232.18,
+    "1096": 948.44,
+    "1826": 4847.85
+   },
+   "cpu_h_hi": {
+    "365": 74.05,
+    "730": 729.27,
+    "1096": 3532.89,
+    "1826": 22072.64
+   },
+   "day_cpu_s": {
+    "730": 4122.2,
+    "1096": 10364.1,
+    "1826": 29429.7
+   },
+   "basis_y1": "*estimated*: `bofn7`'s price; fault 1's check run reached day 240 in 0.40 CPU-h, x0.67 `bofn7`'s, and round 6f put pKGFN at 1.4-1.5x BOFN late in the year; range x0.67 `bofn7`'s low to x2 its high",
+   "rows_basis": "stage 0 `bofn7` (1 run): 483 tests at day 365, 3.69 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 20.4,
+      "hosted_links": 4,
+      "orc8_h": 13.0,
+      "orc16_h": 13.0,
+      "gpu_h": 13.0
+     },
+     "730": {
+      "hosted_h": 265.2,
+      "hosted_links": 52,
+      "orc8_h": 58.0,
+      "orc16_h": 35.6,
+      "gpu_h": 21.8
+     },
+     "1096": {
+      "hosted_h": 1076.1,
+      "hosted_links": 211,
+      "orc8_h": 207.4,
+      "orc16_h": 110.4,
+      "gpu_h": 50.7
+     },
+     "1826": {
+      "hosted_h": 5497.8,
+      "hosted_links": 1078,
+      "orc8_h": 1020.1,
+      "orc16_h": 517.0,
+      "gpu_h": 207.0
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 86.7,
+      "hosted_links": 17,
+      "orc8_h": 74.0,
+      "orc16_h": 74.0,
+      "gpu_h": 74.0
+     },
+     "730": {
+      "hosted_h": 831.3,
+      "hosted_links": 163,
+      "orc8_h": 256.2,
+      "orc16_h": 165.2,
+      "gpu_h": 156.1
+     },
+     "1096": {
+      "hosted_h": 4008.6,
+      "hosted_links": 786,
+      "orc8_h": 1035.1,
+      "orc16_h": 554.8,
+      "gpu_h": 506.8
+     },
+     "1826": {
+      "hosted_h": 25020.6,
+      "hosted_links": 4906,
+      "orc8_h": 6185.4,
+      "orc16_h": 3130.1,
+      "gpu_h": 2824.6
+     }
+    }
+   }
+  },
+  "conventional|random_uniform": {
+   "rows": {
+    "730": 104,
+    "1096": 172,
+    "1826": 308,
+    "365": 36
+   },
+   "cpu_h": {
+    "365": 0.23,
+    "730": 0.4,
+    "1096": 0.58,
+    "1826": 0.93
+   },
+   "cpu_h_hi": {
+    "365": 0.33,
+    "730": 0.51,
+    "1096": 0.68,
+    "1826": 1.04
+   },
+   "day_cpu_s": {
+    "730": 1.7,
+    "1096": 1.7,
+    "1826": 1.7
+   },
+   "basis_y1": "*estimated* for the cap: the pilot, 8 runs (not in stage 0), x1.49 (the cap's measured cost in `random_filtered`, this lab; range x1 to x1.49)",
+   "rows_basis": "stage 0 `random_filtered` (2 runs): 36 tests at day 365, 0.19 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.2,
+      "orc16_h": 0.2,
+      "gpu_h": 0.2
+     },
+     "730": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.4,
+      "orc16_h": 0.4,
+      "gpu_h": 0.4
+     },
+     "1096": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "1826": {
+      "hosted_h": 1.5,
+      "hosted_links": 1,
+      "orc8_h": 0.9,
+      "orc16_h": 0.9,
+      "gpu_h": 0.9
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 0.9,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "730": {
+      "hosted_h": 1.1,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "1096": {
+      "hosted_h": 1.3,
+      "hosted_links": 1,
+      "orc8_h": 0.7,
+      "orc16_h": 0.7,
+      "gpu_h": 0.7
+     },
+     "1826": {
+      "hosted_h": 1.6,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 1.0,
+      "gpu_h": 1.0
+     }
+    }
+   }
+  },
+  "conventional|random_filtered": {
+   "rows": {
+    "730": 104,
+    "1096": 172,
+    "1826": 308,
+    "365": 36
+   },
+   "cpu_h": {
+    "365": 0.36,
+    "730": 1.4,
+    "1096": 4.79,
+    "1826": 24.69
+   },
+   "cpu_h_hi": {
+    "365": 0.49,
+    "730": 1.82,
+    "1096": 6.78,
+    "1826": 37.76
+   },
+   "day_cpu_s": {
+    "730": 19.2,
+    "1096": 49.9,
+    "1826": 156.3
+   },
+   "basis_y1": "stage 0, 8 runs",
+   "rows_basis": "stage 0 `random_filtered` (2 runs): 36 tests at day 365, 0.19 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "730": {
+      "hosted_h": 2.0,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "1096": {
+      "hosted_h": 10.2,
+      "hosted_links": 2,
+      "orc8_h": 1.5,
+      "orc16_h": 1.1,
+      "gpu_h": 0.8
+     },
+     "1826": {
+      "hosted_h": 30.6,
+      "hosted_links": 6,
+      "orc8_h": 5.9,
+      "orc16_h": 3.4,
+      "gpu_h": 1.9
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.1,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "730": {
+      "hosted_h": 2.4,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 0.8,
+      "gpu_h": 0.8
+     },
+     "1096": {
+      "hosted_h": 10.2,
+      "hosted_links": 2,
+      "orc8_h": 2.5,
+      "orc16_h": 1.7,
+      "gpu_h": 1.6
+     },
+     "1826": {
+      "hosted_h": 45.9,
+      "hosted_links": 9,
+      "orc8_h": 11.4,
+      "orc16_h": 6.3,
+      "gpu_h": 5.8
+     }
+    }
+   }
+  },
+  "conventional|tiered": {
+   "rows": {
+    "730": 17,
+    "1096": 25,
+    "1826": 41,
+    "365": 9
+   },
+   "cpu_h": {
+    "365": 0.17,
+    "730": 0.35,
+    "1096": 0.53,
+    "1826": 0.88
+   },
+   "cpu_h_hi": {
+    "365": 0.17,
+    "730": 0.35,
+    "1096": 0.53,
+    "1826": 0.88
+   },
+   "day_cpu_s": {
+    "730": 1.7,
+    "1096": 1.7,
+    "1826": 1.7
+   },
+   "basis_y1": "stage 0, 1 run",
+   "rows_basis": "stage 0 `tiered` (1 run): 9 tests at day 365, 0.02 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.1,
+      "orc16_h": 0.1,
+      "gpu_h": 0.1
+     },
+     "730": {
+      "hosted_h": 0.9,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "1096": {
+      "hosted_h": 1.1,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "1826": {
+      "hosted_h": 1.5,
+      "hosted_links": 1,
+      "orc8_h": 0.8,
+      "orc16_h": 0.8,
+      "gpu_h": 0.8
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.2,
+      "orc16_h": 0.2,
+      "gpu_h": 0.2
+     },
+     "730": {
+      "hosted_h": 0.9,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "1096": {
+      "hosted_h": 1.1,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "1826": {
+      "hosted_h": 1.5,
+      "hosted_links": 1,
+      "orc8_h": 0.9,
+      "orc16_h": 0.9,
+      "gpu_h": 0.9
+     }
+    }
+   }
+  },
+  "conventional|expert": {
+   "rows": {
+    "730": 213,
+    "1096": 337,
+    "1826": 585,
+    "365": 89
+   },
+   "cpu_h": {
+    "365": 0.16,
+    "730": 0.34,
+    "1096": 0.52,
+    "1826": 0.87
+   },
+   "cpu_h_hi": {
+    "365": 0.16,
+    "730": 0.34,
+    "1096": 0.52,
+    "1826": 0.87
+   },
+   "day_cpu_s": {
+    "730": 1.7,
+    "1096": 1.7,
+    "1826": 1.7
+   },
+   "basis_y1": "stage 0, 1 run",
+   "rows_basis": "stage 0 `expert` (1 run): 89 tests at day 365, 0.34 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.1,
+      "orc16_h": 0.1,
+      "gpu_h": 0.1
+     },
+     "730": {
+      "hosted_h": 0.9,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "1096": {
+      "hosted_h": 1.1,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "1826": {
+      "hosted_h": 1.5,
+      "hosted_links": 1,
+      "orc8_h": 0.8,
+      "orc16_h": 0.8,
+      "gpu_h": 0.8
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.2,
+      "orc16_h": 0.2,
+      "gpu_h": 0.2
+     },
+     "730": {
+      "hosted_h": 0.9,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "1096": {
+      "hosted_h": 1.1,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "1826": {
+      "hosted_h": 1.5,
+      "hosted_links": 1,
+      "orc8_h": 0.9,
+      "orc16_h": 0.9,
+      "gpu_h": 0.9
+     }
+    }
+   }
+  },
+  "conventional|gpbo7": {
+   "rows": {
+    "730": 145,
+    "1096": 235,
+    "1826": 415,
+    "365": 55
+   },
+   "cpu_h": {
+    "365": 0.34,
+    "730": 0.72,
+    "1096": 1.19,
+    "1826": 2.73
+   },
+   "cpu_h_hi": {
+    "365": 0.56,
+    "730": 1.01,
+    "1096": 1.65,
+    "1826": 4.06
+   },
+   "day_cpu_s": {
+    "730": 4.0,
+    "1096": 5.4,
+    "1826": 10.3
+   },
+   "basis_y1": "stage 0, 8 runs, less the cut's fallback (/1.16, one automated `gpbo7` pair; high end not)",
+   "rows_basis": "stage 0 `gpbo7` (2 runs): 55 tests at day 365, 0.25 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 0.9,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "730": {
+      "hosted_h": 1.3,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.4
+     },
+     "1096": {
+      "hosted_h": 1.8,
+      "hosted_links": 1,
+      "orc8_h": 0.7,
+      "orc16_h": 0.7,
+      "gpu_h": 0.6
+     },
+     "1826": {
+      "hosted_h": 3.3,
+      "hosted_links": 1,
+      "orc8_h": 1.3,
+      "orc16_h": 1.1,
+      "gpu_h": 1.0
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.6,
+      "gpu_h": 0.6
+     },
+     "730": {
+      "hosted_h": 1.6,
+      "hosted_links": 1,
+      "orc8_h": 0.8,
+      "orc16_h": 0.8,
+      "gpu_h": 0.8
+     },
+     "1096": {
+      "hosted_h": 2.2,
+      "hosted_links": 1,
+      "orc8_h": 1.1,
+      "orc16_h": 1.0,
+      "gpu_h": 1.0
+     },
+     "1826": {
+      "hosted_h": 4.7,
+      "hosted_links": 1,
+      "orc8_h": 2.0,
+      "orc16_h": 1.7,
+      "gpu_h": 1.6
+     }
+    }
+   }
+  },
+  "conventional|gpbo7_cal": {
+   "rows": {
+    "730": 146,
+    "1096": 238,
+    "1826": 420,
+    "365": 56
+   },
+   "cpu_h": {
+    "365": 0.43,
+    "730": 1.16,
+    "1096": 2.81,
+    "1826": 11.3
+   },
+   "cpu_h_hi": {
+    "365": 0.61,
+    "730": 1.59,
+    "1096": 4.31,
+    "1826": 20.55
+   },
+   "day_cpu_s": {
+    "730": 10.8,
+    "1096": 22.7,
+    "1826": 65.3
+   },
+   "basis_y1": "stage 0, 8 runs",
+   "rows_basis": "stage 0 `gpbo7_cal` (8 runs): 56 tests at day 365, 0.25 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "730": {
+      "hosted_h": 1.8,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.6,
+      "gpu_h": 0.5
+     },
+     "1096": {
+      "hosted_h": 3.4,
+      "hosted_links": 1,
+      "orc8_h": 1.1,
+      "orc16_h": 0.9,
+      "gpu_h": 0.8
+     },
+     "1826": {
+      "hosted_h": 15.3,
+      "hosted_links": 3,
+      "orc8_h": 3.2,
+      "orc16_h": 2.1,
+      "gpu_h": 1.4
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.6,
+      "gpu_h": 0.6
+     },
+     "730": {
+      "hosted_h": 2.2,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 0.9,
+      "gpu_h": 0.9
+     },
+     "1096": {
+      "hosted_h": 4.9,
+      "hosted_links": 1,
+      "orc8_h": 1.9,
+      "orc16_h": 1.4,
+      "gpu_h": 1.4
+     },
+     "1826": {
+      "hosted_h": 25.5,
+      "hosted_links": 5,
+      "orc8_h": 6.7,
+      "orc16_h": 4.0,
+      "gpu_h": 3.7
+     }
+    }
+   }
+  },
+  "conventional|gpbo7_score": {
+   "rows": {
+    "730": 172,
+    "1096": 285,
+    "1826": 509,
+    "365": 60
+   },
+   "cpu_h": {
+    "365": 0.21,
+    "730": 0.61,
+    "1096": 1.13,
+    "1826": 2.87
+   },
+   "cpu_h_hi": {
+    "365": 0.36,
+    "730": 0.76,
+    "1096": 1.32,
+    "1826": 3.43
+   },
+   "day_cpu_s": {
+    "730": 4.4,
+    "1096": 6.0,
+    "1826": 11.8
+   },
+   "basis_y1": "stage 0, 8 runs, less the cut's fallback (/1.16, one automated `gpbo7` pair; high end not)",
+   "rows_basis": "stage 0 `gpbo7_score` (2 runs): 60 tests at day 365, 0.31 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 0.8,
+      "hosted_links": 1,
+      "orc8_h": 0.2,
+      "orc16_h": 0.2,
+      "gpu_h": 0.2
+     },
+     "730": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.4,
+      "orc16_h": 0.4,
+      "gpu_h": 0.3
+     },
+     "1096": {
+      "hosted_h": 1.7,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.6,
+      "gpu_h": 0.5
+     },
+     "1826": {
+      "hosted_h": 3.5,
+      "hosted_links": 1,
+      "orc8_h": 1.3,
+      "orc16_h": 1.1,
+      "gpu_h": 0.9
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.4,
+      "orc16_h": 0.4,
+      "gpu_h": 0.4
+     },
+     "730": {
+      "hosted_h": 1.4,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.6,
+      "gpu_h": 0.6
+     },
+     "1096": {
+      "hosted_h": 1.9,
+      "hosted_links": 1,
+      "orc8_h": 0.9,
+      "orc16_h": 0.8,
+      "gpu_h": 0.8
+     },
+     "1826": {
+      "hosted_h": 4.0,
+      "hosted_links": 1,
+      "orc8_h": 1.7,
+      "orc16_h": 1.4,
+      "gpu_h": 1.4
+     }
+    }
+   }
+  },
+  "conventional|gpbo7_ei": {
+   "rows": {
+    "730": 162,
+    "1096": 266,
+    "1826": 474,
+    "365": 58
+   },
+   "cpu_h": {
+    "365": 0.29,
+    "730": 0.65,
+    "1096": 1.12,
+    "1826": 2.58
+   },
+   "cpu_h_hi": {
+    "365": 0.4,
+    "730": 0.77,
+    "1096": 1.25,
+    "1826": 2.92
+   },
+   "day_cpu_s": {
+    "730": 4.0,
+    "1096": 5.2,
+    "1826": 9.6
+   },
+   "basis_y1": "stage 0, 8 runs",
+   "rows_basis": "stage 0 `gpbo7_ei` (2 runs): 58 tests at day 365, 0.28 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 0.9,
+      "hosted_links": 1,
+      "orc8_h": 0.2,
+      "orc16_h": 0.2,
+      "gpu_h": 0.2
+     },
+     "730": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.4,
+      "orc16_h": 0.4,
+      "gpu_h": 0.4
+     },
+     "1096": {
+      "hosted_h": 1.7,
+      "hosted_links": 1,
+      "orc8_h": 0.7,
+      "orc16_h": 0.6,
+      "gpu_h": 0.6
+     },
+     "1826": {
+      "hosted_h": 3.2,
+      "hosted_links": 1,
+      "orc8_h": 1.3,
+      "orc16_h": 1.1,
+      "gpu_h": 1.0
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.4,
+      "orc16_h": 0.4,
+      "gpu_h": 0.4
+     },
+     "730": {
+      "hosted_h": 1.4,
+      "hosted_links": 1,
+      "orc8_h": 0.6,
+      "orc16_h": 0.6,
+      "gpu_h": 0.6
+     },
+     "1096": {
+      "hosted_h": 1.9,
+      "hosted_links": 1,
+      "orc8_h": 0.9,
+      "orc16_h": 0.8,
+      "gpu_h": 0.8
+     },
+     "1826": {
+      "hosted_h": 3.5,
+      "hosted_links": 1,
+      "orc8_h": 1.6,
+      "orc16_h": 1.4,
+      "gpu_h": 1.3
+     }
+    }
+   }
+  },
+  "conventional|saasbo7": {
+   "rows": {
+    "730": 156,
+    "1096": 257,
+    "1826": 458,
+    "365": 56
+   },
+   "cpu_h": {
+    "365": 0.68,
+    "730": 2.6,
+    "1096": 8.33,
+    "1826": 41.26
+   },
+   "cpu_h_hi": {
+    "365": 0.96,
+    "730": 4.28,
+    "1096": 16.96,
+    "1826": 100.61
+   },
+   "day_cpu_s": {
+    "730": 33.5,
+    "1096": 83.2,
+    "1826": 258.6
+   },
+   "basis_y1": "stage 0, 8 runs",
+   "rows_basis": "stage 0 `saasbo7` (8 runs): 56 tests at day 365, 0.28 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 1.3,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "730": {
+      "hosted_h": 3.2,
+      "hosted_links": 1,
+      "orc8_h": 1.1,
+      "orc16_h": 0.9,
+      "gpu_h": 0.8
+     },
+     "1096": {
+      "hosted_h": 10.2,
+      "hosted_links": 2,
+      "orc8_h": 2.4,
+      "orc16_h": 1.6,
+      "gpu_h": 1.2
+     },
+     "1826": {
+      "hosted_h": 51.0,
+      "hosted_links": 10,
+      "orc8_h": 9.5,
+      "orc16_h": 5.4,
+      "gpu_h": 2.8
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.6,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 1.0,
+      "gpu_h": 1.0
+     },
+     "730": {
+      "hosted_h": 4.9,
+      "hosted_links": 1,
+      "orc8_h": 2.0,
+      "orc16_h": 1.6,
+      "gpu_h": 1.5
+     },
+     "1096": {
+      "hosted_h": 20.4,
+      "hosted_links": 4,
+      "orc8_h": 5.7,
+      "orc16_h": 3.5,
+      "gpu_h": 3.3
+     },
+     "1826": {
+      "hosted_h": 117.3,
+      "hosted_links": 23,
+      "orc8_h": 29.2,
+      "orc16_h": 15.4,
+      "gpu_h": 14.0
+     }
+    }
+   }
+  },
+  "conventional|bofn7": {
+   "rows": {
+    "730": 160,
+    "1096": 257,
+    "1826": 449,
+    "365": 64
+   },
+   "cpu_h": {
+    "365": 0.6,
+    "730": 3.18,
+    "1096": 10.35,
+    "1826": 46.19
+   },
+   "cpu_h_hi": {
+    "365": 0.77,
+    "730": 4.33,
+    "1096": 16.64,
+    "1826": 89.59
+   },
+   "day_cpu_s": {
+    "730": 44.4,
+    "1096": 99.6,
+    "1826": 265.5
+   },
+   "basis_y1": "stage 0, 8 runs",
+   "rows_basis": "stage 0 `bofn7` (2 runs): 64 tests at day 365, 0.26 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 1.2,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "730": {
+      "hosted_h": 3.8,
+      "hosted_links": 1,
+      "orc8_h": 1.1,
+      "orc16_h": 0.9,
+      "gpu_h": 0.7
+     },
+     "1096": {
+      "hosted_h": 15.3,
+      "hosted_links": 3,
+      "orc8_h": 2.8,
+      "orc16_h": 1.8,
+      "gpu_h": 1.2
+     },
+     "1826": {
+      "hosted_h": 56.1,
+      "hosted_links": 11,
+      "orc8_h": 10.5,
+      "orc16_h": 5.8,
+      "gpu_h": 3.0
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.4,
+      "hosted_links": 1,
+      "orc8_h": 0.8,
+      "orc16_h": 0.8,
+      "gpu_h": 0.8
+     },
+     "730": {
+      "hosted_h": 4.9,
+      "hosted_links": 1,
+      "orc8_h": 1.9,
+      "orc16_h": 1.4,
+      "gpu_h": 1.4
+     },
+     "1096": {
+      "hosted_h": 20.4,
+      "hosted_links": 4,
+      "orc8_h": 5.4,
+      "orc16_h": 3.3,
+      "gpu_h": 3.1
+     },
+     "1826": {
+      "hosted_h": 102.0,
+      "hosted_links": 20,
+      "orc8_h": 26.0,
+      "orc16_h": 13.7,
+      "gpu_h": 12.5
+     }
+    }
+   }
+  },
+  "conventional|bofn7_noreuse": {
+   "rows": {
+    "730": 166,
+    "1096": 274,
+    "1826": 490,
+    "365": 58
+   },
+   "cpu_h": {
+    "365": 0.37,
+    "730": 1.85,
+    "1096": 6.19,
+    "1826": 28.68
+   },
+   "cpu_h_hi": {
+    "365": 0.37,
+    "730": 2.27,
+    "1096": 9.01,
+    "1826": 49.91
+   },
+   "day_cpu_s": {
+    "730": 26.2,
+    "1096": 61.2,
+    "1826": 168.5
+   },
+   "basis_y1": "stage 0, 1 run",
+   "rows_basis": "stage 0 `bofn7_noreuse` (1 run): 58 tests at day 365, 0.30 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.3,
+      "orc16_h": 0.3,
+      "gpu_h": 0.3
+     },
+     "730": {
+      "hosted_h": 2.5,
+      "hosted_links": 1,
+      "orc8_h": 0.7,
+      "orc16_h": 0.6,
+      "gpu_h": 0.5
+     },
+     "1096": {
+      "hosted_h": 10.2,
+      "hosted_links": 2,
+      "orc8_h": 1.8,
+      "orc16_h": 1.2,
+      "gpu_h": 0.9
+     },
+     "1826": {
+      "hosted_h": 35.7,
+      "hosted_links": 7,
+      "orc8_h": 6.7,
+      "orc16_h": 3.9,
+      "gpu_h": 2.1
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 1.0,
+      "hosted_links": 1,
+      "orc8_h": 0.4,
+      "orc16_h": 0.4,
+      "gpu_h": 0.4
+     },
+     "730": {
+      "hosted_h": 2.9,
+      "hosted_links": 1,
+      "orc8_h": 1.0,
+      "orc16_h": 0.8,
+      "gpu_h": 0.8
+     },
+     "1096": {
+      "hosted_h": 15.3,
+      "hosted_links": 3,
+      "orc8_h": 3.0,
+      "orc16_h": 1.9,
+      "gpu_h": 1.8
+     },
+     "1826": {
+      "hosted_h": 61.2,
+      "hosted_links": 12,
+      "orc8_h": 14.6,
+      "orc16_h": 7.9,
+      "gpu_h": 7.2
+     }
+    }
+   }
+  },
+  "conventional|pkgfn3_ga": {
+   "rows": {
+    "730": 160,
+    "1096": 257,
+    "1826": 449,
+    "365": 64
+   },
+   "cpu_h": {
+    "365": 0.66,
+    "730": 3.25,
+    "1096": 10.41,
+    "1826": 46.25
+   },
+   "cpu_h_hi": {
+    "365": 1.55,
+    "730": 8.49,
+    "1096": 32.93,
+    "1826": 178.47
+   },
+   "day_cpu_s": {
+    "730": 44.4,
+    "1096": 99.6,
+    "1826": 265.5
+   },
+   "basis_y1": "fault 1's check run (1 run, fixed code, 0.66 CPU-h); range `bofn7`'s low to twice its high",
+   "rows_basis": "stage 0 `bofn7` (2 runs): 64 tests at day 365, 0.26 a day over the last quarter",
+   "wall": {
+    "mean": {
+     "365": {
+      "hosted_h": 1.3,
+      "hosted_links": 1,
+      "orc8_h": 0.5,
+      "orc16_h": 0.5,
+      "gpu_h": 0.5
+     },
+     "730": {
+      "hosted_h": 3.9,
+      "hosted_links": 1,
+      "orc8_h": 1.2,
+      "orc16_h": 0.9,
+      "gpu_h": 0.8
+     },
+     "1096": {
+      "hosted_h": 15.3,
+      "hosted_links": 3,
+      "orc8_h": 2.8,
+      "orc16_h": 1.8,
+      "gpu_h": 1.2
+     },
+     "1826": {
+      "hosted_h": 56.1,
+      "hosted_links": 11,
+      "orc8_h": 10.6,
+      "orc16_h": 5.9,
+      "gpu_h": 3.0
+     }
+    },
+    "hi": {
+     "365": {
+      "hosted_h": 2.1,
+      "hosted_links": 1,
+      "orc8_h": 1.6,
+      "orc16_h": 1.6,
+      "gpu_h": 1.6
+     },
+     "730": {
+      "hosted_h": 10.2,
+      "hosted_links": 2,
+      "orc8_h": 3.6,
+      "orc16_h": 2.7,
+      "gpu_h": 2.6
+     },
+     "1096": {
+      "hosted_h": 40.8,
+      "hosted_links": 8,
+      "orc8_h": 10.5,
+      "orc16_h": 6.2,
+      "gpu_h": 5.8
+     },
+     "1826": {
+      "hosted_h": 204.0,
+      "hosted_links": 40,
+      "orc8_h": 51.2,
+      "orc16_h": 26.7,
+      "gpu_h": 24.3
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,263 @@
+# PR 606, five years: one campaign to day 1,826 (2027-01-01; simulated)
+
+**Status: ready, not started.** Sterling, 2027-01-01: "Go beyond a year (ideally closer to 3-5) and don't restrict
+budget." This folder reworks the benchmark around that. Nothing here has been dispatched, and no ORC job has run.
+Everything is simulated: a digital twin of two alloy-discovery labs, not a real lab. Measured numbers are marked as
+measured. Everything else is projected.
+
+| Part | Where | State |
+|---|---|---|
+| 1. One campaign to day 1,826 | [`../stage2/`](../stage2/) (job list, workflow, ledger), this file section 1 | done |
+| 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | done; checks listed below |
+| 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | done |
+| 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | done |
+| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/`](orc/) | done |
+
+## 1. One campaign, with readouts from the same runs
+
+- **Every method in both labs runs from day 0 to day 1,826**, in one chain of decisions per run. The readouts at days
+  365, 730, 1,096 and 1,826 (years 1, 2, 3 and 5) all come from the same runs. This replaces stages 2, 3 and 4. No
+  one-year run is started. Seeds 0 and 1 of every method also keep full checkpoints at days 120, 240, 365, 730 and
+  1,096, for looking back.
+- **The job list** (`../stage2/jobs_s2.py`, full version): 1,098 runs. Every method in both labs, 32 seeds (the 12
+  methods of the twin, 768 runs); the screen right and wrong for four methods, 16 seeds (256); the approximation's
+  check over year 1 (72); and the self-test (2). 828 go on GitHub-hosted runners. The automated lab's model-based runs
+  from seed 2 on (268, with 28 screened `gpbo7` runs) go to ORC.
+- **Standard BO, SAASBO, BOFN and both random searches** run in both labs all the way, as asked.
+- **A run's code never changes partway through.** The whole campaign runs one commit, the one the first dispatch
+  planned (the ledger keeps it), and both methods of every comparison run it. The conventional lab doesn't wait for
+  anything: its runs need none of the automated lab's speed cuts to reach day 1,826 on hosted runners.
+
+### Nothing before day 365 depends on the horizon
+
+The twin draws ten years of market and breakdowns for every run, whatever its horizon (`round6c.DRAW_DAYS = 3652`),
+and every campaign is made with the same ten-year planning horizon (87,648 hours). The planners don't read the run's
+length. So a run to day 1,826 and a run to day 365 should be identical up to day 365. Checked by running the same
+seed with both horizons and comparing the whole saved state (`horizon/horizon_y5.py`):
+
+| Run | Compared at | Result |
+|---|---|---|
+| automated `gpbo7`, seed 0 | hour 3,600 (day 150): every test, lot, decision and random state | identical |
+| conventional `gpbo7`, seed 1 | hour 8,700 (day 362) | running |
+| automated `bofn7`, seed 0 | hour 3,600 | queued |
+| automated `tiered`, seed 2 | hour 3,600 | queued |
+
+Two things do depend on the horizon, by design: a run stops at its horizon, and a readout's caps for misses are set
+per readout ([`analysis/analysis_y5.md`](analysis/analysis_y5.md) section 4). Neither touches a run before day 365.
+
+## 2. Where the time goes
+
+Profiled on saved states of stage 0's automated `gpbo7_cal` seed 0 at day 365 (about 460 rows), extended with
+made-up rows drawn near the real ones to 1,500, 2,500 and 4,500 rows (`prof/prof5y.py`; results in
+[`prof/results/`](prof/results/)). CPU seconds on this session's loaded 4-core machine, which runs about 1.5 to 1.9
+times slower than a hosted core.
+
+| Piece of a decision | 500 rows | 1,500 rows | 4,500 rows | How it grows |
+|---|---|---|---|---|
+| Pruning the baseline, MAP models (2 a pick, 3 picks a decision) | 1.3-1.6 s each | 13-17 s each | running | about n² to n³ |
+| One candidate's acquisition value, BoTorch's path (in chunks of 8) | 0.088 s | 0.52-0.66 s | running | about n² |
+| The same on the speed cut's path, MAP models (`fast606`) | 0.00068 s | | running | about n² |
+| The same, the calibrated porosity model's 16 draws (`fast606`) | 0.0049 s | | | about n² |
+| MAP refit of the four models (at 10 % more rows) | 95 s | | queued | about n³ |
+| NUTS refit of the calibrated porosity model (at 5 % more rows) | 234 s | 3,606 s | (not run) | about n^2.5 |
+
+A decision scores about 6,000 candidates (stage 0: 5,977 to 6,161; `bofn7` 10,061), so:
+
+- **`gpbo7`, `gpbo7_ei`, `gpbo7_score`** (MAP models): on BoTorch's path the candidates were most of the time. With
+  the speed cut they are a small part, and the pruning and the refits grow to dominate past about 1,500 rows.
+- **`gpbo7_cal`** (NUTS for porosity): the NUTS refits dominate past about 1,000 rows. At 1,500 rows one refit is an
+  hour of CPU, and refits come every 5 % of new rows.
+- **`saasbo7`** (four NUTS models): the same, four times over.
+- **`bofn7`, `bofn7_noreuse`, `pkgfn3_ga`** (networks): the candidates. Each node's posterior is already computed in
+  exact explicit algebra with its inverse cached once a fit (`bofn7._GPPart`, since stage 0). But the network's samples
+  reach each node at different inputs, so every sample needs its own products against that node's n x n inverse:
+  samples x points x n² a node a candidate. No caching removes that. It is dense matrix products, which is what more
+  threads and a GPU speed up.
+- **`random_filtered`**: two MAP models and 256 candidates; small until about 2,000 rows, then its refits.
+- **`random_uniform`, `tiered`, `expert`** fit no models: about 2 CPU seconds a simulated day.
+
+An exact GP's Cholesky factor at 4,500 rows takes about a second. The cost is in what is done with it many times a
+decision, which is what the two speed cuts below go after.
+
+## 3. Faster without changing the method
+
+Two exact speed cuts, each on by default in every run that can use it, and each checked against the path it replaces.
+
+- **The candidate cut on MAP models** (`twin/opt/fast606.py`, `MAP_LISTS`). Stage 0's cut computed qLogNEI's value
+  from cached posterior pieces for lists with a fully Bayesian model. It now does the same for lists of MAP models
+  (`gpbo7` and its variants, `random_filtered`'s models): the baseline's joint posterior and its Cholesky factor are
+  computed once a pick, and each candidate adds only its own rows. At 500 rows: 0.00068 s a candidate against 0.0532
+  s on BoTorch's path (79 times less); largest relative difference in the log acquisition value 1.6e-12; the same
+  ranking of 64 candidates. It checks itself against BoTorch's path on the first decisions of every run and falls
+  back to it for good if they ever differ.
+- **Leaner pruning for fully Bayesian models** (`twin/opt/prune606.py`). BoTorch's `prune_inferior_points` draws a
+  joint sample of every model's posterior over the baseline. For lists with a fully Bayesian model it now draws the
+  same samples block by block, keyed the same way. At 500 rows it keeps the same points in 2.1 times less CPU
+  (`gpbo7_cal`). It also checks itself against BoTorch's on each run's first two prunings.
+- **Checked over a full year** on paired runs (same seed, each cut on and off, `stage0/cut/cut_s0.py`; results in
+  [`checks/`](checks/)):
+
+| Pair | Decisions compared | Identical | Planner CPU, cut against none |
+|---|---|---|---|
+| automated `gpbo7`, seed 0, `fast_map=1` against `0` | running | | |
+| automated `gpbo7_cal`, seed 0, `prune=1` against `0` | running | | |
+
+- **Tried or weighed, and not used.** Larger candidate chunks: already 256 on the MAP path. Pruning MAP lists the
+  lean way: BoTorch already samples a list of MAP models block by block. More threads and GPUs: they change no
+  number, so they are left to the ORC timing test (section 6), which measures them before any run depends on them.
+
+## 4. Past about 1,000 rows: one labeled approximation, checked first
+
+The exact cuts keep year 1 and most of year 2 cheap, but a refit still grows as n³ (MAP) or steeper (NUTS). At the
+automated lab's pace the largest model passes 1,000 rows between days 470 and 580, and reaches 4,400 to 5,900 rows by
+day 1,826. A `gpbo7_cal` NUTS refit at 4,500 rows would take the better part of a day of CPU, every 5 % of new rows.
+
+**The approximation: `fit_max=1000`** (`twin/opt/fitcap606.py`). Every hyperparameter fit, MAP or NUTS, in every
+model-based method, uses at most 1,000 rows, a subset kept stable from fit to fit by hashing each row's identity. The
+model is then conditioned on **all** rows with those hyperparameters, so every prediction still uses every test. No
+row is ever thrown away. Below 1,000 rows it does nothing, so year 1 is untouched. This is plan item 8 (a capped GP
+past year 1) in its mildest form: it caps what is fitted, not what is known. The twin's think time is still charged
+at the exact method's law on all rows, so the simulated lab waits as long as it would for an exact fit.
+
+**Checked before any run depends on it** (group `approx1`, 72 runs, hosted): `fit_max=150` against none, over year 1,
+on paired seeds (automated `gpbo7` and `gpbo7_cal` seeds 0 to 15, `bofn7` seeds 0 to 3). A cap of 150 binds from the
+first weeks, so this is a much harsher test than 1,000 rows past day 470. The verdict is two one-sided paired tests at
+90 % on B at day 365 (the true utility of the best alloy tested), margin ±0.02, with R, B at day 240 and B at day 300
+reported alongside ([`approx/approx_y5.py`](approx/approx_y5.py)).
+
+**The gate.** Until `approx1` is read, no run may fit on more than 1,000 rows. So every automated model-based run
+stops and saves at the first day's boundary at which one of its models has 900 rows (`pilot606.py gate_rows=900`),
+and waits. Then the campaign resumes with `fit_max=1000` (the check passed) or `fit_max=0` (it didn't: exact fits
+throughout, on ORC, and the network planners aim for year 3). The ledger keeps held runs apart from failures.
+
+## 5. Wall time, and how far each method goes
+
+Full table: [`cost/costs_y5.md`](cost/costs_y5.md) (`cost/project_y5.py`). Wall hours of one run from day 0, as mean
+(high end), with `fit_max=1000` past the gate. Year 1 on hosted runners is **measured** (stage 0, before this PR's
+cuts). Everything else is **projected** from stage 0's CPU a day at its end, scaled by the profiles.
+
+| Lab | Method | Year 1, hosted | Year 2: hosted / ORC CPU / ORC GPU | Year 3: hosted / ORC CPU / ORC GPU | Year 5: hosted / ORC CPU / ORC GPU |
+|---|---|---|---|---|---|
+| automated | `random_uniform` | 1 (1) | 1 (1) / 0 (1) / 0 (1) | 1 (1) / 1 (1) / 1 (1) | 2 (2) / 1 (1) / 1 (1) |
+| automated | `random_filtered` | 1 (1) | 10 (10) / 1 (2) / 1 (2) | 26 (31) / 3 (4) / 2 (4) | 97 (117) / 10 (16) / 5 (14) |
+| automated | `tiered` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) |
+| automated | `expert` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) |
+| automated | `gpbo7` | 2 (3) | 26 (46) / 3 (7) / 2 (7) | 107 (250) / 11 (32) / 5 (29) | 663 (1,867) / 62 (231) / 25 (208) |
+| automated | `gpbo7_cal` | 3 (10) | 46 (71) / 6 (13) / 4 (12) | 224 (393) / 23 (53) / 10 (48) | 1,504 (2,953) / 140 (367) / 56 (331) |
+| automated | `gpbo7_score` | 1 (2) | 10 (15) / 2 (2) / 1 (2) | 41 (56) / 4 (8) / 2 (7) | 235 (377) / 23 (47) / 10 (43) |
+| automated | `gpbo7_ei` | 2 (2) | 15 (20) / 2 (3) / 1 (3) | 46 (97) / 5 (13) / 3 (12) | 275 (688) / 26 (86) / 11 (78) |
+| automated | `saasbo7` | 10 (26) | 97 (240) / 13 (48) / 8 (45) | 454 (1,290) / 46 (176) / 21 (161) | 2,953 (9,598) / 276 (1,195) / 110 (1,078) |
+| automated | `bofn7` | 20 (46) | 265 (418) / 36 (83) / 22 (78) | 1,076 (2,004) / 110 (278) / 51 (254) | 5,498 (12,510) / 517 (1,566) / 207 (1,413) |
+| automated | `bofn7_noreuse` | 15 (46) | 143 (245) / 19 (62) / 12 (59) | 581 (1,102) / 60 (167) / 28 (154) | 2,968 (6,778) / 280 (863) / 112 (780) |
+| automated | `pkgfn3_ga` | 20 (87) | 265 (831) / 36 (165) / 22 (156) | 1,076 (4,009) / 110 (555) / 51 (507) | 5,498 (25,021) / 517 (3,130) / 207 (2,825) |
+| conventional | `random_uniform` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) |
+| conventional | `random_filtered` | 1 (1) | 2 (2) / 0 (1) / 0 (1) | 10 (10) / 1 (2) / 1 (2) | 31 (46) / 3 (6) / 2 (6) |
+| conventional | `tiered` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (0) / 0 (0) | 2 (2) / 1 (1) / 1 (1) |
+| conventional | `expert` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (0) / 0 (0) | 2 (2) / 1 (1) / 1 (1) |
+| conventional | `gpbo7` | 1 (1) | 1 (2) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) | 3 (5) / 1 (2) / 1 (2) |
+| conventional | `gpbo7_cal` | 1 (1) | 2 (2) / 1 (1) / 0 (1) | 3 (5) / 1 (1) / 1 (1) | 15 (26) / 2 (4) / 1 (4) |
+| conventional | `gpbo7_score` | 1 (1) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 0 (1) | 4 (4) / 1 (1) / 1 (1) |
+| conventional | `gpbo7_ei` | 1 (1) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) | 3 (4) / 1 (1) / 1 (1) |
+| conventional | `saasbo7` | 1 (2) | 3 (5) / 1 (2) / 1 (2) | 10 (20) / 2 (4) / 1 (3) | 51 (117) / 5 (15) / 3 (14) |
+| conventional | `bofn7` | 1 (1) | 4 (5) / 1 (1) / 1 (1) | 15 (20) / 2 (3) / 1 (3) | 56 (102) / 6 (14) / 3 (12) |
+| conventional | `bofn7_noreuse` | 1 (1) | 2 (3) / 1 (1) / 0 (1) | 10 (15) / 1 (2) / 1 (2) | 36 (61) / 4 (8) / 2 (7) |
+| conventional | `pkgfn3_ga` | 1 (2) | 4 (10) / 1 (3) / 1 (3) | 15 (41) / 2 (6) / 1 (6) | 56 (204) / 6 (27) / 3 (24) |
+
+Hosted: one core, 4.5-hour links of a chain. ORC CPU: 16 threads. ORC GPU: one GPU in double precision. The last two
+assume speedups (16 threads 7 to 10 times one, a GPU 8 to 25 times) that the ORC timing test measures first.
+
+**What this means:**
+
+- **Conventional lab: every method reaches day 1,826 on hosted runners.** It never has more than about 600 rows. The
+  longest are `saasbo7`, `bofn7` and `pkgfn3_ga`, about 50 to 60 hours each (up to about 200 at the high end), a
+  dozen links of a chain.
+- **Automated lab, no model of its own** (`random_uniform`, `tiered`, `expert`): day 1,826 on hosted in a few hours.
+  `random_filtered`: about 100 hours on hosted, so it stays there too.
+- **Automated lab, model-based: year 5 on ORC.** `gpbo7`, `gpbo7_ei` and `gpbo7_score`: 1 to 3 days on a 16-thread
+  node (up to 10 at the high end). `gpbo7_cal`: about 6 days (up to 15). `saasbo7`: about 12 days (up to 50).
+- **The network planners (`bofn7`, `bofn7_noreuse`, `pkgfn3_ga`) aim for year 5, with year 3 as the least.** Year 3
+  on a 16-thread node: 3 to 5 days (up to 12). Year 5: 12 to 22 days (up to 65; `pkgfn3_ga` up to 130). A GPU might
+  halve that. So comparisons that include them are made at the latest year that all their runs reached by the closing
+  date (the analysis plan's fallback to day 1,096).
+- **Seeds 0 and 1 of the automated model-based methods** (the first wave) start on hosted runners and carry on there
+  until the gate. After the gate, they and the other seeds go to ORC.
+
+## 6. What to measure over five years
+
+Fixed in advance in [`analysis/analysis_y5.md`](analysis/analysis_y5.md), before any five-year run:
+
+- **Year 1's main measure stays as written**: days and dollars to T90, with the family of 13 at 0.77 % each.
+- **Year 5 in the automated lab: days and dollars to T95** (a new family of 7 comparisons, Holm at 10 %), since the
+  strong planners often reach T90 within year 1. **Year 5 in the conventional lab: days and dollars to T90**, which
+  completes year 1's family. Years 2 and 3 are reported but test nothing; year 3 is the fallback horizon.
+- Also reported: T85, T98, the best known alloy (T1), halfway from it to the best possible (T2), B and R at every
+  readout, against days and dollars.
+- **Caps for misses, by a rule blind to method**: year 1's cap plus the lab's fastest spending rate in year 1's last
+  quarter times the extra years. Automated aluminum $3.5M, $5.5M and $9.6M at years 2, 3 and 5; conventional $0.6M,
+  $0.8M and $1.3M.
+- **Seeds**: 32 for every method in both labs. What 32 detect at each horizon is in the plan's section 5. For BOFN
+  against standard BO in the automated lab, 48 seeds would detect differences about 18 % smaller (16 more five-year
+  runs each, on ORC).
+- **Two views**: "keep going for five years" (B and R at each readout) and "time and money to each target".
+- **The twin past year 1** (section 8 there): money never binds; labor, facility and wear stay flat; copper's
+  campaign ramps up late; the planners never stop by themselves; `expert` runs out of moves in years 2 to 3; think
+  time past 2,000 rows rests on extrapolated laws. One thing must be done before any scoring: the oracles for seeds 8
+  to 31.
+
+## 7. The screen right and wrong, and the authors' pKGFN
+
+- **The screen right and wrong** (formerly stage 5) is in the same campaign, at the same horizons and readouts:
+  `tiered`, `expert`, `gpbo7` and `random_uniform`, each with the screen right and with it wrong, seeds 0 to 15 in
+  both labs (256 runs). Seeds 0 and 1 are in the first wave; the rest are groups `conv_screen` (112, hosted),
+  `auto_screen` (84, hosted) and, for the automated lab's `gpbo7`, `orc` (28).
+- **The authors' pKGFN at the MS&T level**: all 60 runs are packaged for ORC in [`orc/`](orc/) (run by the authors'
+  own code, as in the plan). **In the twin**: realistic for the conventional lab on ORC (about 13 CPU-h a year a run,
+  some 800 CPU-h for five years across a method's runs). In the automated lab, about 730 CPU-h a year a run, so it
+  stays priced but unrun unless the MS&T level shows it competitive.
+
+## 8. Ready to start
+
+**On GitHub-hosted runners, now** ([`../stage2/README.md`](../stage2/README.md), "How to run it"):
+
+1. Install `ci/stage2_606.yml` as `.github/workflows/stage2_606.yml`.
+2. Selftest: `groups=selftest`, `chain=4`, `release` empty, `tuning="hours=0.02 max_parallel=40 tests=0"`.
+3. First set: `version=full`, `groups=wave1,approx1`, `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`,
+   `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"` (152 runs).
+4. Read its verdict, then everything else on hosted: `groups` empty, `resume_run_id` = the first set's dispatch,
+   `chain=60`, `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`.
+5. When `approx1` has finished, read it (`approx/approx_y5.py`) and resume with `fit_max=1000` or `fit_max=0`.
+
+**On ORC, with Sterling's approval code** ([`orc/`](orc/)): the timing test first (CPU at 1, 8 and 16 threads, and
+a GPU, at 1,500 to 4,500 rows), then the `orc` group, whose jobs save and resume from checkpoints. Everything ORC
+produces is kept.
+
+## 9. Reviewed
+
+An independent review of the rework (equal treatment of methods, leaks of the truth, the speed cuts and the resuming) is running. Its findings and what was done about each will be listed here.
+
+## 10. For Sterling to decide
+
+1. **The approximation past 1,000 rows.** Recommended: `fit_max=1000` if `approx1` passes. If it doesn't, exact fits
+   on ORC, with the network planners compared at year 3.
+2. **The network planners' reach.** Recommended: aim for year 5, with a closing date set now, and compare at the
+   latest year every run reached by then.
+3. **GPUs on ORC.** Recommended: run the timing test on a GPU node too, and move the network planners there if it is
+   at least twice as fast as 16 threads.
+4. **48 seeds for `bofn7` and `gpbo7` in the automated lab**, or stay at 32. Recommended: 48, if ORC time allows after
+   the timing test.
+5. The analysis plan's own items (caps' valve, T95 margins, `expert` once it runs out of moves, the closing date):
+   [`analysis/analysis_y5.md`](analysis/analysis_y5.md) section 9, each with a recommendation.
+
+## Files
+
+- `README.md` (this file).
+- `analysis/`: what to measure, caps, seeds and power (`analysis_y5.md`, `history_y5.*`, `seeds_y5.*`).
+- `approx/approx_y5.py`: reads `approx1`.
+- `checks/`: the full-year checks of the speed cuts.
+- `cost/`: `project_y5.py`, `costs_y5.json`, `costs_y5.md` (CPU and wall time by method, lab and readout).
+- `horizon/`: `horizon_y5.py` and its results.
+- `jobs_y5.py`: the five-year job list (a thin layer over `../stage2/jobs_s2.py`).
+- `orc/`: the ORC package.
+- `prof/`: `prof5y.py` and its results.
+- Code in `twin/opt/`: `fast606.py` (the candidate cut), `prune606.py` (leaner pruning), `fitcap606.py` (the
+  approximation), each with tests in `twin/tests/`.
