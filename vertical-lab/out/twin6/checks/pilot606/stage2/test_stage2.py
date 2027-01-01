@@ -17,32 +17,72 @@ sys.path.insert(0, str(HERE.parent))
 import jobs_s2 as S2                                  # noqa: E402
 
 
-def test_the_job_list_is_the_plans_stage_2():
+def test_the_job_list_is_the_five_year_campaign():
     full = [j for j in S2.all_jobs("full") if j["group"] != "selftest"]
     cheap = [j for j in S2.all_jobs("cheaper") if j["group"] != "selftest"]
-    assert len(full) == 640 and len(cheap) == 400                      # plan/totals606.stages
-    assert len({j["name"] for j in full}) == 640
-    assert sum(j["group"] == "wave1" for j in full) == 48
-    assert sum(j["group"] == "wave1" for j in cheap) == 28
+    names = [j["name"] for j in full]
+    assert len(names) == len(set(names)) == 1096
+    n = {}
+    for j in full:
+        n[j["group"]] = n.get(j["group"], 0) + 1
+    assert n == {"wave1": 80, "conv": 360, "conv_screen": 112, "auto": 120, "auto_screen": 84, "orc": 268,
+                 "approx1": 72}
+    assert sum(j["group"] == "wave1" for j in cheap) == 2 * (7 * 2 + 4 * 2 * 2)      # labs x (methods + screen cases) x seeds
+    # every method, both labs, 32 seeds to day 1,826; the screen cases 16 seeds; approx1's runs are one year
     by = {}
     for j in full:
-        by.setdefault((j["lab"], j["policy"]), set()).add(j["seed"])
-    for (lab, pol), seeds in by.items():
-        want = 32 if (lab == "conventional" or pol in S2.MAIN4) else 16
-        assert seeds == set(range(want)), (lab, pol)
-        assert (lab, pol) in S2.PRICE
+        if j["group"] == "approx1":
+            assert j["days"] == S2.YEAR1 and j["name"].endswith(("_fm150", "_fm0"))
+            continue
+        assert j["days"] == S2.DAYS == 1826
+        by.setdefault((j["lab"], j["policy"], j["screen"]), set()).add(j["seed"])
+    for (lab, pol, scr), seeds in by.items():
+        assert seeds == set(range(16 if scr else 32)), (lab, pol, scr)
+        assert (pol in S2.SCREEN_ARMS) or scr is None
+    assert {k[:2] for k in by} == {(lab, pol) for lab in S2.LABS for pol in S2.TWIN12}
+    # where: the automated lab's model-based planners from seed 2 on go to ORC, everything else is hosted
+    for j in full:
+        orc = j["lab"] == "vertical" and j["policy"] not in S2.AUTO_HOSTED and j["seed"] >= 2 and j["group"] != "approx1"
+        assert (j["group"] == "orc") == orc == (j["where"] == "orc"), j["name"]
     j = S2.by_name("vertical_bofn7_s0")
-    assert j["opts"]["keep"] == "120,240,365" and j["opts"]["models"] == "30" and j["mem_kb"] == S2.FB_KB
+    assert j["opts"]["keep"] == S2.KEEP5 == "120,240,365,730,1096" and j["opts"]["models"] == "30"
+    assert j["mem_kb"] == S2.FB_KB and j["opts"]["prune"] == "1" and j["opts"]["fit_max"] == "1000"
     assert "keep" not in S2.by_name("vertical_bofn7_s2")["opts"]
 
 
-def test_packs_two_a_job_most_cpu_first_and_at_most_256():
-    P = S2.packs(S2.select("full"))
-    assert len(P) == S2.MAX_PACKS
-    names = [m for p in P for m in p["members"].split()]
-    assert len(names) == len(set(names)) == 2 * S2.MAX_PACKS
-    assert P[0]["cpu_h"] >= P[-1]["cpu_h"]
-    assert P[0]["m1"].startswith("vertical_") and all(p["sources"] == "" for p in P)
+def test_the_gate_and_the_approximations_check(monkeypatch):
+    # until approx1 has passed, the automated runs whose planner fits models stop and save at day 500
+    for name, gated in (("vertical_gpbo7_s0", True), ("vertical_random_filtered_s5", True),
+                        ("vertical_gpbo7_right_s3", True), ("vertical_tiered_s0", False),
+                        ("vertical_random_uniform_s9", False), ("conventional_saasbo7_s0", False)):
+        assert (S2.by_name(name)["opts"].get("stop_h") == str(S2.GATE_H)) == gated, name
+    assert S2.GATE_H == 500 * 24
+    monkeypatch.setattr(S2, "FITCAP_OK", True)
+    assert "stop_h" not in S2.by_name("vertical_gpbo7_s0")["opts"]
+    # approx1: one automated year, the cap scaled down to 150 against none, paired by seed
+    a = [j for j in S2.all_jobs("full") if j["group"] == "approx1"]
+    pairs = {}
+    for j in a:
+        pairs.setdefault((j["policy"], j["seed"]), set()).add(j["opts"]["fit_max"])
+        assert j["lab"] == "vertical" and "stop_h" not in j["opts"] and j["opts"]["prune"] == "1"
+    assert len(pairs) == 36 and all(v == {"150", "0"} for v in pairs.values())
+    assert {p for p, _ in pairs} == {"gpbo7", "gpbo7_cal", "bofn7"}
+    # rule 9: capped fits in a campaign run before the check passed stop the chain; approx1's own don't
+    ok = dict(lab="vertical", policy="gpbo7", state="stopped", day=420.0, cpu_h=0.1, peak_mb=10.0, cap_mb=3417.0,
+              restarts=0, decisions={"flaime_al": {"decisions": 280, "day": 420.0}}, warnings={},
+              fitcap={"capped": 2, "max_rows": 1012})
+    monkeypatch.setattr(S2, "FITCAP_OK", False)
+    L = {"runs": {"vertical_gpbo7_s0": {"state": "stopped", "checks": ok},
+                  "vertical_gpbo7_s0_d365_fm150": {"state": "done", "checks": dict(ok, state="done", day=365.0,
+                                                                                    horizon=365, new_al=3)}}}
+    assert [(r[0], r[1]) for r in S2.verdict(L)] == [("9 approximation", "vertical_gpbo7_s0")]
+    assert S2._seed("vertical_gpbo7_s0_d365_fm150") == 0 and S2._seed("vertical_gpbo7_right_s12") == 12
+    # the orc group is never planned here, and its runs carry the same arguments and gate as a hosted run
+    with pytest.raises(SystemExit):
+        S2.select("full", groups=("orc",))
+    O = S2.orc_jobs("full")
+    assert len(O) == 268 and all(o["opts"].get("stop_h") == str(S2.GATE_H) for o in O)
+    assert all(o["opts"]["fit_max"] == "1000" and o["opts"]["prune"] == "1" for o in O)
 
 
 def _records(tmp, pack, status=None, exits=None, checks=None):
@@ -75,8 +115,8 @@ def test_the_ledger_counts_every_outcome_and_a_lost_run_as_missing(tmp_path):
     assert R["vertical_gpbo7_cal_s1"]["state"] == "refused"
     text, n = S2.summary(L, "full")
     assert n["done"] == 1 and n["stopped"] == 1 and n["failed"] == 1 and n["missing"] == 1
-    assert n["refused"] == 1 and n["restore-error"] == 1 and n["none"] == 640 - 6
-    assert "Missing (planned, nothing came back) | 1" in text and "Not started | 634" in text
+    assert n["refused"] == 1 and n["restore-error"] == 1 and n["none"] == 828 - 6
+    assert "Missing (planned, nothing came back) | 1" in text and "Not started | 822" in text
     # the next dispatch: the stopped, missing and unrestored runs carry on (from their last good save); the done,
     # failed and refused ones wait (done for good, the other two for a person)
     nxt = {j["name"] for j in S2.select("full", ledger=L)}
@@ -139,9 +179,9 @@ def test_the_stop_rules():
     for rule, c in cases.items():
         got = {r[0] for r in S2.verdict(L("vertical_gpbo7_s0", **c))}
         assert got == {rule}, (rule, got)
-    # memory restarts: stage 0's automated gpbo7 needed up to 30 in a year, which is no fault
+    # memory restarts: stage 0's automated gpbo7 needed up to 30 in a year, which is no fault (five years: 500)
     assert S2.verdict(L("vertical_gpbo7_s0", **dict(ok, restarts=30))) == []
-    assert {r[0] for r in S2.verdict(L("vertical_gpbo7_s0", **dict(ok, restarts=101)))} == {"5 memory"}
+    assert {r[0] for r in S2.verdict(L("vertical_gpbo7_s0", **dict(ok, restarts=501)))} == {"5 memory"}
     # a speed-cut mismatch sends that acquisition back to BoTorch's own path, so no pick changes: noted, not a stop
     mm = L("vertical_gpbo7_s0", **dict(ok, fast={"fallback": 0, "mismatch": 15}))
     assert S2.verdict(mm) == [] and "BoTorch's own path" in " ".join(S2.notes(mm))
@@ -162,42 +202,42 @@ def test_the_reviews_fixes(tmp_path):
     a record file that can't be read."""
     # a run ended by the step limit after a save: exit 3 (run_pack_s2.sh, with its checkpoint) and no status file of
     # this link: stopped here, carried on from this dispatch, not missing or restarted from day 0
-    rec = _records(tmp_path, "p001", status={}, exits={"vertical_bofn7_s5": "3"},
-                   checks={"vertical_bofn7_s5": {"state": "none", "day": 0.0}})
-    L = S2.ledger(None, rec, "111", ["vertical_bofn7_s5"], "full", commit="a" * 40)
-    r = L["runs"]["vertical_bofn7_s5"]
+    rec = _records(tmp_path, "p001", status={}, exits={"conventional_bofn7_s5": "3"},
+                   checks={"conventional_bofn7_s5": {"state": "none", "day": 0.0}})
+    L = S2.ledger(None, rec, "111", ["conventional_bofn7_s5"], "full", commit="a" * 40)
+    r = L["runs"]["conventional_bofn7_s5"]
     assert r["state"] == "stopped" and r["where"] == "111" and L["commit"] == "a" * 40
     # a passing download failure in the next dispatch: tried again from the same save, not rewound
     d2 = tmp_path / "d2"
     d2.mkdir()
-    L2 = S2.ledger(L, _records(d2, "p001", exits={"vertical_bofn7_s5": "restore-error"}), "222",
-                   ["vertical_bofn7_s5"], "full", commit="a" * 40)
-    r = L2["runs"]["vertical_bofn7_s5"]
+    L2 = S2.ledger(L, _records(d2, "p001", exits={"conventional_bofn7_s5": "restore-error"}), "222",
+                   ["conventional_bofn7_s5"], "full", commit="a" * 40)
+    r = L2["runs"]["conventional_bofn7_s5"]
     assert r["state"] == "restore-error" and r["where"] == "111" and r["restore_errors"] == 1 and not r.get("lost")
-    assert S2.verdict(L2) == [] and "vertical_bofn7_s5" in {j["name"] for j in S2.select("full", ledger=L2)}
+    assert S2.verdict(L2) == [] and "conventional_bofn7_s5" in {j["name"] for j in S2.select("full", ledger=L2)}
     d3 = tmp_path / "d3"
     d3.mkdir()
-    L3 = S2.ledger(L2, _records(d3, "p001", status={"vertical_bofn7_s5": {"status": "stopped", "day": 90.0}},
-                                exits={"vertical_bofn7_s5": "3"}), "333", ["vertical_bofn7_s5"], "full",
+    L3 = S2.ledger(L2, _records(d3, "p001", status={"conventional_bofn7_s5": {"status": "stopped", "day": 90.0}},
+                                exits={"conventional_bofn7_s5": "3"}), "333", ["conventional_bofn7_s5"], "full",
                    commit="b" * 40)
-    assert L3["runs"]["vertical_bofn7_s5"]["where"] == "333" and L3["commits"] == [["333", "b" * 40]]
+    assert L3["runs"]["conventional_bofn7_s5"]["where"] == "333" and L3["commits"] == [["333", "b" * 40]]
     # its artifact at 333 is gone: the next dispatch tries the save before it (111)
     d4 = tmp_path / "d4"
     d4.mkdir()
-    L4 = S2.ledger(L3, _records(d4, "p001", exits={"vertical_bofn7_s5": "restore-missing"}), "444",
-                   ["vertical_bofn7_s5"], "full")
-    r = L4["runs"]["vertical_bofn7_s5"]
+    L4 = S2.ledger(L3, _records(d4, "p001", exits={"conventional_bofn7_s5": "restore-missing"}), "444",
+                   ["conventional_bofn7_s5"], "full")
+    r = L4["runs"]["conventional_bofn7_s5"]
     assert r["where"] == "111" and r["gone"] == ["333"] and not r["lost"]
     # and 111's is gone too: no save is left, so the run is held for a person, not restarted from day 0 unseen
     d5 = tmp_path / "d5"
     d5.mkdir()
-    L5 = S2.ledger(L4, _records(d5, "p001", exits={"vertical_bofn7_s5": "restore-missing"}), "555",
-                   ["vertical_bofn7_s5"], "full")
-    r = L5["runs"]["vertical_bofn7_s5"]
+    L5 = S2.ledger(L4, _records(d5, "p001", exits={"conventional_bofn7_s5": "restore-missing"}), "555",
+                   ["conventional_bofn7_s5"], "full")
+    r = L5["runs"]["conventional_bofn7_s5"]
     assert r["where"] is None and r["lost"] and r["gone"] == ["111", "333"]
     assert "1 saves lost" in {x[0] for x in S2.verdict(L5)}
-    assert "vertical_bofn7_s5" not in {j["name"] for j in S2.select("full", ledger=L5)}
-    assert "vertical_bofn7_s5" in {j["name"] for j in S2.select("full", ledger=L5, fresh={"vertical_bofn7_s5"})}
+    assert "conventional_bofn7_s5" not in {j["name"] for j in S2.select("full", ledger=L5)}
+    assert "conventional_bofn7_s5" in {j["name"] for j in S2.select("full", ledger=L5, fresh={"conventional_bofn7_s5"})}
     # never back past a fresh restart: the saves before it belong to the discarded run
     h = {"history": [["1", "stopped", 100.0], ["2", "failed", 120.0], ["3", "fresh", 0.0], ["3", "stopped", 40.0]]}
     assert S2._older_source(h, "3") is None

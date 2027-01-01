@@ -1,14 +1,15 @@
-"""PR 606 stage 2 on GitHub-hosted runners: the job list, its packs, each run's arguments, the ledger that carries the
-campaign from one dispatch to the next, the summary, and the stop rules. **Not started**: stage 2 waits for Sterling's
-approval (PR 606). Everything it runs is simulated.
+"""PR 606's five-year campaign (formerly stage 2) on GitHub-hosted runners, and its ORC share: the job list, its
+packs, each run's arguments, the ledger that carries the campaign from one dispatch to the next, the summary, and the
+stop rules. **Not started**: nothing here has been dispatched (PR 606). Everything it runs is simulated.
 
     cd vertical-lab
     S2=out/twin6/checks/pilot606/stage2
     python $S2/jobs_s2.py packs   [--version full|cheaper] [--groups a,b] [--only NAME,...] [--ledger L.json]
                                   [--fresh NAME,...|failed]     # runs to restart from day 0 (after a fix)
-    python $S2/jobs_s2.py table   [same]                    # markdown: runs, packs, CPU-h at stage 2's prices
+    python $S2/jobs_s2.py table   [same]                    # markdown: runs, packs, CPU-h at the five-year prices
     python $S2/jobs_s2.py names   [same]                    # JSON list of the runs selected (not done, by the ledger)
     python $S2/jobs_s2.py spec NAME                         # LAB POLICY SEED DAYS MEM_KB OPT=VALUE ...
+    python $S2/jobs_s2.py orc     [--version ...]           # JSON: the runs that go to ORC (y5/orc/)
     python $S2/jobs_s2.py status DIR                        # each run directory: done, stopped (day), none
     python $S2/jobs_s2.py collect DIR OUT.json              # one record per finished run (jobs606.collect)
     python $S2/jobs_s2.py checks DIR OUT.json               # the stop rules' inputs, per run directory
@@ -18,28 +19,43 @@ approval (PR 606). Everything it runs is simulated.
                                                             # if any holds for a run a person hasn't acknowledged
     python $S2/jobs_s2.py progress OLD.json|- NEW.json      # exit 0 if the dispatch moved any run on, else 1
 
-**The runs.** Stage 2 as the plan has it (plan/totals606.stages): year 1 (365 days) of every method in both labs. The
-full version (``full``) runs the twin's 12 methods (all but the authors' pKGFN); the cheaper (``cheaper``) the 7 core
-ones (both random searches, ``tiered``, ``expert``, ``gpbo7``, ``saasbo7``, ``bofn7``). Seeds: 0-15 of every method in
-both labs (stage 2), 16-31 of every method in the conventional lab (2b), 16-31 of the four methods in the main
-comparisons in the automated lab (2c: ``gpbo7``, ``bofn7``, ``expert``, ``random_filtered``). A run is ``pilot606.py
-LAB POLICY SEED 365 DIR`` with the planners' new noise handling and part 2's rule (the defaults), named
-``LAB_POLICY_sSEED``, so a seed's runs share their start, targets and keyed draws across methods (the pairing).
+**One campaign to day 1,826** (2027-01-01; Sterling: "go beyond a year (ideally closer to 3-5) and don't restrict
+budget"). Every run aims for five years from day 0 and is read at years 1, 2, 3 and 5 (days 365, 730, 1,096 and 1,826)
+from the same run; this replaces stages 2, 3, 4 and 5. A run is ``pilot606.py LAB POLICY SEED 1826 DIR`` with the
+planners' new noise handling and part 2's rule (the defaults), named ``LAB_POLICY_sSEED`` (a screen case
+``LAB_POLICY_SCREEN_sSEED``), so a seed's runs share their start, targets and keyed draws across methods (the pairing).
+Nothing before day 365 depends on the horizon (y5/horizon/).
 
-**Groups.** ``wave1``: seeds 0 and 1 of every method in both labs, the first wave, a cheap check for faults before the
-rest (README.md, *The first wave*); ``stage2``: seeds 2-15; ``stage2b``; ``stage2c``; ``selftest`` (only when named):
-two 20-day runs to try the machinery. Empty groups: all but ``selftest``.
+**Methods.** ``full``: the twin's 12 (all but the authors' pKGFN); ``cheaper``: the 7 core ones (both random
+searches, ``tiered``, ``expert``, ``gpbo7``, ``saasbo7``, ``bofn7``). 32 seeds of every method in both labs. The
+screen right and wrong (plan606.md section 4, formerly stage 5): ``tiered``, ``expert``, ``gpbo7`` and
+``random_uniform`` under ``screen=right`` and ``screen=wrong``, 16 seeds, both labs, at the same horizons.
 
-**Options every run gets.** ``fast`` from the dispatch (``S2_FAST``, 1 by default: fast606's cut, which engages only
-for fully Bayesian models since fault 5); ``models=30`` (the planners' fitted models every 30 simulated days and at
-the end, ``NAME.models.dDDD.pt.xz``); ``keep=120,240,365`` for seeds 0 and 1 (resumable states at days 120 and 240
-and the finished one, for checks on saved states), none for the rest; ``save_every=1`` (pilot606.py's default). The
-pin comes from the environment (``TWIN_PIN``, ``off`` by default); run_pack_s2.sh records it with each run and won't
-carry a run on under another.
+**Where.** GitHub-hosted runners: the conventional lab, and the automated lab's methods without a model of their own
+to fit at scale (``random_uniform``, ``tiered``, ``expert``) and ``random_filtered``. ORC (``orc`` below; y5/orc/):
+the automated lab's model-based planners from seed 2 on, whose decisions cost hours a simulated day by year 3 on one
+core (y5/README.md). Seeds 0 and 1 of every method, both labs, are the first wave, on hosted runners.
+
+**Groups.** ``wave1``: seeds 0 and 1 of every method in both labs, and of the screen cases; ``conv``: the conventional
+lab's seeds 2-31; ``conv_screen``: its screen cases' seeds 2-15; ``auto``: the automated lab's hosted methods, seeds
+2-31; ``auto_screen``: their screen cases' seeds 2-15; ``approx1``: the check of the approximation ``fit_max``
+(below), one year, automated lab; ``orc``: ORC's runs (never dispatched here; ``jobs_s2.py orc``); ``selftest``
+(only when named): two 20-day runs, to try the machinery. Empty groups: every hosted group (all but ``orc`` and
+``selftest``).
+
+**Options every five-year run gets.** ``fast`` from the dispatch (``S2_FAST``, 1 by default: fast606's cut, for MAP
+lists too since five years); ``prune=1`` (prune606, exact); ``fit_max=1000`` (fitcap606: the labeled approximation,
+inert while no model has more than 1,000 rows, which the conventional lab never reaches); ``models=30``;
+``keep=120,240,365,730,1096`` for seeds 0 and 1 (resumable states for checks on saved states; the finished day 1,826
+is kept as the run's end); ``save_every=1``. **The gate:** until the check ``approx1`` has passed and the dispatch says
+so (``S2_FITCAP_OK=1``), every automated run whose planner fits models gets ``stop_h=12000``: it stops and saves at day
+500, before any of its models can reach 1,000 rows (the automated lab has about 460 at day 365 and adds about 3 a
+day). If the check fails, those runs carry on with ``fit_max=0``: the cap never engaged before the hold, so they are
+the exact planners from day 0.
 
 **Packs.** Two runs a job, one per physical core of a hosted runner (4 vCPUs on 2 cores, 16 GB), as in stage 0: the
-runs with the most CPU left first, two of the same lab and method together where they can be, so a pack's runs end
-near together. At most 256 packs a dispatch (GitHub's limit on a matrix); the rest wait for the next dispatch.
+runs with the most CPU left first, two of the same lab and method together where they can be. At most 256 packs a
+dispatch (GitHub's limit on a matrix); the rest wait for the next dispatch.
 
 **The ledger** (``stage2-ledger``, carried from dispatch to dispatch): each run's state (``done``, ``stopped`` at a day,
 ``failed``, ``refused``, ``missing``: planned but no record came back, as when GitHub loses a runner, or ``none``: not
@@ -49,6 +65,7 @@ their last good artifact.
 """
 import json
 import lzma
+import os
 import pickle
 import re
 import sys
@@ -66,27 +83,46 @@ TWIN12 = ("random_uniform", "random_filtered", "tiered", "expert", "gpbo7", "gpb
 CORE7 = ("random_uniform", "random_filtered", "tiered", "expert", "gpbo7", "saasbo7", "bofn7")
 MAIN4 = ("gpbo7", "bofn7", "expert", "random_filtered")
 MODEL_BASED = ("gpbo7", "gpbo7_cal", "gpbo7_score", "gpbo7_ei", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
+# the automated lab's methods that stay on hosted runners for five years; every other automated one goes to ORC
+AUTO_HOSTED = ("random_uniform", "random_filtered", "tiered", "expert")
+# the methods whose models can pass fit_max's rows: gated at day 500 until the approximation's check has passed
+FITS = MODEL_BASED + ("random_filtered",)
+SCREEN_ARMS = ("tiered", "expert", "gpbo7", "random_uniform")
+SCREENS = ("right", "wrong")
 # the arms with no old start: every design they test is their own, inside the mineral-burden cap since fault 2. The
 # others first make the old planner's start (``OLD_START``; ``tiered`` and ``pkgfn3_ga`` its eight designs), which is
 # not capped and is the same for all of them within a seed: in stage 0 every such arm of a lab and seed tested the same
 # over-cap designs (e.g. conventional seed 1: designs 49, 54, 60 and 66), and the planners' own score gives them 0
 NO_OLD_START = ("random_uniform", "random_filtered", "expert")
-RESTARTS_MAX = 100                                   # stage 0's automated gpbo7 needed up to 30 memory restarts a year
-DAYS = 365
-MAP_KB, FB_KB = 3500000, 8000000                     # jobs606.MEM_KB: a run's address-space cap
+RESTARTS_MAX = 500                                   # stage 0's automated gpbo7 needed up to 30 memory restarts a year
+DAYS = 1826
+YEAR1 = 365
+READOUTS = (365, 730, 1096, 1826)
+KEEP5 = "120,240,365,730,1096"
+FIT_MAX = 1000
+FIT_MAX_CHECK = 150                                  # approx1: the cap scaled down so that it engages within year 1
+GATE_H = 12000                                       # the gate: day 500
+MAP_KB, FB_KB = 6000000, 8000000                     # a run's address-space cap (two runs share a 16 GB runner)
 BIG_KB = ("gpbo7_cal", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
 SLOTS = 2
 MAX_PACKS = 256
 MODELS_EVERY = 30
-GROUPS = ("wave1", "stage2", "stage2b", "stage2c", "selftest")
-DEFAULT = GROUPS[:-1]
-FAST = __import__("os").environ.get("S2_FAST", "1") != "0"
+GROUPS = ("wave1", "conv", "conv_screen", "auto", "auto_screen", "approx1", "orc", "selftest")
+DEFAULT = ("wave1", "conv", "conv_screen", "auto", "auto_screen", "approx1")
+FAST = os.environ.get("S2_FAST", "1") != "0"
+FITCAP_OK = os.environ.get("S2_FITCAP_OK", "0") == "1"
 
-# stage 2's prices (plan/costs_s0.json, written by plan/reprice_s0.py): a run's year-1 CPU-h, mean and high end
+# year 1's prices (plan/costs_s0.json, written by plan/reprice_s0.py): a run's year-1 CPU-h, mean and high end
 _COSTS = json.loads((PILOT / "plan" / "costs_s0.json").read_text())["year1"]
 PRICE = {tuple(k.split("|")): (v["h"], v["run_hi"]) for k, v in _COSTS.items()}
-# the share of a year's CPU spent by each day, from the full-year check (stage0/results/runs/vertical_*_s0, the code
-# stage 2 runs): the slow automated planners' curve, to project a stopped run's year (stop rule 7)
+# five years' prices (y5/cost/costs_y5.json, written by y5/cost/project_y5.py): CPU-h by readout day, mean and high
+_Y5 = PILOT / "y5" / "cost" / "costs_y5.json"
+PRICE5 = {}
+if _Y5.exists():
+    for k, v in json.loads(_Y5.read_text())["runs"].items():
+        PRICE5[tuple(k.split("|"))] = v
+# the share of a year's CPU spent by each day, from the full-year check (stage0/results/runs/vertical_*_s0): the slow
+# automated planners' curve, to project a stopped run's year (stop rule 7, year 1)
 CURVE = {
     "gpbo7_cal": {30: 0.0064, 60: 0.0129, 90: 0.0194, 120: 0.0259, 150: 0.0382, 180: 0.0635, 210: 0.0899,
                   240: 0.1502, 270: 0.2451, 300: 0.3741, 330: 0.6179, 365: 1.0},
@@ -104,34 +140,77 @@ def arms(version):
     return TWIN12 if version == "full" else CORE7
 
 
-def _job(group, lab, pol, seed, days=DAYS, extra=None):
-    name = f"{lab}_{pol}_s{seed}" + (f"_d{days}" if days != DAYS else "")
+def price(lab, pol, days=DAYS):
+    """A run's CPU-h to ``days`` (mean, high end): five years' projection where there is one, else year 1's price."""
+    p5 = PRICE5.get((lab, pol))
+    if p5 and days > YEAR1:
+        d = str(min(READOUTS, key=lambda r: abs(r - days)))
+        return p5["cpu_h"][d], p5["cpu_h_hi"][d]
+    h, hi = PRICE.get((lab, pol), (0.05, 0.1))
+    return h, hi
+
+
+def _job(group, lab, pol, seed, days=DAYS, extra=None, screen=None, where="hosted"):
+    name = f"{lab}_{pol}" + (f"_{screen}" if screen else "") + f"_s{seed}" + (f"_d{days}" if days != DAYS else "")
     opts = {"name": name, "fast": "1" if FAST else "0", "models": str(MODELS_EVERY if days >= 60 else 10)}
-    if seed <= 1 and days == DAYS:
-        opts["keep"] = "120,240,365"
+    if days == DAYS:
+        opts.update(prune="1", fit_max=str(FIT_MAX))
+        if seed <= 1:
+            opts["keep"] = KEEP5
+        if lab == "vertical" and pol in FITS and not FITCAP_OK:
+            opts["stop_h"] = str(GATE_H)
+    if screen:
+        opts["screen"] = screen
     opts.update(extra or {})
-    h, hi = PRICE.get((lab, pol), (0.05, 0.1)) if days == DAYS else (0.02, 0.05)
+    if days == DAYS:
+        h, hi = price(lab, pol, days)
+    elif days == YEAR1:
+        h, hi = PRICE.get((lab, pol), (0.05, 0.1))
+    else:
+        h, hi = 0.02, 0.05
     return dict(name=name, group=group, lab=lab, policy=pol, seed=int(seed), days=int(days), opts=opts,
-                mem_kb=FB_KB if pol in BIG_KB else MAP_KB, cpu_h=h, cpu_h_hi=hi)
+                mem_kb=FB_KB if pol in BIG_KB else MAP_KB, cpu_h=h, cpu_h_hi=hi, screen=screen, where=where)
 
 
 def all_jobs(version="full"):
     A = arms(version)
     out = []
-    for lab in LABS:
+    for lab in LABS:                                  # the first wave: seeds 0 and 1 of everything, hosted
         for pol in A:
             for s in (0, 1):
                 out.append(_job("wave1", lab, pol, s))
-    for lab in LABS:
-        for pol in A:
-            for s in range(2, 16):
-                out.append(_job("stage2", lab, pol, s))
+        for pol in SCREEN_ARMS:
+            for scr in SCREENS:
+                for s in (0, 1):
+                    out.append(_job("wave1", lab, pol, s, screen=scr))
     for pol in A:
-        for s in range(16, 32):
-            out.append(_job("stage2b", "conventional", pol, s))
-    for pol in MAIN4:
-        for s in range(16, 32):
-            out.append(_job("stage2c", "vertical", pol, s))
+        for s in range(2, 32):
+            out.append(_job("conv", "conventional", pol, s))
+    for pol in SCREEN_ARMS:
+        for scr in SCREENS:
+            for s in range(2, 16):
+                out.append(_job("conv_screen", "conventional", pol, s, screen=scr))
+    for pol in A:
+        for s in range(2, 32):
+            if pol in AUTO_HOSTED:
+                out.append(_job("auto", "vertical", pol, s))
+            else:
+                out.append(_job("orc", "vertical", pol, s, where="orc"))
+    for pol in SCREEN_ARMS:
+        for scr in SCREENS:
+            for s in range(2, 16):
+                if pol in AUTO_HOSTED:
+                    out.append(_job("auto_screen", "vertical", pol, s, screen=scr))
+                else:
+                    out.append(_job("orc", "vertical", pol, s, screen=scr, where="orc"))
+    # the approximation's check (y5/README.md): one automated year with the cap scaled down to 150 rows, so that it
+    # engages (the models have 150 rows by about day 200 and 410-463 at day 365), against the same year exact, paired
+    for pol, seeds in (("gpbo7", range(16)), ("gpbo7_cal", range(16)), ("bofn7", range(4))):
+        for s in seeds:
+            for m in (FIT_MAX_CHECK, 0):
+                j = _job("approx1", "vertical", pol, s, days=YEAR1, extra={"fit_max": str(m), "prune": "1"})
+                j["name"] = j["opts"]["name"] = f"vertical_{pol}_s{s}_d365_fm{m}"
+                out.append(j)
     for lab, pol in (("conventional", "gpbo7"), ("vertical", "random_filtered")):
         out.append(_job("selftest", lab, pol, 0, days=20))
     return out
@@ -188,6 +267,8 @@ def fresh_names(fresh, ledger):
 def select(version="full", groups=None, only=None, ledger=None, fresh=()):
     if ledger is not None and ledger.get("version") not in (None, version):
         raise SystemExit(f"the ledger is for version {ledger['version']}, not {version}: one version a campaign")
+    if "orc" in (groups or ()):
+        raise SystemExit("the orc group runs on ORC (jobs_s2.py orc; y5/orc/), not on hosted runners")
     J = [j for j in all_jobs(version) if j["group"] in (groups or DEFAULT)]
     if only:
         keep = set(only)
@@ -285,6 +366,12 @@ def checks(d):
         if fj.exists():
             F = [json.loads(x) for x in fj.read_text().splitlines() if x.strip()]
             r["fast"] = dict(fallback=sum(x.get("fallback", 0) for x in F), mismatch=sum(x.get("mismatch", 0) for x in F))
+            # five years: prune606's checks against BoTorch's own pruning, and fitcap606's capped fits (each line is
+            # one process's counters, so a run's total is their sum)
+            r["prune"] = dict(differ=sum(x.get("prune_differ", 0) for x in F),
+                              botorch=sum(x.get("prune_botorch", 0) for x in F))
+            r["fitcap"] = dict(capped=sum(x.get("fitcap_map_capped", 0) + x.get("fitcap_nuts_capped", 0) for x in F),
+                               max_rows=max([x.get("fitcap_max_rows", 0) for x in F] or [0]))
         r["models_files"] = len(list(sub.glob(f"{name}.models.d*.pt.xz")))
         if done:
             try:
@@ -424,7 +511,7 @@ def summary(L, version=None, groups=None):
         r = L["runs"].get(name) or dict(state="none")
         cnt.setdefault(r["state"], []).append(name)
     tot = len(runs)
-    out = [f"**Stage 2 ({version}), {tot} runs, after {len(L.get('dispatches') or [])} dispatch(es)**", "",
+    out = [f"**Five-year campaign ({version}), {tot} runs, after {len(L.get('dispatches') or [])} dispatch(es)**", "",
            "| State | Runs |", "|---|---|"]
     for k in COUNT_ORDER:
         out.append(f"| {LABEL[k]} | {len(cnt.get(k, []))} |")
@@ -450,7 +537,7 @@ def verdict(L, tests="none"):
     for name, r in sorted(L["runs"].items()):
         c = r.get("checks") or {}
         pol, lab = c.get("policy"), c.get("lab")
-        year = (c.get("horizon") or DAYS) >= DAYS          # rules 2, 3 and 7 are for year-long runs (not selftest)
+        year = (c.get("horizon") or DAYS) >= YEAR1         # rules 2, 3 and 7 are for runs of a year or more
         if r["state"] == "failed":
             bad.append(("1 raised", name, r.get("why")))
         if r["state"] == "refused":
@@ -499,24 +586,45 @@ def verdict(L, tests="none"):
         if w.get("notpsd") or w.get("traceback"):
             bad.append(("6 errors in the log", name, f"NotPSDError {w.get('notpsd', 0)}, tracebacks {w.get('traceback', 0)}"))
         if year and pol and lab and c.get("cpu_h") is not None:
-            price, hi = PRICE.get((lab, pol), (None, None))
+            day = c.get("day") or 0.0
+            hi = price_hi_at(lab, pol, day, c.get("horizon") or DAYS)
             if hi:
-                proj = c["cpu_h"]
-                day = c.get("day") or 0.0
-                if c.get("state") != "done" and pol in CURVE_OF and day >= 240:
-                    proj = c["cpu_h"] / curve_at(CURVE[CURVE_OF[pol]], day)
-                if c["cpu_h"] > 2 * hi or (day >= 240 and proj > 2 * hi):
-                    bad.append(("7 cost", name, f"{c['cpu_h']:.1f} CPU-h by day {day:g}, the year projected at "
-                                                f"{proj:.1f} against a run's high end of {hi:.1f}"))
+                if c["cpu_h"] > 2 * hi:
+                    bad.append(("7 cost", name, f"{c['cpu_h']:.1f} CPU-h by day {day:g}, against twice the high end "
+                                                f"of its price to that day ({hi:.1f})"))
+        fc = c.get("fitcap") or {}
+        if fc.get("capped") and "_fm" not in name and not FITCAP_OK:
+            bad.append(("9 approximation", name, f"{fc['capped']} hyperparameter fits on a subset (fit_max) before "
+                                                 "the check approx1 passed"))
     if tests == "failed":
         bad.append(("8 tests", "tests job", "failed"))
     return [b for b in bad if b[0] not in acked.get(b[1], ())]
 
 
 def _seed(name):
-    """A run's seed from its name (``LAB_POLICY_sSEED``, with ``_dDAYS`` for a short run)."""
-    m = re.search(r"_s(\d+)(?:_d\d+)?$", name)
+    """A run's seed from its name (``LAB_POLICY_sSEED``, with ``_dDAYS`` for a shorter run and ``_fmM`` for
+    approx1's)."""
+    m = re.search(r"_s(\d+)(?:_d\d+)?(?:_fm\d+)?$", name)
     return int(m.group(1)) if m else None
+
+
+def price_hi_at(lab, pol, day, horizon=DAYS):
+    """The high end of a run's price to ``day``: year 1's price along its CPU curve (the slow planners' full-year
+    share, linear otherwise), then the five-year projection's high end by readout, linear between them."""
+    _, hi1 = PRICE.get((lab, pol), (None, None))
+    if not hi1:
+        return None
+    if day <= YEAR1 or horizon <= YEAR1:
+        share = curve_at(CURVE[CURVE_OF[pol]], day) if pol in CURVE_OF else min(1.0, max(day, 30.0) / YEAR1)
+        return hi1 * max(share, 0.05)
+    p5 = PRICE5.get((lab, pol))
+    if not p5:
+        return hi1 * day / YEAR1
+    pts = [(YEAR1, hi1)] + [(r, p5["cpu_h_hi"][str(r)]) for r in READOUTS if r > YEAR1]
+    for (d0, v0), (d1, v1) in zip(pts, pts[1:]):
+        if day <= d1:
+            return v0 + (v1 - v0) * (day - d0) / (d1 - d0)
+    return pts[-1][1]
 
 
 def curve_at(cur, day):
@@ -540,6 +648,10 @@ def notes(L):
         m = (c.get("fast") or {}).get("mismatch")
         if m:
             out.append(f"- `{name}`: {m} acquisitions went back to BoTorch's own path (a speed-cut check disagreed)")
+        dp = (c.get("prune") or {}).get("differ")
+        if dp:
+            out.append(f"- `{name}`: prune606 kept other points than BoTorch's pruning in {dp} check(s); every later "
+                       "pruning of that process went BoTorch's way")
         if c.get("over_cap_ids") and c.get("policy") not in NO_OLD_START:
             out.append(f"- `{name}`: {len(c['over_cap_ids'])} old-start designs over the mineral-burden cap tested "
                        f"(designs {', '.join(map(str, c['over_cap_ids'][:8]))})")
@@ -556,6 +668,30 @@ def progress(old, new):
         if r["state"] == "stopped" and r.get("day", 0) > (p.get("day") or 0) + 1e-9:
             return True
     return False
+
+
+# ORC's resources a run, by planner (y5/cost/costs_y5.json has the basis): address space at about 4,800 aluminum rows,
+# and threads (BLAS and JAX) for the n^3 work, which threads well at these sizes
+ORC_MEM_GB = {"gpbo7": 12, "gpbo7_score": 8, "gpbo7_ei": 12, "gpbo7_cal": 24, "saasbo7": 48, "bofn7": 16,
+              "bofn7_noreuse": 16, "pkgfn3_ga": 16}
+ORC_CPUS = {"gpbo7": 8, "gpbo7_score": 8, "gpbo7_ei": 8, "gpbo7_cal": 16, "saasbo7": 16, "bofn7": 16,
+            "bofn7_noreuse": 16, "pkgfn3_ga": 16}
+
+
+def orc_jobs(version="full"):
+    """The runs that go to ORC (group ``orc``), one dict each, for y5/orc/: the same names, arguments and gate as a
+    hosted run, the address space and threads ORC gives it, and its price by readout."""
+    out = []
+    for j in all_jobs(version):
+        if j["where"] != "orc":
+            continue
+        p5 = PRICE5.get((j["lab"], j["policy"])) or {}
+        out.append(dict(name=j["name"], lab=j["lab"], policy=j["policy"], seed=j["seed"], days=j["days"],
+                        screen=j["screen"], opts=dict(j["opts"]), mem_gb=ORC_MEM_GB.get(j["policy"], 8),
+                        cpus=ORC_CPUS.get(j["policy"], 4), gpu=False, est_cpu_h=round(j["cpu_h"], 1),
+                        est_cpu_h_hi=round(j["cpu_h_hi"], 1),
+                        est_cpu_h_by_day={d: round(v, 1) for d, v in (p5.get("cpu_h") or {}).items()}))
+    return out
 
 
 def _args(argv):
@@ -588,9 +724,10 @@ def main(argv):
         J = select(version, groups, only, L, fresh)
         P = packs(J, L, fresh)
         planned = {m for p in P for m in p["members"].split()}
-        print(f"Stage 2, version `{version}`" + (f", groups {', '.join(groups)}" if groups else "") + ": "
+        print(f"Five-year campaign, version `{version}`" + (f", groups {', '.join(groups)}" if groups else "") + ": "
               f"{len(J)} runs to run, {len(P)} packs (hosted jobs) this dispatch, {len(planned)} runs in them.\n")
-        print("| Group | Lab | Runs | CPU-h at the prices | Runs over one 4.5-hour link at a run's high end |")
+        print("| Group | Lab | Runs | CPU-h at the prices (to each run's horizon) | Runs over one 4.5-hour link at "
+              "a run's high end |")
         print("|---|---|---|---|---|")
         tot = [0, 0.0]
         for g in GROUPS:
@@ -604,6 +741,8 @@ def main(argv):
         print(f"| **all** | | **{tot[0]}** | **{tot[1]:.1f}** | |")
         if len(planned) < len(J):
             print(f"\n{len(J) - len(planned)} runs wait for the next dispatch (at most {MAX_PACKS} packs a dispatch).")
+    elif cmd == "orc":
+        print(json.dumps(orc_jobs(version), indent=1))
     elif cmd == "spec":
         j = by_name(pos[0], version)
         o = " ".join(f"{k}={v}" for k, v in j["opts"].items())
