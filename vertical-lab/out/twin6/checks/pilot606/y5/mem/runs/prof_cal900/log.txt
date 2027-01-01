@@ -1,0 +1,33 @@
+mem grown {'VmPeak': 2241.0, 'VmSize': 1860.3, 'VmHWM': 1612.4, 'VmRSS': 1231.1}
+grown {'ys': 797, 'log_el': 797, 'log_por': 900, 'log_crack': 900} {'ys': 0.28, 'log_el': 0.32, 'log_por': 3.55, 'log_crack': 0.18}
+mem acq_built {'VmPeak': 4980.1, 'VmSize': 2150.2, 'VmHWM': 4353.0, 'VmRSS': 1523.3}
+acq built 43.57 [{'n_in': 797, 'n_out': 151, 's': 19.176}] 157
+mem acq_botorch {'VmPeak': 4980.1, 'VmSize': 2263.0, 'VmHWM': 2664.8, 'VmRSS': 1637.1}
+botorch path per candidate 0.47002
+mem acq_fast {'VmPeak': 5072.2, 'VmSize': 2302.8, 'VmHWM': 4446.3, 'VmRSS': 1676.9}
+fast per candidate 0.00505 True 9.020268976200896e-10
+done 118.5
+	Command being timed: "python -P out/twin6/checks/pilot606/y5/prof/prof5y.py /tmp/art/state/state/vertical_gpbo7_cal_s0.d365.ckpt.xz 900 /tmp/prof/cal900/out.json parts=acq kind=gpbo7_cal lean=1 lean_check=0"
+	User time (seconds): 76.07
+	System time (seconds): 43.69
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1717308
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 20295907
+	Voluntary context switches: 806
+	Involuntary context switches: 2042
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+rc=0

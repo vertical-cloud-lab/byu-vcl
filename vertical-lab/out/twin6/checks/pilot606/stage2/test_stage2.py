@@ -78,21 +78,36 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
                                                                                     horizon=365, new_al=3)}}}
     assert [(r[0], r[1]) for r in S2.verdict(L)] == [("9 approximation", "vertical_gpbo7_s0")]
     assert S2._seed("vertical_gpbo7_s0_d365_fm100") == 0 and S2._seed("vertical_gpbo7_right_s12") == 12
-    # a run stopped at the gate waits there: not planned again while the dispatch says gate, and counted as held
+    # a run stopped at the gate waits there: not planned again while the dispatch says gate, and counted as held. The
+    # first wave's automated model-based runs carry on at ORC from the gate, and a run stopped for memory (pilot606
+    # mem_stop, 2027-01-01) at ORC's larger cap, so neither is planned here again whatever the dispatch says
+    ms = {"vmpeak_mb": 6700.0, "cap_mb": 7812.5}
     Lg = {"version": "full", "runs": {"vertical_gpbo7_s0": {"state": "stopped", "day": 471.0,
                                                             "checks": {"state": "stopped", "gate": 471.0}},
+                                      "vertical_random_filtered_s0": {"state": "stopped", "day": 585.0,
+                                                                      "checks": {"state": "stopped", "gate": 585.0}},
+                                      "conventional_saasbo7_s0": {"state": "stopped", "day": 700.0,
+                                                                  "checks": {"state": "stopped", "gate": 700.0,
+                                                                             "gate_why": "memory", "mem_stop": ms}},
                                       "vertical_gpbo7_s1": {"state": "stopped", "day": 480.0},
                                       "vertical_tiered_s0": {"state": "stopped", "day": 480.0}}}
+    held = {"vertical_gpbo7_s0", "vertical_random_filtered_s0", "conventional_saasbo7_s0"}
     nxt = {j["name"] for j in S2.select("full", groups=("wave1",), ledger=Lg)}
-    assert "vertical_gpbo7_s0" not in nxt and {"vertical_gpbo7_s1", "vertical_tiered_s0"} <= nxt
+    assert not held & nxt and {"vertical_gpbo7_s1", "vertical_tiered_s0"} <= nxt
     text, _ = S2.summary(Lg, "full", ("wave1",))
-    assert "held at the gate until approx1 is read (dispatch fit_max=gate) | 1 |" in text
-    # after approx1: 1000 releases them with the cap, 0 releases them exact
+    assert "held at the gate (dispatch fit_max=gate) | 3 |" in text
+    assert "automated model-based runs, which carry on at ORC | 1 |" in text
+    assert "stopped for memory, which carry on at ORC's larger cap | 1 |" in text
+    assert "`conventional_saasbo7_s0` stopped and saved, to carry on at day 700 (for memory: needed 6700.0 MB" in text
+    # after approx1: 1000 releases the hosted ones with the cap, 0 releases them exact; ORC's tails and the memory stop
+    # stay held
     for mode, fm in (("1000", "1000"), ("0", "0")):
         monkeypatch.setattr(S2, "FIT_MODE", mode)
         j = S2.by_name("vertical_gpbo7_s0")
         assert "gate_rows" not in j["opts"] and j["opts"]["fit_max"] == fm
-        assert "vertical_gpbo7_s0" in {j["name"] for j in S2.select("full", groups=("wave1",), ledger=Lg)}
+        nxt = {j["name"] for j in S2.select("full", groups=("wave1",), ledger=Lg)}
+        assert "vertical_random_filtered_s0" in nxt
+        assert "vertical_gpbo7_s0" not in nxt and "conventional_saasbo7_s0" not in nxt
     monkeypatch.setattr(S2, "FIT_MODE", "gate")
     # the orc group is never planned here, and its runs carry the same arguments and gate as a hosted run
     with pytest.raises(SystemExit):
@@ -108,7 +123,13 @@ def test_packs_two_a_job_most_cpu_first_and_at_most_256():
     P = S2.packs(J)
     assert len(P) == S2.MAX_PACKS
     names = [m for p in P for m in p["members"].split()]
-    assert len(names) == len(set(names)) == 2 * S2.MAX_PACKS
+    solo = {j["name"] for j in J if j["solo"]}
+    # 2027-01-01 (y5/mem/mem_y5.md): the first wave's automated gpbo7_cal and saasbo7 have a job and 14 GiB each
+    assert solo == {f"vertical_{p}_s{s}" for p in ("gpbo7_cal", "saasbo7") for s in (0, 1)}
+    assert all(S2.by_name(n)["mem_kb"] == S2.SOLO_KB == 14 * 1048576 for n in solo)
+    assert S2.by_name("conventional_saasbo7_s0")["mem_kb"] == S2.FB_KB
+    assert {p["m1"] for p in P if not p["m2"]} == solo and all(p["members"] == p["m1"] for p in P if p["m1"] in solo)
+    assert len(names) == len(set(names)) == 2 * S2.MAX_PACKS - len(solo)
     assert P[0]["cpu_h"] >= P[-1]["cpu_h"] and all(p["sources"] == "" for p in P)
 
 

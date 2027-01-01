@@ -64,7 +64,14 @@ approx1 was read (the review of 2027-01-01, finding 1).
 
 **Packs.** Two runs a job, one per physical core of a hosted runner (4 vCPUs on 2 cores, 16 GB), as in stage 0: the
 runs with the most CPU left first, two of the same lab and method together where they can be. At most 256 packs a
-dispatch (GitHub's limit on a matrix); the rest wait for the next dispatch.
+dispatch (GitHub's limit on a matrix); the rest wait for the next dispatch. ``SOLO`` runs (2027-01-01, y5/mem/mem_y5.md)
+have a job to themselves and a 14 GiB cap (``SOLO_KB``): the first wave's automated ``gpbo7_cal`` and ``saasbo7``,
+whose decisions between day 365 and the gate need more than half a runner.
+
+**Memory** (pilot606's ``gc`` and ``mem_stop``, both on in every run). A run that has needed more than 85 % of its cap
+stops and saves at a day's boundary, at the gate with ``gate_why: memory``, rather than raise on a later, larger day. It
+is held here whatever the dispatch's ``fit_max`` (``at_gate``) and carries on at ORC's larger cap (``orc606.sh import``;
+y5/orc/), as the first wave's automated model-based runs do from the gate.
 
 **The ledger** (``stage2-ledger``, carried from dispatch to dispatch): each run's state (``done``, ``stopped`` at a day,
 ``failed``, ``refused``, ``missing``: planned but no record came back, as when GitHub loses a runner, or ``none``: not
@@ -115,6 +122,10 @@ GATE_ROWS = 900                                      # the gate: a run stops whe
 MAP_KB, FB_KB = 6000000, 8000000                     # a run's address-space cap (two runs share a 16 GB runner)
 BIG_KB = ("gpbo7_cal", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
 SLOTS = 2
+# five years (2027-01-01, y5/mem/mem_y5.md): runs with a hosted job to themselves and SOLO_KB, the first wave's automated
+# gpbo7_cal and saasbo7 (their decisions at 900 rows need more than FB_KB; the gate is hosted's last day for them)
+SOLO = (("vertical", "gpbo7_cal"), ("vertical", "saasbo7"))
+SOLO_KB = 14 * 1048576
 MAX_PACKS = 256
 MODELS_EVERY = 30
 GROUPS = ("wave1", "conv", "conv_screen", "auto", "auto_screen", "approx1", "orc", "selftest")
@@ -202,8 +213,10 @@ def _job(group, lab, pol, seed, days=DAYS, extra=None, screen=None, where="hoste
         h, hi = PRICE.get((lab, pol), (0.05, 0.1))
     else:
         h, hi = 0.02, 0.05
+    solo = days == DAYS and where == "hosted" and (lab, pol) in SOLO
     return dict(name=name, group=group, lab=lab, policy=pol, seed=int(seed), days=int(days), opts=opts,
-                mem_kb=FB_KB if pol in BIG_KB else MAP_KB, cpu_h=h, cpu_h_hi=hi, screen=screen, where=where)
+                mem_kb=SOLO_KB if solo else (FB_KB if pol in BIG_KB else MAP_KB), solo=solo, cpu_h=h, cpu_h_hi=hi,
+                screen=screen, where=where)
 
 
 def all_jobs(version="full"):
@@ -291,10 +304,21 @@ def plannable(j, L, fresh=()):
     return r["state"] in PLANNABLE
 
 
+def orc_tail(j):
+    """The first wave's automated model-based runs: hosted to the gate, then ORC (y5/orc/orc606.py ``runs``)."""
+    return j["group"] == "wave1" and j["lab"] == "vertical" and j["policy"] in MODEL_BASED
+
+
+def gate_why(r):
+    return (r.get("checks") or {}).get("gate_why") or r.get("gate_why")
+
+
 def at_gate(j, r):
-    """Stopped at the gate (its status says so) and still gated by the dispatch."""
-    return (r.get("state") == "stopped" and j["opts"].get("gate_rows") is not None
-            and ((r.get("checks") or {}).get("gate") is not None or r.get("gate") is not None))
+    """Stopped at the gate (its status says so) and held here: while the dispatch is gated; whatever it says, a run
+    stopped for memory (pilot606 ``mem_stop``) and the first wave's automated model-based runs, which carry on at ORC."""
+    if r.get("state") != "stopped" or ((r.get("checks") or {}).get("gate") is None and r.get("gate") is None):
+        return False
+    return gate_why(r) == "memory" or orc_tail(j) or j["opts"].get("gate_rows") is not None
 
 
 def remaining(j, L):
@@ -335,6 +359,9 @@ def packs(J, ledger=None, fresh=()):
         raise SystemExit(f"more than {MAX_PACKS * SLOTS} runs to restart (fresh=): split them over dispatches")
     rows, cur = [], []
     for j in order:
+        if j.get("solo"):                            # a job to itself (SOLO), in its place in the order
+            rows.append([j])
+            continue
         cur.append(j)
         if len(cur) == SLOTS:
             rows.append(cur)
@@ -392,6 +419,8 @@ def checks(d):
         r["horizon"] = j["days"]
         if not done and st.get("gate") is not None:
             r["gate"] = st["gate"]                       # stopped at the gate (pilot606 gate_rows)
+            if st.get("gate_why"):                       # ``memory``: pilot606 mem_stop (held; carries on at ORC)
+                r["gate_why"], r["mem_stop"] = st["gate_why"], st.get("mem_stop")
         r["cpu_h"] = _segments_cpu_h(st) if st else None
         rec = sub / f"{name}.rec.json"
         if done and rec.exists():
@@ -571,13 +600,23 @@ def summary(L, version=None, groups=None):
     for k in COUNT_ORDER:
         out.append(f"| {LABEL[k]} | {len(cnt.get(k, []))} |")
     gate = sorted(n for n in cnt.get("stopped", []) if at_gate(runs[n], L["runs"][n]))
-    out.append(f"| of the stopped: held at the gate until approx1 is read (dispatch fit_max={FIT_MODE}) | {len(gate)} |")
+    memo = [n for n in gate if gate_why(L["runs"][n]) == "memory"]
+    tails = [n for n in gate if n not in memo and orc_tail(runs[n])]
+    out.append(f"| of the stopped: held at the gate (dispatch fit_max={FIT_MODE}) | {len(gate)} |")
+    out.append(f"| of those: the first wave's automated model-based runs, which carry on at ORC | {len(tails)} |")
+    out.append(f"| of those: stopped for memory, which carry on at ORC's larger cap | {len(memo)} |")
     for k in ("failed", "refused", "restore-error", "missing", "stopped"):
         for n in sorted(cnt.get(k, [])):
             r = L["runs"].get(n, {})
             extra = f" at day {r.get('day', 0):g}" if k == "stopped" else (f": {r.get('why')}" if r.get("why") else "")
             if k == "stopped" and at_gate(runs[n], r):
-                extra += f" (the gate: a model at {GATE_ROWS} rows)"
+                if gate_why(r) == "memory":
+                    ms = (r.get("checks") or {}).get("mem_stop") or r.get("mem_stop") or {}
+                    extra += (f" (for memory: needed {ms.get('vmpeak_mb')} MB of {ms.get('cap_mb')} MB; carries on at "
+                              "ORC, orc606.sh import)")
+                else:
+                    extra += f" (the gate: a model at {GATE_ROWS} rows" + ("; carries on at ORC)" if orc_tail(runs[n])
+                                                                           else ")")
             if k == "missing":
                 extra = f" ({r.get('missing', 1)} time{'s' if r.get('missing', 1) > 1 else ''})"
             if k == "restore-error":

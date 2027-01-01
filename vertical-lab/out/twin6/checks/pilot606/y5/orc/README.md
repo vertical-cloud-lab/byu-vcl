@@ -122,7 +122,7 @@ Year 5 for every method (288 runs):
 | `pkgfn3_ga` | 32 | 248,372 (1,614,188) | 155,233 | 486 (3,155) | 6,209 (88,276) |
 | **All** | 288 | **916,790 (3,983,142)** | **572,993** | | |
 
-**Your ~880,000 estimate checks out.** Year 5 for the 8 model-based methods, 30 seeds each, at 16 threads, from
+**The ~880,000 estimate on the PR (written by Claude Code for Sterling) checks out.** Year 5 for the 8 model-based methods, 30 seeds each, at 16 threads, from
 `costs_y5.md`'s ORC column: 1,848 h × 16 cores × 30 seeds = **886,992 core-hours** (3,598,944 at the high end).
 - `orc_cost.py`'s own model gives 831,984 for the same runs, because it leaves out the engine and each link's
   restore and save.

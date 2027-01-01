@@ -1,0 +1,99 @@
+{
+ "state": "vertical_gpbo7_cal_s0.d365.ckpt.xz",
+ "N": 2500,
+ "kind": "gpbo7_cal",
+ "pin": {
+  "pin": "unpinned (no AVX-512)",
+  "late": false
+ },
+ "parts": [
+  "acq"
+ ],
+ "threads": 1,
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "clock": "cpu",
+ "load_s": 3.0,
+ "cond_s": {
+  "ys": 4.06,
+  "log_el": 3.98,
+  "log_por": 70.06,
+  "log_crack": 3.19
+ },
+ "rows": {
+  "ys": 2214,
+  "log_el": 2214,
+  "log_por": 2500,
+  "log_crack": 2500
+ },
+ "kinds": {
+  "ys": "SingleTaskGP",
+  "log_el": "SingleTaskGP",
+  "log_por": "FullyBayesianSingleTaskGP",
+  "log_crack": "SingleTaskGP"
+ },
+ "gc": true,
+ "mem": {
+  "grown": {
+   "VmPeak": 10063.7,
+   "VmSize": 3498.6,
+   "VmHWM": 9435.0,
+   "VmRSS": 2869.5
+  },
+  "acq_built": {
+   "VmPeak": 10063.7,
+   "VmSize": 4561.5,
+   "VmHWM": 9025.6,
+   "VmRSS": 3934.8
+  },
+  "acq_botorch": {
+   "VmPeak": 11624.1,
+   "VmSize": 5043.5,
+   "VmHWM": 10998.3,
+   "VmRSS": 4418.8
+  },
+  "acq_fast": {
+   "VmPeak": 11624.1,
+   "VmSize": 4851.5,
+   "VmHWM": 9318.8,
+   "VmRSS": 4226.8
+  }
+ },
+ "acq_build_s": 141.7,
+ "prunes": [],
+ "prune606": {
+  "lean": 2,
+  "botorch": 0,
+  "all_infeasible": 0,
+  "symeig": 0,
+  "checked": 0,
+  "differ": 0,
+  "max_n": 2264,
+  "lean_cpu_s": 140.069704052,
+  "check_cpu_s": 0.0,
+  "check_failed": 0,
+  "check_skipped_mem": 0
+ },
+ "n_base_kept": 170,
+ "n_pend": 5,
+ "chunk": 8,
+ "acq_botorch_per_cand_s": 1.96006,
+ "acq_botorch_n": 16,
+ "fast_engaged": true,
+ "fast_chunk": 64,
+ "acq_fast_per_cand_s": 0.03078,
+ "fast_stats": {
+  "fast": 1,
+  "slow": 1,
+  "fallback": 0,
+  "checked": 1,
+  "mismatch": 0,
+  "max_abs_obj": 0.0,
+  "max_rel_obj": 0.0,
+  "max_abs_samples": 3.83124643121846e-11,
+  "map_dup": 3,
+  "map_nodup": 0,
+  "slow_cpu_s": 3.9206915390000177
+ },
+ "acq_fast_vs_botorch_max_abs": 1.1532108601386426e-11,
+ "total_cpu_s": 391.7
+}

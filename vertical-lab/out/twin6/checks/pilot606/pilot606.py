@@ -37,7 +37,13 @@ fresh process (``os.execv``, same arguments, the job's clock kept in ``P606_T_JO
 and no Python allocation grows; torch's own memory does), and a fresh process starts clean. A resumed run keeps its
 rules and keyed random draws, but not always every last bit: step 1's ``gpbo7_cal`` test (``step1/memstop606.py``)
 matched the unbroken run's picks through decision 21, and then last-bit differences in two simulated measurements
-changed 3 of the 8 proposals at decision 22. ``mem_restart=0`` turns it off.
+changed 3 of the 8 proposals at decision 22. ``mem_restart=0`` turns it off. Five years (2027-01-01,
+y5/mem/mem_y5.md) found what that growth was: garbage in reference cycles (every GPyTorch module is one, through its
+own ``load_state_dict`` pre-hook), which only Python's cycle collector frees, and JAX's compilation caches (one
+compiled NUTS sampler per row count). ``gc=1`` (default) clears JAX's caches and collects after each planner decision
+or refit and each day's hooks, with no decision changed (checked from a day-365 state to day 378); ``mem_stop=F``
+(default 0.85) stops and saves a run whose process has needed more than F of its cap, at the gate with ``gate_why:
+memory``, rather than let a later day raise.
 
 **Files** (``OUT_DIR``): ``NAME.row.pkl.xz`` (the row), ``NAME.trace.json.xz`` (every design: lots, runs, builds, tests
 and the truth beside them; round 7's trace), ``NAME.rec.json`` (both rules at every date, the confirmations sent and
@@ -108,7 +114,10 @@ RESTARTS = int(os.environ.get("P606_RESTARTS", "0"))
 # day and 0.91 GB after two, and the memory restarts came ever sooner (what step 1 took for torch's own growth).
 # ``gc=1`` (the default): a full collection at the hour's step after any planner decision or refit, and after each
 # day's protocol hooks. It frees only what nothing can reach and draws no random number, so it changes nothing a run
-# computes (checked decision by decision, y5/mem/). ``gc=0``: off, as every run before it
+# computes (checked decision by decision, y5/mem/). It also empties JAX's compilation caches first (``jax.clear_caches``):
+# every NUTS fit at a new row count traces and compiles its sampler again, and JAX keeps every version (about 0.4 GB on
+# a day of the copper campaign's refits in the same state); a later fit compiles again, to the same program.
+# ``gc=0``: off, as every run before it
 GC_DEC = kv.pop("gc", "1") == "1"
 # ``mem_stop=F`` (default 0.85): at a day's boundary, a run whose process has needed more than F of its address-space cap
 # (VmPeak) stops and saves, recorded as at the gate with ``gate_why: memory`` in NAME.status.json, rather than raise on a
@@ -342,6 +351,9 @@ def _gc_step(tw, g):
     _GC["key"] = key
     import gc
     t0 = time.process_time()
+    jx = sys.modules.get("jax")
+    if jx is not None:                                   # JAX's compiled NUTS samplers, one per row count (GC_DEC)
+        jx.clear_caches()
     gc.collect()
     _GC["n"] += 1
     _GC["s"] += time.process_time() - t0

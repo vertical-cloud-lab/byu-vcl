@@ -1,7 +1,9 @@
 # PR 606, five years: one campaign to day 1,826 (2027-01-01; simulated)
 
-**Status: reviewed twice; code locked at `b4b113d`; ready to start on hosted runners once Sterling has chosen on the
-MAP cut (section 10 item 9: `cut_gpbo7` failed its rule here); ORC package written, not run** (2027-01-01, 06:55 UTC).
+**Status: reviewed twice; memory past day 365 fixed (no decision changed) and the code locked again at the campaign's
+new commit, CAMPAIGN_SHORT (section 8); ready to start on hosted runners once Sterling has chosen on the MAP cut
+(section 10 item 9) and read the two memory checks (`gate_gpbo7_cal`, `saasbo7_day0`); ORC package written, not run**
+(2027-01-01, 08:40 UTC). Memory: [`mem/mem_y5.md`](mem/mem_y5.md).
 Sterling, 2027-01-01: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder reworks the benchmark around that. Nothing here has
 been dispatched, and no ORC job has run. Everything is simulated: a digital twin of two alloy-discovery labs, not a
 real lab. Measured numbers are marked as measured. Everything else is projected.
@@ -18,7 +20,7 @@ table below says what each part is now. A part is called done only once its file
 | 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`, uncapped network nodes); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of the cuts: `cut_gpbo7_score` run here at the campaign's code and passed (260 of 260 aluminum decisions identical); `cut_gpbo7` run here and **failed its rule** (identical decisions): 179 of 256 identical, then the arms part inside one decision's search, with inputs and fits bit-identical (section 3; Sterling's choice, section 10 item 9); `cut_gpbo7_cal` **not yet run** (checks606); `approx1` (the approximation's check) designed and revised after the review (32 pairs, `fit_max=100`, one-sided), not run; costs projected with the lab's own protocol fits, measured only in year 1 and in single fits |
 | 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | committed; the oracles for seeds 8 to 31 computed and committed (`../oracle/oracle606.md`: no run beats its seed's oracle) |
 | 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | the screen cases are in the job list (committed); the authors' pKGFN for ORC: their code copied (`msnt/SOURCES.md`) and its 60 runs packaged (`orc/pkgfn_msnt.sbatch`), **not run** |
-| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review done, 10 findings, each fixed or listed, then a second review of the fixes, 7 findings, each fixed or listed (section 9); the campaign's commit is `b4b113d` (section 8) |
+| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review done, 10 findings, each fixed or listed, then a second review of the fixes, 7 findings, each fixed or listed (section 9); the campaign's commit was `b4b113d` and is now CAMPAIGN_SHORT, after the memory fix (section 8) |
 
 ## 1. One campaign, with readouts from the same runs
 
@@ -110,7 +112,8 @@ Two exact speed cuts, each on by default in every run that can use it, and each 
 |---|---|---|---|
 | automated `gpbo7`, seed 0, `fast_map=1` against `0`, to day 365 | aluminum 256 and 264 | **179, then they part.** At decision 179 (day 311) both arms' inputs and all four models' hyperparameters are bit-identical and the batch's first pick is the same; the genetic search's path then parts and the batch's other two picks differ. Until then the same designs' acquisition values agree to about 1e-11 | aluminum planner 658 s against 3,128 s (4.8 times less) ([`checks/local/cut_gpbo7/`](checks/local/cut_gpbo7/), `analysis.txt`; this session's runner, code of `b4b113d`) |
 | automated `gpbo7_score`, seed 0, `fast_map=1` against `0`, to day 365 (the one-model list, finding 5) | aluminum 260, copper 9 | **all**, and the runs' rows (best new alloy, new alloys, spend, demonstrated, spend curve) | aluminum planner 322 s against 1,220 s (3.8 times less); whole run 832 s against 1,709 s ([`checks/local/cut_gpbo7_score/`](checks/local/cut_gpbo7_score/), this session's runner, code of `b4b113d`) |
-| automated `gpbo7_cal`, seed 0, `prune=1` against `0` | not run yet (checks606 `cut_gpbo7_cal`) | | |
+| automated `gpbo7_cal`, seed 0, `prune=1` against `0`, to day 240 | aluminum 74 | **all** (checks606 on a hosted EPYC 7763, run 53095172090, `b4b113d`) | |
+| the same three on hosted runners (EPYC 7763, run 53095172090, `b4b113d`) | `gpbo7` aluminum 217, copper 43; `gpbo7_score` aluminum 228, copper 8 | **all**: `cut_gpbo7` passed there | |
 
 - **What "exact" means, after `cut_gpbo7`.** Each cut gives the values of the path it replaces to about 1e-11, from
   the same fits: exact to floating point, not bit for bit. Over a year, `gpbo7_score`'s 260 decisions came out
@@ -122,6 +125,12 @@ Two exact speed cuts, each on by default in every run that can use it, and each 
   `cut_gpbo7` failed. Keeping the cut means revising the rule after seeing the result, so it is Sterling's choice
   (section 10 item 9). It is not settled by dispatching `fast=0`, which would also turn off stage 0's cut for the
   fully Bayesian planners.
+- **BoTorch's own path also parts between CPU models** (from the PR, 2027-01-01, written by Claude Code for
+  Sterling). With `fast_map=0` and seed 0, `gpbo7_score` made 228 aluminum decisions by day 365 on an EPYC 7763
+  (hosted, `b4b113d`) and 260 on an EPYC 9V45 (an earlier Claude session's runner, the same twin code); `gpbo7` made 217
+  and 264. On each machine `gpbo7_score` was identical with and without the cut, and `gpbo7` was identical on the EPYC
+  7763. So the same path, with no cut, gives two runs that part on two CPU models, as `cut_gpbo7`'s two arms parted
+  on one. The rule is left as it is for now; whether to keep the cut is Sterling's choice (section 10 item 9).
 - **Tried or weighed, and not used.** Larger candidate chunks: already 256 on the MAP path. Pruning MAP lists the
   lean way: BoTorch already samples a list of MAP models block by block. More threads and GPUs: they change no
   number, so they are left to the ORC timing test (section 6), which measures them before any run depends on them.
@@ -145,10 +154,10 @@ harm matters) on B at day 365 (the true utility of the best alloy tested), cappe
 if the one-sided 95 % lower bound is above −0.02 for all three, shows harm if an upper bound is below −0.02, and is
 otherwise inconclusive. R, and B at days 240 and 300, are reported alongside
 ([`approx/approx_y5.py`](approx/approx_y5.py)). As first drafted it was `fit_max=150`, equivalence within ±0.02 and
-72 runs (`gpbo7` and `gpbo7_cal` seeds 0 to 15, `bofn7` seeds 0 to 3). Sterling's question and the review of
-2027-01-01 (finding 2) changed all three, as below.
+72 runs (`gpbo7` and `gpbo7_cal` seeds 0 to 15, `bofn7` seeds 0 to 3). A question on the PR (written by Claude Code
+for Sterling) and the review of 2027-01-01 (finding 2) changed all three, as below.
 
-### Is that check harsher than the real cap, and can it settle ±0.02? (Sterling's question, 2027-01-01)
+### Is that check harsher than the real cap, and can it settle ±0.02? (a question on the PR, written by Claude Code for Sterling, 2027-01-01)
 
 **Harsher? As drafted, only in one respect.** The draft said a cap of 150 "binds from the first weeks" and so is "a
 much harsher test". Both parts were wrong. In stage 0 the models reach 100 rows at about days 200 to 250, 150 rows
@@ -308,34 +317,54 @@ Fixed in advance in [`analysis/analysis_y5.md`](analysis/analysis_y5.md), before
 
 ## 8. Ready to start
 
-**The campaign's commit is `b4b113d67585b5ee442b91f389791d5ee65641d3`** (`b4b113d`), the one after both reviews'
-fixes. Its code is that of `05ba6e6`, where the last tests ran; it adds only the workflow's comments and the test
-records. Every later commit on this branch changes only documents and check records; to check, this prints nothing
-from the repository's root:
-`git diff --stat b4b113d HEAD -- vertical-lab ':!*.md' ':!vertical-lab/out/twin6/checks/pilot606/y5/checks/local'`. Every job below runs that commit: checks606 takes it as
-`branch`, and the campaign's first dispatch takes it as `runs="commit=..."`, which the ledger keeps for every later
-dispatch (the stage 2 workflow's `branch` input must name a branch).
+**The campaign's commit is `CAMPAIGN_SHA`** (`CAMPAIGN_SHORT`), after the memory fix
+([`mem/mem_y5.md`](mem/mem_y5.md)). It replaces `b4b113d`, the commit after both reviews' fixes. Every later commit on
+this branch changes only documents and check records; to check, this prints nothing from the repository's root:
+`git diff --stat CAMPAIGN_SHORT HEAD -- vertical-lab ':!*.md' ':!vertical-lab/out/twin6/checks/pilot606/y5/checks/local' ':!vertical-lab/out/twin6/checks/pilot606/y5/mem/runs'`.
+Every job below runs that commit: checks606 takes it as `branch`, and the campaign's first dispatch takes it as
+`runs="commit=..."`, which the ledger keeps for every later dispatch (the stage 2 workflow's `branch` input must name
+a branch).
+
+**What differs from `b4b113d`** (`git diff --stat b4b113d CAMPAIGN_SHORT -- vertical-lab ':!*.md'`): the engine,
+`vertical-lab/twin/`, is unchanged, and so is every planner. The files that changed:
+
+| File (under `vertical-lab/`) | Change |
+|---|---|
+| `out/twin6/checks/pilot606/pilot606.py` | `gc=1` (clear JAX's caches and collect after each decision, refit and day's hooks) and `mem_stop=0.85`, both carried, not pinned |
+| `out/twin6/checks/pilot606/stage2/jobs_s2.py`, `test_stage2.py` | `SOLO`: the first wave's automated `gpbo7_cal` and `saasbo7` alone on a runner, 14 GiB; runs stopped for memory, and the first wave's automated model-based runs at the gate, held for ORC whatever `fit_max` says; their lines in the summary |
+| `out/twin6/checks/pilot606/y5/orc/orc606.py`, `orc606.sh` | hosted runs stopped for memory as ORC tails (`import` marks them, `runs --runs-dir`); a run stopped for memory at ORC's own cap held; `$Y5/mem.json` raises a cap without a commit |
+| `out/twin6/checks/pilot606/y5/prof/prof5y.py` | collects after each growing chunk and stage; records memory (changes no timing part) |
+| `out/twin6/checks/pilot606/y5/checks/checks606.py`, `ci/checks606.yml` | two checks, `gate_gpbo7_cal` and `saasbo7_day0`; the others as they were, caps included |
+| `out/twin6/checks/pilot606/y5/mem/memdiag_y5.py` | new: the memory wrapper the two checks run through |
+
+**Which finished checks still hold.** The three cuts and three horizons of run 53095172090, and `cut_gpbo7` and
+`cut_gpbo7_score` on session runners: yes. They compare arms inside one commit, the engine is unchanged, and `gc=1`
+changes no decision (automated `gpbo7_cal` from the day-365 state to day 378: every aluminum and copper decision
+identical to `b4b113d`'s). The stage 2 self-test: run it again at the new commit (10 minutes), since pilot606's
+hourly step now collects. `prof2500`, `prof4500` and `reload_gpbo7_cal`: superseded by `mem/mem_y5.md` and by
+`gate_gpbo7_cal`.
 
 **On GitHub-hosted runners, now** ([`../stage2/README.md`](../stage2/README.md), "How to run it"):
 
 1. Install `ci/checks606.yml` and `ci/stage2_606.yml` as `.github/workflows/checks606.yml` and
-   `.github/workflows/stage2_606.yml` on `main` (a person's commit: the Claude app can't write there).
-2. The heavy checks, at the campaign's commit:
-   `gh workflow run checks606.yml -f branch=b4b113d67585b5ee442b91f389791d5ee65641d3 -f checks=selftest` (about 10 minutes), then
-   `gh workflow run checks606.yml -f branch=b4b113d67585b5ee442b91f389791d5ee65641d3` (every check but the oracles, which are done; about
-   8 hours end to end, `state` then `prof4500` being the longest path). Read `checks606-summary`. A check that fails
-   is run again alone (`-f checks=NAME`).
-3. Selftest of the campaign's workflow (it can run alongside step 2): `branch=claude/issue-605-20261225-1556`,
-   `groups=selftest`, `chain=4`, `release` empty, `runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3"`,
-   `tuning="hours=0.02 max_parallel=40 tests=0"`. With `gh` (`branch` and `release` are the defaults):
-   `gh workflow run stage2_606.yml -f groups=selftest -f chain=4 -f runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3" -f tuning="hours=0.02 max_parallel=40 tests=0"`
+   `.github/workflows/stage2_606.yml` on `main` (a person's commit: the Claude app can't write there). Both changed
+   since `b4b113d` only in `checks606.yml`'s comments and its `checks` input's description.
+2. The two memory checks, at the campaign's commit (about 8 hours end to end, `state` then `gate_gpbo7_cal`):
+   `gh workflow run checks606.yml -f branch=CAMPAIGN_SHA -f checks=gate_gpbo7_cal,saasbo7_day0`. Read
+   `checks606-summary`: each passes if its run stopped and saved, and its line gives the day reached, the rows and the
+   peak against the cap.
+3. Selftest of the campaign's workflow, again at the new commit (it can run alongside step 2):
+   `branch=claude/issue-605-20261225-1556`, `groups=selftest`, `chain=4`, `release` empty,
+   `runs="commit=CAMPAIGN_SHA"`, `tuning="hours=0.002 max_parallel=40 tests=0"`. With `gh` (`branch` and `release`
+   are the defaults):
+   `gh workflow run stage2_606.yml -f groups=selftest -f chain=4 -f runs="commit=CAMPAIGN_SHA" -f tuning="hours=0.002 max_parallel=40 tests=0"`
 4. First set, once step 2's checks have been read: `branch=claude/issue-605-20261225-1556`, `version=full`,
    `groups=wave1,approx1`, `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`,
-   `runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"` (272 runs in
-   136 jobs). Before it, Sterling's choice on the MAP cut (section 10 item 9): `cut_gpbo7` has already failed its rule
-   here. Keeping the cut, this dispatch is as written; going back to BoTorch's path needs a one-line change to the job
-   list and a new campaign commit first. Don't use `fast=0` for it. With `gh`:
-   `gh workflow run stage2_606.yml -f version=full -f groups=wave1,approx1 -f chain=0 -f pin=off -f fast=1 -f release=y5-606-data -f runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3" -f tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`
+   `runs="commit=CAMPAIGN_SHA"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"` (272 runs in 138 jobs:
+   4 of them alone). Before it, Sterling's choice on the MAP cut (section 10 item 9). Keeping the cut, this dispatch
+   is as written; going back to BoTorch's path needs a one-line change to the job list and a new campaign commit
+   first. Don't use `fast=0` for it. With `gh`:
+   `gh workflow run stage2_606.yml -f version=full -f groups=wave1,approx1 -f chain=0 -f pin=off -f fast=1 -f release=y5-606-data -f runs="commit=CAMPAIGN_SHA" -f tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`
 5. Read its verdict, then everything else on hosted: `groups` empty, `resume_run_id` = the first set's dispatch,
    `chain=60`, `runs` empty (the ledger has the commit), `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`.
 6. When `approx1` has finished, read it (`approx/approx_y5.py`) and resume with `fit_max=1000` (passed) or
@@ -343,18 +372,20 @@ dispatch (the stage 2 workflow's `branch` input must name a branch).
 
 **On ORC, with Sterling's approval code** ([`orc/README.md`](orc/README.md) section 2, commands in order):
 
-1. `orc606.sh limits` (read-only), then `setup b4b113d67585b5ee442b91f389791d5ee65641d3`.
+1. `orc606.sh limits` (read-only), then `setup CAMPAIGN_SHA`.
 2. The timing test (under 7,200 core-hours at its high end): float64 kernels on 16 Zen 3 cores at 1, 4, 8 and 16
    threads and on a GPU; each model-based method's day-365 state carried on for 20 simulated days at 1, 4, 8 and 16
    threads; profiles at 1,500, 2,500 and 4,500 rows. `decide` then sets each method's threads by the rule written
-   before it runs.
+   before it runs. The profiles now record memory: set `$Y5/mem.json` from them before `submit` (projected: 32 GB
+   for `gpbo7_cal`, 64 GB for `saasbo7`; [`mem/mem_y5.md`](mem/mem_y5.md)).
 3. `submit gate`: the `orc` group's 268 runs from day 0 (70 h links under ORC's 3-day limit, saved every hour,
-   resumed from the save), which stop at the gate; the first wave's 20 tails join them from their gate checkpoints.
+   resumed from the save), which stop at the gate; the first wave's 20 tails join them from their gate checkpoints
+   (`import RUN_ID NAME...`), and so does any hosted run that stopped for memory.
 4. After `approx1`: `submit 1000` (or `0`).
 5. The authors' pKGFN: `submit-pkgfn reduced` (60 runs, 850-2,700 core-hours), then `authors` (at least 18,600).
 
 Size (projected): year 5 for ORC's 288 runs is **916,790 core-hours** at 16 threads (high end 3,983,142), with every
-fit on at most 1,000 rows. Sterling's ~880,000 checks out: costs_y5's ORC column gives 886,992 for the 8 methods × 30
+fit on at most 1,000 rows. The ~880,000 estimate on the PR (written by Claude Code for Sterling) checks out: costs_y5's ORC column gives 886,992 for the 8 methods × 30
 seeds. That is about 38 days at 1,024 cores at once (163 at the high end). With every fit exact it is 1,384,555 (57
 days). Everything ORC produces is kept.
 
@@ -414,8 +445,9 @@ truth-leak tests, in which each of the 9 model arms makes a model decision throu
 MAP lists, prune606, fitcap606 at a cap that engages, uncapped nodes) and reads no truth: 9 passed
 ([`checks/local/notruth_slow/`](checks/local/notruth_slow/)).
 
-**The campaign's commit** is `b4b113d`, the one after both reviews' fixes. Section 8 gives it in full, with the
-dispatch inputs.
+**The campaign's commit** was `b4b113d`, the one after both reviews' fixes, and is now CAMPAIGN_SHORT, after the memory
+fix of 2027-01-01 ([`mem/mem_y5.md`](mem/mem_y5.md)). Section 8 gives it in full, with the dispatch inputs and what
+changed.
 
 ## 10. For Sterling to decide
 
@@ -445,13 +477,14 @@ dispatch inputs.
    from one commit.
 8. The analysis plan's own items (caps' valve, T95 margins, `expert` once it runs out of moves, the closing date):
    [`analysis/analysis_y5.md`](analysis/analysis_y5.md) section 9, each with a recommendation.
-9. **The MAP cut (`fast_map`), after `cut_gpbo7` failed its rule** (section 3). Over a year, `gpbo7` with the cut
+9. **The MAP cut (`fast_map`), after `cut_gpbo7` failed its rule on one runner** (section 3; it passed on hosted, and
+   BoTorch's own path parts between CPU models too). Over a year, `gpbo7` with the cut
    made the same 179 decisions as BoTorch's path, then parted at a near-tie in one decision's search, with inputs
    and fits bit-identical and values agreeing to about 1e-11. Two choices:
    - **Keep the cut** and revise the check's rule to what the campaign can promise. The proposed rule: identical
      fits and values agreeing to 1e-9 on identical inputs, and identical decisions up to the first near-tie. This is
-     revised after seeing the result, so it should be said so in the analysis. The campaign starts at `b4b113d` as
-     is, and `gpbo7`'s planner stays about 4.8 times faster.
+     revised after seeing the result, so it should be said so in the analysis. The campaign starts at CAMPAIGN_SHORT
+     as is, and `gpbo7`'s planner stays about 4.8 times faster.
    - **Go back to BoTorch's path** for the MAP planners (`gpbo7`, `gpbo7_score`, `gpbo7_ei`). This takes a one-line
      change (`fast_map=0` in the job list's options), the projection's `gpbo7` speedup removed (`NEW_PATH`), and a
      new campaign commit, all in a follow-up session. It costs about 60,000 more core-hours on ORC at the mean,
@@ -461,6 +494,10 @@ dispatch inputs.
    floating point, which `pin=off` already allows between machines, and the runs it parts are equally valid runs of
    the same method. If the analysis must stand on rules fixed in advance alone, take the second choice; the budget
    allows it.
+10. **ORC's memory caps at year 5** ([`mem/mem_y5.md`](mem/mem_y5.md)). Projected at 4,500 rows: `gpbo7_cal` 20-22
+    GB against its 24 GB, `saasbo7` 35-45 GB against its 48 GB. Recommended: 32 GB and 64 GB in `$Y5/mem.json`
+    (no new commit), confirmed by the timing test's profiles before `submit`. A run that needs more than its cap
+    stops at 85 % and waits, rather than failing.
 
 ## Files
 

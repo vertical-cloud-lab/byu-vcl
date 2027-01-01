@@ -20,6 +20,13 @@ Parts (each timed in process CPU seconds, one thread):
   on fast606's rows (when it applies), per candidate;
 * ``kind``: ``gpbo7_cal`` (the run's own models: porosity fully Bayesian) or ``gpbo7`` (the porosity model a MAP
   ``SingleTaskGP`` fitted by ``bo7.Fit`` on the run's real porosity rows, then grown like the others).
+* ``gc=1`` (default; 2027-01-01, y5/mem/mem_y5.md): a full collection of cyclic garbage after the models are grown and
+  after each part, as pilot606's ``gc=1`` does after each decision, and after each chunk of the growing. Growing
+  conditions a new model on every chunk, and
+  every GPyTorch module is in a reference cycle, so without it the old models and their caches stay until Python's own
+  collector happens to run (the hosted profiles at 2,500 and 4,500 rows before this). ``gc=0``: as before.
+  Memory is recorded after each stage (``mem``: address space, its peak, resident set and its peak since the stage
+  before, in MB).
 
 Everything is simulated.
 """
@@ -46,6 +53,7 @@ NUTS_FULL_MAX = int(kv.get("nuts_full_max", "1600"))
 FAST = kv.get("fast", "1") == "1"
 PPROF = kv.get("pprof", "0") == "1"
 LEAN = kv.get("lean", "0") == "1"
+GC = kv.get("gc", "1") == "1"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 pin = CS.setup(str(OUT.parent / "acqlog"))
 import numpy as np                                              # noqa: E402
@@ -74,6 +82,25 @@ def cpu():
 
 def save():
     OUT.write_text(json.dumps(R, indent=1, default=float))
+
+
+def mem(tag):
+    """Memory after a stage (``gc=1``: after collecting): VmSize, VmPeak, VmRSS and VmHWM in MB, VmHWM since the
+    stage before (reset through /proc/self/clear_refs), recorded in R["mem"][tag]."""
+    if GC:
+        import gc
+        gc.collect()
+    v = {}
+    for line in Path("/proc/self/status").read_text().splitlines():
+        k = line.split(":")[0]
+        if k in ("VmSize", "VmPeak", "VmRSS", "VmHWM"):
+            v[k] = round(float(line.split()[1]) / 1024.0, 1)
+    R.setdefault("mem", {})[tag] = v
+    try:
+        Path("/proc/self/clear_refs").write_text("5")
+    except OSError:
+        pass
+    print("mem", tag, v, flush=True)
 
 
 t0 = cpu()
@@ -130,6 +157,9 @@ def grow_model(m, X0, Y0, V0, n_to, chunk=400):
                                                 noise=(Vn[i:i + chunk] / sd2).reshape(-1, 1))
             else:
                 m = m.condition_on_observations(Xn[i:i + chunk], Yn[i:i + chunk])
+            if GC:                                       # the chunk's old model (a reference cycle) and its caches
+                import gc
+                gc.collect()
     m.eval()
     cond_s = cpu() - c0
     return m, torch.cat([X0, Xn]), torch.cat([Y0, Yn]), (torch.cat([V0, Vn]) if Vn is not None else None), cond_s
@@ -154,6 +184,8 @@ for k in bo7.AL_OUT:
     R["cond_s"][k] = round(cs, 2)
     R.setdefault("rows", {})[k] = int(len(X))
 R["kinds"] = {k: type(m).__name__ for k, m in models.items()}
+R["gc"] = GC
+mem("grown")
 save()
 print("grown", R["rows"], R["cond_s"], flush=True)
 
@@ -175,6 +207,7 @@ if "fit" in PARTS:
     c0 = cpu()
     f.update(X, Y)
     R["fit_map_por_s"] = round(cpu() - c0, 2)
+    mem("fit")
     save()
     print("fits", {k: v for k, v in R.items() if k.startswith("fit_")}, flush=True)
 
@@ -223,6 +256,7 @@ if "nuts" in PARTS:
     R["nuts_grad_s"] = round((cpu() - c0) / reps, 4)
     R["nuts_grad_wall_s"] = round((time.time() - w0) / reps, 4)
     R["jax_x64"] = bool(jax.config.read("jax_enable_x64"))
+    mem("nuts")
     save()
     print("nuts", {k: v for k, v in R.items() if k.startswith("nuts")}, flush=True)
 
@@ -270,6 +304,7 @@ if "acq" in PARTS:
     R["n_base_kept"] = acq.n_base_kept
     R["n_pend"] = acq.n_pend
     R["chunk"] = acq.chunk
+    mem("acq_built")
     save()
     print("acq built", R["acq_build_s"], T, acq.n_base_kept, flush=True)
     U = rng.uniform(0.0, 1.0, (NCAND, dom.d))
@@ -284,6 +319,7 @@ if "acq" in PARTS:
         v_slow = torch.cat(vs)
     R["acq_botorch_per_cand_s"] = round((cpu() - c0) / nb, 5)
     R["acq_botorch_n"] = nb
+    mem("acq_botorch")
     save()
     print("botorch path per candidate", R["acq_botorch_per_cand_s"], flush=True)
     if FAST:
@@ -301,6 +337,7 @@ if "acq" in PARTS:
         R["acq_fast_per_cand_s"] = round((cpu() - c0 - fast606.STATS["slow_cpu_s"]) / NCAND, 5)
         R["fast_stats"] = dict(fast606.STATS)
         R["acq_fast_vs_botorch_max_abs"] = float((v_fast[:nb] - v_slow).abs().max())
+        mem("acq_fast")
         save()
         print("fast per candidate", R.get("acq_fast_per_cand_s"), R["fast_engaged"], R["acq_fast_vs_botorch_max_abs"],
               flush=True)

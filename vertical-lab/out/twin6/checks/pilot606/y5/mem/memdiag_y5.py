@@ -242,6 +242,87 @@ def _cycles():
                 kinds=top, cycles=found)
 
 
+# days on which a deeper census runs (slow: tens of seconds): Python objects by type, NumPy arrays held by them, tensors
+# with an autograd graph and the bytes that graph saves, JAX's live arrays, the largest containers
+DEEP_DAYS = {float(x) for x in os.environ.get("MEMDIAG_DEEP_DAYS", "").split(",") if x.strip()}
+
+
+def _deep():
+    import collections
+    import numpy as np
+    import torch
+    objs = gc.get_objects()
+    types = collections.Counter(type(o).__name__ for o in objs)
+    arrs, nb_np, shapes = set(), 0, collections.Counter()
+    graph_nodes, saved, n_grad = set(), {}, 0
+    big = []
+    for o in objs:
+        if isinstance(o, (list, dict, tuple, set)) and len(o) > 20000:
+            big.append((type(o).__name__, len(o), _name(o)))
+        if isinstance(o, torch.Tensor) and o.grad_fn is not None:
+            n_grad += 1
+            st = [o.grad_fn]
+            while st:
+                f = st.pop()
+                if f is None or id(f) in graph_nodes:
+                    continue
+                graph_nodes.add(id(f))
+                for a in dir(f):
+                    if a.startswith("_saved_"):
+                        try:
+                            v = getattr(f, a)
+                        except Exception:                  # noqa: BLE001
+                            continue
+                        if isinstance(v, torch.Tensor):
+                            try:
+                                saved[v.untyped_storage().data_ptr()] = v.untyped_storage().nbytes()
+                            except Exception:              # noqa: BLE001
+                                pass
+                st.extend(nf for nf, _ in getattr(f, "next_functions", ()))
+        try:
+            refs = gc.get_referents(o)
+        except Exception:                                  # noqa: BLE001
+            continue
+        for r in refs:
+            if type(r) is np.ndarray:
+                b = r
+                while isinstance(b.base, np.ndarray):
+                    b = b.base
+                if id(b) not in arrs:
+                    arrs.add(id(b))
+                    nb_np += b.nbytes
+                    if b.nbytes > 1 << 20:
+                        shapes[(str(b.dtype), tuple(b.shape))] += 1
+    out = dict(objects=len(objs), top_types=types.most_common(30), numpy_MB=round(nb_np / 2 ** 20, 1),
+               numpy_arrays=len(arrs), numpy_big=[[list(k), v] for k, v in shapes.most_common(15)],
+               grad_tensors=n_grad, graph_nodes=len(graph_nodes), graph_saved_MB=round(sum(saved.values()) / 2 ** 20, 1),
+               big_containers=sorted(big, key=lambda x: -x[1])[:10])
+    # classes made at run time (a class statement inside a function: ``<locals>`` in its qualified name), by name and
+    # module, and who holds the most common one (a chain of referrers)
+    loc = collections.Counter(f"{getattr(o, '__module__', '?')}.{o.__qualname__}" for o in objs
+                              if isinstance(o, type) and "<locals>" in getattr(o, "__qualname__", ""))
+    out["local_classes"] = loc.most_common(20)
+    fn = collections.Counter(f"{getattr(o, '__module__', '?')}.{o.__qualname__}" for o in objs
+                             if type(o).__name__ == "function")
+    out["functions_top"] = fn.most_common(20)
+    if loc:
+        top = loc.most_common(1)[0][0]
+        t = next(o for o in objs if isinstance(o, type) and f"{getattr(o, '__module__', '?')}.{o.__qualname__}" == top)
+        try:
+            out["local_class_owner"] = _owner(t)
+        except Exception as e:                             # noqa: BLE001
+            out["local_class_owner"] = repr(e)
+    if "jax" in sys.modules:
+        try:
+            la = sys.modules["jax"].live_arrays()
+            out["jax_live"] = len(la)
+            out["jax_live_MB"] = round(sum(int(a.nbytes) for a in la) / 2 ** 20, 1)
+        except Exception as e:                             # noqa: BLE001
+            out["jax_live"] = repr(e)
+    del objs
+    return out
+
+
 def _counts(tw):
     out = {}
     for k, c in getattr(tw, "campaigns", {}).items():
@@ -278,6 +359,8 @@ def _wrap():
                     rec["dump"] = _dump()
                 if round(g / 24.0, 3) in CYCLE_DAYS:
                     rec["cycles"] = _cycles()
+                if round(g / 24.0, 3) in DEEP_DAYS:
+                    rec["deep"] = _deep()
                 rec["counts"] = _counts(self)
                 try:
                     import importlib

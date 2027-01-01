@@ -29,6 +29,12 @@ Everything it runs is simulated.
   others' results (and says which it was): the MAP refits (``fit``), the calibrated porosity model's NUTS gradient
   (``nuts``; a full NUTS fit only up to 1,600 rows), and one pick's acquisition for the calibrated models (prune606,
   not checked against BoTorch's dense pruning, which runs out of memory past about 1,400 rows) and for MAP models.
+* ``gate_gpbo7_cal`` (2027-01-01, y5/mem/mem_y5.md; only when named): the ``state`` check's day-365 state carried
+  on toward the gate (900 rows) with the campaign's own options and the first wave's own cap (one run a job, 14 GiB,
+  stage2/jobs_s2.py ``SOLO``), for as far as one hosted job gets, memory recorded each hour by y5/mem/memdiag_y5.py.
+  It passes if the run stops and saves (hours, the gate, or pilot606's ``mem_stop``), not if it raises.
+* ``saasbo7_day0`` (the same; only when named): automated ``saasbo7`` seed 0 from day 0 under the same, the first run
+  of its four fully Bayesian models past a few weeks in the automated lab.
 * ``oracle``: ``oracle/oracle606.py job SEED KEY big`` for seeds 8 to 31, aluminum and copper (48 searches, three at
   a time), the oracles that y5/analysis/analysis_y5.md needs before any scoring. The ``big`` budget (seed 1's
   aluminum search's), since these seeds have no runs of their own among the starts.
@@ -59,24 +65,28 @@ PILOT606 = PILOT / "pilot606.py"
 CUT = PILOT / "stage0" / "cut" / "cut_s0.py"
 HORIZON = PILOT / "y5" / "horizon" / "horizon_y5.py"
 PROF = PILOT / "y5" / "prof" / "prof5y.py"
+MEMDIAG = PILOT / "y5" / "mem" / "memdiag_y5.py"
 ORACLE = PILOT / "oracle" / "oracle606.py"
 GB = 1024 * 1024                                          # KB in a GB
 MAP_KB, FB_KB = 6 * GB, 8 * GB                            # the campaign's caps (stage2/jobs_s2.py)
 
 
-def campaign_opts(lab, pol, seed, days):
-    """The five-year campaign's options for this run (stage2/jobs_s2.py ``spec``), as a dict, without its name."""
+def campaign_opts(lab, pol, seed, days, solo=False):
+    """The five-year campaign's options for this run (stage2/jobs_s2.py ``spec``), as a dict, without its name, and
+    its cap: a SOLO run's own (one run a job) when ``solo``, else the two-run cap."""
     sys.path.insert(0, str(PILOT / "stage2"))
     import jobs_s2                                        # noqa: E402
-    j = jobs_s2._job("check", lab, pol, seed, days=1826)
+    j = jobs_s2._job("check", lab, pol, seed, days=1826, where="hosted" if solo else "check")
     o = dict(j["opts"])
     o.pop("name", None)
     o["hours"] = "5.0"
     return o, j["mem_kb"]
 
 
-def _run_spec(tag, lab, pol, seed, days, extra, name, quick=False):
-    o, kb = campaign_opts(lab, pol, seed, days)
+def _run_spec(tag, lab, pol, seed, days, extra, name, quick=False, solo=False):
+    """A check's run with the campaign's options and cap; two runs share a runner unless ``solo`` (one run a job, as
+    stage2/jobs_s2.py's SOLO runs: its cap), so a shared one keeps the two-run cap."""
+    o, kb = campaign_opts(lab, pol, seed, days, solo)
     o.pop("keep", None)
     o.update(extra)
     o["name"] = name
@@ -160,6 +170,23 @@ def checks(quick=False):
                                              "lean_check=0"], mem_kb=kb, limit_s=lim),
                    dict(tag="acq_map", args=[str(n), f"acq_map_{n}.json", "parts=acq", "kind=gpbo7"], mem_kb=kb,
                         limit_s=lim)])
+    # memory between day 365 and the gate (2027-01-01, y5/mem/mem_y5.md): the first wave's automated gpbo7_cal and
+    # saasbo7 with the campaign's options (gc=1, mem_stop=0.85, memory restarts and hourly saves as the campaign has
+    # them) and their own cap, one run a job, as far as one hosted job gets; memdiag_y5.py records each hour's memory
+    C["gate_gpbo7_cal"] = dict(
+        what=f"automated gpbo7_cal s0 from its day-{D} state toward the gate (900 rows): the campaign's options and "
+             f"cap, one run a job, as far as one hosted job gets (stops and saves, or fails by raising)",
+        hours=5.5, needs_state=True, want_rc=3, memdiag=True,
+        runs=[_run_spec("gate", "vertical", "gpbo7_cal", 0, 1826, {"hours": "0.1"} if quick else {},
+                        "vertical_gpbo7_cal_s0", solo=True)],
+        compare=None)
+    C["saasbo7_day0"] = dict(
+        what="automated saasbo7 s0 from day 0: the campaign's options and cap, one run a job, as far as one hosted job "
+             "gets (stops and saves, or fails by raising)",
+        hours=5.5, want_rc=3, memdiag=True,
+        runs=[_run_spec("day0", "vertical", "saasbo7", 0, 1826, {"hours": "0.1"} if quick else {},
+                        "vertical_saasbo7_s0", solo=True)],
+        compare=None)
     seeds = range(8, 10) if quick else range(8, 32)
     C["oracle"] = dict(
         what=f"oracles for seeds {seeds.start}-{seeds.stop - 1}, aluminum and copper, budget big", hours=1.5,
@@ -226,9 +253,32 @@ def _proc(cmd, log, kb, limit_s, env=None):
                 cap_gb=round(kb / GB, 2), limit_s=limit_s, log=Path(log).name, tail=tail[-6:])
 
 
-def _pilot_cmd(r, d):
-    return [PY, PILOT606, r["lab"], r["pol"], str(r["seed"]), str(r["days"]), d] + \
+def _pilot_cmd(r, d, memdiag=False):
+    """pilot606.py's command; ``memdiag``: through y5/mem/memdiag_y5.py, which runs the same pilot606.py and records
+    its memory (it changes nothing the run computes)."""
+    return [PY, MEMDIAG if memdiag else PILOT606, r["lab"], r["pol"], str(r["seed"]), str(r["days"]), d] + \
         [f"{k}={v}" for k, v in r["opts"].items()]
+
+
+def _memdiag(d, name):
+    """What memdiag_y5.py recorded: the last day, the largest model's rows, the largest address space and the peak of
+    any hour's resident memory, and the live tensors at the last day's boundary."""
+    f = Path(d) / f"{name}.memdiag.jsonl"
+    if not f.exists():
+        return None
+    L = []
+    for line in f.read_text().splitlines():
+        try:
+            L.append(json.loads(line))
+        except ValueError:
+            pass
+    if not L:
+        return None
+    days = [x for x in L if x.get("tensor_MB") is not None or x.get("heap_MB") is not None]
+    return dict(last_day=L[-1].get("day"), max_rows=max([x.get("max_rows") or 0 for x in L]),
+                vmsize_max_mb=max(x.get("VmSize") or 0 for x in L), vmpeak_mb=max(x.get("VmPeak") or 0 for x in L),
+                hour_rss_peak_mb=max(x.get("hwm_hour") or 0 for x in L),
+                tensor_mb_last=(days[-1].get("tensor_MB") if days else None))
 
 
 def _status(d, name):
@@ -269,7 +319,8 @@ def run_runs(spec, out: Path, quick, state=None):
             if spec.get("needs_state"):
                 import shutil
                 shutil.copyfile(state, d / f"{r['opts']['name']}.ckpt.xz")
-            fut[ex.submit(_proc, _pilot_cmd(r, d), out / f"console_{r['tag']}.log", r["mem_kb"], limit)] = r
+            fut[ex.submit(_proc, _pilot_cmd(r, d, spec.get("memdiag")), out / f"console_{r['tag']}.log",
+                          r["mem_kb"], limit)] = r
         for f in CF.as_completed(fut):
             r = fut[f]
             rec = f.result()
@@ -277,6 +328,8 @@ def run_runs(spec, out: Path, quick, state=None):
             rec.update(tag=r["tag"], name=r["opts"]["name"], status=_status(d, r["opts"]["name"]),
                        mem=_mem_peak(d, r["opts"]["name"]),
                        row=(d / f"{r['opts']['name']}.row.pkl.xz").exists())
+            if spec.get("memdiag"):
+                rec["memdiag"] = _memdiag(d, r["opts"]["name"])
             recs[r["tag"]] = rec
             print(f"[{time.strftime('%H:%M:%S')}] {r['tag']}: rc {rec['rc']}, {rec['wall_s']} s, timed out "
                   f"{rec['timed_out']}", flush=True)
@@ -426,6 +479,12 @@ def summary(d: Path):
             note = f"{n_ok} of {len(r['oracle'])} searches finished"
         for t, x in (r.get("runs") or {}).items():
             note += f" [{t}: rc {x['rc']}, {x['wall_s']:.0f} s]"
+            md, st = x.get("memdiag"), x.get("status") or {}
+            if md:
+                note += (f" (to day {md['last_day']}, {md['max_rows']} rows, address space at most "
+                         f"{md['vmpeak_mb']:.0f} MB of {x.get('cap_gb')} GB"
+                         + (", stopped for memory" if st.get("gate_why") == "memory" else
+                            (", at the gate" if st.get("gate") is not None else "")) + ")")
         L.append(f"| `{r['check']}` | {'yes' if r.get('ok') else '**no**'} | {r['what']} | {note} |")
     return "\n".join(L)
 

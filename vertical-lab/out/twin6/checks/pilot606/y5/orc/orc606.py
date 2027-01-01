@@ -1,7 +1,8 @@
 """PR 606, five years: the ORC package's helper (standard library and the job list only). Run from vertical-lab.
 Everything the runs simulate is simulated.
 
-    python orc606.py runs [--fit-max gate|1000|0] [--only NAME,...] [--threads threads.json]   # JSON lines, one a run
+    python orc606.py runs [--fit-max gate|1000|0] [--only NAME,...] [--threads threads.json] [--runs-dir DIR]
+                          [--mem mem.json]                          # mem.json: {"mem_gb": {"gpbo7_cal": 32, ...}}
     python orc606.py timing-tasks                                   # the timing test's TASKS_FILE lines
     python orc606.py decide TIMING_DIR [--cores C] [--out threads.json]   # threads a method, from the timing test
     python orc606.py status RUNS_DIR [--fit-max ...]                # markdown: each run's state, day, links, CPU model
@@ -9,7 +10,9 @@ Everything the runs simulate is simulated.
 
 **The runs** (``runs``): ``stage2/jobs_s2.py orc`` (the automated lab's eight model-based planners, seeds 2-31, and
 screened ``gpbo7`` seeds 2-15, from day 0) and the first wave's tail (seeds 0 and 1 of the same, which reach the gate
-on hosted runners and carry on here from their gate checkpoint, imported by ``orc606.sh import``). Each with its spec
+on hosted runners and carry on here from their gate checkpoint, imported by ``orc606.sh import``), and any other hosted
+run that stopped for memory (pilot606 ``mem_stop``, 2027-01-01, y5/mem/mem_y5.md) and was imported the same way: with
+``--runs-dir``, every run directory ``import`` marked (``.tail``) is a tail too. Each with its spec
 (``LAB POLICY SEED 1826 OPTS``, the same names and options as a hosted run, so a seed's runs pair across methods),
 threads, address-space cap, and Slurm memory. The gate (``--fit-max``, as the hosted dispatch's ``fit_max``):
 ``gate`` until approx1 has been read, then ``1000`` or ``0`` for every run.
@@ -19,6 +22,11 @@ threads, address-space cap, and Slurm memory. The gate (``--fit-max``, as the ho
 cores at once, using each method's measured speedup S(T) on its real decisions (the ``segment`` tasks), and among the
 choices within 10% of that end, the one with the fewest core-hours; the same T for every run and link of a method.
 Until then ``THREADS_DEFAULT``.
+
+**Memory** (``MEM_GB``, the address-space cap a run, Slurm's memory 4 GB more): ``--mem mem.json`` (``$Y5/mem.json``,
+read by ``orc606.sh submit`` when present) raises a method's cap without a new commit, as ``threads.json`` sets its
+threads: from the timing test's ``prof`` tasks, which record each stage's memory at 1,500, 2,500 and 4,500 rows
+(y5/prof/prof5y.py), or for a run held after stopping for memory at its cap (pilot606 ``mem_stop``; y5/mem/mem_y5.md).
 """
 from __future__ import annotations
 
@@ -52,30 +60,41 @@ def _kv(argv):
     return out
 
 
-def runs(fit_max="gate", only=None, threads=None):
+def runs(fit_max="gate", only=None, threads=None, runs_dir=None, mem=None):
     os.environ["S2_FIT_MAX"] = fit_max
     import jobs_s2                                         # noqa: E402  (reads S2_FIT_MAX at import)
     th = dict(THREADS_DEFAULT)
     if threads:
         th.update(json.loads(Path(threads).read_text())["threads"])
+    mg = dict(MEM_GB)
+    if mem:
+        mg.update({k: int(v) for k, v in json.loads(Path(mem).read_text())["mem_gb"].items()})
     J = [dict(j, tail=False) for j in jobs_s2.orc_jobs("full")]
     for j in jobs_s2.all_jobs("full"):
         # the first wave's automated model-based runs (seeds 0-1): hosted to the gate, then here
         if j["group"] == "wave1" and j["lab"] == "vertical" and j["policy"] in MODEL_BASED:
             J.append(dict(name=j["name"], lab=j["lab"], policy=j["policy"], seed=j["seed"], days=j["days"],
                           screen=j["screen"], opts=dict(j["opts"]), tail=True))
+    if runs_dir:                                           # hosted runs imported after a memory stop (``.tail``)
+        have = {j["name"] for j in J}
+        for f in sorted(Path(runs_dir).glob("*/.tail")):
+            if f.parent.name not in have:
+                j = jobs_s2.by_name(f.parent.name)
+                J.append(dict(name=j["name"], lab=j["lab"], policy=j["policy"], seed=j["seed"], days=j["days"],
+                              screen=j["screen"], opts=dict(j["opts"]), tail=True))
     # longest first (orc_cost.md's CPU-hours a run, year 5), as the calendars assume: the first wave's tails, then the
     # network planners, SAASBO, gpbo7_cal and the MAP planners, seed by seed
     order = ("pkgfn3_ga", "bofn7", "bofn7_noreuse", "saasbo7", "gpbo7_cal", "gpbo7", "gpbo7_ei", "gpbo7_score")
-    J.sort(key=lambda j: (not j["tail"], order.index(j["policy"]), j["seed"], str(j["screen"])))
+    J.sort(key=lambda j: (not j["tail"], order.index(j["policy"]) if j["policy"] in order else len(order), j["seed"],
+                          str(j["screen"])))
     out = []
     for j in J:
         if only and j["name"] not in only:
             continue
         o = dict(j["opts"])
         opts = " ".join(f"{k}={v}" for k, v in o.items())
-        t = int(th[j["policy"]])
-        mem = MEM_GB[j["policy"]]
+        t = int(th.get(j["policy"], 4))
+        mem = mg.get(j["policy"], 8)
         out.append(dict(name=j["name"], policy=j["policy"], seed=j["seed"], screen=j["screen"], tail=j["tail"],
                         spec=f"{j['lab']} {j['policy']} {j['seed']} {j['days']} {opts}", threads=t,
                         mem_kb=mem * 1048576, slurm_mem=f"{mem + 4}G", cpus=t))
@@ -168,7 +187,8 @@ def status(rdir, fit_max="gate"):
         ends = [x for x in links if x.get("event") == "end"]
         fails = sum(1 for x in ends if x.get("rc") not in ("0", "3"))
         state = "done" if (d / f"{r['name']}.row.pkl.xz").exists() else (
-            "gate" if st.get("gate") is not None else (st.get("status") or "none"))
+            ("memory" if st.get("gate_why") == "memory" else "gate") if st.get("gate") is not None else
+            (st.get("status") or "none"))
         L.append(f"| `{r['name']}` | {state} | {st.get('day', '')} | {len(ends)} | "
                  f"{(links[-1].get('cpu') if links else '')} | {fails} |")
     return "\n".join(L)
@@ -183,7 +203,7 @@ def main(argv):
     cmd, kv = argv[0], _kv(argv[1:])
     if cmd == "runs":
         only = set(kv["only"].split(",")) if kv.get("only") else None
-        for r in runs(kv.get("fit-max", "gate"), only, kv.get("threads")):
+        for r in runs(kv.get("fit-max", "gate"), only, kv.get("threads"), kv.get("runs-dir"), kv.get("mem")):
             print(json.dumps(r))
     elif cmd == "timing-tasks":
         print("\n".join(timing_tasks()))

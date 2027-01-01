@@ -108,6 +108,7 @@ submit)
     max_h="$(sinfo -h -p m12 -o '%l' 2>/dev/null | head -n 1 || true)"
     echo "link: ${LINK_H} h of running, --time $((${LINK_H%.*} + 2)):00:00 (partition m12's limit reads: ${max_h:-unknown})"
     th=""; [ -f "$Y5/threads.json" ] && th="--threads $Y5/threads.json" || echo "no threads.json yet: default threads (run timing and decide first)"
+    [ -f "$Y5/mem.json" ] && th="$th --mem $Y5/mem.json" && echo "memory caps raised by $Y5/mem.json"
     queued="$(squeue --me -h -o '%j %k' | awk '$1 == "y5-606" {print $2}' | sort -u)"
     cd "$Y5/tree/vertical-lab"
     n=0
@@ -118,8 +119,16 @@ submit)
         grep -qx "$name" <<< "$queued" && continue
         tail="$($PY -c 'import json,sys; print(json.loads(sys.argv[1])["tail"])' "$line")"
         if [ "$tail" = True ] && [ ! -e "$D/$name.ckpt.xz" ]; then echo "$name: its gate checkpoint isn't imported yet"; continue; fi
-        gate="$($PY -c 'import json,sys; print(json.load(open(sys.argv[1])).get("gate") is not None)' "$D/$name.status.json" 2>/dev/null || echo False)"
-        if [ "$gate" = True ] && [ "$FIT_MAX" = gate ]; then continue; fi
+        # at the gate (900 rows) waits while fit_max=gate; stopped for memory (pilot606 mem_stop) carries on, unless it
+        # stopped at this cap or a larger one, when it waits for a person to raise MEM_GB (orc606.py; y5/mem/mem_y5.md)
+        gate="$($PY -c '
+import json, sys
+s, r = json.load(open(sys.argv[1])), json.loads(sys.argv[2])
+m = s.get("mem_stop") or {}
+print("memory" if s.get("gate_why") == "memory" and float(m.get("cap_mb") or 0) >= r["mem_kb"] / 1024.0 - 1
+      else ("gate" if s.get("gate") is not None and s.get("gate_why") != "memory" else "go"))' "$D/$name.status.json" "$line" 2>/dev/null || echo go)"
+        if [ "$gate" = gate ] && [ "$FIT_MAX" = gate ]; then continue; fi
+        if [ "$gate" = memory ]; then echo "$name: stopped for memory at this cap or a larger one; held until MEM_GB is raised"; continue; fi
         if [ -e "$D/.refused" ]; then echo "$name: refused by its pin (options or commit not its own); held until $D/.refused is removed"; continue; fi
         bad="$($PY - "$D/links.jsonl" <<'PY' 2>/dev/null || echo 0
 import json, sys
@@ -140,7 +149,7 @@ for k in ("spec", "threads", "mem_kb", "slurm_mem", "cpus"):
             sbatch --job-name=y5-606 --comment="$name" --time="$SB_TIME" --cpus-per-task="$R_CPUS" --mem="$R_SLURM_MEM" \
             ${QOS:+--qos=$QOS} ${CONSTRAINT:+--constraint=$CONSTRAINT} --output="$Y5/logs/%x_%j.out" --export=ALL \
             "$HERE/run606.sbatch" > /dev/null && n=$((n + 1))
-    done < <($PY out/twin6/checks/pilot606/y5/orc/orc606.py runs --fit-max "$FIT_MAX" ${ONLY:+--only "$ONLY"} $th)
+    done < <($PY out/twin6/checks/pilot606/y5/orc/orc606.py runs --fit-max "$FIT_MAX" ${ONLY:+--only "$ONLY"} $th --runs-dir "$Y5/runs")
     echo "submitted $n link(s) (fit_max=$FIT_MAX)"
     ;;
 submit-pkgfn)
@@ -204,14 +213,16 @@ pack)
     ;;
 import)
     # on a runner with gh and the ORC connection: bring a first-wave run's gate checkpoint (the hosted dispatch's
-    # artifact stage2-NAME) into its ORC run directory, whole, so the run carries on there from the gate
+    # artifact stage2-NAME) into its ORC run directory, whole, so the run carries on there from the gate; the same for
+    # any hosted run stopped for memory (gate_why memory). Each is marked .tail, so submit lists it (orc606.py runs)
     RUN_ID="${1:?usage: import RUN_ID NAME...}"; shift
     Y5R="$(ssh orc 'bash -lc "ls -1dt ~/vcl_hpc/y5/*/ | head -n 1"' | tr -d '\r')"
     for name in "$@"; do
         tmp="$(mktemp -d)"
         gh run download "$RUN_ID" -R vertical-cloud-lab/byu-vcl -n "stage2-$name" -D "$tmp"
-        $PY -c 'import json,sys; s=json.load(open(sys.argv[1])); assert s.get("gate") is not None, "not at the gate"; print(sys.argv[2], "at the gate, day", s.get("day"))' "$tmp/$name.status.json" "$name"
+        $PY -c 'import json,sys; s=json.load(open(sys.argv[1])); assert s.get("gate") is not None, "not at the gate"; print(sys.argv[2], "at the gate" + (" for memory" if s.get("gate_why") == "memory" else "") + ", day", s.get("day"))' "$tmp/$name.status.json" "$name"
         ssh orc "mkdir -p ${Y5R%/}/runs/$name"
+        touch "$tmp/.tail"
         rsync -a "$tmp"/ "orc:${Y5R%/}/runs/$name/"
         rm -rf "$tmp"
     done
