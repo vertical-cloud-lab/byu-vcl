@@ -57,8 +57,9 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
                         ("vertical_random_uniform_s9", False), ("conventional_saasbo7_s0", False)):
         assert (S2.by_name(name)["opts"].get("stop_h") == str(S2.GATE_H)) == gated, name
     assert S2.GATE_H == 500 * 24
-    monkeypatch.setattr(S2, "FITCAP_OK", True)
+    monkeypatch.setattr(S2, "FIT_MODE", "1000")
     assert "stop_h" not in S2.by_name("vertical_gpbo7_s0")["opts"]
+    monkeypatch.setattr(S2, "FIT_MODE", "gate")
     # approx1: one automated year, the cap scaled down to 150 against none, paired by seed
     a = [j for j in S2.all_jobs("full") if j["group"] == "approx1"]
     pairs = {}
@@ -71,18 +72,41 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
     ok = dict(lab="vertical", policy="gpbo7", state="stopped", day=420.0, cpu_h=0.1, peak_mb=10.0, cap_mb=3417.0,
               restarts=0, decisions={"flaime_al": {"decisions": 280, "day": 420.0}}, warnings={},
               fitcap={"capped": 2, "max_rows": 1012})
-    monkeypatch.setattr(S2, "FITCAP_OK", False)
     L = {"runs": {"vertical_gpbo7_s0": {"state": "stopped", "checks": ok},
                   "vertical_gpbo7_s0_d365_fm150": {"state": "done", "checks": dict(ok, state="done", day=365.0,
                                                                                     horizon=365, new_al=3)}}}
     assert [(r[0], r[1]) for r in S2.verdict(L)] == [("9 approximation", "vertical_gpbo7_s0")]
     assert S2._seed("vertical_gpbo7_s0_d365_fm150") == 0 and S2._seed("vertical_gpbo7_right_s12") == 12
+    # a run stopped at the gate waits there: not planned again while the dispatch says gate, and counted as held
+    Lg = {"version": "full", "runs": {"vertical_gpbo7_s0": {"state": "stopped", "day": 500.04},
+                                      "vertical_tiered_s0": {"state": "stopped", "day": 480.0}}}
+    nxt = {j["name"] for j in S2.select("full", groups=("wave1",), ledger=Lg)}
+    assert "vertical_gpbo7_s0" not in nxt and "vertical_tiered_s0" in nxt
+    text, _ = S2.summary(Lg, "full", ("wave1",))
+    assert "held at day 500 until approx1 is read (dispatch fit_max=gate) | 1 |" in text
+    # after approx1: 1000 releases them with the cap, 0 releases them exact
+    for mode, fm in (("1000", "1000"), ("0", "0")):
+        monkeypatch.setattr(S2, "FIT_MODE", mode)
+        j = S2.by_name("vertical_gpbo7_s0")
+        assert "stop_h" not in j["opts"] and j["opts"]["fit_max"] == fm
+        assert "vertical_gpbo7_s0" in {j["name"] for j in S2.select("full", groups=("wave1",), ledger=Lg)}
+    monkeypatch.setattr(S2, "FIT_MODE", "gate")
     # the orc group is never planned here, and its runs carry the same arguments and gate as a hosted run
     with pytest.raises(SystemExit):
         S2.select("full", groups=("orc",))
     O = S2.orc_jobs("full")
     assert len(O) == 268 and all(o["opts"].get("stop_h") == str(S2.GATE_H) for o in O)
     assert all(o["opts"]["fit_max"] == "1000" and o["opts"]["prune"] == "1" for o in O)
+
+
+def test_packs_two_a_job_most_cpu_first_and_at_most_256():
+    J = S2.select("full")
+    assert len(J) == 828 and not any(j["where"] == "orc" for j in J)
+    P = S2.packs(J)
+    assert len(P) == S2.MAX_PACKS
+    names = [m for p in P for m in p["members"].split()]
+    assert len(names) == len(set(names)) == 2 * S2.MAX_PACKS
+    assert P[0]["cpu_h"] >= P[-1]["cpu_h"] and all(p["sources"] == "" for p in P)
 
 
 def _records(tmp, pack, status=None, exits=None, checks=None):

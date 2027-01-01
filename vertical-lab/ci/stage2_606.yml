@@ -1,30 +1,42 @@
-# PR 606 stage 2 of the digital twin's benchmark (year 1, both labs), on plain GitHub-hosted runners. NOT APPROVED:
-# Sterling has approved stage 0 and the MS&T level only (2026-12-30). Do not install or dispatch this until he approves
-# stage 2. No Claude, no secrets beyond GITHUB_TOKEN. Everything it runs is simulated.
+# PR 606's five-year campaign of the digital twin's benchmark (formerly stage 2; both labs, day 0 to day 1,826, read at
+# days 365, 730, 1,096 and 1,826 from the same runs), on plain GitHub-hosted runners. NOT STARTED: Sterling approved the
+# full version over five years on 2027-01-01 ("go beyond a year (ideally closer to 3-5) and don't restrict budget");
+# Sterling G. Baird installs and dispatches it. No Claude, no secrets beyond GITHUB_TOKEN. Everything it runs is simulated.
 # Started by hand only (workflow_dispatch); after that, a dispatch may start the next one itself (input `chain`).
 #
 # To install: copy this file to .github/workflows/stage2_606.yml (the Claude app can't write there).
 #
 # The runs: vertical-lab/out/twin6/checks/pilot606/stage2/jobs_s2.py (`jobs_s2.py table` prints them and their CPU at
-# stage 2's prices, plan/costs_s0.md). Version `full`: 640 runs, about 1,351 CPU-h (719 to 2,935); `cheaper`: 400
-# runs, about 808 (454 to 1,384). Groups: wave1 (seeds 0 and 1 of every method in both labs: 48 runs in the full
-# version, about 121 CPU-h to the year's end, about 59 in its first 4.5-hour link), stage2 (seeds 2-15), stage2b (the
-# conventional lab's seeds 16-31), stage2c (the automated lab's seeds 16-31 of gpbo7, bofn7, expert, random_filtered),
-# selftest (only when named: two 20-day runs to try the machinery).
+# the five-year prices, y5/cost/costs_y5.json). Version `full`: 1,096 five-year and one-year runs, of which 828 run
+# here and 268 on ORC (y5/orc/; never dispatched here). Groups: wave1 (seeds 0 and 1 of every method in both labs and
+# of the screen cases: 80 runs), conv (the conventional lab's seeds 2-31: 360), conv_screen (its screen cases' seeds
+# 2-15: 112), auto (the automated lab's random searches, tiered and expert, seeds 2-31: 120), auto_screen (their
+# screen cases' seeds 2-15: 84), approx1 (the approximation's check: 72 one-year runs of the automated lab, fit_max=150
+# against none, paired), selftest (only when named: two 20-day runs to try the machinery).
+#
+# The gate (tuning fit_max): every five-year run carries fit_max=1000 (y5/README.md: hyperparameters fitted on at most
+# 1,000 keyed rows, the model conditioned on all of them; inert below 1,000 rows, which the conventional lab never
+# reaches). Until approx1 has been read, the dispatch says fit_max=gate (the default): the automated lab's runs whose
+# planner fits models stop and save at day 500, before any model has 1,000 rows, and wait there (not planned again).
+# After approx1: fit_max=1000 if it passed (they carry on with the cap), fit_max=0 if it failed (they carry on exact:
+# the cap never engaged before day 500, so they are the exact planners from day 0).
 #
 # How to run it (stage2/README.md):
 #   1. groups=selftest, release empty, chain=4, tuning="hours=0.02 max_parallel=40 tests=0": about half an hour. Its
 #      two 20-day runs stop after about a minute and are carried on by the chain's next dispatches, which tries the
 #      restores, the ledger and `gh workflow run` before the campaign does. Check the summaries (2 finished at the end)
 #      and the artifacts; the last dispatch plans nothing and starts nothing.
-#   2. groups=wave1, chain=0, release=stage2-606-data, with the chosen version, pin and fast: the first wave, one
-#      dispatch of about 5 hours (the tests job runs with it). Its summary applies the stop rules.
-#   3. A person reads the wave's verdict and summary (if a rule holds: fix, runs="fresh=NAME,... commit=SHA" and dispatch
-#      the wave again; or runs=ack=NAME,... in the next dispatch, for the findings read and accepted: the rules the
-#      verdict showed for those runs are kept in the ledger and left out). Then groups empty (everything),
-#      resume_run_id = the wave's dispatch, chain=25, the same version, pin and release: the wave's finished runs are
-#      skipped, its stopped runs carry on with the rest, and each dispatch starts the next until nothing is left, a
-#      dispatch moves nothing on, or a stop rule holds.
+#   2. groups=wave1,approx1, chain=0, release=y5-606-data, version full, pin off, fast 1: the first wave and the
+#      approximation's check, one dispatch of about 5 hours (the tests job runs with it). Its summary applies the stop
+#      rules.
+#   3. A person reads the verdict and summary (if a rule holds: fix, runs="fresh=NAME,... commit=SHA" and dispatch
+#      again; or runs=ack=NAME,... in the next dispatch, for the findings read and accepted: the rules the verdict
+#      showed for those runs are kept in the ledger and left out). Then groups empty (every hosted group),
+#      resume_run_id = that dispatch, chain=60, the same version, pin and release: finished runs are skipped, stopped
+#      runs carry on with the rest, and each dispatch starts the next until nothing is left, a dispatch moves nothing
+#      on, or a stop rule holds.
+#   4. When approx1's runs have finished: read it (y5/approx/approx_y5.py), then resume with tuning fit_max=1000 (it
+#      passed) or fit_max=0 (it failed), which releases the gated runs at day 500.
 # Every dispatch of a campaign must name the same version and pin: the ledger refuses another version, run_pack_s2.sh
 # another pin (pin-mismatch; to change it, restart those runs with fresh=). Every job of every dispatch runs one commit:
 # the branch's head when the first dispatch planned, kept in the ledger, so pushes to the branch mid-campaign change
@@ -42,7 +54,7 @@
 #            uploaded as stage2-NAME (90 days): its row, trace, recommendations and confirmations, memory log, the
 #            planners' decision logs (logs_NAME/), the fitted models every 30 simulated days (NAME.models.dDDD.pt.xz),
 #            every job's console log, the CPU model of every job (cpus.txt), the kept states for seeds 0 and 1 (days
-#            120, 240, 365) and any checkpoint to carry on. Each pack also uploads stage2rec-PACK (status, exits,
+#            120, 240, 365, 730, 1,096 and the finished day 1,826) and any checkpoint to carry on. Each pack also uploads stage2rec-PACK (status, exits,
 #            checks, collected records; no checkpoints).
 #   tests    first dispatch only (tuning tests=1): the slow no-truth test and stage 0's and stage 2's tests.
 #   collect  merges the packs' records into the ledger: done, stopped, failed (raised), refused, could not restore
@@ -60,7 +72,7 @@
 #            (actions: write), and it runs no code from the branch. The next dispatch waits for this one to end
 #            (concurrency group).
 
-name: twin stage2 606
+name: twin five years 606 (stage2_606)
 
 on:
   workflow_dispatch:
@@ -76,7 +88,7 @@ on:
         options: ["full", "cheaper"]
         default: "full"
       groups:
-        description: "Groups, comma-separated (empty: all but selftest): wave1, stage2, stage2b, stage2c, selftest"
+        description: "Groups, comma-separated (empty: every hosted group): wave1, conv, conv_screen, auto, auto_screen, approx1, selftest"
         required: false
         default: ""
       resume_run_id:
@@ -94,13 +106,13 @@ on:
         options: ["off", "portable"]
         default: "off"
       fast:
-        description: "fast606's cut for the fully Bayesian planners (1, recommended; picks kept to round-off) or BoTorch's own path (0)"
+        description: "fast606's cut for the model lists, fully Bayesian and MAP (1, recommended; picks kept to round-off) or BoTorch's own path (0)"
         required: false
         type: choice
         options: ["1", "0"]
         default: "1"
       release:
-        description: "A release tag to keep finished runs past 90 days, e.g. stage2-606-data (empty: artifacts only)"
+        description: "A release tag to keep finished runs past 90 days, e.g. y5-606-data (empty: artifacts only)"
         required: false
         default: ""
       runs:
@@ -108,9 +120,9 @@ on:
         required: false
         default: ""
       tuning:
-        description: "Space-separated: hours (of running a job before a run is saved; at most 4.5), max_parallel (jobs at once), tests (1: the tests job on a first dispatch)"
+        description: "Space-separated: hours (of running a job before a run is saved; at most 4.5), max_parallel (jobs at once), tests (1: the tests job on a first dispatch), fit_max (gate until approx1 is read; then 1000 if it passed, 0 if not)"
         required: false
-        default: "hours=4.5 max_parallel=40 tests=1"
+        default: "hours=4.5 max_parallel=40 tests=1 fit_max=gate"
 
 permissions:
   contents: read
@@ -148,6 +160,7 @@ jobs:
       hours: ${{ steps.opts.outputs.hours }}
       max_parallel: ${{ steps.opts.outputs.max_parallel }}
       tests: ${{ steps.opts.outputs.tests }}
+      fit_max: ${{ steps.opts.outputs.fit_max }}
     steps:
       - name: The options (inputs runs and tuning)
         id: opts
@@ -156,15 +169,17 @@ jobs:
           TUNING: ${{ inputs.tuning }}
           CHAIN: ${{ inputs.chain }}
         run: |
-          only=""; fresh=""; ack=""; commit=""; hours=4.5; maxp=40; tests=1
+          only=""; fresh=""; ack=""; commit=""; hours=4.5; maxp=40; tests=1; fitmax=gate
           for kv in $RUNS $TUNING; do
             case "$kv" in
               only=*) only=${kv#only=};; fresh=*) fresh=${kv#fresh=};; ack=*) ack=${kv#ack=};;
               commit=*) commit=${kv#commit=};;
               hours=*) hours=${kv#hours=};; max_parallel=*) maxp=${kv#max_parallel=};; tests=*) tests=${kv#tests=};;
+              fit_max=*) fitmax=${kv#fit_max=};;
               *) echo "unknown option $kv"; exit 1;;
             esac
           done
+          [[ "$fitmax" =~ ^(gate|1000|0)$ ]] || { echo "fit_max: gate, 1000 or 0"; exit 1; }
           for x in "$only" "$fresh" "$ack"; do
             [[ "$x" =~ ^[A-Za-z0-9_,]*$ ]] || { echo "bad run list: $x"; exit 1; }
           done
@@ -176,7 +191,7 @@ jobs:
             { echo "hours must be above 0 and at most 4.5, max_parallel 1 to 256"; exit 1; }
           [[ "$CHAIN" =~ ^(0|[1-9][0-9]?)$ ]] && [ "$CHAIN" -le 60 ] || { echo "chain: a whole number, 0 to 60"; exit 1; }
           { echo "only=$only"; echo "fresh=$fresh"; echo "ack=$ack"; echo "commit=$commit"; echo "hours=$hours"
-            echo "max_parallel=$maxp"; echo "tests=$tests"; } >> "$GITHUB_OUTPUT"
+            echo "max_parallel=$maxp"; echo "tests=$tests"; echo "fit_max=$fitmax"; } >> "$GITHUB_OUTPUT"
       - name: The previous dispatch's ledger
         if: inputs.resume_run_id != ''
         env:
@@ -216,6 +231,7 @@ jobs:
           RUN_GROUPS: ${{ inputs.groups }}
           ONLY: ${{ steps.opts.outputs.only }}
           FRESH: ${{ steps.opts.outputs.fresh }}
+          S2_FIT_MAX: ${{ steps.opts.outputs.fit_max }}
         run: |
           args=(--version "$VERSION")
           [ -n "$RUN_GROUPS" ] && args+=(--groups "$RUN_GROUPS")
@@ -269,6 +285,7 @@ jobs:
           HOURS: ${{ needs.plan.outputs.hours }}
           MEMBERS: ${{ matrix.members }}
           SOURCES: ${{ matrix.sources }}
+          S2_FIT_MAX: ${{ needs.plan.outputs.fit_max }}
         run: |
           set +e
           bash $S2/run_pack_s2.sh "$ROOT" "$HOURS" $MEMBERS
@@ -342,7 +359,8 @@ jobs:
           rc=0
           NO_TRUTH_SLOW=1 python -m pytest twin/tests/test_no_truth.py -q -rA -p no:cacheprovider \
             > "$RUNNER_TEMP/tests/test_no_truth_slow.txt" 2>&1 || rc=1
-          python -m pytest twin/tests/test_fast606.py twin/tests/test_arms_s0.py twin/tests/test_noisefix606.py \
+          python -m pytest twin/tests/test_fast606.py twin/tests/test_prune606.py twin/tests/test_fitcap606.py \
+            twin/tests/test_arms_s0.py twin/tests/test_noisefix606.py \
             twin/tests/test_faults_s0.py twin/tests/test_bofn7_centered.py twin/tests/test_bofn7.py \
             out/twin6/checks/pilot606/stage2/test_stage2.py \
             -q -rA -p no:cacheprovider > "$RUNNER_TEMP/tests/test_stage2.txt" 2>&1 || rc=1
@@ -393,6 +411,7 @@ jobs:
           ACK: ${{ needs.plan.outputs.ack }}
           ONLY: ${{ needs.plan.outputs.only }}
           SHA: ${{ needs.plan.outputs.sha }}
+          S2_FIT_MAX: ${{ needs.plan.outputs.fit_max }}
           TESTS: ${{ needs.tests.result == 'failure' && 'failed' || (needs.tests.result == 'success' && 'ok' || 'none') }}
         run: |
           mkdir -p "$RUNNER_TEMP/ledger"
@@ -455,8 +474,8 @@ jobs:
           cd "$RUNNER_TEMP"
           if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$SHA" \
-              --title "PR 606 stage 2 data (simulated)" \
-              --notes "Finished and failed runs of PR 606's stage 2, added by each dispatch of stage2_606.yml (one tar file or more a dispatch, each run's whole directory), with each dispatch's ledger. Everything is simulated."
+              --title "PR 606 five-year campaign data (simulated)" \
+              --notes "Finished and failed runs of PR 606's five-year campaign (formerly stage 2), added by each dispatch of stage2_606.yml (one tar file or more a dispatch, each run's whole directory), with each dispatch's ledger. Everything is simulated."
           fi
           cp ledger/ledger.json "stage2_${GITHUB_RUN_ID}_ledger.json"
           cp ledger/summary.md "stage2_${GITHUB_RUN_ID}_summary.md"
@@ -525,6 +544,7 @@ jobs:
           ONLY: ${{ needs.plan.outputs.only }}
           HOURS: ${{ needs.plan.outputs.hours }}
           MAXP: ${{ needs.plan.outputs.max_parallel }}
+          FITMAX: ${{ needs.plan.outputs.fit_max }}
           PIN: ${{ inputs.pin }}
           FAST: ${{ inputs.fast }}
           RELEASE: ${{ inputs.release }}
@@ -537,5 +557,5 @@ jobs:
           gh workflow run stage2_606.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
             -f branch="$BRANCH" -f version="$VERSION" -f groups="$RUN_GROUPS" -f resume_run_id="$GITHUB_RUN_ID" \
             -f chain="$n" -f pin="$PIN" -f fast="$FAST" -f release="$RELEASE" -f runs="$runs" \
-            -f tuning="hours=$HOURS max_parallel=$MAXP tests=0"
+            -f tuning="hours=$HOURS max_parallel=$MAXP tests=0 fit_max=$FITMAX"
           echo "started the next dispatch: resume_run_id=$GITHUB_RUN_ID, chain=$n" >> "$GITHUB_STEP_SUMMARY"

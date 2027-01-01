@@ -47,11 +47,12 @@ lab's seeds 2-31; ``conv_screen``: its screen cases' seeds 2-15; ``auto``: the a
 lists too since five years); ``prune=1`` (prune606, exact); ``fit_max=1000`` (fitcap606: the labeled approximation,
 inert while no model has more than 1,000 rows, which the conventional lab never reaches); ``models=30``;
 ``keep=120,240,365,730,1096`` for seeds 0 and 1 (resumable states for checks on saved states; the finished day 1,826
-is kept as the run's end); ``save_every=1``. **The gate:** until the check ``approx1`` has passed and the dispatch says
-so (``S2_FITCAP_OK=1``), every automated run whose planner fits models gets ``stop_h=12000``: it stops and saves at day
-500, before any of its models can reach 1,000 rows (the automated lab has about 460 at day 365 and adds about 3 a
-day). If the check fails, those runs carry on with ``fit_max=0``: the cap never engaged before the hold, so they are
-the exact planners from day 0.
+is kept as the run's end); ``save_every=1``. **The gate** (the dispatch's ``fit_max``, ``S2_FIT_MAX``): while it
+is ``gate``, every automated run whose planner fits models gets ``stop_h=12000``: it stops and saves at day 500,
+before any of its models can reach 1,000 rows (the automated lab has about 460 at day 365 and adds about 3 a day), and
+waits there (not planned again). Once ``approx1`` has been read: ``1000`` if it passed (they carry on with the cap),
+``0`` if not (they carry on with ``fit_max=0``: the cap never engaged before the hold, so they are the exact planners
+from day 0).
 
 **Packs.** Two runs a job, one per physical core of a hosted runner (4 vCPUs on 2 cores, 16 GB), as in stage 0: the
 runs with the most CPU left first, two of the same lab and method together where they can be. At most 256 packs a
@@ -110,7 +111,14 @@ MODELS_EVERY = 30
 GROUPS = ("wave1", "conv", "conv_screen", "auto", "auto_screen", "approx1", "orc", "selftest")
 DEFAULT = ("wave1", "conv", "conv_screen", "auto", "auto_screen", "approx1")
 FAST = os.environ.get("S2_FAST", "1") != "0"
-FITCAP_OK = os.environ.get("S2_FITCAP_OK", "0") == "1"
+# the gate (y5/README.md), the dispatch's ``fit_max`` (S2_FIT_MAX): ``gate`` until approx1 has been read (the gated
+# runs stop and save at day 500 and wait there); then ``1000`` (approx1 passed: they carry on with the cap) or ``0``
+# (it failed: they carry on exact, and since the cap never engaged before day 500 they are the exact planners from
+# day 0). One value for every run of a campaign from then on
+FIT_MODE = os.environ.get("S2_FIT_MAX", "gate")
+if FIT_MODE not in ("gate", "1000", "0"):
+    raise SystemExit(f"S2_FIT_MAX={FIT_MODE}: gate, 1000 or 0")
+FITCAP_OK = FIT_MODE == "1000"
 
 # year 1's prices (plan/costs_s0.json, written by plan/reprice_s0.py): a run's year-1 CPU-h, mean and high end
 _COSTS = json.loads((PILOT / "plan" / "costs_s0.json").read_text())["year1"]
@@ -150,14 +158,20 @@ def price(lab, pol, days=DAYS):
     return h, hi
 
 
+def gated(lab, pol):
+    """A five-year run that stops and saves at day 500 while the dispatch says ``gate``: the automated lab's planners
+    that fit models (their rows pass 1,000 only after day 500)."""
+    return FIT_MODE == "gate" and lab == "vertical" and pol in FITS
+
+
 def _job(group, lab, pol, seed, days=DAYS, extra=None, screen=None, where="hosted"):
     name = f"{lab}_{pol}" + (f"_{screen}" if screen else "") + f"_s{seed}" + (f"_d{days}" if days != DAYS else "")
     opts = {"name": name, "fast": "1" if FAST else "0", "models": str(MODELS_EVERY if days >= 60 else 10)}
     if days == DAYS:
-        opts.update(prune="1", fit_max=str(FIT_MAX))
+        opts.update(prune="1", fit_max="0" if FIT_MODE == "0" else str(FIT_MAX))
         if seed <= 1:
             opts["keep"] = KEEP5
-        if lab == "vertical" and pol in FITS and not FITCAP_OK:
+        if gated(lab, pol):
             opts["stop_h"] = str(GATE_H)
     if screen:
         opts["screen"] = screen
@@ -244,7 +258,14 @@ def plannable(j, L, fresh=()):
         return False
     if r.get("lost"):                                # every save it had is gone: day 0 only by a person's fresh=
         return False
+    if at_gate(j, r):                                # waits at day 500 until the dispatch reads approx1
+        return False
     return r["state"] in PLANNABLE
+
+
+def at_gate(j, r):
+    return (r.get("state") == "stopped" and j["opts"].get("stop_h") == str(GATE_H)
+            and (r.get("day") or 0.0) * 24.0 >= GATE_H - 24.0)
 
 
 def remaining(j, L):
@@ -515,10 +536,14 @@ def summary(L, version=None, groups=None):
            "| State | Runs |", "|---|---|"]
     for k in COUNT_ORDER:
         out.append(f"| {LABEL[k]} | {len(cnt.get(k, []))} |")
+    gate = sorted(n for n in cnt.get("stopped", []) if at_gate(runs[n], L["runs"][n]))
+    out.append(f"| of the stopped: held at day 500 until approx1 is read (dispatch fit_max={FIT_MODE}) | {len(gate)} |")
     for k in ("failed", "refused", "restore-error", "missing", "stopped"):
         for n in sorted(cnt.get(k, [])):
             r = L["runs"].get(n, {})
             extra = f" at day {r.get('day', 0):g}" if k == "stopped" else (f": {r.get('why')}" if r.get("why") else "")
+            if k == "stopped" and at_gate(runs[n], r):
+                extra += " (the gate)"
             if k == "missing":
                 extra = f" ({r.get('missing', 1)} time{'s' if r.get('missing', 1) > 1 else ''})"
             if k == "restore-error":
@@ -593,9 +618,9 @@ def verdict(L, tests="none"):
                     bad.append(("7 cost", name, f"{c['cpu_h']:.1f} CPU-h by day {day:g}, against twice the high end "
                                                 f"of its price to that day ({hi:.1f})"))
         fc = c.get("fitcap") or {}
-        if fc.get("capped") and "_fm" not in name and not FITCAP_OK:
-            bad.append(("9 approximation", name, f"{fc['capped']} hyperparameter fits on a subset (fit_max) before "
-                                                 "the check approx1 passed"))
+        if fc.get("capped") and "_fm" not in name and FIT_MODE != "1000":
+            bad.append(("9 approximation", name, f"{fc['capped']} hyperparameter fits on a subset (fit_max) with the "
+                                                 f"dispatch's fit_max={FIT_MODE} (only 1000, after approx1 passed)"))
     if tests == "failed":
         bad.append(("8 tests", "tests job", "failed"))
     return [b for b in bad if b[0] not in acked.get(b[1], ())]

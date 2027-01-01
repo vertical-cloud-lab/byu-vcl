@@ -1,69 +1,110 @@
-# PR 606 stage 2: ready, not started (2026-12-31; simulated)
+# PR 606's five-year campaign (formerly stage 2): ready, not started (2027-01-01; simulated)
 
-**Stage 2 has not been approved and has not been started.** Sterling has approved stage 0 and the MS&T level only
-(2026-12-30, 285 CPU-h on hosted runners). Nothing here has been dispatched, and the workflow file is not installed.
-Approving stage 2 means choosing the version (full or cheaper) and the three settings in *Choices* below. Everything
-here is simulated.
+**Nothing here has been dispatched, and the workflow file is not installed.** On 2027-01-01 Sterling chose the full
+version over five years: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder now runs
+that campaign on GitHub-hosted runners, and [`../y5/`](../y5/) holds the rest: profiles, speedups, the projection of
+CPU and wall time, the measures, the approximation's check and the ORC package. Everything here is simulated.
 
 | File | What it is |
 |---|---|
 | [`../../../../../ci/stage2_606.yml`](../../../../../ci/stage2_606.yml) | The workflow. To install it, copy it to `.github/workflows/stage2_606.yml` (the Claude app can't write there) |
 | [`jobs_s2.py`](jobs_s2.py) | The job list, the packs, each run's arguments, the ledger, the summary and the stop rules |
 | [`run_pack_s2.sh`](run_pack_s2.sh) | One job's work: restore each run, skip it if finished, otherwise run it and save it at the time limit |
-| [`test_stage2.py`](test_stage2.py) | 9 tests of the above, without running the twin |
+| [`test_stage2.py`](test_stage2.py) | 10 tests of the above, without running the twin |
 | [`../models606.py`](../models606.py) | The planners' fitted models, saved every 30 simulated days (`pilot606.py models=30`) |
-| [`analysis_s2.md`](analysis_s2.md) | The analysis, fixed before any stage-2 run |
+| [`analysis_s2.md`](analysis_s2.md) | Year 1's analysis, fixed before any run, and kept as the day-365 readout |
+| [`../y5/analysis/analysis_y5.md`](../y5/analysis/analysis_y5.md) | The measures at days 730, 1,096 and 1,826, the caps for misses and the seeds, fixed before any run |
+| [`../y5/approx/approx_y5.py`](../y5/approx/approx_y5.py) | Reads the approximation's check (`approx1`) and says which `fit_max` to resume with |
+| [`../y5/cost/costs_y5.md`](../y5/cost/costs_y5.md) | Each run's CPU and wall time to each readout (projected past day 365) |
 
 ## What runs
 
-Year 1 (365 days) of each method in both labs, with the planners' new noise handling and part 2's recommendation
-rule (the defaults, as in stage 0's `noise=fixed` rows). Runs are named `LAB_POLICY_sSEED`. A seed's runs share
-their start data, targets and keyed draws across methods, so the comparisons are paired by seed.
+**One campaign to day 1,826.** Every method in both labs aims for five years from day 0 and is read at days 365, 730,
+1,096 and 1,826 from the same runs. This replaces stages 2 to 5. No one-year runs are made, except the approximation's
+check below. A run is `pilot606.py LAB POLICY SEED 1826 DIR`, with the planners' new noise handling and part 2's
+recommendation rule (the defaults), named `LAB_POLICY_sSEED` (`LAB_POLICY_SCREEN_sSEED` for the screen cases). A
+seed's runs share their start data, targets and keyed draws across methods, so the comparisons are paired by seed.
+Nothing before day 365 depends on the horizon ([`../y5/horizon/`](../y5/horizon/)).
 
-| Version | Methods | Runs | CPU-h (`../plan/costs_s0.md`) |
+**Methods and seeds.** The full version has the twin's 12 methods (all but the authors' pKGFN), each with seeds 0 to 31
+in both labs. The screen right and wrong (plan606.md section 4, formerly stage 5) runs `tiered`, `expert`, `gpbo7` and
+`random_uniform` with `screen=right` and `screen=wrong`, seeds 0 to 15, both labs. The cheaper version keeps the 7 core
+methods (both random searches, `tiered`, `expert`, `gpbo7`, `saasbo7`, `bofn7`).
+
+**Where.** The conventional lab never has more than about 600 aluminum rows in five years, so all of it runs on hosted
+runners. So do the automated lab's methods that fit no model at scale (`random_uniform`, `tiered`, `expert`) and
+`random_filtered`. The automated lab's model-based planners from seed 2 on go to ORC ([`../y5/orc/`](../y5/orc/)):
+their late decisions take minutes to hours on one core ([`../y5/cost/costs_y5.md`](../y5/cost/costs_y5.md)).
+
+| Group | Runs (full / cheaper) | What | Where |
 |---|---|---|---|
-| **full** | the twin's 12 (all but the authors' pKGFN) | 640 | 1,351 (719 to 2,935) |
-| **cheaper** | 7 core ones: both random searches, `tiered`, `expert`, `gpbo7`, `saasbo7`, `bofn7` | 400 | 808 (454 to 1,384) |
+| `wave1` | 80 / 60 | seeds 0 and 1 of every method in both labs and of the screen cases | hosted |
+| `conv` | 360 / 210 | the conventional lab's seeds 2 to 31 | hosted |
+| `conv_screen` | 112 | the conventional lab's screen cases, seeds 2 to 15 | hosted |
+| `auto` | 120 | the automated lab's `random_uniform`, `random_filtered`, `tiered`, `expert`, seeds 2 to 31 | hosted |
+| `auto_screen` | 84 | the automated lab's screen cases of `tiered`, `expert`, `random_uniform`, seeds 2 to 15 | hosted |
+| `approx1` | 72 | the approximation's check: one automated year, `fit_max=150` against `fit_max=0`, paired (below) | hosted |
+| `orc` | 268 / 118 | the automated lab's model-based planners, seeds 2 to 31, and its `gpbo7` screen cases, seeds 2 to 15 | ORC only |
+| `selftest` | 2 | only when named: two 20-day runs, to try the machinery | hosted |
 
-Seeds: 0 to 31 of every method in the conventional lab; in the automated lab, 0 to 31 of the four methods in the main
-comparisons (`gpbo7`, `bofn7`, `expert`, `random_filtered`) and 0 to 15 of the rest. Groups:
+**What every five-year run gets.** `fast` from the dispatch (1 by default: fast606's cut, for MAP lists too since
+five years); `prune=1` (prune606, exact); `fit_max=1000` (fitcap606: the labeled approximation, inert while no model
+has more than 1,000 rows, which the conventional lab never reaches); `models=30`; `save_every=1`; and for seeds 0 and
+1, `keep=120,240,365,730,1096` (resumable states for checks on saved states; the finished day 1,826 is kept as the
+run's end). A run gets 6 GB of address space, or 8 GB for the fully Bayesian and network planners, two runs a
+runner. It saves itself every hour and stops and saves at the job's `hours` (4.5).
 
-| Group | Runs (full / cheaper) | What |
-|---|---|---|
-| `wave1` | 48 / 28 | seeds 0 and 1 of every method in both labs: the first wave (below) |
-| `stage2` | 336 / 196 | seeds 2 to 15 of every method in both labs |
-| `stage2b` | 192 / 112 | the conventional lab's seeds 16 to 31 |
-| `stage2c` | 64 / 64 | the automated lab's seeds 16 to 31 of the four main methods |
-| `selftest` | 2 | only when named: two 20-day runs, to try the machinery |
+## The gate and the approximation's check
 
-Each run is `pilot606.py LAB POLICY SEED 365 DIR fast=1 models=30 [keep=120,240,365]`. It gets 3.5 GB of address
-space, or 8 GB for the fully Bayesian and network planners. It saves itself every hour, and stops and saves at the
-job's `hours` (4.5). Seeds 0 and 1 also keep their states at days 120, 240 and 365, for checks on saved states.
+`fit_max=1000` fits each model's hyperparameters (MAP or NUTS) on at most 1,000 keyed rows, while the model is still
+conditioned on all of them ([`../../../../../twin/opt/fitcap606.py`](../../../../../twin/opt/fitcap606.py)). It is an
+approximation and is labeled one. Before any run depends on it, `approx1` checks it over year 1 on paired seeds, with
+the cap scaled down to 150 rows so that it engages: `gpbo7` and `gpbo7_cal` seeds 0 to 15 and `bofn7` seeds 0 to 3,
+each with `fit_max=150` and with `fit_max=0`. It passes if the paired 90 % interval of B at day 365 lies within
++-0.02 for each of the three ([`../y5/approx/approx_y5.py`](../y5/approx/approx_y5.py)).
 
-## How to run it, once approved
+Until it has been read, the dispatch's `fit_max` is `gate` (the default). Every automated run whose planner fits
+models then stops and saves at day 500 (`stop_h=12000`), before any of its models can reach 1,000 rows (about 460 at
+day 365, about 3 more a day), and waits there: it is not planned again, and the summary counts it as held at the gate.
+Once approx1 has been read, resume with `tuning` `fit_max=1000` if it passed, or `fit_max=0` if it failed. With
+`fit_max=0` the held runs carry on exact, and since the cap never engaged before day 500, they are the exact planners
+from day 0. A capped fit in any run other than approx1's while the dispatch says `gate` or `0` is stop rule 9.
+
+## How to run it
 
 1. **Install** `ci/stage2_606.yml` as `.github/workflows/stage2_606.yml`.
-2. **Selftest**: `groups=selftest`, `chain=4`, `tuning="hours=0.02 max_parallel=40 tests=0"`. This takes about half an
-   hour. Its two 20-day runs stop after about a minute and are carried on by the chain's next dispatches, so the
-   restores, the ledger and `gh workflow run` are tried before the campaign needs them. The last summary should
-   show 2 finished runs, and the last dispatch should plan nothing and start nothing.
-3. **The first wave**: `groups=wave1`, `chain=0`, `release=stage2-606-data`, plus the chosen `version`, `pin` and
-   `fast`. It is one dispatch of about 5 hours. The tests job (about 2 CPU-h) runs with it.
-4. **Read the wave's verdict** (the dispatch summary, and `verdict.md` in its `stage2-ledger` artifact). If a stop rule
-   holds, fix the fault, then dispatch the wave again with `runs="fresh=NAME,... commit=SHA"` (or `fresh=failed`):
-   the affected runs restart from day 0 on the fixed commit. A finding read and accepted is acknowledged with
-   `runs=ack=NAME,...` instead.
-5. **The rest**: groups empty (everything), `resume_run_id` set to the wave's dispatch, `chain=25`, and the same
-   version, pin and release. The ledger skips the wave's finished runs and carries its stopped runs on with
-   everything else. Each dispatch starts the next until nothing is left, until a dispatch moves nothing on, or until a
-   stop rule holds.
+2. **Selftest.** Inputs: `groups=selftest`, `chain=4`, `release` empty,
+   `tuning="hours=0.02 max_parallel=40 tests=0"`, the rest default. About half an hour. Its two 20-day runs stop after
+   about a minute and are carried on by the chain's next dispatches, so the restores, the ledger and
+   `gh workflow run` are tried before the campaign needs them. The last summary should show 2 finished runs, and the
+   last dispatch should plan nothing and start nothing.
+3. **The first set.** Inputs: `branch` as given, `version=full`, `groups=wave1,approx1`, `resume_run_id` empty,
+   `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`, `runs` empty,
+   `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`. 152 runs in 76 jobs, one dispatch of about 5 hours,
+   with the tests job.
+4. **Read the verdict** (the dispatch summary, and `verdict.md` in its `stage2-ledger` artifact). If a stop rule
+   holds, fix the fault, then dispatch the same groups again with `runs="fresh=NAME,... commit=SHA"` (or
+   `fresh=failed`): the affected runs restart from day 0 on the fixed commit. A finding read and accepted is
+   acknowledged with `runs=ack=NAME,...` instead.
+5. **Everything else on hosted runners.** Inputs: `groups` empty (every hosted group), `resume_run_id` = the first
+   set's dispatch, `chain=60`, the same `version`, `pin`, `fast` and `release`,
+   `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`. Each dispatch starts the next until nothing is left, a
+   dispatch moves nothing on, or a stop rule holds. A chain of 60 runs about two weeks; a person restarts it with
+   `resume_run_id` when it ends with runs left.
+6. **Read approx1** when its 72 runs have finished (within the first few dispatches):
+   `python out/twin6/checks/pilot606/y5/approx/approx_y5.py collected_*.json` on the `stage2rec-*` artifacts of the
+   dispatches that finished them. Then resume as in step 5 with `fit_max=1000` (passed) or `fit_max=0` (not passed)
+   in `tuning`, which releases the runs held at day 500.
+7. **ORC** ([`../y5/orc/`](../y5/orc/)), with Sterling's approval code: the timing test first, then the `orc` group
+   (`python $S2/jobs_s2.py orc` lists its runs and arguments, under the same `S2_FIT_MAX`).
 
 Every dispatch of a campaign must name the same version and pin. The ledger refuses another version, and
 `run_pack_s2.sh` refuses another pin (pin-mismatch; to change a run's pin, restart it with `fresh=`).
 
 - **One commit for the whole campaign.** Every job of every dispatch runs the branch's head as of the first
-  dispatch's plan, which the ledger keeps. A push to the branch mid-campaign changes nothing. `runs=commit=SHA`
-  moves the campaign to another commit, after a fix, and the ledger records when.
+  dispatch's plan, which the ledger keeps. A push to the branch mid-campaign changes nothing, so a run's code never
+  changes partway through, and both methods in a comparison run the same code. `runs=commit=SHA` moves the campaign
+  to another commit, after a fix, and the ledger records when.
 - **Resuming by hand.** To resume a broken chain, dispatch again with `resume_run_id` set to the last dispatch that
   finished. A cancelled dispatch records nothing and starts nothing, so resume from the one before it.
 - **Don't re-run a dispatch** whose `next` job already started the next one: two chains would run side by side.
@@ -120,39 +161,39 @@ A run's directory holds:
   and training data);
 - the console log of every job it ran in, and the CPU model of each (`cpus.txt`);
 - the speed cut's counters (`NAME.fast.jsonl`);
-- for seeds 0 and 1, the states at days 120, 240 and 365.
+- for seeds 0 and 1, the states at days 120, 240, 365, 730 and 1,096 (resumable) and the finished twin at day
+  1,826.
 
-**Expected size**, from stage 0's artifacts (zipped) and the model snapshots measured here:
+**Expected size over five years**, scaled from stage 0's artifacts (zipped) and this session's states: the decision
+logs grow with the decisions (about 320 a year in the automated lab, 115 in the conventional one), the model
+snapshots (61 of them) with the rows, and a kept state is 7 to 15 MB in year 1 (a finished twin 88 MB at day 365).
 
-| Runs | Each | Full version | Cheaper |
-|---|---|---|---|
-| automated model-based, seeds 2+ | 20 to 35 MB (decision logs dominate), plus 1 to 3 MB of models | 144 runs: 3.2 to 5.5 GB | 72: 1.5 to 2.7 GB |
-| automated model-based, seeds 0-1 (with the kept states) | 80 to 120 MB | 16: 1.3 to 1.9 GB | 8: 0.6 to 1.0 GB |
-| automated random searches, `tiered`, `expert` | 1.6 MB (45 MB for seeds 0-1) | 96: 0.5 GB | 96: 0.5 GB |
-| conventional lab | 1.5 to 2 MB (25 MB for seeds 0-1) | 384: 1.3 GB | 224: 0.8 GB |
-| **Total** | | **about 6 to 9 GB** | **about 3.5 to 5 GB** |
+| Runs (full version) | Each, to day 1,826 | All |
+|---|---|---|
+| conventional lab, seeds 2+ (472) | 10 to 20 MB | 5 to 10 GB |
+| conventional lab, seeds 0-1 (40, with the kept states) | 60 to 120 MB | 2.5 to 5 GB |
+| automated lab, hosted methods, seeds 2+ (204) | 8 MB (`random_filtered` 40 to 130 MB with its models) | 3 to 8 GB |
+| automated lab, seeds 0-1 (40, with the kept states) | 150 to 500 MB | 6 to 20 GB |
+| `approx1` (72 one-year runs) | 25 to 40 MB | 2 to 3 GB |
+| **Hosted total** | | **about 20 to 45 GB** |
+| ORC (268, not kept here; [`../y5/orc/`](../y5/orc/)) | 0.2 to 0.5 GB (decision logs and model snapshots at up to 5,000 rows) | 50 to 130 GB |
 
-The model snapshots are small. A conventional `gpbo7` snapshot at day 150 was 16 KB, and an automated `gpbo7` one at
-day 200 was 23 KB (12 to 44 rows a model). At the year's end, with about 400 rows, they should be about 0.2 MB, or a
-few times that for BOFN's network of models. Taking snapshots leaves the run unchanged. A 150-day conventional `gpbo7`
-run with a snapshot every 10 days (5 written, days 110 to 150, after its first fit) gave the same row as one without
-any: every one of its 1,515 fields matched apart from the timings, the commit and the order in which the two BLAS
-libraries were listed.
+The artifacts last 90 days; the release keeps finished runs for good, in tar files under 2 GB each.
 
-## The first wave
+## The first set, and the stop rules
 
-**What it is.** Seeds 0 and 1 of every method in both labs: 48 runs in the full version, 28 in the cheaper one. It is
-one dispatch of about 5 hours. In the full version it costs about 59 CPU-h in its first link at the prices (70 at a run's
-high end), out of about 121 to finish those 48 runs. The cheaper version's wave costs about 29 and 57. These runs are part of stage 2, not
-extra: the wave's stopped runs carry on in the main chain. By the end of its first link, every run is finished or
-past about day 300, which is past where stage 0's faults showed up.
+**What it is.** The first dispatch (step 3): the first wave (seeds 0 and 1 of every method in both labs and of the
+screen cases, 80 runs) and the approximation's check (72 one-year runs). Its first link takes every conventional run
+and every automated run without a model well into its first year or past it, and every automated model-based run to
+between day 250 and day 365, past where stage 0's faults showed up. These runs are part of the campaign, not extra:
+the stopped ones carry on in the main chain.
 
 **What would stop the rest.** Any one of these holds the chain until a person has read it
 (`jobs_s2.py verdict`, in each dispatch's summary):
 
 1. A run raised, was refused, went missing in two dispatches, could not be restored in two, or lost every save it
-   had; or the tests job failed (rule 8).
-2. A model-based planner made no aluminum decision by day 200 in the automated lab, or by the year's end in the
+   had.
+2. A model-based planner made no aluminum decision by day 200 in the automated lab, or by day 365 in the
    conventional one. Stage 0's runs made their first decision by days 103 to 141 and 61 to 239.
 3. A finished run tested no new aluminum alloy (fault 1's sign), or its row can't be read.
 4. A finished run of an arm with no old start (both random searches, `expert`) tested an alloy over the
@@ -162,14 +203,17 @@ past about day 300, which is past where stage 0's faults showed up.
      49, 54, 60 and 66), and the planners' own score gives them 0.
    - For those arms the rule holds only for over-cap designs that no other such run of the lab and seed tested, once
      another has finished (stage 2c has two such arms a seed). The old start's are listed as notes.
-5. A run's peak address space passed 90 % of its cap (stage 0's highest was 88 %, an automated `gpbo7`), or it needed
-   more than 100 memory restarts (stage 0's most was 30).
+5. A run's peak address space passed 90 % of its cap (stage 0's highest was 88 % of 3.4 GB, an automated `gpbo7`;
+   the caps are now 6 and 8 GB), or it needed more than 500 memory restarts (stage 0's most was 30 in a year).
 6. A `NotPSDError` or a Python traceback appeared in a console log (fault 3's sign).
    - A speed-cut check that disagrees with BoTorch's own path is listed as a note, not a stop: it sends that
      acquisition back to BoTorch's path for good, so it can't change a pick. Stage 0's conventional `saasbo7` seeds 1
      and 6 had 15 and 2, and the full-year runs none.
-7. A run's CPU passed twice its method's high end (`../plan/costs_s0.md`). For a stopped slow run past day 240, the
-   year is projected from the full-year check's curve, interpolated between its days.
+7. A run's CPU passed twice its method's high end to the day it reached: year 1's price (`../plan/costs_s0.md`, along
+   the full-year check's curve for the slow planners), then the five-year projection's high end
+   ([`../y5/cost/costs_y5.md`](../y5/cost/costs_y5.md)), interpolated between readouts.
+8. The tests job failed.
+9. A run other than approx1's made a capped fit (`fit_max`) while the dispatch's `fit_max` was `gate` or `0`.
 
 Once a person has read a finding and accepted it, the next dispatch's `runs=ack=NAME,...` acknowledges the rules that
 the previous dispatch's verdict showed for that run, the ones the person read. The ledger keeps them, so they don't
@@ -238,12 +282,12 @@ tested the same over-cap designs as the other model-based runs of its lab and se
 
 ## Wall time
 
-On hosted runners alone, simulated dispatch by dispatch (`../plan/reprice_s0.py`, `simulate`):
+See [`../y5/cost/costs_y5.md`](../y5/cost/costs_y5.md) and [`../y5/README.md`](../y5/README.md): each method's CPU
+and wall time to each readout, on a hosted runner, an ORC CPU node and an ORC GPU, marked measured or projected. In
+short: every conventional run and every automated run without a model of its own reaches day 1,826 on hosted runners
+within the chain's first two weeks or so; the automated model-based planners reach day 500 there and then wait at the
+gate, and their seeds 2 to 31 run on ORC.
 
-- **Full version:** 3.6 to 5.1 days at 20 to 40 jobs at once. The finish is set by the longest run (an automated
-  pKGFN at its high end, 74 CPU-h, 17 links).
-- **Cheaper version:** 1.7 to 2.5 days.
-
-Add the first wave (about 5 hours plus a person's reading), queue waits and reruns: **about a week for the full
-version, 3 to 4 days for the cheaper one.** The default of 40 jobs at once leaves room for other work on the
-organization's runners. Stage 0 reached 57.
+**Year 1's wall time** (kept for reference; the one-year design, 2026-12-31): on hosted runners alone, simulated
+dispatch by dispatch (`../plan/reprice_s0.py`, `simulate`), 3.6 to 5.1 days for the full version at 20 to 40 jobs at
+once, 1.7 to 2.5 days for the cheaper one.
