@@ -37,9 +37,9 @@
 #          ~/bambu/squashfs-root is where the runbook's studio.sh looks.
 set -euo pipefail
 
-STUDIO_TAG="v02.08.02.61"
-STUDIO_ASSET="BambuStudio_ubuntu24.04-v02.08.02.61-20260820225108.AppImage"
-STUDIO_SHA256="d501b103fac5424513ec0e8d6bc145fb30719de2c7d94d7320d723740c81a7fd"
+STUDIO_TAG="v02.09.02.65"
+STUDIO_ASSET="BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859.AppImage"
+STUDIO_SHA256="7a94fed5e851157dd6ec18877a7657dd6d6407284c592736d3144555ed5bc04c"
 STUDIO_VERSION="${STUDIO_TAG#v}"
 BAMBU_DIR="$HOME/bambu"
 CONF_DIR="$HOME/.config/BambuStudio"

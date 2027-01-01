@@ -1,0 +1,1591 @@
+{
+ "issue": 623,
+ "generated_utc": "2027-01-01",
+ "printer": "BYU VCL H2D - Théoden (serial omitted)",
+ "note": "Temperatures in degrees C. Times UTC. Sliced files are not committed; sha256 identifies them. No serials, signed links or account ids.",
+ "no_record": [
+  {
+   "print": "batch 3, drran, attempt (cancelled)",
+   "task_id": 1212443553,
+   "title": "t3-prism-bo-round3.H2D-MM-PLAstruts-TPUcables_drran_        (drran1, drran2, etc.)",
+   "messages": [
+    {
+     "utc": "2026-09-01T00:31:03Z",
+     "status": 4,
+     "detail": "The right nozzle is not matched with slicing file. Please initiate the print after re-slicing, or continue printing after replacing with the correct nozzle. Caution: the hotend temperature is high."
+    },
+    {
+     "utc": "2026-09-01T00:35:48Z",
+     "status": 4,
+     "detail": "The right nozzle is not matched with slicing file. Please initiate the print after re-slicing, or continue printing after replacing with the correct nozzle. Caution: the hotend temperature is high."
+    },
+    {
+     "utc": "2026-09-01T00:37:43Z",
+     "status": 3,
+     "detail": "The right nozzle is not matched with slicing file. Please initiate the print after re-slicing, or continue printing after replacing with the correct nozzle. Caution: the hotend temperature is high."
+    }
+   ],
+   "why": "task record 404 and profile 'resource does not exist' in Bambu's cloud; no file in the printer's storage"
+  },
+  {
+   "print": "batch 3, drran",
+   "task_id": 1212466919,
+   "title": "t3-prism-bo-round3.H2D-MM-PLAstruts-TPUcables_drran_        (drran1, drran2, etc.)",
+   "messages": [
+    {
+     "utc": "2026-09-01T00:43:01Z",
+     "status": 4,
+     "detail": "The right nozzle is not matched with slicing file. Please initiate the print after re-slicing, or continue printing after replacing with the correct nozzle. Caution: the hotend temperature is high."
+    },
+    {
+     "utc": "2026-09-01T23:10:51Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "why": "task record 404 and profile 'resource does not exist' in Bambu's cloud; no file in the printer's storage"
+  },
+  {
+   "print": "batch 3, 2dran",
+   "task_id": 1216931834,
+   "title": "t3-prism-bo-round3.H2D-MM-PLAstruts-TPUcables_drran_drran_        (drran1, drran2, etc.)",
+   "messages": [
+    {
+     "utc": "2026-09-02T17:06:23Z",
+     "status": 4,
+     "detail": "The right nozzle is not matched with slicing file. Please initiate the print after re-slicing, or continue printing after replacing with the correct nozzle. Caution: the hotend temperature is high."
+    },
+    {
+     "utc": "2026-09-03T15:22:13Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "why": "task record 404 and profile 'resource does not exist' in Bambu's cloud; no file in the printer's storage"
+  },
+  {
+   "print": "batch 3, 3dran, attempt (cancelled)",
+   "task_id": 1280079758,
+   "title": "t3-prism-bo-round3.H2D-MM-PLAstruts-TPUcables_drran_drran_        (drran1, drran2, etc.)",
+   "messages": [
+    {
+     "utc": "2026-09-24T23:49:22Z",
+     "status": 4,
+     "detail": "Task paused by the user"
+    },
+    {
+     "utc": "2026-09-24T23:49:27Z",
+     "status": 4,
+     "detail": "Unable to feed filament into the extruder. The AMS may be mismatched with the extruder. You can rerun the AMS Setup. This could also be due to an entangled filament or a stuck spool. If not, please check if the AMS PTFE tube is connected."
+    },
+    {
+     "utc": "2026-09-24T23:51:22Z",
+     "status": 3,
+     "detail": "Unable to feed filament into the extruder. The AMS may be mismatched with the extruder. You can rerun the AMS Setup. This could also be due to an entangled filament or a stuck spool. If not, please check if the AMS PTFE tube is connected."
+    }
+   ],
+   "why": "task record 404 and profile 'resource does not exist' in Bambu's cloud; no file in the printer's storage"
+  },
+  {
+   "print": "batch 3, 3dran",
+   "task_id": 1280122318,
+   "title": "t3-prism-bo-round3.H2D-MM-PLAstruts-TPUcables_drran_drran_        (drran1, drran2, etc.)",
+   "messages": [
+    {
+     "utc": "2026-09-25T17:29:02Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "why": "task record 404 and profile 'resource does not exist' in Bambu's cloud; no file in the printer's storage"
+  },
+  {
+   "print": "batch 4, corny",
+   "task_id": 1236268308,
+   "title": "t3-prism-bo-round4.H2D-MM-PLAstruts-TPUcables_corny_",
+   "messages": [
+    {
+     "utc": "2026-09-09T16:56:22Z",
+     "status": 4,
+     "detail": "The right nozzle is not matched with slicing file. Please initiate the print after re-slicing, or continue printing after replacing with the correct nozzle. Caution: the hotend temperature is high."
+    },
+    {
+     "utc": "2026-09-10T11:11:32Z",
+     "status": 4,
+     "detail": "Task paused by the user"
+    },
+    {
+     "utc": "2026-09-10T11:11:37Z",
+     "status": 4,
+     "detail": "AMS filament ran out. Please insert a new filament into the same AMS slot."
+    },
+    {
+     "utc": "2026-09-10T21:13:17Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "why": "task record 404 and profile 'resource does not exist' in Bambu's cloud; no file in the printer's storage"
+  },
+  {
+   "print": "round 5, funfz (not asked)",
+   "task_id": 1256177231,
+   "title": "t3-prism-bo-round5.H2D-MM-PLAstruts-TPUcables_funfz_",
+   "messages": [
+    {
+     "utc": "2026-09-17T12:43:42Z",
+     "status": 4,
+     "detail": "Task paused by the user"
+    },
+    {
+     "utc": "2026-09-17T12:43:47Z",
+     "status": 4,
+     "detail": "AMS filament ran out. Please insert a new filament into the same AMS slot."
+    },
+    {
+     "utc": "2026-09-17T23:23:27Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "why": "task record 404 and profile 'resource does not exist' in Bambu's cloud; no file in the printer's storage"
+  },
+  {
+   "print": "August bo-batch googul (failed)",
+   "task_id": 1141803419,
+   "title": "t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6)_googul",
+   "messages": [
+    {
+     "utc": "2026-08-04T22:38:40Z",
+     "status": 4,
+     "detail": "The extrusion motor is overloaded, please check the Assistant for details."
+    },
+    {
+     "utc": "2026-08-04T23:52:55Z",
+     "status": 4,
+     "detail": "The extrusion motor is overloaded, please check the Assistant for details."
+    },
+    {
+     "utc": "2026-08-04T23:54:35Z",
+     "status": 4,
+     "detail": "The cutter is stuck. Please make sure the cutter handle is out and check the filament sensor cable connection."
+    },
+    {
+     "utc": "2026-08-05T00:13:10Z",
+     "status": 4,
+     "detail": "The extrusion motor is overloaded, please check the Assistant for details."
+    },
+    {
+     "utc": "2026-08-05T00:16:10Z",
+     "status": 4,
+     "detail": "The extrusion motor is overloaded, please check the Assistant for details."
+    },
+    {
+     "utc": "2026-08-05T00:28:00Z",
+     "status": 4,
+     "detail": "Task paused by the user"
+    },
+    {
+     "utc": "2026-08-05T01:06:20Z",
+     "status": 3,
+     "detail": "The extrusion motor is overloaded, please check the Assistant for details."
+    }
+   ],
+   "why": "task record 404 and profile 'resource does not exist' in Bambu's cloud; no file in the printer's storage"
+  },
+  {
+   "print": "August bo-batch plate_10 (success)",
+   "task_id": 1144238911,
+   "title": "t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6)_plate_10",
+   "messages": [
+    {
+     "utc": "2026-08-05T17:38:33Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "why": "task record 404 and profile 'resource does not exist' in Bambu's cloud; no file in the printer's storage"
+  },
+  {
+   "print": "August bo-batch 1zm8rv (success)",
+   "task_id": 1157046675,
+   "title": "t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6)_1zm8rv",
+   "messages": [
+    {
+     "utc": "2026-08-11T03:35:07Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "why": "task record 404 and profile 'resource does not exist' in Bambu's cloud; no file in the printer's storage"
+  }
+ ],
+ "cloud": [
+  {
+   "print": "replicate plate 1, 1sne##",
+   "task_id": 1303317779,
+   "title": "t3-prism-replicate-sne-plate1.H2D-MM-PLAstruts-TPUcables_Replicate plate 1 (1sne##)",
+   "task_record": null,
+   "messages": [
+    {
+     "utc": "2026-10-03T15:18:46Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "source": "job config files from Bambu's cloud (project_settings.config, slice_info.config); the cloud does not serve the G-code",
+   "sha256_project_settings_config": "a8f5948b0f4e3029941476ed903fc59e63b04ac378abf3a339689a9667d09976",
+   "studio_version": "02.08.02.61",
+   "printer_preset": "Bambu Lab H2D 0.6 nozzle",
+   "process_preset": "0.30mm Standard @BBL H2D 0.6 nozzle",
+   "nozzle_volume_type": [
+    "Standard",
+    "TPU High Flow"
+   ],
+   "filaments_used": [
+    {
+     "slot": 1,
+     "type": "PLA",
+     "preset": "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "color": "#161616",
+     "used_g": "299.67",
+     "nozzle_volume_type": "Standard",
+     "nozzle_diameter": "0.60",
+     "temps_for_that_nozzle": {
+      "first_layer": "220",
+      "other_layers": "220",
+      "max_volumetric_speed": "30",
+      "flow_ratio": "0.98"
+     }
+    },
+    {
+     "slot": 2,
+     "type": "TPU",
+     "preset": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+     "color": "#76D9F4",
+     "used_g": "59.65",
+     "nozzle_volume_type": "TPU High Flow",
+     "nozzle_diameter": "0.60",
+     "temps_for_that_nozzle": {
+      "first_layer": "235",
+      "other_layers": "235",
+      "max_volumetric_speed": "4.8",
+      "flow_ratio": "1.03"
+     }
+    }
+   ],
+   "tpu_preset_all_nozzle_types": [
+    {
+     "slot": 2,
+     "preset": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+     "changed_vs_system": "nozzle_temperature;nozzle_temperature_initial_layer;nozzle_temperature_range_high;nozzle_temperature_range_low",
+     "variants": {
+      "Direct Drive Standard": {
+       "first_layer": "235",
+       "other_layers": "240",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive TPU High Flow": {
+       "first_layer": "235",
+       "other_layers": "235",
+       "max_volumetric_speed": "4.8",
+       "flow_ratio": "1.03"
+      },
+      "Direct Drive E3D High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "preset": "Bambu TPU 85A @BBL H2D",
+     "changed_vs_system": "",
+     "variants": {
+      "Direct Drive Standard": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive TPU High Flow": {
+       "first_layer": "235",
+       "other_layers": "235",
+       "max_volumetric_speed": "4.8",
+       "flow_ratio": "1.03"
+      },
+      "Direct Drive E3D High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      }
+     }
+    }
+   ],
+   "layer_filament_lists": [
+    [
+     [
+      "0",
+      "0 3,295 336"
+     ],
+     [
+      "0 1",
+      "4 294"
+     ]
+    ]
+   ],
+   "objects": [
+    [
+     "1sne71",
+     "1sne81",
+     "1sne21",
+     "1sne82",
+     "1sne22",
+     "1sne72",
+     "1sne23",
+     "1sne73",
+     "1sne83"
+    ]
+   ]
+  },
+  {
+   "print": "1sne81 redo, attempt (ran out of filament)",
+   "task_id": 1318634420,
+   "title": "t3-prism-replicate-sne-plate1.H2D-MM-PLAstruts-TPUcables_1sne81_redo",
+   "task_record": {
+    "start_utc": "2026-10-07T23:42:13Z",
+    "end_utc": "2026-10-08T16:18:33Z",
+    "status": 3,
+    "weight_g": 67.98,
+    "nozzles_in_job_record": [
+     {
+      "physical_id": 1,
+      "flow": "standard_flow",
+      "diameter_mm": 0.6
+     },
+     {
+      "physical_id": 0,
+      "flow": "tpu_high_flow",
+      "diameter_mm": 0.6
+     }
+    ]
+   },
+   "messages": [
+    {
+     "utc": "2026-10-08T04:54:28Z",
+     "status": 4,
+     "detail": "AMS filament ran out. Please insert a new filament into the same AMS slot."
+    },
+    {
+     "utc": "2026-10-08T16:18:33Z",
+     "status": 3,
+     "detail": "AMS filament ran out. Please insert a new filament into the same AMS slot."
+    }
+   ],
+   "source": "job config files from Bambu's cloud (project_settings.config, slice_info.config); the cloud does not serve the G-code",
+   "sha256_project_settings_config": "e3d5131f33d816a8543340762a42f400c705ddc410871acb9c976394b5296ff2",
+   "studio_version": "02.08.02.61",
+   "printer_preset": "Bambu Lab H2D 0.6 nozzle",
+   "process_preset": "0.30mm Standard @BBL H2D 0.6 nozzle",
+   "nozzle_volume_type": [
+    "Standard",
+    "TPU High Flow"
+   ],
+   "filaments_used": [
+    {
+     "slot": 1,
+     "type": "PLA",
+     "preset": "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "color": "#161616",
+     "used_g": "49.94",
+     "nozzle_volume_type": "Standard",
+     "nozzle_diameter": "0.60",
+     "temps_for_that_nozzle": {
+      "first_layer": "220",
+      "other_layers": "220",
+      "max_volumetric_speed": "30",
+      "flow_ratio": "0.98"
+     }
+    },
+    {
+     "slot": 2,
+     "type": "TPU",
+     "preset": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+     "color": "#76D9F4",
+     "used_g": "18.04",
+     "nozzle_volume_type": "TPU High Flow",
+     "nozzle_diameter": "0.60",
+     "temps_for_that_nozzle": {
+      "first_layer": "235",
+      "other_layers": "235",
+      "max_volumetric_speed": "4.8",
+      "flow_ratio": "1.03"
+     }
+    }
+   ],
+   "tpu_preset_all_nozzle_types": [
+    {
+     "slot": 2,
+     "preset": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+     "changed_vs_system": "nozzle_temperature;nozzle_temperature_initial_layer;nozzle_temperature_range_high;nozzle_temperature_range_low",
+     "variants": {
+      "Direct Drive Standard": {
+       "first_layer": "235",
+       "other_layers": "240",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive TPU High Flow": {
+       "first_layer": "235",
+       "other_layers": "235",
+       "max_volumetric_speed": "4.8",
+       "flow_ratio": "1.03"
+      },
+      "Direct Drive E3D High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "preset": "Bambu TPU 85A @BBL H2D",
+     "changed_vs_system": "",
+     "variants": {
+      "Direct Drive Standard": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive TPU High Flow": {
+       "first_layer": "235",
+       "other_layers": "235",
+       "max_volumetric_speed": "4.8",
+       "flow_ratio": "1.03"
+      },
+      "Direct Drive E3D High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      }
+     }
+    }
+   ],
+   "layer_filament_lists": [
+    [
+     [
+      "0",
+      "0 4,252 294"
+     ],
+     [
+      "0 1",
+      "5 251"
+     ]
+    ]
+   ],
+   "objects": [
+    [
+     "1sne81"
+    ]
+   ]
+  },
+  {
+   "print": "1sne81 redo",
+   "task_id": 1323626616,
+   "title": "t3-prism-replicate-sne-plate1.H2D-MM-PLAstruts-TPUcables_1sne81_redo",
+   "task_record": {
+    "start_utc": "2026-10-09T16:09:23Z",
+    "end_utc": "2026-10-09T22:11:03Z",
+    "status": 2,
+    "weight_g": 69.19,
+    "nozzles_in_job_record": [
+     {
+      "physical_id": 1,
+      "flow": "standard_flow",
+      "diameter_mm": 0.6
+     },
+     {
+      "physical_id": 0,
+      "flow": "tpu_high_flow",
+      "diameter_mm": 0.6
+     }
+    ]
+   },
+   "messages": [
+    {
+     "utc": "2026-10-09T22:11:03Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "source": "job config files from Bambu's cloud (project_settings.config, slice_info.config); the cloud does not serve the G-code",
+   "sha256_project_settings_config": "e3d5131f33d816a8543340762a42f400c705ddc410871acb9c976394b5296ff2",
+   "studio_version": "02.08.02.61",
+   "printer_preset": "Bambu Lab H2D 0.6 nozzle",
+   "process_preset": "0.30mm Standard @BBL H2D 0.6 nozzle",
+   "nozzle_volume_type": [
+    "Standard",
+    "TPU High Flow"
+   ],
+   "filaments_used": [
+    {
+     "slot": 1,
+     "type": "PLA",
+     "preset": "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "color": "#161616",
+     "used_g": "51.15",
+     "nozzle_volume_type": "Standard",
+     "nozzle_diameter": "0.60",
+     "temps_for_that_nozzle": {
+      "first_layer": "220",
+      "other_layers": "220",
+      "max_volumetric_speed": "30",
+      "flow_ratio": "0.98"
+     }
+    },
+    {
+     "slot": 2,
+     "type": "TPU",
+     "preset": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+     "color": "#76D9F4",
+     "used_g": "18.04",
+     "nozzle_volume_type": "TPU High Flow",
+     "nozzle_diameter": "0.60",
+     "temps_for_that_nozzle": {
+      "first_layer": "235",
+      "other_layers": "235",
+      "max_volumetric_speed": "4.8",
+      "flow_ratio": "1.03"
+     }
+    }
+   ],
+   "tpu_preset_all_nozzle_types": [
+    {
+     "slot": 2,
+     "preset": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+     "changed_vs_system": "nozzle_temperature;nozzle_temperature_initial_layer;nozzle_temperature_range_high;nozzle_temperature_range_low",
+     "variants": {
+      "Direct Drive Standard": {
+       "first_layer": "235",
+       "other_layers": "240",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive TPU High Flow": {
+       "first_layer": "235",
+       "other_layers": "235",
+       "max_volumetric_speed": "4.8",
+       "flow_ratio": "1.03"
+      },
+      "Direct Drive E3D High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "preset": "Bambu TPU 85A @BBL H2D",
+     "changed_vs_system": "",
+     "variants": {
+      "Direct Drive Standard": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive TPU High Flow": {
+       "first_layer": "235",
+       "other_layers": "235",
+       "max_volumetric_speed": "4.8",
+       "flow_ratio": "1.03"
+      },
+      "Direct Drive E3D High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      }
+     }
+    }
+   ],
+   "layer_filament_lists": [
+    [
+     [
+      "0",
+      "0 4,252 294"
+     ],
+     [
+      "0 1",
+      "5 251"
+     ]
+    ]
+   ],
+   "objects": [
+    [
+     "1sne81"
+    ]
+   ]
+  },
+  {
+   "print": "replicate plate 2, 2sne##",
+   "task_id": 1336130665,
+   "title": "t3-prism-replicate-sne-plate1.H2D-MM-PLAstruts-TPUcables_Replicate plate 2 (2sne##)",
+   "task_record": {
+    "start_utc": "2026-10-13T16:36:06Z",
+    "end_utc": "2026-10-14T10:11:32Z",
+    "status": 2,
+    "weight_g": 362.11,
+    "nozzles_in_job_record": [
+     {
+      "physical_id": 1,
+      "flow": "standard_flow",
+      "diameter_mm": 0.6
+     },
+     {
+      "physical_id": 0,
+      "flow": "tpu_high_flow",
+      "diameter_mm": 0.6
+     }
+    ]
+   },
+   "messages": [
+    {
+     "utc": "2026-10-14T10:11:32Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "source": "job config files from Bambu's cloud (project_settings.config, slice_info.config); the cloud does not serve the G-code",
+   "sha256_project_settings_config": "e3d5131f33d816a8543340762a42f400c705ddc410871acb9c976394b5296ff2",
+   "studio_version": "02.08.02.61",
+   "printer_preset": "Bambu Lab H2D 0.6 nozzle",
+   "process_preset": "0.30mm Standard @BBL H2D 0.6 nozzle",
+   "nozzle_volume_type": [
+    "Standard",
+    "TPU High Flow"
+   ],
+   "filaments_used": [
+    {
+     "slot": 1,
+     "type": "PLA",
+     "preset": "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "color": "#161616",
+     "used_g": "302.46",
+     "nozzle_volume_type": "Standard",
+     "nozzle_diameter": "0.60",
+     "temps_for_that_nozzle": {
+      "first_layer": "220",
+      "other_layers": "220",
+      "max_volumetric_speed": "30",
+      "flow_ratio": "0.98"
+     }
+    },
+    {
+     "slot": 2,
+     "type": "TPU",
+     "preset": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+     "color": "#76D9F4",
+     "used_g": "59.65",
+     "nozzle_volume_type": "TPU High Flow",
+     "nozzle_diameter": "0.60",
+     "temps_for_that_nozzle": {
+      "first_layer": "235",
+      "other_layers": "235",
+      "max_volumetric_speed": "4.8",
+      "flow_ratio": "1.03"
+     }
+    }
+   ],
+   "tpu_preset_all_nozzle_types": [
+    {
+     "slot": 2,
+     "preset": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+     "changed_vs_system": "nozzle_temperature;nozzle_temperature_initial_layer;nozzle_temperature_range_high;nozzle_temperature_range_low",
+     "variants": {
+      "Direct Drive Standard": {
+       "first_layer": "235",
+       "other_layers": "240",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive TPU High Flow": {
+       "first_layer": "235",
+       "other_layers": "235",
+       "max_volumetric_speed": "4.8",
+       "flow_ratio": "1.03"
+      },
+      "Direct Drive E3D High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "preset": "Bambu TPU 85A @BBL H2D",
+     "changed_vs_system": "",
+     "variants": {
+      "Direct Drive Standard": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive TPU High Flow": {
+       "first_layer": "235",
+       "other_layers": "235",
+       "max_volumetric_speed": "4.8",
+       "flow_ratio": "1.03"
+      },
+      "Direct Drive E3D High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      }
+     }
+    }
+   ],
+   "layer_filament_lists": [
+    [
+     [
+      "0",
+      "0 3,295 336"
+     ],
+     [
+      "0 1",
+      "4 294"
+     ]
+    ]
+   ],
+   "objects": [
+    [
+     "1sne71",
+     "1sne21",
+     "1sne82",
+     "1sne22",
+     "1sne72",
+     "1sne23",
+     "1sne73",
+     "1sne83",
+     "1sne81"
+    ]
+   ]
+  },
+  {
+   "print": "replicate plate 3, 3sne##",
+   "task_id": 1339202903,
+   "title": "t3-prism-replicate-sne-plate1.H2D-MM-PLAstruts-TPUcables_Replicate plate 3 (3sne##)",
+   "task_record": {
+    "start_utc": "2026-10-14T16:17:53Z",
+    "end_utc": "2026-10-15T10:06:11Z",
+    "status": 2,
+    "weight_g": 362.11,
+    "nozzles_in_job_record": [
+     {
+      "physical_id": 1,
+      "flow": "standard_flow",
+      "diameter_mm": 0.6
+     },
+     {
+      "physical_id": 0,
+      "flow": "tpu_high_flow",
+      "diameter_mm": 0.6
+     }
+    ]
+   },
+   "messages": [
+    {
+     "utc": "2026-10-15T10:06:11Z",
+     "status": 2,
+     "detail": "Task Success"
+    }
+   ],
+   "source": "job config files from Bambu's cloud (project_settings.config, slice_info.config); the cloud does not serve the G-code",
+   "sha256_project_settings_config": "e3d5131f33d816a8543340762a42f400c705ddc410871acb9c976394b5296ff2",
+   "studio_version": "02.08.02.61",
+   "printer_preset": "Bambu Lab H2D 0.6 nozzle",
+   "process_preset": "0.30mm Standard @BBL H2D 0.6 nozzle",
+   "nozzle_volume_type": [
+    "Standard",
+    "TPU High Flow"
+   ],
+   "filaments_used": [
+    {
+     "slot": 1,
+     "type": "PLA",
+     "preset": "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "color": "#161616",
+     "used_g": "302.46",
+     "nozzle_volume_type": "Standard",
+     "nozzle_diameter": "0.60",
+     "temps_for_that_nozzle": {
+      "first_layer": "220",
+      "other_layers": "220",
+      "max_volumetric_speed": "30",
+      "flow_ratio": "0.98"
+     }
+    },
+    {
+     "slot": 2,
+     "type": "TPU",
+     "preset": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+     "color": "#76D9F4",
+     "used_g": "59.65",
+     "nozzle_volume_type": "TPU High Flow",
+     "nozzle_diameter": "0.60",
+     "temps_for_that_nozzle": {
+      "first_layer": "235",
+      "other_layers": "235",
+      "max_volumetric_speed": "4.8",
+      "flow_ratio": "1.03"
+     }
+    }
+   ],
+   "tpu_preset_all_nozzle_types": [
+    {
+     "slot": 2,
+     "preset": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+     "changed_vs_system": "nozzle_temperature;nozzle_temperature_initial_layer;nozzle_temperature_range_high;nozzle_temperature_range_low",
+     "variants": {
+      "Direct Drive Standard": {
+       "first_layer": "235",
+       "other_layers": "240",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive TPU High Flow": {
+       "first_layer": "235",
+       "other_layers": "235",
+       "max_volumetric_speed": "4.8",
+       "flow_ratio": "1.03"
+      },
+      "Direct Drive E3D High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      }
+     }
+    },
+    {
+     "slot": 5,
+     "preset": "Bambu TPU 85A @BBL H2D",
+     "changed_vs_system": "",
+     "variants": {
+      "Direct Drive Standard": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      },
+      "Direct Drive TPU High Flow": {
+       "first_layer": "235",
+       "other_layers": "235",
+       "max_volumetric_speed": "4.8",
+       "flow_ratio": "1.03"
+      },
+      "Direct Drive E3D High Flow": {
+       "first_layer": "225",
+       "other_layers": "225",
+       "max_volumetric_speed": "2.2",
+       "flow_ratio": "1"
+      }
+     }
+    }
+   ],
+   "layer_filament_lists": [
+    [
+     [
+      "0",
+      "0 3,295 336"
+     ],
+     [
+      "0 1",
+      "4 294"
+     ]
+    ]
+   ],
+   "objects": [
+    [
+     "1sne71",
+     "1sne21",
+     "1sne82",
+     "1sne22",
+     "1sne72",
+     "1sne23",
+     "1sne73",
+     "1sne83",
+     "1sne81"
+    ]
+   ]
+  }
+ ],
+ "printer_files": [
+  {
+   "print": "August bo-round1, manual-supports (1)",
+   "file_on_printer": "t3-prism-bo-round1.H2D-MM-PLAstruts-TPUcables_manual-supports (1).gcode.3mf",
+   "sha256": "463429e187c6d14da06063e536335c9091806c8449412c531a380cfc76521702",
+   "size_bytes": 15264962,
+   "matching_jobs_in_message_log": [
+    {
+     "task_id": 1185252972,
+     "title": "t3-prism-bo-round1.H2D-MM-PLAstruts-TPUcables_manual-supports (1)",
+     "messages": [
+      {
+       "utc": "2026-08-22T15:37:16Z",
+       "status": 2,
+       "detail": "Task Success"
+      }
+     ]
+    }
+   ],
+   "source": "file in the H2D's storage, downloaded through Studio's Device page > Storage > Model (not committed)",
+   "model_meta": {
+    "Application": "BambuStudio-02.07.01.62",
+    "CreationDate": "2026-08-21",
+    "Designer": "",
+    "ModificationDate": "2026-08-21",
+    "Title": ""
+   },
+   "zip_dates_local": [
+    "2026-08-21 14:51"
+   ],
+   "settings": {
+    "printer_settings_id": "Bambu Lab H2D 0.6 nozzle",
+    "print_settings_id": "0.30mm Standard @BBL H2D 0.6 nozzle",
+    "nozzle_diameter": [
+     "0.6",
+     "0.6"
+    ],
+    "filament_type": [
+     "PLA",
+     "TPU"
+    ],
+    "filament_settings_id": [
+     "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "Bambu TPU 85A @BBL H2D 0.4 nozzle(t3-prism-bo-round1.H2D-MM-PLAstruts-TPUcables.3mf)(t3-prism-bo-round1.H2D-MM-PLAstruts-TPUcables_manual-supports (1).3mf)"
+    ],
+    "nozzle_temperature_initial_layer": [
+     "220",
+     "220",
+     "235"
+    ],
+    "nozzle_temperature": [
+     "220",
+     "220",
+     "240"
+    ],
+    "filament_max_volumetric_speed": [
+     "30",
+     "40",
+     "2.5"
+    ]
+   },
+   "plates": [
+    {
+     "index": "1",
+     "prediction_s": "64832",
+     "nozzle_diameters": "0.6,0.6",
+     "filaments": [
+      {
+       "id": "1",
+       "tray_info_idx": "GFA00",
+       "type": "PLA",
+       "color": "#00AE42",
+       "used_m": "82.43",
+       "used_g": "249.83",
+       "group_id": "0",
+       "nozzle_diameter": "0.60",
+       "volume_type": "Standard",
+       "used_for_object": "true",
+       "used_for_support": "true"
+      },
+      {
+       "id": "2",
+       "tray_info_idx": "GFU04",
+       "type": "TPU",
+       "color": "#76D9F4",
+       "used_m": "24.93",
+       "used_g": "73.14",
+       "group_id": "1",
+       "nozzle_diameter": "0.60",
+       "volume_type": "TPU High Flow",
+       "used_for_object": "true",
+       "used_for_support": "false"
+      }
+     ]
+    }
+   ],
+   "extrusion_by_target_temperature": {
+    "Metadata/plate_1.gcode": {
+     "filament_to_physical_extruder": {
+      "1": 1,
+      "2": 0
+     },
+     "first_layer_used": {
+      "1": 1,
+      "2": 5
+     },
+     "extruded_mm_by_slot_phase_target": [
+      [
+       1,
+       "layer 1",
+       220.0,
+       2468.4
+      ],
+      [
+       1,
+       "layer 2+",
+       220.0,
+       97914.3
+      ],
+      [
+       1,
+       "layer 2+",
+       210.0,
+       358.6
+      ],
+      [
+       2,
+       "layer 2+",
+       240.0,
+       46902.8
+      ],
+      [
+       2,
+       "layer 2+",
+       195.0,
+       1741.0
+      ]
+     ]
+    }
+   },
+   "gcode_config_block": {
+    "Metadata/plate_1.gcode": {
+     "filament_colour": "#00AE42;#76D9F4",
+     "filament_max_volumetric_speed": "30,2.5",
+     "filament_settings_id": "\"Bambu PLA Basic @BBL H2D 0.6 nozzle\";\"Bambu TPU 85A @BBL H2D 0.4 nozzle(t3-prism-bo-round1.H2D-MM-PLAstruts-TPUcables.3mf)(t3-prism-bo-round1.H2D-MM-PLAstruts-TPUcables_manual-supports (1).3mf)\"",
+     "filament_type": "PLA;TPU",
+     "filament_vendor": "\"Bambu Lab\";\"Bambu Lab\"",
+     "nozzle_diameter": "0.6,0.6",
+     "nozzle_temperature": "220,240",
+     "nozzle_temperature_initial_layer": "220,235",
+     "nozzle_temperature_range_high": "240,240",
+     "nozzle_temperature_range_low": "190,235",
+     "print_settings_id": "0.30mm Standard @BBL H2D 0.6 nozzle",
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.6 nozzle"
+    }
+   }
+  },
+  {
+   "print": "August bo-batch plate_10 (file from the 08-18 attempt)",
+   "file_on_printer": "t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6)_plate_10.gcode.3mf",
+   "sha256": "dc9ad0afea9ad7db3195120ee9bb4b4977aa080014b422ced921119f60f57795",
+   "size_bytes": 13321059,
+   "matching_jobs_in_message_log": [
+    {
+     "task_id": 1144238911,
+     "title": "t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6)_plate_10",
+     "messages": [
+      {
+       "utc": "2026-08-05T17:38:33Z",
+       "status": 2,
+       "detail": "Task Success"
+      }
+     ]
+    },
+    {
+     "task_id": 1176995489,
+     "title": "t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6)_plate_10",
+     "messages": [
+      {
+       "utc": "2026-08-18T17:48:45Z",
+       "status": 3,
+       "detail": "Auto Bed Leveling failed; the task has been stopped."
+      }
+     ]
+    }
+   ],
+   "source": "file in the H2D's storage, downloaded through Studio's Device page > Storage > Model (not committed)",
+   "model_meta": {
+    "Application": "BambuStudio-02.07.01.62",
+    "CreationDate": "2026-08-18",
+    "Designer": "",
+    "ModificationDate": "2026-08-18",
+    "Title": ""
+   },
+   "zip_dates_local": [
+    "2026-08-18 11:33"
+   ],
+   "settings": {
+    "printer_settings_id": "Bambu Lab H2D 0.6 nozzle",
+    "print_settings_id": "0.30mm Standard @BBL H2D 0.6 nozzle",
+    "nozzle_diameter": [
+     "0.6",
+     "0.6"
+    ],
+    "filament_type": [
+     "PLA",
+     "TPU",
+     "PLA",
+     "PLA",
+     "TPU",
+     "PLA"
+    ],
+    "filament_settings_id": [
+     "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "Bambu TPU 85A @BBL H2D 0.4 nozzle(t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6).3mf)(t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6).3mf)(t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6).3mf)",
+     "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "Bambu TPU 85A @BBL H2D",
+     "Bambu PLA Basic @BBL H2D 0.6 nozzle"
+    ],
+    "nozzle_temperature_initial_layer": [
+     "220",
+     "220",
+     "235",
+     "220",
+     "220",
+     "220",
+     "220",
+     "225",
+     "225",
+     "235",
+     "220",
+     "220"
+    ],
+    "nozzle_temperature": [
+     "220",
+     "220",
+     "240",
+     "220",
+     "220",
+     "220",
+     "220",
+     "225",
+     "225",
+     "235",
+     "220",
+     "220"
+    ],
+    "filament_max_volumetric_speed": [
+     "30",
+     "40",
+     "2.5",
+     "30",
+     "40",
+     "30",
+     "40",
+     "2.2",
+     "2.2",
+     "4.8",
+     "30",
+     "40"
+    ]
+   },
+   "plates": [
+    {
+     "index": "10",
+     "prediction_s": "63205",
+     "nozzle_diameters": "0.6,0.6",
+     "filaments": [
+      {
+       "id": "1",
+       "tray_info_idx": "GFA00",
+       "type": "PLA",
+       "color": "#FFFFFF",
+       "used_m": "68.64",
+       "used_g": "208.02",
+       "group_id": "0",
+       "nozzle_diameter": "0.60",
+       "volume_type": "Standard",
+       "used_for_object": "true",
+       "used_for_support": "true"
+      },
+      {
+       "id": "2",
+       "tray_info_idx": "GFU04",
+       "type": "TPU",
+       "color": "#76D9F4",
+       "used_m": "23.69",
+       "used_g": "69.53",
+       "group_id": "1",
+       "nozzle_diameter": "0.60",
+       "volume_type": "TPU High Flow",
+       "used_for_object": "true",
+       "used_for_support": "false"
+      }
+     ]
+    }
+   ],
+   "extrusion_by_target_temperature": {
+    "Metadata/plate_10.gcode": {
+     "filament_to_physical_extruder": {
+      "1": 1,
+      "2": 0
+     },
+     "first_layer_used": {
+      "1": 1,
+      "2": 5
+     },
+     "extruded_mm_by_slot_phase_target": [
+      [
+       1,
+       "layer 1",
+       220.0,
+       1992.0
+      ],
+      [
+       1,
+       "layer 2+",
+       220.0,
+       82454.3
+      ],
+      [
+       1,
+       "layer 2+",
+       210.0,
+       446.3
+      ],
+      [
+       2,
+       "layer 2+",
+       240.0,
+       44314.3
+      ],
+      [
+       2,
+       "layer 2+",
+       195.0,
+       2166.6
+      ]
+     ]
+    }
+   },
+   "gcode_config_block": {
+    "Metadata/plate_10.gcode": {
+     "filament_colour": "#FFFFFF;#76D9F4;#000000;#FFFFFF;#DCF478;#F95D73",
+     "filament_max_volumetric_speed": "30,2.5,30,30,2.2,30",
+     "filament_settings_id": "\"Bambu PLA Basic @BBL H2D 0.6 nozzle\";\"Bambu TPU 85A @BBL H2D 0.4 nozzle(t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6).3mf)(t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6).3mf)(t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6).3mf)\";\"Bambu PLA Basic @BBL H2D 0.6 nozzle\";\"Bambu PLA Basic @BBL H2D 0.6 nozzle\";\"Bambu TPU 85A @BBL H2D\";\"Bambu PLA Basic @BBL H2D 0.6 nozzle\"",
+     "filament_type": "PLA;TPU;PLA;PLA;TPU;PLA",
+     "filament_vendor": "\"Bambu Lab\";\"Bambu Lab\";\"Bambu Lab\";\"Bambu Lab\";\"Bambu Lab\";\"Bambu Lab\"",
+     "nozzle_diameter": "0.6,0.6",
+     "nozzle_temperature": "220,240,220,220,225,220",
+     "nozzle_temperature_initial_layer": "220,235,220,220,225,220",
+     "nozzle_temperature_range_high": "240,240,240,240,250,240",
+     "nozzle_temperature_range_low": "190,235,190,190,200,190",
+     "print_settings_id": "0.30mm Standard @BBL H2D 0.6 nozzle",
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.6 nozzle"
+    }
+   }
+  },
+  {
+   "print": "August bo-batch ebdna8 (file from the 08-13 attempts)",
+   "file_on_printer": "t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6)_ebdna8.gcode.3mf",
+   "sha256": "2944c8559914faaba406a00bb86e7c3f5653cbda8e52d1ac82aa6eb51b9b1f0f",
+   "size_bytes": 2384554,
+   "matching_jobs_in_message_log": [
+    {
+     "task_id": 1164420358,
+     "title": "t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6)_ebdna8",
+     "messages": [
+      {
+       "utc": "2026-08-13T19:09:20Z",
+       "status": 3,
+       "detail": "Task Canceled"
+      }
+     ]
+    },
+    {
+     "task_id": 1164530385,
+     "title": "t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6)_ebdna8",
+     "messages": [
+      {
+       "utc": "2026-08-13T19:33:59Z",
+       "status": 4,
+       "detail": "Task paused by the user"
+      },
+      {
+       "utc": "2026-08-13T19:34:04Z",
+       "status": 4,
+       "detail": "Abnormal extrusion resistance was detected, and the extruder may be clogged. Please refer to the Assistant to resolve the issue. After troubleshooting, click \"Resume\" to continue the print job."
+      },
+      {
+       "utc": "2026-08-13T20:09:24Z",
+       "status": 4,
+       "detail": "Task paused by the user"
+      },
+      {
+       "utc": "2026-08-13T20:11:09Z",
+       "status": 4,
+       "detail": "Abnormal extrusion resistance was detected, and the extruder may be clogged. Please refer to the Assistant to resolve the issue. After troubleshooting, click \"Resume\" to continue the print job."
+      },
+      {
+       "utc": "2026-08-13T20:15:39Z",
+       "status": 4,
+       "detail": "Please pull out the filament on the spool holder of the right extruder. If this message persists, please check to see if there is filament broken in the extruder or PTFE tube. (Connect a PTFE tube if you are about to use an AMS)"
+      },
+      {
+       "utc": "2026-08-13T20:16:34Z",
+       "status": 4,
+       "detail": "Abnormal extrusion resistance was detected, and the extruder may be clogged. Please refer to the Assistant to resolve the issue. After troubleshooting, click \"Resume\" to continue the print job."
+      },
+      {
+       "utc": "2026-08-13T20:17:44Z",
+       "status": 4,
+       "detail": "Please pull out the filament on the spool holder  of the right extruder. If this message persists, please check to see if there is filament broken in the extruder. (Connect a PTFE tube if you are about to use an AMS.)"
+      },
+      {
+       "utc": "2026-08-13T20:27:39Z",
+       "status": 4,
+       "detail": "Abnormal extrusion resistance was detected, and the extruder may be clogged. Please refer to the Assistant to resolve the issue. After troubleshooting, click \"Resume\" to continue the print job."
+      },
+      {
+       "utc": "2026-08-13T20:28:44Z",
+       "status": 3,
+       "detail": "Abnormal extrusion resistance was detected, and the extruder may be clogged. Please refer to the Assistant to resolve the issue. After troubleshooting, click \"Resume\" to continue the print job."
+      }
+     ]
+    }
+   ],
+   "source": "file in the H2D's storage, downloaded through Studio's Device page > Storage > Model (not committed)",
+   "model_meta": {
+    "Application": "BambuStudio-02.07.01.62",
+    "CreationDate": "2026-08-13",
+    "Designer": "",
+    "ModificationDate": "2026-08-13",
+    "Title": ""
+   },
+   "zip_dates_local": [
+    "2026-08-13 13:16"
+   ],
+   "settings": {
+    "printer_settings_id": "Bambu Lab H2D 0.6 nozzle",
+    "print_settings_id": "0.30mm Standard @BBL H2D 0.6 nozzle",
+    "nozzle_diameter": [
+     "0.6",
+     "0.6"
+    ],
+    "filament_type": [
+     "PLA",
+     "TPU",
+     "PLA",
+     "PLA",
+     "PLA"
+    ],
+    "filament_settings_id": [
+     "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "Bambu TPU 85A @BBL H2D 0.4 nozzle(t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6).3mf)(t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6).3mf)",
+     "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+     "Bambu PLA Basic @BBL H2D 0.6 nozzle"
+    ],
+    "nozzle_temperature_initial_layer": [
+     "220",
+     "220",
+     "235",
+     "220",
+     "220",
+     "220",
+     "220",
+     "220",
+     "220"
+    ],
+    "nozzle_temperature": [
+     "220",
+     "220",
+     "240",
+     "220",
+     "220",
+     "220",
+     "220",
+     "220",
+     "220"
+    ],
+    "filament_max_volumetric_speed": [
+     "30",
+     "40",
+     "2.5",
+     "30",
+     "40",
+     "30",
+     "40",
+     "30",
+     "40"
+    ]
+   },
+   "plates": [
+    {
+     "index": "3",
+     "prediction_s": "19847",
+     "nozzle_diameters": "0.6,0.6",
+     "filaments": [
+      {
+       "id": "1",
+       "tray_info_idx": "GFA00",
+       "type": "PLA",
+       "color": "#FFFFFF",
+       "used_m": "13.52",
+       "used_g": "40.96",
+       "group_id": "0",
+       "nozzle_diameter": "0.60",
+       "volume_type": "Standard",
+       "used_for_object": "true",
+       "used_for_support": "true"
+      },
+      {
+       "id": "2",
+       "tray_info_idx": "GFU04",
+       "type": "TPU",
+       "color": "#DCF478",
+       "used_m": "6.59",
+       "used_g": "19.34",
+       "group_id": "1",
+       "nozzle_diameter": "0.60",
+       "volume_type": "Standard",
+       "used_for_object": "true",
+       "used_for_support": "false"
+      }
+     ]
+    }
+   ],
+   "extrusion_by_target_temperature": {
+    "Metadata/plate_3.gcode": {
+     "filament_to_physical_extruder": {
+      "1": 1,
+      "2": 0
+     },
+     "first_layer_used": {
+      "1": 1,
+      "2": 6
+     },
+     "extruded_mm_by_slot_phase_target": [
+      [
+       1,
+       "layer 1",
+       220.0,
+       361.2
+      ],
+      [
+       1,
+       "layer 2+",
+       220.0,
+       15521.7
+      ],
+      [
+       1,
+       "layer 2+",
+       210.0,
+       305.5
+      ],
+      [
+       2,
+       "layer 2+",
+       240.0,
+       6234.1
+      ],
+      [
+       2,
+       "layer 2+",
+       195.0,
+       1483.1
+      ]
+     ]
+    }
+   },
+   "gcode_config_block": {
+    "Metadata/plate_3.gcode": {
+     "filament_colour": "#FFFFFF;#DCF478;#C1C1C1;#000000;#F95D73",
+     "filament_max_volumetric_speed": "30,2.5,30,30,30",
+     "filament_settings_id": "\"Bambu PLA Basic @BBL H2D 0.6 nozzle\";\"Bambu TPU 85A @BBL H2D 0.4 nozzle(t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6).3mf)(t3-prism-bo-batch.H2D-MM-PLAstruts-TPUcables(6).3mf)\";\"Bambu PLA Basic @BBL H2D 0.6 nozzle\";\"Bambu PLA Basic @BBL H2D 0.6 nozzle\";\"Bambu PLA Basic @BBL H2D 0.6 nozzle\"",
+     "filament_type": "PLA;TPU;PLA;PLA;PLA",
+     "filament_vendor": "\"Bambu Lab\";\"Bambu Lab\";\"Bambu Lab\";\"Bambu Lab\";\"Bambu Lab\"",
+     "nozzle_diameter": "0.6,0.6",
+     "nozzle_temperature": "220,240,220,220,220",
+     "nozzle_temperature_initial_layer": "220,235,220,220,220",
+     "nozzle_temperature_range_high": "240,240,240,240,240",
+     "nozzle_temperature_range_low": "190,235,190,190,190",
+     "print_settings_id": "0.30mm Standard @BBL H2D 0.6 nozzle",
+     "printer_model": "Bambu Lab H2D",
+     "printer_settings_id": "Bambu Lab H2D 0.6 nozzle"
+    }
+   }
+  }
+ ]
+}
