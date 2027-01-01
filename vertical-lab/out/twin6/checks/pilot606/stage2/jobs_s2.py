@@ -109,7 +109,8 @@ YEAR1 = 365
 READOUTS = (365, 730, 1096, 1826)
 KEEP5 = "120,240,365,730,1096"
 FIT_MAX = 1000
-FIT_MAX_CHECK = 150                                  # approx1: the cap scaled down so that it engages within year 1
+FIT_MAX_CHECK = 100                                  # approx1: the cap scaled down so that each fit sees year 5's share of the
+#                                                     rows by day 365 (100 of 464-591, 17-22 %; review finding 2)
 GATE_ROWS = 900                                      # the gate: a run stops when a model of its planners has 900 rows
 MAP_KB, FB_KB = 6000000, 8000000                     # a run's address-space cap (two runs share a 16 GB runner)
 BIG_KB = ("gpbo7_cal", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
@@ -236,10 +237,11 @@ def all_jobs(version="full"):
                     out.append(_job("auto_screen", "vertical", pol, s, screen=scr))
                 else:
                     out.append(_job("orc", "vertical", pol, s, screen=scr, where="orc"))
-    # the approximation's check (y5/README.md): one automated year with the cap scaled down to 150 rows, so that it
-    # engages (the models have 150 rows by about day 200 and 410-463 at day 365), against the same year exact, paired
-    # 32 pairs for each planner (2027-01-01, y5/README.md section 4): as first drafted (16, 16 and 4 pairs, all three
-    # to pass) the check passed a harmless cap 3-7 % of the time at a paired sd of 0.025-0.029; 32 each, >= 91 %
+    # the approximation's check (y5/README.md section 4): one automated year with the cap scaled down to 100 rows (the
+    # models have 100 rows by about days 200-250 and 464-591 at day 365, so each fit sees year 5's share of the rows),
+    # against the same year exact, 32 pairs for each planner: as first drafted (fit_max=150; 16, 16 and 4 pairs, all
+    # three to pass) the check passed a harmless cap 3-7 % of the time at a paired sd of 0.025-0.029; now 94 % at 0.03
+    # (one-sided non-inferiority, y5/approx/approx_y5.py)
     for pol, seeds in (("gpbo7", range(32)), ("gpbo7_cal", range(32)), ("bofn7", range(32))):
         for s in seeds:
             for m in (FIT_MAX_CHECK, 0):

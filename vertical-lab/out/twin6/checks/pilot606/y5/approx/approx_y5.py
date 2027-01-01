@@ -9,22 +9,25 @@ Everything is simulated; nothing here has been run on approx1's runs yet (they h
 ``stage2rec-PACK``; ``jobs_s2.py collect``), or run directories (``jobs606.collect`` reads them).
 
 **The check** (y5/README.md, fixed before any run). approx1 runs the automated lab for one year with the cap scaled
-down to ``fit_max=150`` against the same year exact (``fit_max=0``), paired by seed: ``gpbo7``, ``gpbo7_cal`` and
-``bofn7``, seeds 0-31 each (first drafted as 16, 16 and 4 pairs, which passed a harmless cap 3-7 % of the time; y5/README.md
-section 4). The models pass 150 rows at about day 200 and reach 410-463 by day 365, so about a third of the rows feed
-each fit by the year's end. That is noisier fits than 1,000 rows, but a *milder* cut by share than 1,000 of 4,400-5,900
-at year 5, for 165 days rather than about 1,300: this check tests noisy fits, not the cap at year 5's sizes, which
-needs the model-level check of y5/README.md section 4.
+down to ``fit_max=100`` against the same year exact (``fit_max=0``), paired by seed: ``gpbo7``, ``gpbo7_cal`` and
+``bofn7``, seeds 0-31 each (first drafted as 16, 16 and 4 pairs at ``fit_max=150``, which passed a harmless cap 3-7 % of
+the time; y5/README.md section 4). The models pass 100 rows at about days 200-250 and reach 464-591 by day 365 (stage 0),
+so each fit sees 17-22 % of the rows by the year's end: the share ``fit_max=1000`` leaves at year 5 (1,000 of
+4,400-5,900, 17-23 %), from fewer rows (about 25 hyperparameters from 100 rows: noisier fits), for 115-165 days rather
+than about 1,300 (the review of 2027-01-01, finding 2, which proposed the 100). It tests the cap's share and noisy fits;
+the cap at year 5's sizes needs the model-level audit of y5/README.md section 4.
 
-**Three outcomes** for each of the three planners, on the 90 % interval of the paired mean difference (capped minus
-exact) in **B at day 365** (the true utility of the best new aluminum alloy tested by then), margin **+-0.02**:
-``pass`` (the interval lies within the margin: two one-sided tests at 5 % each, equivalence); ``harm`` (it lies wholly
-below -0.02); ``inconclusive`` (anything else, including wholly above +0.02, which is not harm but is not equivalence
-either); ``incomplete`` if a run is missing or failed (rerun it; not a fail). R at day 365 (part 2's recommendation,
-true utility) and B at days 240 and 300 are reported beside it, not tested. Overall: ``pass`` if every planner passes
-(the dispatch's ``fit_max`` becomes ``1000``, with the model-level audit of y5/README.md section 4 at each readout); ``harm`` if any planner shows
-harm (``0``: every gated run carries on exact); otherwise ``inconclusive`` or ``incomplete``, which Sterling decides
-(more pairs, the model-level check), not an automatic fall-back to exact fits. Exit 0, 1, 2 and 3 respectively.
+**Three outcomes** for each of the three planners, on the paired mean difference (capped minus exact) in **B at day
+365** (the true utility of the best new aluminum alloy tested by then), margin **0.02**, one-sided (non-inferiority: only
+harm matters; the review's finding 2): ``pass`` (the one-sided 95 % lower bound is above -0.02); ``harm`` (the one-sided
+95 % upper bound is below -0.02: the 90 % interval lies wholly below the margin); ``inconclusive`` (anything else);
+``incomplete`` if a run is missing or failed (rerun it; not a fail). R at day 365 (part 2's recommendation, true
+utility) and B at days 240 and 300 are reported beside it, not tested. Overall: ``pass`` if every planner passes (the
+dispatch's ``fit_max`` becomes ``1000``, with the model-level audit of y5/README.md section 4 at each readout); ``harm``
+if any planner shows harm (``0``: every gated run carries on exact); otherwise ``inconclusive`` or ``incomplete``, which
+Sterling decides (more pairs, the model-level check), not an automatic fall-back to exact fits. Exit 0, 1, 2 and 3
+respectively. With 32 pairs a harmless cap passes all three planners 99 % of the time at a paired spread of 0.025,
+94 % at 0.03, 50 % at 0.045 and 19 % at 0.06 (simulated; equivalence, as first drafted: 98, 88, 20 and 1 %).
 
 **Why +-0.02.** Proposed before any run (Sterling to confirm): two thirds of the paired spread of B between any two
 automated methods in year 1 (0.029; y5/analysis/analysis_y5.md section 5), so an approximation that passes moves B by
@@ -43,7 +46,7 @@ HERE = Path(__file__).resolve().parent
 PILOT = HERE.parents[1]
 MARGIN_B = 0.02
 PLAN = {"gpbo7": range(32), "gpbo7_cal": range(32), "bofn7": range(32)}   # 32 pairs each (y5/README.md section 4)
-CAPS = (150, 0)
+CAPS = (100, 0)                                    # fit_max=100 against exact (review finding 2)
 NAME = re.compile(r"^vertical_(?P<pol>[a-z0-9_]+?)_s(?P<seed>\d+)_d365_fm(?P<m>\d+)$")
 T90 = {0.90: 1.645, 0.95: 1.96}
 
@@ -59,14 +62,16 @@ def _t95(df):
 
 
 def tost(diffs, margin):
-    """Paired equivalence at 90 %: (mean, low, high, equivalent)."""
+    """Paired one-sided bounds at 95 % (the 90 % interval): (mean, low, high, noninferior: low above -margin;
+    equivalent: the interval within +-margin, the first draft's rule, reported only)."""
     k = len(diffs)
     if k < 2:
         return None
     m = sum(diffs) / k
     sd = math.sqrt(sum((x - m) ** 2 for x in diffs) / (k - 1))
     h = _t95(k - 1) * sd / math.sqrt(k)
-    return dict(n=k, mean=m, sd=sd, lo=m - h, hi=m + h, equivalent=(m - h > -margin and m + h < margin))
+    return dict(n=k, mean=m, sd=sd, lo=m - h, hi=m + h, noninferior=(m - h > -margin),
+                equivalent=(m - h > -margin and m + h < margin))
 
 
 def _at(rec, day, key):
@@ -110,7 +115,7 @@ def outcome(t, missing, margin=MARGIN_B):
     """One planner's outcome: pass, harm, inconclusive or incomplete (module docstring)."""
     if missing or not t:
         return "incomplete"
-    if t["equivalent"]:
+    if t["noninferior"]:
         return "pass"
     if t["hi"] < -margin:
         return "harm"
@@ -149,7 +154,7 @@ def verdict(runs):
         t = tost([a["B365"] - b["B365"] for _, a, b in pairs], MARGIN_B)
         rr = [a["R365"] - b["R365"] for _, a, b in pairs if a["R365"] is not None and b["R365"] is not None]
         r_t = tost(rr, MARGIN_B)
-        passed = bool(t and t["equivalent"] and not missing)
+        passed = bool(t and t["noninferior"] and not missing)
         ok &= passed
         res[pol] = dict(pairs=len(pairs), missing=missing, B365=t, R365=r_t, passed=passed, outcome=outcome(t, missing),
                         B240=[round(a["B240"] - b["B240"], 4) for _, a, b in pairs
@@ -164,7 +169,8 @@ def verdict(runs):
 def report(ok, res):
     o = overall(r["outcome"] for r in res.values())
     L = ["# approx1: the approximation's check (simulated)", "",
-         f"**Verdict: {ACTION[o]}** (B at day 365, capped minus exact, 90 % interval against +-{MARGIN_B})", "",
+         f"**Verdict: {ACTION[o]}** (B at day 365, capped minus exact: pass if the one-sided 95 % lower bound is "
+         f"above -{MARGIN_B}, harm if the upper bound is below it)", "",
          "| Planner | Pairs | Missing | B at 365: mean [90 % interval] | R at 365: mean [90 % interval] | Outcome |",
          "|---|---|---|---|---|---|"]
     for pol, r in res.items():
@@ -189,7 +195,7 @@ def selftest():
     ok, res = verdict(runs)
     assert ok, res
     for s in PLAN["bofn7"]:
-        runs[("bofn7", s, 150)]["B365"] -= 0.05                # a real shift: must fail
+        runs[("bofn7", s, CAPS[0])]["B365"] -= 0.05            # a real shift: must fail
     ok2, _ = verdict(runs)
     assert not ok2
     _, res2 = verdict(runs)
@@ -200,6 +206,9 @@ def selftest():
     # a noisy, harmless planner: neither equivalence nor harm shown
     t = tost([0.03, -0.04, 0.05, -0.03], MARGIN_B)
     assert outcome(t, []) == "inconclusive" and overall(["pass", "inconclusive", "pass"]) == "inconclusive"
+    # a cap that helps by more than the margin passes (one-sided: only harm matters), though it is not equivalence
+    t = tost([0.03 + 0.002 * (i % 3) for i in range(32)], MARGIN_B)
+    assert outcome(t, []) == "pass" and not t["equivalent"]
     print("selftest ok")
 
 

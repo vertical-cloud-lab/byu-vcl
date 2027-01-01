@@ -7,20 +7,21 @@
 # To install: copy this file to .github/workflows/stage2_606.yml (the Claude app can't write there).
 #
 # The runs: vertical-lab/out/twin6/checks/pilot606/stage2/jobs_s2.py (`jobs_s2.py table` prints them and their CPU at
-# the five-year prices, y5/cost/costs_y5.json). Version `full`: 1,096 five-year and one-year runs, of which 828 run
+# the five-year prices, y5/cost/costs_y5.json). Version `full`: 1,216 five-year and one-year runs, of which 948 run
 # here and 268 on ORC (y5/orc/; never dispatched here). Groups: wave1 (seeds 0 and 1 of every method in both labs and
 # of the screen cases: 80 runs), conv (the conventional lab's seeds 2-31: 360), conv_screen (its screen cases' seeds
 # 2-15: 112), auto (the automated lab's random searches, tiered and expert, seeds 2-31: 120), auto_screen (their
-# screen cases' seeds 2-15: 84), approx1 (the approximation's check: 72 one-year runs of the automated lab, fit_max=150
+# screen cases' seeds 2-15: 84), approx1 (the approximation's check: 192 one-year runs of the automated lab, fit_max=100
 # against none, paired), selftest (only when named: two 20-day runs to try the machinery).
 #
-# The gate (tuning fit_max): every five-year run carries fit_max=1000 (y5/README.md: hyperparameters fitted on at most
-# 1,000 keyed rows, the model conditioned on all of them; inert below 1,000 rows, which the conventional lab never
-# reaches). Until approx1 has been read, the dispatch says fit_max=gate (the default): the automated lab's runs whose
-# planner fits models stop and save at the first day's boundary at which one of their models has 900 rows (about day
-# 430 to 520), before any fit has 1,000 rows, and wait there (not planned again). After approx1: fit_max=1000 if it
-# passed (they carry on with the cap), fit_max=0 if it failed (they carry on exact: the cap never engaged before the
-# gate, so they are the exact planners from day 0).
+# The gate (tuning fit_max): until approx1 has been read, the dispatch says fit_max=gate (the default), and every
+# five-year run is exact (fit_max=0) and stops and saves at the first day's boundary at which a model of its planners,
+# or a quantity of the lab's own rows, has 900 rows (about day 430 to 520 for the automated model-based runs), before
+# any fit has 1,000 rows, and waits there (not planned again). After approx1: fit_max=1000 if it passed (they carry on
+# with the cap: hyperparameters fitted on at most 1,000 keyed rows, the model conditioned on all of them; y5/README.md),
+# fit_max=0 if it showed harm (they carry on exact: the cap never engaged before the gate, so they are the exact
+# planners from day 0). Each run pins its options and commit at its first start and refuses any other change
+# (pilot606.py, exit 4: the ledger holds it as refused).
 #
 # How to run it (stage2/README.md):
 #   1. groups=selftest, release empty, chain=4, tuning="hours=0.02 max_parallel=40 tests=0": about half an hour. Its

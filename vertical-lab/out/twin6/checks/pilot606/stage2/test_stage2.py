@@ -32,7 +32,7 @@ def test_the_job_list_is_the_five_year_campaign():
     by = {}
     for j in full:
         if j["group"] == "approx1":
-            assert j["days"] == S2.YEAR1 and j["name"].endswith(("_fm150", "_fm0"))
+            assert j["days"] == S2.YEAR1 and j["name"].endswith(("_fm100", "_fm0"))
             continue
         assert j["days"] == S2.DAYS == 1826
         by.setdefault((j["lab"], j["policy"], j["screen"]), set()).add(j["seed"])
@@ -67,17 +67,17 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
     for j in a:
         pairs.setdefault((j["policy"], j["seed"]), set()).add(j["opts"]["fit_max"])
         assert j["lab"] == "vertical" and "gate_rows" not in j["opts"] and j["opts"]["prune"] == "1"
-    assert len(pairs) == 96 and all(v == {"150", "0"} for v in pairs.values())
+    assert len(pairs) == 96 and all(v == {"100", "0"} for v in pairs.values())
     assert {p for p, _ in pairs} == {"gpbo7", "gpbo7_cal", "bofn7"}
     # rule 9: capped fits in a campaign run before the check passed stop the chain; approx1's own don't
     ok = dict(lab="vertical", policy="gpbo7", state="stopped", day=420.0, cpu_h=0.1, peak_mb=10.0, cap_mb=3417.0,
               restarts=0, decisions={"flaime_al": {"decisions": 280, "day": 420.0}}, warnings={},
               fitcap={"capped": 2, "max_rows": 1012})
     L = {"runs": {"vertical_gpbo7_s0": {"state": "stopped", "checks": ok},
-                  "vertical_gpbo7_s0_d365_fm150": {"state": "done", "checks": dict(ok, state="done", day=365.0,
+                  "vertical_gpbo7_s0_d365_fm100": {"state": "done", "checks": dict(ok, state="done", day=365.0,
                                                                                     horizon=365, new_al=3)}}}
     assert [(r[0], r[1]) for r in S2.verdict(L)] == [("9 approximation", "vertical_gpbo7_s0")]
-    assert S2._seed("vertical_gpbo7_s0_d365_fm150") == 0 and S2._seed("vertical_gpbo7_right_s12") == 12
+    assert S2._seed("vertical_gpbo7_s0_d365_fm100") == 0 and S2._seed("vertical_gpbo7_right_s12") == 12
     # a run stopped at the gate waits there: not planned again while the dispatch says gate, and counted as held
     Lg = {"version": "full", "runs": {"vertical_gpbo7_s0": {"state": "stopped", "day": 471.0,
                                                             "checks": {"state": "stopped", "gate": 471.0}},

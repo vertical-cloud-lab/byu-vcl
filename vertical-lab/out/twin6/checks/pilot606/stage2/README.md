@@ -43,35 +43,41 @@ their late decisions take minutes to hours on one core ([`../y5/cost/costs_y5.md
 | `conv_screen` | 112 | the conventional lab's screen cases, seeds 2 to 15 | hosted |
 | `auto` | 120 | the automated lab's `random_uniform`, `random_filtered`, `tiered`, `expert`, seeds 2 to 31 | hosted |
 | `auto_screen` | 84 | the automated lab's screen cases of `tiered`, `expert`, `random_uniform`, seeds 2 to 15 | hosted |
-| `approx1` | 72 | the approximation's check: one automated year, `fit_max=150` against `fit_max=0`, paired (below) | hosted |
+| `approx1` | 192 | the approximation's check: one automated year, `fit_max=100` against `fit_max=0`, paired (below) | hosted |
 | `orc` | 268 / 118 | the automated lab's model-based planners, seeds 2 to 31, and its `gpbo7` screen cases, seeds 2 to 15 | ORC only |
 | `selftest` | 2 | only when named: two 20-day runs, to try the machinery | hosted |
 
 **What every five-year run gets.** `fast` from the dispatch (1 by default: fast606's cut, for MAP lists too since
-five years); `prune=1` (prune606, exact); `fit_max=1000` (fitcap606: the labeled approximation, inert while no model
-has more than 1,000 rows, which the conventional lab never reaches); `models=30`; `save_every=1`; and for seeds 0 and
-1, `keep=120,240,365,730,1096` (resumable states for checks on saved states; the finished day 1,826 is kept as the
-run's end). A run gets 6 GB of address space, or 8 GB for the fully Bayesian and network planners, two runs a
-runner. It saves itself every hour and stops and saves at the job's `hours` (4.5).
+five years); `prune=1` (prune606, exact); `node_cap=0` (`pkgfn3_ga`'s network nodes keep every row, as every other
+planner's models do); `fit_max=0` and `gate_rows=900` while the dispatch's `fit_max` is `gate`, then `fit_max=1000`
+(fitcap606: the labeled approximation, inert while no model has more than 1,000 rows, which the conventional lab never
+reaches) or `0`, as approx1 decides; `models=30`; `save_every=1`; and for seeds 0 and 1, `keep=120,240,365,730,1096`
+(resumable states for checks on saved states; the finished day 1,826 is kept as the run's end). Each run pins its
+options and commit at its first start (below). A run gets 6 GB of address space, or 8 GB for the fully Bayesian and
+network planners, two runs a runner. It saves itself every hour and stops and saves at the job's `hours` (4.5).
 
 ## The gate and the approximation's check
 
 `fit_max=1000` fits each model's hyperparameters (MAP or NUTS) on at most 1,000 keyed rows, while the model is still
 conditioned on all of them ([`../../../../../twin/opt/fitcap606.py`](../../../../../twin/opt/fitcap606.py)). It is an
 approximation and is labeled one. Before any run depends on it, `approx1` checks it over year 1 on paired seeds, with
-the cap scaled down to 150 rows so that it engages: `gpbo7`, `gpbo7_cal` and `bofn7`, seeds 0 to 31 each (192 runs;
-first drafted as 16, 16 and 4 pairs, too few to pass even a harmless cap: `../y5/README.md` section 4), each with
-`fit_max=150` and with `fit_max=0`. It passes if the paired 90 % interval of B at day 365 lies within +-0.02 for each
-of the three, shows harm if one lies wholly below -0.02, and is otherwise inconclusive, which Sterling decides
+the cap scaled down to 100 rows, so that by day 365 each fit sees the share of the rows that 1,000 leaves at year 5:
+`gpbo7`, `gpbo7_cal` and `bofn7`, seeds 0 to 31 each (192 runs; first drafted at 150 rows with 16, 16 and 4 pairs, too
+few to pass even a harmless cap: `../y5/README.md` section 4), each with `fit_max=100` and with `fit_max=0`. On B at day
+365, capped minus exact, it passes if the one-sided 95 % lower bound is above -0.02 for each of the three
+(non-inferiority), shows harm if an upper bound is below -0.02, and is otherwise inconclusive, which Sterling decides
 ([`../y5/approx/approx_y5.py`](../y5/approx/approx_y5.py)).
 
-Until it has been read, the dispatch's `fit_max` is `gate` (the default). Every automated run whose planner fits
-models then stops and saves at the first day's boundary at which one of its planners' models has 900 rows
-(`gate_rows=900`; about day 430 to 520, since the largest model has about 460 to 600 rows at day 365 and gains about
-3 to 4.3 a day, and refits at 10 % growth keep every fit before the stop under 1,000 rows). It waits there: it is not
-planned again, and the summary counts it as held at the gate. Once approx1 has been read, resume with `tuning`
-`fit_max=1000` if it passed, or `fit_max=0` if it failed. With `fit_max=0` the held runs carry on exact, and since the
-cap never engaged before the gate, they are the exact planners from day 0. A capped fit in any run other than approx1's while the dispatch says `gate` or `0` is stop rule 9.
+Until it has been read, the dispatch's `fit_max` is `gate` (the default). Every five-year run, whatever its method and
+lab, is then exact (`fit_max=0`) and stops and saves at the first day's boundary at which one of its planners' models,
+or a quantity of the lab's own rows (what the protocol's recommendation and repeat fits use), has 900 rows
+(`gate_rows=900`). In the automated lab that is about day 430 to 520 for the model-based planners, later for the others
+(the review of 2027-01-01, finding 1: fitcap606 caps every fit in a process, the protocol's included). At about 3 to
+4.3 new rows a day and refits at 10 % growth, every fit before the stop has under 1,000 rows. It waits there: it is
+not planned again, and the summary counts it as held at the gate. Once approx1 has been read, resume with `tuning`
+`fit_max=1000` if it passed, or `fit_max=0` if it showed harm. With `fit_max=0` the held runs carry on exact, and since
+the cap never engaged before the gate, they are the exact planners from day 0. A capped fit in any run other than
+approx1's while the dispatch says `gate` or `0` is stop rule 9.
 
 ## How to run it
 

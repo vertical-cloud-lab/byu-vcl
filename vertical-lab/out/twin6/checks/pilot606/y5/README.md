@@ -126,73 +126,77 @@ row is ever thrown away. Below 1,000 rows it does nothing, so year 1 is untouche
 past year 1) in its mildest form: it caps what is fitted, not what is known. The twin's think time is still charged
 at the exact method's law on all rows, so the simulated lab waits as long as it would for an exact fit.
 
-**Checked before any run depends on it** (group `approx1`, hosted): `fit_max=150` against none, over year 1, on
-paired seeds. The verdict is two one-sided paired tests at 90 % on B at day 365 (the true utility of the best alloy
-tested), margin ±0.02, with R, B at day 240 and B at day 300 reported alongside
-([`approx/approx_y5.py`](approx/approx_y5.py)). As first drafted it had 72 runs (`gpbo7` and `gpbo7_cal` seeds 0 to
-15, `bofn7` seeds 0 to 3); it now has 192, 32 pairs for each planner (below).
+**Checked before any run depends on it** (group `approx1`, hosted): `fit_max=100` against none, over year 1, on 32
+paired seeds for each of `gpbo7`, `gpbo7_cal` and `bofn7` (192 runs). The verdict is one-sided (non-inferiority: only
+harm matters) on B at day 365 (the true utility of the best alloy tested), capped minus exact, margin 0.02. It passes
+if the one-sided 95 % lower bound is above −0.02 for all three, shows harm if an upper bound is below −0.02, and is
+otherwise inconclusive. R, and B at days 240 and 300, are reported alongside
+([`approx/approx_y5.py`](approx/approx_y5.py)). As first drafted it was `fit_max=150`, equivalence within ±0.02 and
+72 runs (`gpbo7` and `gpbo7_cal` seeds 0 to 15, `bofn7` seeds 0 to 3). Sterling's question and the review of
+2027-01-01 (finding 2) changed all three, as below.
 
 ### Is that check harsher than the real cap, and can it settle ±0.02? (Sterling's question, 2027-01-01)
 
-**Harsher? Only in one respect.** The draft said a cap of 150 "binds from the first weeks" and so is "a much harsher
-test". Both parts were wrong. The job list's own note is right: the models reach 150 rows at about day 200, and
-410-463 by day 365.
+**Harsher? As drafted, only in one respect.** The draft said a cap of 150 "binds from the first weeks" and so is "a
+much harsher test". Both parts were wrong. In stage 0 the models reach 100 rows at about days 200 to 250, 150 rows
+at about days 220 to 270, and 464 to 591 rows by day 365 (aluminum has 23 inputs, so a fit has about 25
+hyperparameters).
 
-| | `fit_max=150`, year 1 (approx1) | `fit_max=1000`, year 5 (the campaign) | Harsher |
-|---|---|---|---|
-| Rows each fit uses (absolute) | 150 | 1,000 | year 1: 9 hyperparameters from 150 rows are much noisier |
-| Share of the rows each fit uses, at the end | 150 of 410-463 (32-37 %) | 1,000 of 4,400-5,900 (17-23 %) | **year 5** |
-| How long the cap binds | day 200 to 365: 165 days, the last 45 % of the run | day 470-580 to 1,826: about 1,300 days, about 70 % of it | **year 5** |
-| How much of the readout the cap can move | B at day 365 is partly settled before day 200, when both arms are still identical | most of what years 2-5 find is found under the cap | **year 5** |
-| Large-model failure | can't occur: 463 rows at most | a 1,000-row subset may be too sparse to resolve fine structure where the campaign has sampled densely by years 3-5, so fitted lengthscales come out too long exactly where it exploits; NUTS posteriors from 1,000 of 4,500 rows | **year 5**, and year 1 can't probe it |
+| | `fit_max=150`, year 1 (as drafted) | `fit_max=100`, year 1 (approx1 now) | `fit_max=1000`, year 5 (the campaign) | Harsher |
+|---|---|---|---|---|
+| Rows each fit uses (absolute) | 150 | 100 | 1,000 | year 1: about 25 hyperparameters from 100-150 rows are much noisier |
+| Share of the rows each fit uses, at the end | 150 of 464-591 (25-32 %) | 100 of 464-591 (17-22 %) | 1,000 of 4,400-5,900 (17-23 %) | **year 5** against 150; **the same** at 100 |
+| How long the cap binds | from about day 220-270: 95-145 days | from about day 200-250: 115-165 days | day 470-580 to 1,826: about 1,300 days, about 70 % of the run | **year 5** |
+| How much of the readout the cap can move | B at day 365 is partly settled before the cap binds, when both arms are still identical | the same | most of what years 2-5 find is found under the cap | **year 5** |
+| Large-model failure | can't occur: 591 rows at most | can't occur | a 1,000-row subset may be too sparse to resolve fine structure where the campaign has sampled densely by years 3-5, so fitted lengthscales come out too long exactly where it exploits; NUTS posteriors from 1,000 of 4,500 rows | **year 5**, and year 1 can't probe it |
 
-So approx1 tests noisy fits, and says little about the cap at year 5's sizes.
+So `fit_max=100` matches year 5's share and is harsher in absolute rows, but it still binds for a tenth as long and
+can't probe a large model. That needs the audit (point 2 below).
 
 **Can 16 pairs (4 for `bofn7`) settle ±0.02? No.** The chance that approx1 passes when the cap truly changes
-nothing, by simulation (40,000 draws, t-based interval). The paired spread of B (sd) is not yet measured; 0.025-0.029
-is the draft's basis.
+nothing, by simulation (40,000 draws, t-based interval). The paired spread of B (sd) is not yet measured. 0.025-0.029
+was the draft's basis; stage 0's paired modeling changes (`stage0/paired_s0.json`) ran from 0.007 (`gpbo7`) to
+0.047-0.06 (`bofn7` and `gpbo7_cal` at day 240, `gpbo7_score`).
 
-| Pairs for each planner | sd 0.015 | sd 0.025 | sd 0.029 |
-|---|---|---|---|
-| one planner, 4 pairs | 0.42 | 0.10 | 0.06 |
-| one planner, 16 pairs | 1.00 | 0.84 | 0.67 |
-| one planner, 32 pairs | 1.00 | 0.99 | 0.97 |
-| **all three, as drafted (16, 16, 4)** | 0.42 | **0.07** | **0.03** |
-| all three, 16 each | 1.00 | 0.59 | 0.31 |
-| all three, 32 each | 1.00 | 0.97 | 0.91 |
+| Pairs for each planner, rule | sd 0.015 | sd 0.025 | sd 0.03 | sd 0.045 | sd 0.06 |
+|---|---|---|---|---|---|
+| **all three, as drafted (16, 16, 4), equivalence** | 0.42 | **0.07** | | | |
+| all three, 16 each, equivalence | 1.00 | 0.59 | | | |
+| all three, 32 each, equivalence | 1.00 | 0.98 | 0.88 | 0.20 | 0.01 |
+| **all three, 32 each, non-inferiority (approx1 now)** | 1.00 | 0.99 | **0.94** | 0.50 | 0.19 |
+| one planner, 32 pairs, non-inferiority | 1.00 | 1.00 | 0.98 | 0.79 | 0.58 |
 
-With 4 pairs and sd 0.025, the 90 % interval's half-width alone is 0.029, wider than the margin. So as drafted,
-approx1 would almost surely fail even for a harmless cap, and a fail sends every run to exact fits (`fit_max=0`). At
-16 pairs the half-width is 0.011 (sd 0.025), so only a mean difference under about 0.009 passes. A true effect of
-0.01, half the margin, passes one planner's test only 45 % of the time.
+With 4 pairs and sd 0.025, the 90 % interval's half-width alone is 0.029, wider than the margin. As drafted, approx1
+would almost surely have failed even for a harmless cap, and a fail sent every run to exact fits (`fit_max=0`). Now a
+true harm of −0.04 is flagged as harm 98 % of the time at sd 0.03, and never passes. At a spread of 0.045 or more even
+32 pairs often can't decide, so the verdict is *inconclusive* and comes to Sterling, not an automatic fall-back.
 
-**What would settle it:**
+**What would settle it, and what was done (2027-01-01):**
 
-1. **32 pairs for each planner** (seeds 0 to 31, the campaign's own): at least a 91 % chance of passing if the cap is
-   harmless, at sd up to 0.029. This takes 192 runs, about 1,340 CPU-hours on hosted runners (2,800 at the high end),
-   mostly `bofn7`'s year 1.
-2. **A check at year 5's sizes, on the models themselves.** On real saved states at 1,500, 2,500 and 4,500 rows,
-   fit exact and capped on the same data, and ask two things: is the capped model's pick the exact model's pick, or
-   within the exact model's top 1 %? How much acquisition value does it lose? There is no campaign noise, so about 10
-   states per size and planner settle it, at the sizes where the cap matters.
+1. **32 pairs for each planner** (seeds 0 to 31, the campaign's own). **Done:** 192 runs, about 1,340 CPU-hours on
+   hosted runners (2,800 at the high end), mostly `bofn7`'s year 1. The first set grows from 152 to 272 runs.
+2. **A cap matching year 5's share, and a one-sided test.** **Done:** `fit_max=100` and non-inferiority, as the review
+   proposed.
+3. **Three outcomes, not two.** **Done:** `approx_y5.py` reports pass, harm, inconclusive or incomplete (exit 0 to 3),
+   and only harm sends the runs to exact fits.
+4. **A check at year 5's sizes, on the models themselves.** Specified, not yet written. On real saved states at
+   1,500, 2,500 and 4,500 rows, fit exact and capped on the same data and compare:
+   - hyperparameters;
+   - 30-day held-out log loss and coverage (`stage0/models/models_s0.py`);
+   - whether the capped model's pick is the exact model's, or within its top 8;
+   - the exact acquisition's regret of the capped pick.
+
+   There is no campaign noise, so a few dozen states settle it, at the sizes where the cap matters.
    - **Real states only.** The profiler's grown states can't be used: their added rows are the model's own mean plus
      noise, too smooth by construction to show a subset missing fine structure.
    - **So it runs as an audit while the campaign goes on.** Every run saves its models every 30 days, and seeds 0-1
      keep whole states at days 730 and 1,096. It catches a problem at the size where it appears. If it fails, the
      methods affected are re-run exactly from their last passing state, or labeled, as Sterling decides.
-3. **Three outcomes, not two:**
-   - *pass*: `fit_max=1000`;
-   - *harm*: the interval lies wholly beyond −0.02, or the size check fails: `fit_max=0`;
-   - *inconclusive*: more pairs, not an automatic fall-back to exact fits.
+   - It is first needed at about 1,500 rows (around days 650-750), so it can follow the first set (section 10).
 
-**Done on 2027-01-01:** point 1 (approx1 is now 32 pairs for each planner, seeds 0 to 31, 192 runs; the first set
-grows from 152 to 272 runs) and point 3 (`approx_y5.py` reports pass, harm, inconclusive or incomplete, exit 0 to 3,
-and only harm sends the runs to exact fits). Point 2, the model-level audit, is specified above but not yet
-written; it is first needed at about 1,500 rows (around day 650-750), so it can follow the first set (section 10).
-
-**The gate.** Until `approx1` is read, no run may fit on more than 1,000 rows. So every automated model-based run
-stops and saves at the first day's boundary at which one of its models has 900 rows (`pilot606.py gate_rows=900`),
-and waits. Then the campaign resumes with `fit_max=1000` (the check passed) or `fit_max=0` (it showed harm: exact
+**The gate.** Until `approx1` is read, no run may fit on more than 1,000 rows. So every five-year run is exact and
+stops and saves at the first day's boundary at which one of its models, or a quantity of the lab's own rows (the
+protocol's fits), has 900 rows (`pilot606.py gate_rows=900`), and waits. Then the campaign resumes with `fit_max=1000` (the check passed) or `fit_max=0` (it showed harm: exact
 fits throughout, on ORC, and the network planners aim for year 3). If it is inconclusive, the runs stay held while
 Sterling decides. The ledger keeps held runs apart from failures.
 
