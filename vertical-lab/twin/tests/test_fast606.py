@@ -87,6 +87,52 @@ def test_a_mismatch_goes_botorchs_way(rows, monkeypatch):
     assert torch.allclose(v1, v0, rtol=1e-12, atol=1e-12) and torch.equal(v1, v2)
 
 
+def _maps(seed=0, n=24, d=3):
+    from botorch.models import ModelListGP, SingleTaskGP
+    g = torch.Generator().manual_seed(seed)
+    X = torch.rand(n, d, generator=g, dtype=torch.double)
+    y1 = X.sin().sum(-1, keepdim=True) + 0.05 * torch.randn(n, 1, generator=g, dtype=torch.double)
+    y2 = X.cos().prod(-1, keepdim=True) + 0.05 * torch.randn(n, 1, generator=g, dtype=torch.double)
+    return ModelListGP(SingleTaskGP(X, y1), SingleTaskGP(X, y2)).eval(), X
+
+
+def _acq_map(model, X):
+    """``bo7.Acq``'s qLogNEI on a list of MAP models: no draw dimension to marginalize."""
+    from botorch.acquisition.logei import qLogNoisyExpectedImprovement
+    from botorch.acquisition.objective import GenericMCObjective
+    from botorch.sampling.normal import SobolQMCNormalSampler
+    return qLogNoisyExpectedImprovement(
+        model=model, X_baseline=X[:12], sampler=SobolQMCNormalSampler(torch.Size([64]), seed=0),
+        objective=GenericMCObjective(lambda Z, X=None: Z[..., 0]), constraints=[lambda Z: Z[..., 1] - 0.5],
+        prune_baseline=False, cache_root=True)
+
+
+def test_rows_agree_with_botorch_on_map_lists(rows):
+    """Five years (2027-01-01): the cut on a list of MAP models (gpbo7, gpbo7_score), whose ``baseline_L`` has no draw
+    dimension, agrees with BoTorch's own path to round-off, at one and at several candidates a call."""
+    model, X = _maps(seed=4)
+    Xc = torch.rand(10, 1, 3, generator=torch.Generator().manual_seed(5), dtype=torch.double)
+    with torch.no_grad():
+        v0 = _acq_map(model, X)(Xc)
+        a = _acq_map(model, X)
+        a._fast606 = True
+        v1 = a(Xc)
+        v2 = a(Xc[3:4])
+    assert fast606.STATS["fast"] == 2 and fast606.STATS["mismatch"] == 0 and fast606.STATS["fallback"] == 0
+    assert v1.shape == v0.shape
+    assert torch.allclose(v1, v0, rtol=1e-10, atol=1e-10)
+    assert torch.allclose(v2, v0[3:4], rtol=1e-10, atol=1e-10)
+
+
+def test_engages_follows_map_lists(monkeypatch):
+    model, X = _models()
+    maps, Xm = _maps()
+    for flag in (False, True):
+        monkeypatch.setattr(fast606, "MAP_LISTS", flag)
+        assert fast606.engages(_acq(model, X))
+        assert fast606.engages(_acq_map(maps, Xm)) is flag
+
+
 def test_map_only_lists_stay_on_botorchs_path():
     """Stage 0's cut check (2026-12-31): a list of MAP models alone (gpbo7, gpbo7_score) is not given the cut, which
     raised on every one of their calls and fell back at 8 candidates a call; a list with a fully Bayesian model is."""
@@ -98,10 +144,12 @@ def test_map_only_lists_stay_on_botorchs_path():
     assert not fast606.has_ensemble(_acq(maps, X))
 
 
-def test_install_gives_the_cut_to_ensembles_only(monkeypatch):
+@pytest.mark.parametrize("map_lists", [False, True])
+def test_install_gives_the_cut_to_ensembles_only(monkeypatch, map_lists):
     """The wiring itself (the independent review, 2026-12-31: no test built ``bo7.Acq`` with the cut installed). With
-    ``rows`` and ``chunk`` installed, an acquisition on MAP models alone keeps BoTorch's path and its 256 a call; one
-    with a fully Bayesian model in the list gets the cut and ``CHUNK`` a call."""
+    ``rows`` and ``chunk`` installed, an acquisition on MAP models alone keeps BoTorch's path and its 256 a call unless
+    ``MAP_LISTS`` (five years, 2027-01-01), when it gets the cut and keeps its 256 a call; one with a fully Bayesian
+    model in the list gets the cut and ``CHUNK`` a call either way."""
     import numpy as np
     from botorch.acquisition.logei import qLogNoisyExpectedImprovement as QN
     from botorch.models import SingleTaskGP
@@ -111,6 +159,7 @@ def test_install_gives_the_cut_to_ensembles_only(monkeypatch):
     from twin.opt import bo7
     monkeypatch.setattr(bo7.Acq, "__init__", bo7.Acq.__init__)                  # put back after the test
     monkeypatch.setattr(QN, "_get_samples_and_objectives", QN._get_samples_and_objectives)
+    monkeypatch.setattr(fast606, "MAP_LISTS", map_lists)
     fast606.install(["rows", "chunk"])
     dom = AO.Domain(SP.SPACES["onr_cu"])
     g = torch.Generator().manual_seed(0)
@@ -118,7 +167,7 @@ def test_install_gives_the_cut_to_ensembles_only(monkeypatch):
     maps = {k: SingleTaskGP(X, torch.rand(8, 1, dtype=torch.double, generator=g)).eval() for k in bo7.CU_OUT}
     args = (X[:2].numpy(), np.zeros((0, dom.d)), bo7.MadeModel([0]), None, dom)
     a = bo7.Acq("onr_cu", maps, *args, mc=4)
-    assert not getattr(a.acqf, "_fast606", False) and a.chunk == 256
+    assert getattr(a.acqf, "_fast606", False) is map_lists and a.chunk == 256
     k0 = list(bo7.CU_OUT)[0]
     fb = FullyBayesianSingleTaskGP(X, torch.rand(8, 1, dtype=torch.double, generator=g))
     draws = 4

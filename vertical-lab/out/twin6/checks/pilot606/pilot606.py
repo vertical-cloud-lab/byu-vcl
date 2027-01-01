@@ -138,6 +138,22 @@ elif LAB == "conventional":
     CF.DAYS = {"flaime_al": (270, 300)}
 if REC_DAYS:
     CF.REC_DAYS = tuple(int(x) for x in REC_DAYS.split(","))
+# five years (2027-01-01; y5/analysis/analysis_y5.md): one campaign to day 1,826 read at years 1, 2, 3 and 5 (days 365,
+# 730, 1,096 and 1,826). Past day 365 the lab's protocol repeats itself before each later readout: the repeats on the
+# same offsets before it as year 1's (the automated lab 65 and 35 days before, the conventional lab 95 and 65), and both
+# recommendation rules every 30 days and on each readout day. Days up to 365 are year 1's exactly, so a five-year run
+# is a one-year run until day 365 (y5/horizon/). The engine's own readouts (round 6c's, in the row) gain day 365
+READOUTS_Y5 = (365, 730, 1096, 1826)
+if DAYS > 365:
+    if not CONF_DAYS:
+        _off = (65, 35) if LAB == "vertical" else (95, 65)
+        CF.DAYS = {k: tuple(sorted(set(v) | {r - o for r in READOUTS_Y5[1:] if r <= DAYS for o in _off}))
+                   for k, v in CF.DAYS.items()}
+    if not REC_DAYS:
+        CF.REC_DAYS = tuple(sorted(set(CF.REC_DAYS) | set(range(395, DAYS + 1, 30)) |
+                                   {r for r in READOUTS_Y5 if r <= DAYS}))
+    from twin import round6c as _R6C                  # noqa: E402
+    _R6C.READOUT_DAYS = tuple(sorted(set(_R6C.READOUT_DAYS) | {365}))
 bo7._BO7.WARM_GENS = 25
 gpbo_ga._Opt.CU_LIQUIDUS_CAP = True
 bo7._BO7.REFIT_GROWTH_BY = {"log_por": 0.05}
@@ -147,8 +163,12 @@ bo7.RandomFiltered.REFIT_GROWTH_BY = {"log_por": 0.05}
 # different in round-off: on the pilot's vertical_gpbo7_cal_s6 at day 359 all 15 picks were the same designs bit for
 # bit, at 27x less CPU a decision. Off by default; each acquisition checks itself against BoTorch's own path
 FAST = kv.pop("fast", "0") == "1"
+# five years (2027-01-01; y5/): ``fast_map=1`` (the default) lets the rows cut serve lists of MAP models too (gpbo7,
+# gpbo7_score: fast606.MAP_LISTS); ``fast_map=0`` leaves them on BoTorch's path, as stage 0 ran them
+FAST_MAP = kv.pop("fast_map", "1") == "1"
 if FAST:
     from twin.opt import fast606                       # noqa: E402
+    fast606.MAP_LISTS = FAST_MAP
     fast606.install()
 # bofn7 asks for calculations only once its network decides, so that its old start is gpbo7's call for call (step 1:
 # one extra planner call on day 52 changed the conventional lab's whole start; bofn7.BOFN7.DEFER_SIMS)
@@ -160,8 +180,8 @@ bofn7.BOFN7.RELEASE = True
 SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log_por": 0.05}, CU_CENSORED=False,
                 confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed(),
                 DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True, noise=NOISE, rule=RULE, legacy=LEGACY, inday=INDAY,
-                keep=list(KEEP), save_every=SAVE_EVERY, models=MODELS_EVERY, screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
-                pin=os.environ.get("TWIN_PIN", ""))
+                keep=list(KEEP), save_every=SAVE_EVERY, rec_days=list(CF.REC_DAYS), models=MODELS_EVERY, screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
+                fast_map=FAST_MAP if FAST else None, pin=os.environ.get("TWIN_PIN", ""))
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
     calib606.use_in_arms606()

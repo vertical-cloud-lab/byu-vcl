@@ -61,6 +61,12 @@ values move in the last bits with the chunk, as above (measured: up to 2.7e-11 b
 calls' fixed costs are paid an eighth as often. Without ``rows`` BoTorch's path at 64 candidates would need about
 1 GB a call, so ``chunk`` is ignored.
 
+**MAP lists** (five years, 2027-01-01; out/twin6/checks/pilot606/y5/). Stage 0 gave ``rows`` only to lists with a fully
+Bayesian model. ``MAP_LISTS = True`` (the default since) gives it to lists of MAP models too (``gpbo7``,
+``gpbo7_score``), handled as one draw: at 1,500 porosity rows BoTorch's path costs 0.52 CPU s a candidate, about 52
+minutes a decision. Measured at 500 rows: 79 times faster a candidate, the log acquisition within 1.6e-12 relative of
+BoTorch's and the same ranking of 64 candidates. ``MAP_LISTS = False`` leaves them on BoTorch's path, as stage 0 ran.
+
 Cuts measured and not taken are in slow606.md. Everything is simulated.
 """
 from __future__ import annotations
@@ -163,7 +169,12 @@ def _fast_samples(self, X):
     models = self.model.models
     Xb = self.X_baseline
     n, q, nb = Xb.shape[-2], X.shape[-2], X.shape[0]
-    L = self._baseline_L                                        # (D, m, n, n)
+    L = self._baseline_L                                        # (D, m, n, n); a list of MAP models: (m, n, n)
+    ens = L.dim() == 4
+    if not ens:
+        # five years (2027-01-01): a list of MAP models (``gpbo7``, ``gpbo7_score``) has no draw dimension; it is
+        # handled as one draw, and the samples lose that dimension again at the end, as BoTorch's are shaped
+        L = L.unsqueeze(0)
     mc = L.shape[0]
     if st["map_same"] is None:
         st["map_same"] = []
@@ -197,14 +208,18 @@ def _fast_samples(self, X):
     # batch of one, and multiplied with every candidate's rows in one product per (draw, output)
     bs = st["bs"].get(q)
     if bs is None:
-        fake = _fake_posterior((1, mc), n + q, len(models), X)
+        fake = _fake_posterior((1, mc) if ens else (1,), n + q, len(models), X)
         self._set_sampler(q_in=q, posterior=fake)
         bs = LR._reshape_base_samples(base_samples=self.sampler.base_samples, sample_shape=self.sampler.sample_shape,
-                                      posterior=fake)[0]        # (D, m, n + q, S)
+                                      posterior=fake)[0]        # (D, m, n + q, S); a MAP list: (m, n + q, S)
+        if not ens:
+            bs = bs.unsqueeze(0)
         st["bs"][q] = bs
     mm_ = new_Lq.reshape(mc, len(models), nb * q, n + q) @ bs   # (D, m, nb q, S)
     res = mm_.reshape(mc, len(models), nb, q, -1) + new_mean.unsqueeze(-1)
     res = res.permute(4, 2, 0, 3, 1).contiguous()              # (S, nb, D, q, m), as BoTorch's samples
+    if not ens:
+        res = res[:, :, 0]                                      # (S, nb, q, m): a MAP list's samples
     if torch.isnan(res).any() or torch.isinf(res).any():
         raise ValueError("fast606: samples contain NaNs or infinities")
     obj = self.objective(res, X=X)
@@ -265,9 +280,27 @@ def _get_samples_and_objectives(self, X):
     return s1, o1
 
 
+# five years (2027-01-01): the rows cut serves a list of MAP models too (``gpbo7``, ``gpbo7_score``), whose candidates'
+# posterior on BoTorch's path costs (n_baseline + 1) x n_train^2 a model a candidate: 0.52 CPU s a candidate at 1,500
+# porosity rows, about 52 minutes a decision (y5/prof/). ``MAP_LISTS = False`` leaves MAP lists on BoTorch's path, as
+# stage 0 ran them (fault 5: the cut raised on every call there, since a MAP list's ``baseline_L`` has no draw
+# dimension; it is handled now)
+MAP_LISTS = True
+
+
+def engages(acqf):
+    """Whether ``rows`` serves this acquisition: any list with a fully Bayesian model, and lists of MAP models when
+    ``MAP_LISTS``."""
+    if MAP_LISTS:
+        m = getattr(acqf, "model", None)
+        return m is not None and getattr(m, "models", None) is not None
+    return has_ensemble(acqf)
+
+
 def has_ensemble(acqf):
-    """Whether an acquisition's models include a fully Bayesian (ensemble) one, the case ``rows`` is for. A list of
-    MAP models alone (``gpbo7``, ``gpbo7_score``) is left on BoTorch's own path, as without the cuts: in stage 0
+    """Whether an acquisition's models include a fully Bayesian (ensemble) one, the case ``rows`` was written for
+    (``engages`` decides, and with ``MAP_LISTS`` serves MAP lists too). A list of MAP models alone (``gpbo7``,
+    ``gpbo7_score``) was left on BoTorch's own path, as without the cuts: in stage 0
     (2026-12-31, stage0/slow/cutcheck_s0.md) ``_fast_samples`` raised on every one of their calls (0 fast, 6,976
     fallbacks in ``vertical_gpbo7_s0_cf``'s first segment alone), and the fallback scored their candidates 8 a call
     rather than the 256 ``bo7.Acq`` gives a MAP list, so the cut cost ``gpbo7`` 16 % more CPU on one CPU (1.49
@@ -296,7 +329,7 @@ def install(cuts=None):
 
     def acq_init(self, *a, **kw):
         _ORIG["acq_init"](self, *a, **kw)
-        if "rows" in on and hasattr(self, "acqf") and has_ensemble(self.acqf):
+        if "rows" in on and hasattr(self, "acqf") and engages(self.acqf):
             self.acqf._fast606 = True
         if "chunk" in on and "rows" in on and self.chunk < CHUNK:
             self.chunk = CHUNK
