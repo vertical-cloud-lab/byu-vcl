@@ -26,11 +26,16 @@ QOS="${QOS-normal}"
 CONSTRAINT="${CONSTRAINT-zen3}"
 y5_dir() {
     if [ -n "${Y5:-}" ]; then echo "$Y5"; return; fi
-    local c; c="$(ls -1dt ~/vcl_hpc/y5/*/ 2>/dev/null | head -n 1)"
+    local c; c="$(ls -1dt ~/vcl_hpc/y5/*/ 2>/dev/null | head -n 1 || true)"
     [ -n "$c" ] || { echo "no ~/vcl_hpc/y5/<commit>; run setup first" >&2; exit 1; }
     echo "${c%/}"
 }
 conda_on() { module purge; module load miniforge3; eval "$(conda shell.bash hook)"; }
+PY=python3
+nlines() { if [ -f "$1" ]; then echo $(( $(wc -l < "$1") )); else echo 0; fi; }   # safe under set -e and pipefail
+twin_env() {   # ORC side: the twin's own Python (3.14.4), not the login node's system python3
+    set +u; conda_on; conda activate "${TWIN_ENV:-twin6}"; set -u; PY=python
+}
 case "$cmd" in
 limits)
     sacctmgr -n -P show qos format=Name,MaxWall,MaxTRESPU,MaxJobsPU,MaxSubmitPU,Preempt | grep -Ei '^(normal|standby|gpu|test)' || true
@@ -67,8 +72,9 @@ setup)
     ;;
 timing)
     Y5="$(y5_dir)"; phase="${1:-1}"
+    twin_env
     cd "$Y5"
-    python3 "$Y5/tree/vertical-lab/out/twin6/checks/pilot606/y5/orc/orc606.py" timing-tasks > "$Y5/timing/tasks.txt"
+    $PY "$Y5/tree/vertical-lab/out/twin6/checks/pilot606/y5/orc/orc606.py" timing-tasks > "$Y5/timing/tasks.txt"
     S="$Y5/tree/vertical-lab/out/twin6/checks/pilot606/y5/orc/timing606.sbatch"
     sub() {   # sub ARRAY_IDS TIME CPUS MEM [extra sbatch args]
         sbatch --parsable --job-name=y5-timing --array="$1" --time="$2" --cpus-per-task="$3" --mem="$4" \
@@ -91,34 +97,36 @@ timing)
     ;;
 decide)
     Y5="$(y5_dir)"
+    twin_env
     cd "$Y5/tree/vertical-lab"
-    python3 out/twin6/checks/pilot606/y5/orc/orc606.py decide "$Y5/timing" --cores "${1:-1024}" --out "$Y5/threads.json"
+    $PY out/twin6/checks/pilot606/y5/orc/orc606.py decide "$Y5/timing" --cores "${1:-1024}" --out "$Y5/threads.json"
     ;;
 submit)
     Y5="$(y5_dir)"; FIT_MAX="${1:-gate}"; ONLY="${2:-}"
+    twin_env
     [ "$(git -C "$Y5/tree" rev-parse HEAD)" = "$(cat "$Y5/commit")" ] || { echo "worktree moved"; exit 1; }
-    max_h="$(sinfo -h -p m12 -o '%l' 2>/dev/null | head -n 1)"
+    max_h="$(sinfo -h -p m12 -o '%l' 2>/dev/null | head -n 1 || true)"
     echo "link: ${LINK_H} h of running, --time $((${LINK_H%.*} + 2)):00:00 (partition m12's limit reads: ${max_h:-unknown})"
     th=""; [ -f "$Y5/threads.json" ] && th="--threads $Y5/threads.json" || echo "no threads.json yet: default threads (run timing and decide first)"
     queued="$(squeue --me -h -o '%j %k' | awk '$1 == "y5-606" {print $2}' | sort -u)"
     cd "$Y5/tree/vertical-lab"
     n=0
     while read -r line; do
-        name="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["name"])' "$line")"
+        name="$($PY -c 'import json,sys; print(json.loads(sys.argv[1])["name"])' "$line")"
         D="$Y5/runs/$name"
         [ -e "$D/$name.row.pkl.xz" ] && continue
         grep -qx "$name" <<< "$queued" && continue
-        tail="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["tail"])' "$line")"
+        tail="$($PY -c 'import json,sys; print(json.loads(sys.argv[1])["tail"])' "$line")"
         if [ "$tail" = True ] && [ ! -e "$D/$name.ckpt.xz" ]; then echo "$name: its gate checkpoint isn't imported yet"; continue; fi
-        gate="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("gate") is not None)' "$D/$name.status.json" 2>/dev/null || echo False)"
+        gate="$($PY -c 'import json,sys; print(json.load(open(sys.argv[1])).get("gate") is not None)' "$D/$name.status.json" 2>/dev/null || echo False)"
         if [ "$gate" = True ] && [ "$FIT_MAX" = gate ]; then continue; fi
-        bad="$(python3 - "$D/links.jsonl" <<'PY' 2>/dev/null || echo 0
+        bad="$($PY - "$D/links.jsonl" <<'PY' 2>/dev/null || echo 0
 import json, sys
 print(sum(1 for l in open(sys.argv[1]) if l.strip() and json.loads(l).get("event") == "end" and json.loads(l).get("rc") not in ("0", "3")))
 PY
 )"
         if [ "${bad:-0}" -ge "${MAX_FAILS:-3}" ]; then echo "$name: $bad failed links; not resubmitted (read its console logs)"; continue; fi
-        eval "$(python3 -c '
+        eval "$($PY -c '
 import json, shlex, sys
 r = json.loads(sys.argv[1])
 for k in ("spec", "threads", "mem_kb", "slurm_mem", "cpus"):
@@ -131,19 +139,21 @@ for k in ("spec", "threads", "mem_kb", "slurm_mem", "cpus"):
             sbatch --job-name=y5-606 --comment="$name" --time="$SB_TIME" --cpus-per-task="$R_CPUS" --mem="$R_SLURM_MEM" \
             ${QOS:+--qos=$QOS} ${CONSTRAINT:+--constraint=$CONSTRAINT} --output="$Y5/logs/%x_%j.out" --export=ALL \
             "$HERE/run606.sbatch" > /dev/null && n=$((n + 1))
-    done < <(python3 out/twin6/checks/pilot606/y5/orc/orc606.py runs --fit-max "$FIT_MAX" ${ONLY:+--only "$ONLY"} $th)
+    done < <($PY out/twin6/checks/pilot606/y5/orc/orc606.py runs --fit-max "$FIT_MAX" ${ONLY:+--only "$ONLY"} $th)
     echo "submitted $n link(s) (fit_max=$FIT_MAX)"
     ;;
 submit-pkgfn)
     Y5="$(y5_dir)"; EFFORT="${1:-reduced}"; SEEDS="${2:-0-19}"; KAPPAS="${3:-0,0.5,1}"
+    twin_env
     cd "$Y5/tree/vertical-lab"
     F="$Y5/pkgfn/tasks_${EFFORT}.txt"
-    python3 out/twin6/checks/pilot606/y5/orc/orc606.py pkgfn-tasks --seeds "$SEEDS" --kappas "$KAPPAS" > "$F"
+    mkdir -p "$Y5/pkgfn/results/$EFFORT" "$Y5/pkgfn/logs" "$Y5/logs"
+    $PY out/twin6/checks/pilot606/y5/orc/orc606.py pkgfn-tasks --seeds "$SEEDS" --kappas "$KAPPAS" > "$F"
     todo=()
     i=0
     while read -r k s; do
-        kt="$(python3 -c "print(f'k{float(\"$k\"):g}')")"
-        nf="$(cat "$Y5/pkgfn/logs/${kt}_s${s}_${EFFORT}.fails" 2>/dev/null | wc -l)"
+        kt="$($PY -c "print(f'k{float(\"$k\"):g}')")"
+        nf="$(nlines "$Y5/pkgfn/logs/${kt}_s${s}_${EFFORT}.fails")"
         if [ "$nf" -ge "${MAX_FAILS:-3}" ]; then echo "k=$k s=$s: $nf failures; not resubmitted"
         elif [ ! -f "$Y5/pkgfn/results/$EFFORT/$kt/pkgfn_ref_s$s.json" ]; then todo+=("$i"); fi
         i=$((i + 1))
@@ -161,9 +171,10 @@ submit-pkgfn)
     ;;
 status)
     Y5="$(y5_dir)"
+    twin_env
     echo "campaign: $Y5 at $(cat "$Y5/commit")"
     cd "$Y5/tree/vertical-lab"
-    python3 out/twin6/checks/pilot606/y5/orc/orc606.py status "$Y5/runs"
+    $PY out/twin6/checks/pilot606/y5/orc/orc606.py status "$Y5/runs"
     squeue --me -o '%.12i %.14j %.10T %.10M %.6C %R %k' | head -60
     ls "$Y5"/pkgfn/results/*/k*/*.json 2>/dev/null | wc -l | xargs echo "pKGFN results:"
     command -v orcquota > /dev/null && orcquota || true
@@ -198,7 +209,7 @@ import)
     for name in "$@"; do
         tmp="$(mktemp -d)"
         gh run download "$RUN_ID" -R vertical-cloud-lab/byu-vcl -n "stage2-$name" -D "$tmp"
-        python3 -c 'import json,sys; s=json.load(open(sys.argv[1])); assert s.get("gate") is not None, "not at the gate"; print(sys.argv[2], "at the gate, day", s.get("day"))' "$tmp/$name.status.json" "$name"
+        $PY -c 'import json,sys; s=json.load(open(sys.argv[1])); assert s.get("gate") is not None, "not at the gate"; print(sys.argv[2], "at the gate, day", s.get("day"))' "$tmp/$name.status.json" "$name"
         ssh orc "mkdir -p ${Y5R%/}/runs/$name"
         rsync -a "$tmp"/ "orc:${Y5R%/}/runs/$name/"
         rm -rf "$tmp"

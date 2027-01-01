@@ -266,3 +266,7 @@ saves to the group's storage rather than delete anything.
   that depends on the approx1 decision.
 - **First-wave tails:** they depend on the hosted first wave reaching the gate and on `import`, and they change
   machine at the gate (section 5).
+  - `import RUN_ID NAME` takes the dispatch that holds the run's last state: the ledger's `where` for that run
+    (`stage2-ledger` artifact).
+  - The state is the artifact `stage2-NAME`. A held run isn't planned again, so nothing refreshes that artifact, and
+    it expires after GitHub's 90-day retention. Import within 90 days of the run reaching the gate.
