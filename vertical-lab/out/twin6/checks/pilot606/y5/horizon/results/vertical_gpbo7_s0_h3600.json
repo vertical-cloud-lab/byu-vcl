@@ -1,0 +1,70 @@
+{
+ "a": "vertical_gpbo7_s0.ckpt.xz",
+ "b": "vertical_gpbo7_s0.ckpt.xz",
+ "days": [
+  365,
+  1826
+ ],
+ "hour": [
+  3600.0,
+  3600.0
+ ],
+ "h": [
+  8760.0,
+  43824.0
+ ],
+ "horizon_h": {
+  "flaime_al": [
+   87648.0,
+   87648.0
+  ],
+  "onr_cu": [
+   87648.0,
+   87648.0
+  ]
+ },
+ "n_designs": {
+  "flaime_al": 12321,
+  "onr_cu": 12295
+ },
+ "counts_a": {
+  "flaime_al": {
+   "cond": 0,
+   "decisions": 5,
+   "evals": 27923,
+   "failed": 26,
+   "fit": 6,
+   "ga_only": 15,
+   "inflight": 4,
+   "made_fit": 2,
+   "none": 0,
+   "off_grid": 0,
+   "old_start": 517,
+   "picks": 15,
+   "polished": 0,
+   "rebuild": 0,
+   "replan_held": 3,
+   "stale_private": 0,
+   "warm": 10
+  },
+  "onr_cu": {
+   "cond": 0,
+   "decisions": 0,
+   "evals": 0,
+   "failed": 0,
+   "fit": 0,
+   "ga_only": 0,
+   "inflight": 0,
+   "made_fit": 0,
+   "none": 0,
+   "off_grid": 0,
+   "old_start": 479,
+   "picks": 0,
+   "polished": 0,
+   "rebuild": 0,
+   "stale_private": 0
+  }
+ },
+ "differences": [],
+ "identical": true
+}
