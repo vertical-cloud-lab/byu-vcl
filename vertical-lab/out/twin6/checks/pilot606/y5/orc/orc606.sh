@@ -80,9 +80,12 @@ timing)
         for g in ${GPUS:-l40s:1 a100:1}; do
             echo "kernels, GPU $g: $(sub "$(idx '^kernels-gpu')" 01:00:00 4 32G --gpus="$g" || echo 'not available')"
         done
-        echo "day-365 states, one thread: $(sub "$(idx '^state ')" 24:00:00 1 28G ${QOS:+--qos=$QOS} ${CONSTRAINT:+--constraint=$CONSTRAINT})"
+        echo "day-365 states, 16 threads: $(sub "$(idx '^state ')" 24:00:00 16 56G ${QOS:+--qos=$QOS} ${CONSTRAINT:+--constraint=$CONSTRAINT})"
     else
-        echo "segments: $(sub "$(idx '^segment ')" 24:00:00 16 36G ${QOS:+--qos=$QOS} ${CONSTRAINT:+--constraint=$CONSTRAINT})"
+        missing="$(for p in gpbo7 gpbo7_cal gpbo7_score gpbo7_ei saasbo7 bofn7 bofn7_noreuse pkgfn3_ga; do
+            [ -f "$Y5/timing/state/$p/vertical_${p}_s0.d365.ckpt.xz" ] || echo "$p"; done | paste -sd' ' -)"
+        [ -z "$missing" ] || { echo "day-365 states missing for: $missing (submit phase 1 again for them; they resume)"; exit 1; }
+        echo "segments: $(sub "$(idx '^segment ')" 24:00:00 16 56G ${QOS:+--qos=$QOS} ${CONSTRAINT:+--constraint=$CONSTRAINT})"
         echo "profiles: $(sub "$(idx '^prof ')" 24:00:00 16 36G ${QOS:+--qos=$QOS} ${CONSTRAINT:+--constraint=$CONSTRAINT})"
     fi
     ;;

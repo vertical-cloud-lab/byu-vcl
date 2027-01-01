@@ -3,8 +3,10 @@
 # Everything the twin runs is simulated. Each task is one line of TASKS_FILE (array task id + 1):
 #   kernels-cpu                      kernels606.py cpu at 1, 4, 8 and 16 threads (this task holds 16 CPUs)
 #   kernels-gpu                      kernels606.py gpu on the task's one GPU, float64
-#   state POLICY                     the automated lab's POLICY, seed 0, day 0 to day 365 on one thread with the
-#                                    campaign's options and DAYS=1826, keeping NAME.d365.ckpt.xz (stop_h=8760)
+#   state POLICY                     the automated lab's POLICY, seed 0, day 0 to day 365 on STATE_T (16) threads with
+#                                    the campaign's options and DAYS=1826, keeping NAME.d365.ckpt.xz (stop_h=8760); a
+#                                    state task that its 22 h ends resumes from its own save when submitted again
+#                                    (year 1 of bofn7 and pkgfn3_ga is 17-74 CPU-hours at the high end)
 #   segment POLICY T                 that state carried on for 20 simulated days (to hour 9,240) on T threads: wall
 #                                    seconds a simulated day and a decision, the speedup over T=1
 #   prof KIND N T                    prof5y.py on gpbo7_cal's day-365 state grown to N rows, KIND gpbo7 or
@@ -36,6 +38,9 @@ echo "timing $MODE $A1 $A2 $A3 on $(hostname -s | cut -c1-4)*: $(grep -m1 'model
 opts() {   # the campaign's options for the automated lab's POLICY, seed 0 (jobs_s2.py spec), without keep
     python $P/stage2/jobs_s2.py spec "vertical_$1_s0" | cut -d' ' -f6- | tr ' ' '\n' | grep -v '^keep=' | tr '\n' ' '
 }
+cap_kb() {   # the campaign's address-space cap for POLICY (orc606.py MEM_GB: 8-48 GB)
+    python $P/y5/orc/orc606.py runs --only "vertical_$1_s2" | python -c 'import json,sys; print(json.loads(sys.stdin.readline())["mem_kb"])'
+}
 case "$MODE" in
     kernels-cpu)
         conda activate "${TWIN_ENV:-twin6}"
@@ -46,10 +51,11 @@ case "$MODE" in
         python $P/y5/orc/kernels606.py gpu "$T/kernels_gpu_${SLURM_JOB_ID}.json" ;;
     state)
         conda activate "${TWIN_ENV:-twin6}"
-        export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+        ST="${STATE_T:-16}"
+        export OMP_NUM_THREADS="$ST" OPENBLAS_NUM_THREADS="$ST" MKL_NUM_THREADS="$ST"
         D="$T/state/$A1"; mkdir -p "$D"
-        ( ulimit -v $((24 * 1048576)); exec python $P/pilot606.py vertical "$A1" 0 1826 "$D" hours=22 keep=365 \
-              stop_h=8760 $(opts "$A1") ) > "$D/console.log" 2>&1
+        ( ulimit -v "$(cap_kb "$A1")"; exec python $P/pilot606.py vertical "$A1" 0 1826 "$D" hours=22 keep=365 \
+              threads="$ST" stop_h=8760 $(opts "$A1") ) >> "$D/console.log" 2>&1
         echo "exit $?"; ls -la "$D" ;;
     segment)
         conda activate "${TWIN_ENV:-twin6}"
@@ -58,7 +64,7 @@ case "$MODE" in
         [ -f "$S" ] || { echo "no state $S (run the state tasks first)"; exit 2; }
         D="$T/segment/${A1}_t$A2"; rm -rf "$D"; mkdir -p "$D"
         cp "$S" "$D/vertical_${A1}_s0.ckpt.xz"
-        ( ulimit -v $((32 * 1048576)); exec python $P/pilot606.py vertical "$A1" 0 1826 "$D" hours=22 threads="$A2" \
+        ( ulimit -v "$(cap_kb "$A1")"; exec python $P/pilot606.py vertical "$A1" 0 1826 "$D" hours=22 threads="$A2" \
               stop_h=9240 $(opts "$A1") ) > "$D/console.log" 2>&1
         echo "exit $?" ;;
     prof)

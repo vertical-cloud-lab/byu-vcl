@@ -64,6 +64,10 @@ def runs(fit_max="gate", only=None, threads=None):
         if j["group"] == "wave1" and j["lab"] == "vertical" and j["policy"] in MODEL_BASED:
             J.append(dict(name=j["name"], lab=j["lab"], policy=j["policy"], seed=j["seed"], days=j["days"],
                           screen=j["screen"], opts=dict(j["opts"]), tail=True))
+    # longest first (orc_cost.md's CPU-hours a run, year 5), as the calendars assume: the first wave's tails, then the
+    # network planners, SAASBO, gpbo7_cal and the MAP planners, seed by seed
+    order = ("pkgfn3_ga", "bofn7", "bofn7_noreuse", "saasbo7", "gpbo7_cal", "gpbo7", "gpbo7_ei", "gpbo7_score")
+    J.sort(key=lambda j: (not j["tail"], order.index(j["policy"]), j["seed"], str(j["screen"])))
     out = []
     for j in J:
         if only and j["name"] not in only:
@@ -87,13 +91,17 @@ def timing_tasks():
     return L
 
 
-def _segment(d):
-    """Wall seconds a simulated day over the segment (NAME.mem.jsonl), and decisions made."""
+def _seg_rows(d):
     f = glob.glob(os.path.join(d, "*.mem.jsonl"))
     if not f:
-        return None
-    rows = [json.loads(x) for x in open(f[0]) if x.strip()]
-    rows = [r for r in rows if r.get("day", 0) >= 365]
+        return []
+    return [r for r in (json.loads(x) for x in open(f[0]) if x.strip()) if r.get("day", 0) >= 365]
+
+
+def _segment(d, last=None):
+    """Wall seconds a simulated day over the segment (NAME.mem.jsonl) up to day ``last`` (the last day every thread
+    count of the method reached, so that all are timed over the same days), and decisions made."""
+    rows = [r for r in _seg_rows(d) if last is None or r["day"] <= last]
     if len(rows) < 2:
         return None
     dd = rows[-1]["day"] - rows[0]["day"]
@@ -109,12 +117,15 @@ def decide(tdir, cores=1024, out=None):
     import orc_cost as OC                                  # noqa: E402
     S = {}
     for p in MODEL_BASED:
-        base = _segment(os.path.join(tdir, "segment", f"{p}_t1"))
+        ends = [(_seg_rows(os.path.join(tdir, "segment", f"{p}_t{t}")) or [{}])[-1].get("day") for t in (1, 4, 8, 16)]
+        ends = [e for e in ends if e is not None]
+        last = min(ends) if ends else None
+        base = _segment(os.path.join(tdir, "segment", f"{p}_t1"), last)
         if not base or not base["wall_s_day"]:
             continue
         S[p] = {}
         for t in (1, 4, 8, 16):
-            r = _segment(os.path.join(tdir, "segment", f"{p}_t{t}"))
+            r = _segment(os.path.join(tdir, "segment", f"{p}_t{t}"), last)
             if r and r["wall_s_day"]:
                 S[p][t] = round(base["wall_s_day"] / r["wall_s_day"], 2)
     missing = [p for p in MODEL_BASED if p not in S or len(S[p]) < 4]
