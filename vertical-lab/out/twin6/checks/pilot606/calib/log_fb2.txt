@@ -1,0 +1,4 @@
+fb           log_por   r8_vertical_s2     day   220 n  53 next  31: lpd -1.446 z -0.06/0.94 c68 0.65 c95 0.97 (20.2 s)
+fb           log_por   r8_vertical_s2     day   280 n 134 next 100: lpd -1.661 z -0.54/1.18 c68 0.59 c95 0.90 (24.3 s)
+fb           log_por   r8_vertical_s3     day   220 n  88 next 112: lpd -1.497 z +0.09/1.01 c68 0.71 c95 0.91 (24.8 s)
+fb           log_por   r8_vertical_s3     day   280 n 272 next  58: lpd -1.309 z -0.05/0.88 c68 0.79 c95 0.95 (54.6 s)

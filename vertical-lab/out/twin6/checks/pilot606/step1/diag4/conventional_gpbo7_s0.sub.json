@@ -1,0 +1,285 @@
+[
+ {
+  "day": 45,
+  "calls": 3,
+  "empty": 0,
+  "proposed": {
+   "powder": 28
+  },
+  "submitted": {
+   "powder:ok": 1,
+   "powder:capacity": 27
+  }
+ },
+ {
+  "day": 46,
+  "calls": 2,
+  "empty": 0,
+  "proposed": {
+   "powder": 17
+  },
+  "submitted": {
+   "powder:ok": 1,
+   "powder:capacity": 16
+  }
+ },
+ {
+  "day": 47,
+  "calls": 1,
+  "empty": 0,
+  "proposed": {
+   "powder": 8
+  },
+  "submitted": {
+   "powder:capacity": 8
+  }
+ },
+ {
+  "day": 48,
+  "calls": 1,
+  "empty": 0,
+  "proposed": {
+   "powder": 8
+  },
+  "submitted": {
+   "powder:capacity": 8
+  }
+ },
+ {
+  "day": 49,
+  "calls": 7,
+  "empty": 0,
+  "proposed": {
+   "powder": 56
+  },
+  "submitted": {
+   "powder:capacity": 56
+  }
+ },
+ {
+  "day": 50,
+  "calls": 10,
+  "empty": 0,
+  "proposed": {
+   "powder": 76
+  },
+  "submitted": {
+   "powder:capacity": 75,
+   "powder:ok": 1
+  }
+ },
+ {
+  "day": 51,
+  "calls": 9,
+  "empty": 0,
+  "proposed": {
+   "powder": 63
+  },
+  "submitted": {
+   "powder:capacity": 63
+  }
+ },
+ {
+  "day": 52,
+  "calls": 2,
+  "empty": 0,
+  "proposed": {
+   "powder": 14
+  },
+  "submitted": {
+   "powder:capacity": 14
+  }
+ },
+ {
+  "day": 53,
+  "calls": 2,
+  "empty": 0,
+  "proposed": {
+   "powder": 13
+  },
+  "submitted": {
+   "powder:ok": 1,
+   "powder:capacity": 12
+  }
+ },
+ {
+  "day": 54,
+  "calls": 1,
+  "empty": 0,
+  "proposed": {
+   "powder": 6
+  },
+  "submitted": {
+   "powder:capacity": 6
+  }
+ },
+ {
+  "day": 55,
+  "calls": 1,
+  "empty": 0,
+  "proposed": {
+   "powder": 6
+  },
+  "submitted": {
+   "powder:capacity": 6
+  }
+ },
+ {
+  "day": 56,
+  "calls": 8,
+  "empty": 0,
+  "proposed": {
+   "powder": 48
+  },
+  "submitted": {
+   "powder:capacity": 48
+  }
+ },
+ {
+  "day": 57,
+  "calls": 10,
+  "empty": 0,
+  "proposed": {
+   "powder": 57
+  },
+  "submitted": {
+   "powder:capacity": 56,
+   "powder:ok": 1
+  }
+ },
+ {
+  "day": 58,
+  "calls": 9,
+  "empty": 0,
+  "proposed": {
+   "powder": 45
+  },
+  "submitted": {
+   "powder:capacity": 45
+  }
+ },
+ {
+  "day": 59,
+  "calls": 4,
+  "empty": 0,
+  "proposed": {
+   "powder": 20
+  },
+  "submitted": {
+   "powder:capacity": 20
+  }
+ },
+ {
+  "day": 60,
+  "calls": 2,
+  "empty": 0,
+  "proposed": {
+   "powder": 10
+  },
+  "submitted": {
+   "powder:capacity": 10
+  }
+ },
+ {
+  "day": 61,
+  "calls": 1,
+  "empty": 0,
+  "proposed": {
+   "powder": 5
+  },
+  "submitted": {
+   "powder:capacity": 5
+  }
+ },
+ {
+  "day": 62,
+  "calls": 1,
+  "empty": 0,
+  "proposed": {
+   "powder": 5
+  },
+  "submitted": {
+   "powder:capacity": 5
+  }
+ },
+ {
+  "day": 63,
+  "calls": 6,
+  "empty": 0,
+  "proposed": {
+   "powder": 25
+  },
+  "submitted": {
+   "powder:ok": 1,
+   "powder:capacity": 24
+  }
+ },
+ {
+  "day": 64,
+  "calls": 9,
+  "empty": 0,
+  "proposed": {
+   "powder": 30
+  },
+  "submitted": {
+   "powder:capacity": 29,
+   "powder:ok": 1
+  }
+ },
+ {
+  "day": 65,
+  "calls": 7,
+  "empty": 0,
+  "proposed": {
+   "powder": 21
+  },
+  "submitted": {
+   "powder:capacity": 21
+  }
+ },
+ {
+  "day": 66,
+  "calls": 4,
+  "empty": 0,
+  "proposed": {
+   "powder": 12
+  },
+  "submitted": {
+   "powder:capacity": 12
+  }
+ },
+ {
+  "day": 67,
+  "calls": 2,
+  "empty": 0,
+  "proposed": {
+   "powder": 6
+  },
+  "submitted": {
+   "powder:capacity": 5,
+   "powder:ok": 1
+  }
+ },
+ {
+  "day": 68,
+  "calls": 1,
+  "empty": 0,
+  "proposed": {
+   "powder": 2
+  },
+  "submitted": {
+   "powder:capacity": 2
+  }
+ },
+ {
+  "day": 69,
+  "calls": 1,
+  "empty": 0,
+  "proposed": {
+   "powder": 2
+  },
+  "submitted": {
+   "powder:capacity": 2
+  }
+ }
+]

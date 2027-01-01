@@ -1,0 +1,165 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 138168.3,
+  "cpu_seconds": 138089.6,
+  "loadavg_start": [
+   1.13,
+   1.15,
+   1.1
+  ],
+  "loadavg_end": [
+   1.13,
+   1.15,
+   1.1
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 0.0,
+    "cpu_seconds": 18050.3,
+    "wall_seconds": 18071.4,
+    "to_day": 277.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 277.0,
+    "cpu_seconds": 14836.1,
+    "wall_seconds": 14839.1,
+    "to_day": 299.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "from_day": 299.0,
+    "cpu_seconds": 16613.7,
+    "wall_seconds": 16616.5,
+    "to_day": 314.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 314.0,
+    "cpu_seconds": 19958.0,
+    "wall_seconds": 19967.9,
+    "to_day": 326.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 326.0,
+    "cpu_seconds": 4089.5,
+    "wall_seconds": 4093.1,
+    "to_day": 330.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 330.0,
+    "cpu_seconds": 4073.1,
+    "wall_seconds": 4076.7,
+    "to_day": 334.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 334.0,
+    "cpu_seconds": 4276.9,
+    "wall_seconds": 4281.3,
+    "to_day": 336.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 336.0,
+    "cpu_seconds": 5316.1,
+    "wall_seconds": 5321.9,
+    "to_day": 337.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 337.0,
+    "cpu_seconds": 4766.8,
+    "wall_seconds": 4768.2,
+    "to_day": 342.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 342.0,
+    "cpu_seconds": 5726.7,
+    "wall_seconds": 5728.6,
+    "to_day": 344.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 344.0,
+    "cpu_seconds": 4327.9,
+    "wall_seconds": 4329.4,
+    "to_day": 348.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 348.0,
+    "cpu_seconds": 5375.5,
+    "wall_seconds": 5377.1,
+    "to_day": 350.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 350.0,
+    "cpu_seconds": 6219.3,
+    "wall_seconds": 6221.3,
+    "to_day": 351.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 351.0,
+    "cpu_seconds": 3518.3,
+    "wall_seconds": 3519.5,
+    "to_day": 354.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "from_day": 354.0,
+    "cpu_seconds": 3664.1,
+    "wall_seconds": 3665.6,
+    "to_day": 357.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "from_day": 357.0,
+    "cpu_seconds": 5171.6,
+    "wall_seconds": 5173.9,
+    "to_day": 358.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "from_day": 358.0,
+    "cpu_seconds": 3862.2,
+    "wall_seconds": 3863.8,
+    "to_day": 362.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "from_day": 362.0,
+    "cpu_seconds": 1832.4,
+    "wall_seconds": 1833.2,
+    "to_day": 363.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 363.0,
+    "cpu_seconds": 6410.8,
+    "wall_seconds": 6419.5,
+    "to_day": 365.0
+   },
+   {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "from_day": 365.0,
+    "cpu_seconds": 0.3,
+    "wall_seconds": 0.3,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 1829.4,
+ "VmSize_MB": 1765.4,
+ "VmHWM_MB": 1279.7,
+ "VmRSS_MB": 1215.9
+}

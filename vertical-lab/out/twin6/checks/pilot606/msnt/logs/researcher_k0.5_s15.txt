@@ -1,0 +1,31 @@
+01:06:41 start researcher kappa=0.5 seed=15 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=21750
+01:06:41 researcher k0.5 s15 known_system $   4200 y 0.1645 best 0.1645 factors (('family', 0),) step 0.200 NEW BASE
+01:06:41 researcher k0.5 s15 reprint      $   6900 y 0.1882 best 0.1882 factors ((5, 1),) step 0.200 NEW BASE
+01:06:41 researcher k0.5 s15 reprint      $   9600 y -0.0184 best 0.1882 factors ((5, 1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  12300 y 0.1645 best 0.1882 factors ((6, 1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  15000 y -0.0181 best 0.1882 factors ((6, -1),) step 0.200
+01:06:41 researcher k0.5 s15 new_lot      $  19200 y 0.0641 best 0.1882 factors ((4, 1),) step 0.200
+01:06:41 researcher k0.5 s15 new_lot      $  23400 y 0.3111 best 0.3111 factors ((4, -1),) step 0.200 NEW BASE
+01:06:41 researcher k0.5 s15 reprint      $  26100 y -0.0000 best 0.3111 factors ((5, 1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  28800 y 0.2754 best 0.3111 factors ((5, -1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  31500 y 0.2754 best 0.3111 factors ((6, 1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  34200 y 0.0003 best 0.3111 factors ((6, -1),) step 0.200
+01:06:41 researcher k0.5 s15 new_lot      $  38400 y 0.3510 best 0.3510 factors ((4, -1),) step 0.200 NEW BASE
+01:06:41 researcher k0.5 s15 reprint      $  41100 y 0.0059 best 0.3510 factors ((5, 1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  43800 y 0.3115 best 0.3510 factors ((5, -1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  46500 y 0.3114 best 0.3510 factors ((6, 1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  49200 y 0.0063 best 0.3510 factors ((6, -1),) step 0.200
+01:06:41 researcher k0.5 s15 new_lot      $  53400 y 0.2767 best 0.3510 factors ((4, -1),) step 0.200
+01:06:41 researcher k0.5 s15 full         $  57620 y 0.2406 best 0.3510 factors ((0, -1),) step 0.200
+01:06:41 researcher k0.5 s15 full         $  61840 y 0.2410 best 0.3510 factors ((1, -1),) step 0.200
+01:06:41 researcher k0.5 s15 full         $  66050 y 0.3500 best 0.3510 factors ((2, 1),) step 0.200
+01:06:41 researcher k0.5 s15 full         $  70260 y 0.3495 best 0.3510 factors ((2, -1),) step 0.200
+01:06:41 researcher k0.5 s15 full         $  74470 y 0.3177 best 0.3510 factors ((3, 1),) step 0.200
+01:06:41 researcher k0.5 s15 full         $  78680 y 0.3642 best 0.3642 factors ((3, -1),) step 0.200 NEW BASE
+01:06:41 researcher k0.5 s15 reprint      $  81380 y 0.0318 best 0.3642 factors ((5, 1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  84080 y 0.3287 best 0.3642 factors ((5, -1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  86780 y 0.3286 best 0.3642 factors ((6, 1),) step 0.200
+01:06:41 researcher k0.5 s15 reprint      $  89480 y 0.0322 best 0.3642 factors ((6, -1),) step 0.200
+01:06:41 researcher k0.5 s15 new_lot      $  93680 y 0.3184 best 0.3642 factors ((4, 1),) step 0.200
+01:06:41 researcher k0.5 s15 new_lot      $  97880 y 0.2995 best 0.3642 factors ((4, -1),) step 0.200
+01:06:41 done researcher kappa=0.5 seed=15: final best 0.3642 spent $97880 cpu 0.0s wall 0.1s

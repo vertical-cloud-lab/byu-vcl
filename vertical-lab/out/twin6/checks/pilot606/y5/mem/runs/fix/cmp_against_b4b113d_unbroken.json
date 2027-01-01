@@ -1,0 +1,30 @@
+{
+ "a": "/tmp/art/reload/unbroken",
+ "b": "/tmp/mem/fix",
+ "campaigns": {
+  "flaime_al": {
+   "decisions_a": 17,
+   "decisions_b": 17,
+   "compared": 17,
+   "same_before_first_difference": 17,
+   "within_1e9_before_first_difference": 0,
+   "first_difference": null,
+   "wall_s_a": 592.7,
+   "wall_s_b": 537.9,
+   "wall_s_a_before": 592.7,
+   "wall_s_b_before": 537.9
+  },
+  "onr_cu": {
+   "decisions_a": 12,
+   "decisions_b": 12,
+   "compared": 12,
+   "same_before_first_difference": 12,
+   "within_1e9_before_first_difference": 0,
+   "first_difference": null,
+   "wall_s_a": 228.0,
+   "wall_s_b": 192.9,
+   "wall_s_a_before": 228.0,
+   "wall_s_b_before": 192.9
+  }
+ }
+}

@@ -1,0 +1,2 @@
+flaime_al: Spearman(stage 0's proxy, the truth's coefficients) over 16 seeds: min 0.853, median 0.962; top-24 overlap: min 15, median 20
+onr_cu: Spearman(stage 0's proxy, the truth's coefficients) over 16 seeds: min 0.597, median 0.966; top-24 overlap: min 16, median 22

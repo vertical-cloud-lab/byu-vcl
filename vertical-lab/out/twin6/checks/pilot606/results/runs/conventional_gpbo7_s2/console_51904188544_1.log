@@ -1,0 +1,6 @@
+conventional_gpbo7_s2: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True}
+confirm day 270 flaime_al: 57 (new lot), 55 (same lot), 177 (new lot)
+confirm day 300 flaime_al: 192 (new lot), 64 (same lot), 190 (new lot)
+flaime_al best_new 0.7295083500121058 tested 35
+onr_cu best_new 0.3108070319916309 tested 1
+written conventional_gpbo7_s2 cpu_run_s 594.0 hook 17.6 {'VmPeak_MB': 1509.3, 'VmSize_MB': 1445.2, 'VmHWM_MB': 992.4, 'VmRSS_MB': 928.6}

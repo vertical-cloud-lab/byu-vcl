@@ -1,0 +1,26 @@
+{"pick": 1, "z": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.4, 0.0, 0.065, 0.0, 0.0, 0.0, 0.0, 1.0, 217.88257711375866, 102.7700166719905, 0.9999782219528703, 205.5171904071844, 1050.010087211691, 60.01338315884285, 42.91598454449782, 61.044654675564075], "value_rows": -14.330373630812694, "value_botorch": -14.33037363081304, "diff": 3.4638958368304884e-13, "rel": 2.4171706377441902e-14, "cpu_rows_s": 0.0207, "cpu_botorch_s": 0.855}
+{"pick": 2, "z": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.007, 0.0, 0.065, 0.0, 0.0, 0.0, 0.0, 1.0, 246.83318486072486, 100.0, 0.9997964999597992, 183.27152936981378, 1075.707235495844, 60.02253115195321, 42.56650933227714, 98.44997382237494], "value_rows": -14.427887574298008, "value_botorch": -14.427887569036198, "diff": -5.2618105428337e-09, "rel": -3.646972238767727e-10, "cpu_rows_s": 0.0206, "cpu_botorch_s": 0.777}
+{"snap": "/tmp/slow/fw/snap1.pkl", "pin": {"pin": "portable", "late": false}, "picks": [{"pick": 1, "value_rows": -14.330373630812694, "value_botorch": -14.33037363081304, "diff": 3.4638958368304884e-13, "rel": 2.4171706377441902e-14, "cpu_rows_s": 0.0207, "cpu_botorch_s": 0.855}, {"pick": 2, "value_rows": -14.427887574298008, "value_botorch": -14.427887569036198, "diff": -5.2618105428337e-09, "rel": -3.646972238767727e-10, "cpu_rows_s": 0.0206, "cpu_botorch_s": 0.777}], "process_cpu_s": 126.8, "fast606": {"fast": 81, "slow": 2, "fallback": 0, "checked": 2, "mismatch": 0, "max_abs_obj": 2.1654433801643336e-10, "max_rel_obj": 2.6574705409924545e-10, "max_abs_samples": 6.583524836401011e-10, "map_dup": 6, "map_nodup": 0, "slow_cpu_s": 3.490885857000002}}
+	Command being timed: "python out/twin6/checks/pilot606/stage0/slow/final606.py /tmp/slow/fw/snap1.pkl 2"
+	User time (seconds): 109.96
+	System time (seconds): 18.45
+	Percent of CPU this job got: 41%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:12.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3240792
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6794066
+	Voluntary context switches: 62
+	Involuntary context switches: 48727
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 64
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

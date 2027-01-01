@@ -1,0 +1,106 @@
+.............................                                            [100%]
+=============================== warnings summary ===============================
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_score]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_ei]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_cal]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[saasbo7]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7_noreuse]
+  /home/runner/.local/lib/python3.14/site-packages/botorch/models/utils/assorted.py:279: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.4921], dtype=torch.float64), mean = tensor([0.3704], dtype=torch.float64)).Please consider scaling the input to zero mean and unit variance.
+    check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_ei]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_cal]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[saasbo7]
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bo7.py:865: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)),
+
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_score]
+  /home/runner/.local/lib/python3.14/site-packages/botorch/models/utils/assorted.py:279: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.], dtype=torch.float64), mean = tensor([0.], dtype=torch.float64)).Please consider scaling the input to zero mean and unit variance.
+    check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_score]
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/arms606.py:121: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)), np.array(D.made[1]))
+
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7_noreuse]
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py:731: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)), np.array(D.made[1]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_________________________ test_proxies_follow_the_data _________________________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 flaime_al s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 79.5 MPa) {"b0":235.382,"k":{"Mn":4.201,"Cr":-0.2176,"Zr":25.178,"Mg":1.4274,"Si":-11.7303,"Cu":5.0666,"Ti":69.1798,"Fe":104.2429,"Ni":238.6364,"Ce":-0.6094,"Li":11.7859,"Zn":3.4115,"Sn":-189.4941},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 79.5 MPa) {"b0":164.618,"k":{"Mn":-4.201,"Cr":0.2176,"Zr":-25.178,"Mg":-1.4274,"Si":11.7303,"Cu":-5.0666,"Ti":-69.1798,"Fe":-104.2429,"Ni":-238.6364,"Ce":0.6094,"Li":-11.7859,"Zn":-3.4115,"Sn":189.4941},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 79.5 MPa) {"b0":235.382,"k":{"Mn":4.201,"Cr":-0.2176,"Zr":25.178,"Mg":1.4274,"Si":-11.7303,"Cu":5.0666,"Ti":69.1798,"Fe":104.2429,"Ni":238.6364,"Ce":-0.6094,"Li":11.7859,"Zn":3.4115,"Sn":-189.4941},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 79.5 MPa) {"b0":164.618,"k":{"Mn":-4.201,"Cr":0.2176,"Zr":-25.178,"Mg":-1.4274,"Si":11.7303,"Cu":-5.0666,"Ti":-69.1798,"Fe":-104.2429,"Ni":-238.6364,"Ce":0.6094,"Li":-11.7859,"Zn":-3.4115,"Sn":189.4941},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s3: day 200.0: 8 start designs read, fitted (alpha 0.1, leave-one-out rmse 69.0 MPa) {"b0":224.66,"k":{"Mn":4.1891,"Cr":-7.2432,"Zr":93.4823,"Mg":1.1305,"Si":-3.2447,"Cu":-4.3916,"Ti":-87.0745,"Fe":-47.9224,"Ni":-111.5221,"Ce":-7.1278,"Sc":31.206,"Li":6.0445,"Er":-18.7466,"Zn":3.2107,"Sn":-765.1793},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s3: day 200.0: 8 start designs read, fitted (alpha 0.1, leave-one-out rmse 69.0 MPa) {"b0":175.34,"k":{"Mn":-4.1891,"Cr":7.2432,"Zr":-93.4823,"Mg":-1.1305,"Si":3.2447,"Cu":4.3916,"Ti":87.0745,"Fe":47.9224,"Ni":111.5221,"Ce":7.1278,"Sc":-31.206,"Li":-6.0445,"Er":18.7466,"Zn":-3.2107,"Sn":765.1793},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s3: day 200.0: 8 start designs read, fitted (alpha 0.1, leave-one-out rmse 69.0 MPa) {"b0":224.66,"k":{"Mn":4.1891,"Cr":-7.2432,"Zr":93.4823,"Mg":1.1305,"Si":-3.2447,"Cu":-4.3916,"Ti":-87.0745,"Fe":-47.9224,"Ni":-111.5221,"Ce":-7.1278,"Sc":31.206,"Li":6.0445,"Er":-18.7466,"Zn":3.2107,"Sn":-765.1793},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s3: day 200.0: 8 start designs read, fitted (alpha 0.1, leave-one-out rmse 69.0 MPa) {"b0":175.34,"k":{"Mn":-4.1891,"Cr":7.2432,"Zr":-93.4823,"Mg":-1.1305,"Si":3.2447,"Cu":4.3916,"Ti":87.0745,"Fe":47.9224,"Ni":111.5221,"Ce":7.1278,"Sc":-31.206,"Li":-6.0445,"Er":18.7466,"Zn":-3.2107,"Sn":765.1793},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 20.0 MPa) {"b0":199.578,"k":{"Ni":-6.4777,"Al":1.8503,"Fe":4.87,"Mn":-16.2279,"Si":-56.2114,"Nb":-65.3206,"Ti":-1.2185},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 20.0 MPa) {"b0":200.422,"k":{"Ni":6.4777,"Al":-1.8503,"Fe":-4.87,"Mn":16.2279,"Si":56.2114,"Nb":65.3206,"Ti":1.2185},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 20.0 MPa) {"b0":199.578,"k":{"Ni":-6.4777,"Al":1.8503,"Fe":4.87,"Mn":-16.2279,"Si":-56.2114,"Nb":-65.3206,"Ti":-1.2185},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 20.0 MPa) {"b0":200.422,"k":{"Ni":6.4777,"Al":-1.8503,"Fe":-4.87,"Mn":16.2279,"Si":56.2114,"Nb":65.3206,"Ti":1.2185},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s3: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 61.3 MPa) {"b0":216.094,"k":{"Ni":1.3882,"Al":-9.2319,"Fe":-19.5168,"Mn":44.184,"Cr":92.512,"Si":1.9297,"Nb":31.0013,"Ti":230.2348},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s3: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 61.3 MPa) {"b0":183.906,"k":{"Ni":-1.3882,"Al":9.2319,"Fe":19.5168,"Mn":-44.184,"Cr":-92.512,"Si":-1.9297,"Nb":-31.0013,"Ti":-230.2348},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s3: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 61.3 MPa) {"b0":216.094,"k":{"Ni":1.3882,"Al":-9.2319,"Fe":-19.5168,"Mn":44.184,"Cr":92.512,"Si":1.9297,"Nb":31.0013,"Ti":230.2348},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s3: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 61.3 MPa) {"b0":183.906,"k":{"Ni":-1.3882,"Al":9.2319,"Fe":19.5168,"Mn":-44.184,"Cr":-92.512,"Si":-1.9297,"Nb":-31.0013,"Ti":-230.2348},"designs":[0,1,2,3,4,5,6,7]}
+=========================== short test summary info ============================
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[tiered]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[expert]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[random_uniform]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[random_filtered]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[pkgfn3_ga]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7_score]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7_ei]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[bofn7]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[bofn7_noreuse]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7_cal]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[saasbo7]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[pkgfn_authors]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_score]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_ei]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_cal]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[saasbo7]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7_noreuse]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[random_filtered]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[pkgfn3_ga]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[pkgfn_authors]
+PASSED twin/tests/test_no_truth.py::test_detects_the_old_funnel
+PASSED twin/tests/test_no_truth.py::test_detects_the_bound_expert
+PASSED twin/tests/test_no_truth.py::test_detects_an_unsealed_view
+PASSED twin/tests/test_no_truth.py::test_detects_an_unsealed_lazy_map
+PASSED twin/tests/test_no_truth.py::test_proxies_follow_the_data
+PASSED twin/tests/test_no_truth.py::test_proxy_probe
+29 passed, 15 warnings in 519.96s (0:08:39)
+	Command being timed: "python -m pytest twin/tests/test_no_truth.py -q -rA -p no:cacheprovider"
+	User time (seconds): 522.92
+	System time (seconds): 14.07
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:43.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4870344
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 10961343
+	Voluntary context switches: 398247
+	Involuntary context switches: 18216
+	Swaps: 0
+	File system inputs: 7728
+	File system outputs: 10480
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

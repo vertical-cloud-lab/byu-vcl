@@ -1,0 +1,4 @@
+04:22:36 start saasbo kappa=0 seed=2 budget=9000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=43017
+04:22:55 saasbo k0 s2 it  1 $   4210 y 0.1664 best 0.1664 logNEI -2.44 bound 7 fit 18.0s acq 2.4s
+04:23:08 saasbo k0 s2 it  2 $   8420 y -0.0557 best 0.1664 logNEI -3.12 bound 7 fit 12.5s acq 2.2s
+04:23:08 done saasbo kappa=0 seed=2: final best 0.1664 spent $8420 cpu 35.2s wall 31.8s

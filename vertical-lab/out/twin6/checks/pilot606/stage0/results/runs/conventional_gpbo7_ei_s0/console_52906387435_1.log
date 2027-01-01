@@ -1,0 +1,9 @@
+conventional_gpbo7_ei_s0: fresh; stop at 4.5 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [120, 240, 365], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'off'}
+conventional_gpbo7_ei_s0: kept the state at day 120 (6839964 bytes)
+conventional_gpbo7_ei_s0: kept the state at day 240 (7126048 bytes)
+confirm day 270 flaime_al: 162 (same lot), 120 (same lot), 91 (same lot)
+confirm day 300 flaime_al: 166 (same lot), 187 (same lot), 189 (same lot)
+flaime_al best_new 0.7790825364997976 tested 56
+onr_cu best_new 0.6225676264737876 tested 1
+written conventional_gpbo7_ei_s0 cpu_run_s 1305.6 hook 41.0 {'VmPeak_MB': 1653.8, 'VmSize_MB': 1589.8, 'VmHWM_MB': 1141.2, 'VmRSS_MB': 1077.4}
+conventional_gpbo7_ei_s0: kept the finished state at day 365 (7641068 bytes)

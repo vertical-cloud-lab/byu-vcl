@@ -1,0 +1,15 @@
+vertical_tiered_s0: fresh; stop at 4.5 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [120, 240, 365], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'off'}
+proxy_s0 flaime_al s0: day 63.542: 1 start designs read, no fit yet (needs 3)
+proxy_s0 onr_cu s0: day 116.375: 1 start designs read, no fit yet (needs 3)
+vertical_tiered_s0: kept the state at day 120 (7057744 bytes)
+proxy_s0 onr_cu s0: day 179.5: 2 start designs read, no fit yet (needs 3)
+vertical_tiered_s0: kept the state at day 240 (7398820 bytes)
+proxy_s0 onr_cu s0: day 247.958: 3 start designs read, fitted (alpha 1, leave-one-out rmse 185.9 MPa) {"b0":193.097,"k":{"Ni":-0.826,"Al":9.4742,"Fe":12.3917,"Mn":2.4686},"designs":[0,1,2]}
+proxy_s0 onr_cu s0: day 289.667: 4 start designs read, fitted (alpha 1, leave-one-out rmse 159.7 MPa) {"b0":149.738,"k":{"Ni":-0.0118,"Al":8.4924,"Fe":18.4908,"Mn":5.7064},"designs":[0,1,2,3]}
+confirm day 300 flaime_al: 
+proxy_s0 onr_cu s0: day 325.792: 5 start designs read, fitted (alpha 1, leave-one-out rmse 137.1 MPa) {"b0":144.254,"k":{"Ni":0.1131,"Al":8.9305,"Fe":17.9595,"Mn":6.1054,"Nb":-12.6317},"designs":[0,1,2,3,5]}
+confirm day 330 flaime_al: 
+flaime_al best_new 0.685638374362675 tested 60
+onr_cu best_new 0.4307215778211749 tested 3
+written vertical_tiered_s0 cpu_run_s 663.1 hook 65.2 {'VmPeak_MB': 1621.3, 'VmSize_MB': 1557.3, 'VmHWM_MB': 1086.9, 'VmRSS_MB': 1023.2}
+vertical_tiered_s0: kept the finished state at day 365 (8392716 bytes)

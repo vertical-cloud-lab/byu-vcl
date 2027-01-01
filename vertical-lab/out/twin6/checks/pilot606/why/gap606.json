@@ -1,0 +1,93 @@
+{
+ "all_cubes": {
+  "n": 54756,
+  "density": {
+   "measured_pass": 0.34487544743955,
+   "true_pass": 0.34741398202936663,
+   "true_fail_given_measured_pass": 0.22537597966532513,
+   "measured_fail_given_true_pass": 0.23103611417757453,
+   "n_measured_pass": 18884,
+   "n_true_pass": 19023
+  },
+  "crack": {
+   "measured_pass": 0.6027467309518592,
+   "true_pass": 0.6248995543867338,
+   "true_fail_given_measured_pass": 0.18422009453399588,
+   "measured_fail_given_true_pass": 0.21313966741678114,
+   "n_measured_pass": 33004,
+   "n_true_pass": 34217
+  },
+  "both": {
+   "measured_pass": 0.249196435093871,
+   "true_pass": 0.28278179560230843,
+   "true_fail_given_measured_pass": 0.3001099303774276,
+   "measured_fail_given_true_pass": 0.38323430638078015,
+   "n_measured_pass": 13645,
+   "n_true_pass": 15484
+  },
+  "true_0990_0995_read_as_passing": 0.3395357759447535,
+  "density_bias_mean": -0.0035396401307619253,
+  "density_bias_median": 0.00023399999999995647
+ },
+ "bars_cubes": {
+  "n": 6084,
+  "density": {
+   "measured_pass": 0.4169953977646285,
+   "true_pass": 0.4457593688362919,
+   "true_fail_given_measured_pass": 0.17106819077650767,
+   "measured_fail_given_true_pass": 0.2245575221238938,
+   "n_measured_pass": 2537,
+   "n_true_pass": 2712
+  },
+  "crack": {
+   "measured_pass": 0.6060157790927022,
+   "true_pass": 0.623767258382643,
+   "true_fail_given_measured_pass": 0.18361811771087605,
+   "measured_fail_given_true_pass": 0.20685111989459815,
+   "n_measured_pass": 3687,
+   "n_true_pass": 3795
+  },
+  "both": {
+   "measured_pass": 0.30407626561472717,
+   "true_pass": 0.36324786324786323,
+   "true_fail_given_measured_pass": 0.25135135135135134,
+   "measured_fail_given_true_pass": 0.3733031674208145,
+   "n_measured_pass": 1850,
+   "n_true_pass": 2210
+  },
+  "true_0990_0995_read_as_passing": 0.3449508489722967,
+  "density_bias_mean": -0.0029090405982905992,
+  "density_bias_median": 0.0002549999999999497
+ },
+ "tested_bars": {
+  "n": 4059,
+  "density": {
+   "measured_pass": 0.6119733924611973,
+   "true_pass": 0.6489283074648928,
+   "true_fail_given_measured_pass": 0.16183574879227053,
+   "measured_fail_given_true_pass": 0.20956719817767655,
+   "n_measured_pass": 2484,
+   "n_true_pass": 2634
+  },
+  "crack": {
+   "measured_pass": 0.7225917713722592,
+   "true_pass": 0.7578221236757822,
+   "true_fail_given_measured_pass": 0.16365496079099898,
+   "measured_fail_given_true_pass": 0.20253576072821847,
+   "n_measured_pass": 2933,
+   "n_true_pass": 3076
+  },
+  "both": {
+   "measured_pass": 0.45577728504557774,
+   "true_pass": 0.5351071692535108,
+   "true_fail_given_measured_pass": 0.25135135135135134,
+   "measured_fail_given_true_pass": 0.3623388581952118,
+   "n_measured_pass": 1850,
+   "n_true_pass": 2172
+  },
+  "true_0990_0995_read_as_passing": 0.3773784355179704,
+  "density_bias_mean": 0.0011721736881005163,
+  "density_bias_median": 0.0006540000000000434
+ },
+ "n_runs": 23
+}

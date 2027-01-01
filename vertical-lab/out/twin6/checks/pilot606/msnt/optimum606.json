@@ -1,0 +1,8 @@
+{
+ "optimum": {
+  "0": 0.4847550593476787,
+  "0.5": 0.53073603702121,
+  "1": 0.6937387251384528
+ },
+ "how": "analyze.optimum(kappa) from the copied bofn-prelim/analyze.py (400,000 random designs, then local perturbation from the 20 best); the normalizer of every '% of optimum' in PRs 652 and 656"
+}

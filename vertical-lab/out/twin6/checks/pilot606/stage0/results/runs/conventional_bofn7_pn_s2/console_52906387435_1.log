@@ -1,0 +1,120 @@
+conventional_bofn7_pn_s2: fresh; stop at 4.5 h; memory restart at 0.6 of the cap (7812 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'pilot', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'off'}
+confirm day 270 flaime_al: 175 (same lot), 171 (same lot), 173 (new lot)
+confirm day 300 flaime_al: 216 (same lot), 186 (same lot), 167 (same lot)
+Traceback (most recent call last):
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py", line 420, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py", line 339, in main
+    out, tw = B6.simulate(cfg, ckpt=str(CKPT), stop_at=stop_at)
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/bench6.py", line 496, in simulate
+    s = tw.run()
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/campaign.py", line 1375, in run
+    return self.run_async(verbose)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py", line 295, in run_async
+    return _run_async(self, *aa, **kw)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/round6.py", line 874, in run_async
+    acts = c.policy.propose(v, self.N_ASK) or []
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/round6b.py", line 807, in propose
+    return self.inner.propose(v, n_free)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py", line 836, in propose
+    acts = self._propose(v, n)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py", line 925, in _propose
+    res = AO.optimize(acq, dom, seeds_i, seed=gseed, cfg=cfg, exclude=np.array(picked) if picked else None,
+                      taboo=taboo)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/acqopt.py", line 1128, in optimize
+    ga = run_ga(acq, dom, seeds, seed, cfg, taboo=taboo)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/acqopt.py", line 1032, in run_ga
+    res = minimize(_P(), alg, ("n_gen", cfg.gens), seed=int(seed), callback=_Log(), verbose=False)
+  File "/home/runner/.local/lib/python3.14/site-packages/pymoo/optimize.py", line 48, in minimize
+    res = algorithm.run()
+  File "/home/runner/.local/lib/python3.14/site-packages/pymoo/core/algorithm.py", line 145, in run
+    self.next()
+    ~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/pymoo/core/algorithm.py", line 166, in next
+    self.evaluator.eval(self.problem, infills, algorithm=self)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/pymoo/core/evaluator.py", line 83, in eval
+    self._eval(problem, pop[I], evaluate_values_of, **kwargs)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/pymoo/core/evaluator.py", line 104, in _eval
+    out = problem.evaluate(
+        X, return_values_of=evaluate_values_of, return_as_dictionary=True, **kwargs
+    )
+  File "/home/runner/.local/lib/python3.14/site-packages/pymoo/core/problem.py", line 176, in evaluate
+    _out = self.do(X, return_values_of, *args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/pymoo/core/problem.py", line 217, in do
+    self._evaluate_vectorized(X, out, *args, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/pymoo/core/problem.py", line 225, in _evaluate_vectorized
+    self._evaluate(X, out, *args, **kwargs)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/acqopt.py", line 1005, in _evaluate
+    vals[ok] = acq(X[ok])
+               ~~~^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py", line 1220, in __call__
+    out[i:i + chunk] = self.torch_unit(torch.as_tensor(U[i:i + chunk], dtype=torch.double)).numpy()
+                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py", line 1210, in torch_unit
+    return self._log_nei(X) + self.made.log_p(X) - torch.log(self.cost.torch(X[:, :self.dom.E] * hi))
+           ~~~~~~~~~~~~~^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py", line 1205, in _log_nei
+    return self.acqf(X.unsqueeze(-2))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/botorch/utils/transforms.py", line 400, in decorated
+    return method(cls, X, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/botorch/utils/transforms.py", line 300, in decorated
+    output = method(acqf, X, *args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/botorch/acquisition/monte_carlo.py", line 289, in forward
+    non_reduced_acqval = self._non_reduced_forward(X=X)
+  File "/home/runner/.local/lib/python3.14/site-packages/botorch/acquisition/monte_carlo.py", line 302, in _non_reduced_forward
+    samples, obj = self._get_samples_and_objectives(X)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/fast606.py", line 234, in _get_samples_and_objectives
+    return _ORIG["gso"](self, X)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/botorch/acquisition/logei.py", line 546, in _get_samples_and_objectives
+    samples_full = super().get_posterior_samples(posterior)
+  File "/home/runner/.local/lib/python3.14/site-packages/botorch/acquisition/acquisition.py", line 138, in get_posterior_samples
+    return self.sampler(posterior=posterior)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/botorch/sampling/normal.py", line 44, in forward
+    samples = posterior.rsample_from_base_samples(
+        sample_shape=self.sample_shape,
+    ...<2 lines>...
+        ),
+    )
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py", line 366, in rsample_from_base_samples
+    return self.net.sample(self.X, base_samples)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py", line 248, in sample
+    return self._sample_q1(X, eps, nB)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py", line 276, in _sample_q1
+    c = self._cache = self._build_cache(eB)
+                      ~~~~~~~~~~~~~~~~~^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py", line 310, in _build_cache
+    LB = _chol(cov)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py", line 190, in _chol
+    return psd_safe_cholesky(C, max_tries=6)
+  File "/home/runner/.local/lib/python3.14/site-packages/linear_operator/utils/cholesky.py", line 68, in psd_safe_cholesky
+    L = _psd_safe_cholesky(A, out=out, jitter=jitter, max_tries=max_tries)
+  File "/home/runner/.local/lib/python3.14/site-packages/linear_operator/utils/cholesky.py", line 48, in _psd_safe_cholesky
+    raise NotPSDError(
+        f"Matrix not positive definite after repeatedly adding jitter up to {jitter_new:.1e}."  # noqa: E231
+    )
+linear_operator.utils.errors.NotPSDError: Matrix not positive definite after repeatedly adding jitter up to 1.0e-03.

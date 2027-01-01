@@ -1,0 +1,62 @@
+{
+ "state": "vertical_gpbo7_cal_s0.d365.ckpt.xz",
+ "N": 500,
+ "kind": "gpbo7",
+ "pin": {
+  "pin": "portable",
+  "late": false
+ },
+ "parts": [
+  "acq"
+ ],
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "load_s": 4.62,
+ "cond_s": {
+  "ys": 0.08,
+  "log_el": 0.08,
+  "log_por": 0.05,
+  "log_crack": 0.11
+ },
+ "rows": {
+  "ys": 443,
+  "log_el": 443,
+  "log_por": 500,
+  "log_crack": 500
+ },
+ "kinds": {
+  "ys": "SingleTaskGP",
+  "log_el": "SingleTaskGP",
+  "log_por": "SingleTaskGP",
+  "log_crack": "SingleTaskGP"
+ },
+ "acq_build_s": 6.35,
+ "prunes": [
+  {
+   "n_in": 493,
+   "n_out": 152,
+   "s": 1.567
+  },
+  {
+   "n_in": 443,
+   "n_out": 143,
+   "s": 1.333
+  }
+ ],
+ "prune606": {
+  "lean": 2,
+  "botorch": 0,
+  "all_infeasible": 0,
+  "symeig": 0,
+  "checked": 2,
+  "differ": 0,
+  "max_n": 493,
+  "lean_cpu_s": 3.3282714599999963,
+  "check_cpu_s": 2.9000150970000007
+ },
+ "n_base_kept": 152,
+ "n_pend": 9,
+ "chunk": 256,
+ "acq_botorch_per_cand_s": 0.08802,
+ "acq_botorch_n": 8,
+ "total_cpu_s": 42.2
+}

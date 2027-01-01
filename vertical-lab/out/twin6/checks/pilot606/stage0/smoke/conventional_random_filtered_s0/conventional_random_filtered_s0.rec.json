@@ -1,0 +1,158 @@
+{
+ "name": "conventional_random_filtered_s0",
+ "cfg": {
+  "lab": "conventional",
+  "plan": "external",
+  "policy": "random_filtered",
+  "stock": "generous",
+  "seed": 0,
+  "days": 1826,
+  "opts": {
+   "lab": "conventional",
+   "decisions": "nominal",
+   "atom": "derived",
+   "used": true,
+   "hpc": {
+    "scale": 64
+   },
+   "dec4": true,
+   "r6c": true,
+   "a7": "edge,lots,targets,ids,keyed,routes"
+  }
+ },
+ "switches": {
+  "a7": "edge,lots,targets,ids,keyed,routes",
+  "WARM_GENS": 25,
+  "CU_LIQUIDUS_CAP": true,
+  "REFIT_GROWTH_BY": {
+   "log_por": 0.05
+  },
+  "CU_CENSORED": false,
+  "confirm": {
+   "on": true,
+   "days": {
+    "flaime_al": [
+     270,
+     300
+    ]
+   },
+   "top_k": 3,
+   "quant": 0.1
+  },
+  "calphad7": "calphad7-1",
+  "DEFER_SIMS": true,
+  "BOFN7_RELEASE": true,
+  "noise": "fixed",
+  "rule": "part2",
+  "legacy": false,
+  "inday": true,
+  "keep": [],
+  "screen": "pilot",
+  "pin_late": false
+ },
+ "rec": [
+  {
+   "flaime_al": {
+    "day": 120.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 6,
+     "log_el": 6,
+     "log_por": 13,
+     "log_crack": 13
+    },
+    "n_new": 5,
+    "n_capped": 1,
+    "rule": "part2",
+    "rec_v0": {
+     "design": 44,
+     "mean": 0.122,
+     "p_feas": 0.2305,
+     "n": 1,
+     "true": 0.0,
+     "true_parts": [
+      0.0
+     ]
+    },
+    "rec_conf": null,
+    "rec": {
+     "design": 44,
+     "mean": 0.0805,
+     "q": 0.0,
+     "p_feas": 0.1523,
+     "n": 1,
+     "true": 0.0,
+     "true_parts": [
+      0.0
+     ]
+    },
+    "rec_q": {
+     "design": 44,
+     "mean": 0.0805,
+     "q": 0.0,
+     "p_feas": 0.1523,
+     "n": 1,
+     "true": 0.0,
+     "true_parts": [
+      0.0
+     ]
+    },
+    "top5": [
+     [
+      44,
+      0.0805,
+      0.0,
+      1
+     ],
+     [
+      22,
+      0.0282,
+      0.0,
+      1
+     ],
+     [
+      11,
+      0.0,
+      0.0,
+      1
+     ],
+     [
+      40,
+      0.0,
+      0.0,
+      1
+     ],
+     [
+      35,
+      0.0,
+      0.0,
+      1
+     ]
+    ],
+    "cpu_s": 4.31
+   },
+   "onr_cu": {
+    "day": 120.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 0,
+     "log_el": 0,
+     "log_rate": 0,
+     "log_por": 5,
+     "log_crack": 5
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  }
+ ],
+ "confirm": [],
+ "outcome": {},
+ "cpu_hook_s": 4.4,
+ "cpu_run_s": 662.5
+}

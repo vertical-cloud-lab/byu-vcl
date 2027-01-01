@@ -1,0 +1,9 @@
+05:16:53 done /home/runner/work/_temp/out/bofn_reuse_k0.5_s11-19/results/k0.5/bofn_reuse_s11.json cpu 500.5s wall 501.0s
+05:24:57 done /home/runner/work/_temp/out/bofn_reuse_k0.5_s11-19/results/k0.5/bofn_reuse_s12.json cpu 480.0s wall 480.5s
+05:33:10 done /home/runner/work/_temp/out/bofn_reuse_k0.5_s11-19/results/k0.5/bofn_reuse_s13.json cpu 488.7s wall 489.3s
+05:42:08 done /home/runner/work/_temp/out/bofn_reuse_k0.5_s11-19/results/k0.5/bofn_reuse_s14.json cpu 533.4s wall 533.9s
+05:49:26 done /home/runner/work/_temp/out/bofn_reuse_k0.5_s11-19/results/k0.5/bofn_reuse_s15.json cpu 433.7s wall 434.2s
+05:57:11 done /home/runner/work/_temp/out/bofn_reuse_k0.5_s11-19/results/k0.5/bofn_reuse_s16.json cpu 461.2s wall 461.5s
+06:04:51 done /home/runner/work/_temp/out/bofn_reuse_k0.5_s11-19/results/k0.5/bofn_reuse_s17.json cpu 456.1s wall 456.6s
+06:12:05 done /home/runner/work/_temp/out/bofn_reuse_k0.5_s11-19/results/k0.5/bofn_reuse_s18.json cpu 429.6s wall 430.0s
+06:20:14 done /home/runner/work/_temp/out/bofn_reuse_k0.5_s11-19/results/k0.5/bofn_reuse_s19.json cpu 484.6s wall 485.1s

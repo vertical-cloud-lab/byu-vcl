@@ -1,0 +1,25 @@
+05:09:27 start eifn kappa=0 seed=2 budget=100000 host_cpu='INTEL(R) XEON(R) PLATINUM 8573C' pid=2318
+05:09:28 bofn_reuse k0 s2 it  1 full  $   4210 best 0.1949 logEI -1.65 bound 4/7 0.7s
+05:09:29 bofn_reuse k0 s2 it  2 full  $   8420 best 0.1949 logEI -4.05 bound 4/7 0.8s
+05:09:30 bofn_reuse k0 s2 it  3 full  $  12620 best 0.1949 logEI -4.29 bound 4/7 1.0s
+05:09:31 bofn_reuse k0 s2 it  4 full  $  16830 best 0.4018 logEI -5.06 bound 2/7 1.2s
+05:09:32 bofn_reuse k0 s2 it  5 full  $  21040 best 0.4018 logEI -5.60 bound 6/7 0.9s
+05:09:33 bofn_reuse k0 s2 it  6 full  $  25250 best 0.4018 logEI -4.98 bound 2/7 1.1s
+05:09:35 bofn_reuse k0 s2 it  7 full  $  29460 best 0.4018 logEI -4.60 bound 3/7 1.2s
+05:09:36 bofn_reuse k0 s2 it  8 full  $  33670 best 0.4018 logEI -3.25 bound 2/7 1.1s
+05:09:37 bofn_reuse k0 s2 it  9 full  $  37880 best 0.4018 logEI -4.47 bound 3/7 1.4s
+05:09:38 bofn_reuse k0 s2 it 10 full  $  42090 best 0.4018 logEI -5.03 bound 5/7 1.2s
+05:09:40 bofn_reuse k0 s2 it 11 full  $  46300 best 0.4018 logEI -5.19 bound 3/7 1.3s
+05:09:41 bofn_reuse k0 s2 it 12 full  $  50510 best 0.4018 logEI -5.28 bound 5/7 1.4s
+05:09:42 bofn_reuse k0 s2 it 13 full  $  54720 best 0.4018 logEI -3.85 bound 2/7 1.4s
+05:09:44 bofn_reuse k0 s2 it 14 full  $  58930 best 0.4018 logEI -5.22 bound 4/7 1.4s
+05:09:45 bofn_reuse k0 s2 it 15 full  $  63140 best 0.4018 logEI -3.91 bound 3/7 1.7s
+05:09:47 bofn_reuse k0 s2 it 16 full  $  67350 best 0.4018 logEI -5.50 bound 4/7 1.4s
+05:09:49 bofn_reuse k0 s2 it 17 full  $  71560 best 0.4034 logEI -3.85 bound 3/7 1.7s
+05:09:50 bofn_reuse k0 s2 it 18 full  $  75770 best 0.4034 logEI -5.33 bound 4/7 1.6s
+05:09:52 bofn_reuse k0 s2 it 19 full  $  79980 best 0.4034 logEI -5.28 bound 4/7 1.5s
+05:09:53 bofn_reuse k0 s2 it 20 full  $  84190 best 0.4034 logEI -5.28 bound 3/7 1.5s
+05:09:55 bofn_reuse k0 s2 it 21 full  $  88400 best 0.4034 logEI -5.37 bound 3/7 1.9s
+05:09:57 bofn_reuse k0 s2 it 22 full  $  92610 best 0.4034 logEI -5.55 bound 3/7 2.1s
+05:09:59 bofn_reuse k0 s2 it 23 full  $  96820 best 0.4034 logEI -4.92 bound 2/7 1.8s
+05:10:07 done eifn kappa=0 seed=2: final best 0.4034 spent $96820 cpu 39.2s wall 39.2s

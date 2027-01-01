@@ -1,0 +1,60 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 3285.0,
+  "cpu_seconds": 3638.6,
+  "loadavg_start": [
+   1.02,
+   1.08,
+   1.08
+  ],
+  "loadavg_end": [
+   1.06,
+   1.05,
+   1.03
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 0.0,
+    "cpu_seconds": 534.8,
+    "wall_seconds": 473.9,
+    "to_day": 151.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 151.0,
+    "cpu_seconds": 518.3,
+    "wall_seconds": 452.3,
+    "to_day": 200.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 200.0,
+    "cpu_seconds": 756.8,
+    "wall_seconds": 676.4,
+    "to_day": 253.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 253.0,
+    "cpu_seconds": 737.5,
+    "wall_seconds": 662.5,
+    "to_day": 302.0
+   },
+   {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "from_day": 302.0,
+    "cpu_seconds": 1091.2,
+    "wall_seconds": 1019.9,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 4613.3,
+ "VmSize_MB": 4491.4,
+ "VmHWM_MB": 3827.7,
+ "VmRSS_MB": 3704.9
+}

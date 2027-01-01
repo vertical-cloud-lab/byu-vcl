@@ -1,0 +1,344 @@
+# PR 606 stage 0 of the digital twin's benchmark, on plain GitHub-hosted runners (Sterling's approval of 2026-12-30:
+# about 200 CPU-h for stage 0; no ORC). No Claude, no secrets beyond GITHUB_TOKEN. Everything it runs is simulated.
+# Started by hand only (workflow_dispatch); nothing starts it on its own.
+#
+# To install: copy this file to .github/workflows/stage0_606.yml (the Claude app can't write there).
+#
+# The runs (vertical-lab/out/twin6/checks/pilot606/stage0/jobs_s0.py; `jobs_s0.py table --runs` lists each one).
+# CPU-h from the pilot's mean CPU per (lab, planner) to that day, and in brackets from its costliest seed:
+#   paired_conv       112 runs  the paired check of the noise fixes inside the planners, conventional lab: every
+#                               model-based planner, seeds 0-7, a year, new (noise=fixed) and the pilot's (noise=pilot,
+#                               _pn); both under part 2's recommendation rule                       ~57 CPU-h (78)
+#   paired_auto        32 runs  the same in the automated lab: gpbo7, gpbo7_score, gpbo7_ei, random_filtered, seeds
+#                               0-3, a year                                                          ~49 CPU-h (76)
+#   paired_auto_slow   16 runs  the same for gpbo7_cal and bofn7, seeds 0-3, to day 240             ~24 CPU-h (73)
+#   new_arms            8 runs  a one-seed smoke run of tiered, expert, bofn7_noreuse and pkgfn3_ga in both labs
+#                               (a year; day 240 for the last two in the automated lab)              ~7 CPU-h (21)
+#   screen              6 runs  tiered with the screen right, half and wrong, one seed, both labs    ~1.5 CPU-h (2)
+#   cutcheck            4 runs  fast606's cuts on (_cf) and off (_nf), vertical gpbo7 s0 (a year) and gpbo7_cal s0
+#                               (day 240), each pair in one job: picks compared decision by decision ~9 CPU-h (15)
+#   finish              1 run   only when named (the session finished it on its own runner): the pilot's
+#                               vertical_gpbo7_cal_s6 from its day-358 checkpoint (artifact pilot606-vertical_gpbo7_cal_s6
+#                               of run 52771220842) as the pilot ran it, with the cuts                ~1 CPU-h (2)
+#   selftest            2 runs  only when named: two 30-day runs to try the machinery                ~0.05 CPU-h
+# All the default groups: 178 runs in 89 jobs, about 146 CPU-h from the pilot's mean CPU (266 if every run cost as
+# much as the pilot's costliest seed), plus the tests job (~2 CPU-h). The CPU-hours are the runs' own (one thread
+# each, one run a physical core, as the pilot's); each job's set-up adds about 5 runner minutes. Expect the runs to
+# come in under these: every run gets fast606's cuts (fast=1) unless the `fast` input says 0, and the pilot's runs had
+# none (on the pilot's stuck day 359 the cuts made a decision 27 times cheaper, same picks).
+#
+# The pin (input `pin`). `off` (the default) sets no kernels, as the pilot ran in effect, so a run's rows depend on
+# the runner's CPU model; every pair of runs compared in stage 0 shares a job and so a CPU model. `portable` pins
+# the kernels before numpy loads (twin/repro.py), for rows that repeat on any CPU. A conventional-lab run costs the
+# same pinned (stage0/pin/: 625 against 630 CPU s, side by side); the automated lab's late decisions, large matrix
+# products, run 2-5 times slower (stage0/slow/slow606.md section 6), so the whole stage would be about 320 CPU-h
+# pinned (jobs_s0.py table). Keep one pin across the dispatches of a campaign: run_pack.sh refuses to carry a run on
+# under another pin (pin-mismatch).
+#
+# Each job runs a pack of two runs at once, one per physical core of the runner (a pair: a seed's two noise variants,
+# or the cut check's two, so both share a CPU model), via stage0/run_pack.sh, which for each run:
+#   1. restores its directory from the previous dispatch's artifact stage0-NAME (resume_run_id), or for `finish`
+#      from the pilot's artifact,
+#   2. skips it if the directory holds its row,
+#   3. runs pilot606.py under its address-space cap with hours=HOURS (4.5 by default): a run still going then stops
+#      at its next hour's step, inside a simulated day if need be, and is saved (NAME.ckpt.xz), to be carried on by
+#      the next dispatch. It also saves every hour of wall time (save_every=1.0), and a step still going at HOURS + 50
+#      minutes is ended (timeout), so one long planner decision can cost at most the hour since the last save, never
+#      the job's upload.
+# Each run's directory is uploaded as the artifact stage0-NAME (row, trace with each cube's own print settings,
+# recommendations and confirmations, memory log, decision logs, console logs, kept checkpoints NAME.dDAY.ckpt.xz at
+# days 120, 240 and 365 for seeds 0-1, and any checkpoint to carry on), kept 90 days; each job also uploads
+# stage0rec-PACK (status.json and collected.json of its runs, no checkpoints). A last job merges the stage0rec-* into
+# stage0-collected and writes the runs still waiting on a checkpoint to the summary.
+#
+# The tests job (input `tests`, first dispatch only): the slow half of the no-truth test (every model-based planner's
+# decision on a saved view; NO_TRUTH_SLOW=1), the cuts' tests, the new arms' tests and the noise fixes' tests,
+# uploaded as stage0-tests.
+#
+# How to run it: dispatch with groups=selftest first (a few minutes), then with groups empty (everything). Dispatch
+# again with resume_run_id set to the previous dispatch's run id until the summary says nothing waits: finished runs
+# are skipped, stopped ones carry on. Every dispatch must name the same groups (or empty) and the same pin, since a
+# run's artifact is carried only from the immediately previous dispatch. Nothing is committed: a later session
+# fetches the artifacts.
+
+name: twin stage0 606
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to run (its vertical-lab/twin is the engine)"
+        required: true
+        default: claude/issue-605-20261225-1556
+      groups:
+        description: "Groups, comma-separated (empty: all but finish and selftest): paired_conv, paired_auto, paired_auto_slow, new_arms, screen, cutcheck, finish, selftest"
+        required: false
+        default: ""
+      only:
+        description: "Only these runs, comma-separated names like conventional_gpbo7_pn_s3 (empty: all of the groups)"
+        required: false
+        default: ""
+      resume_run_id:
+        description: "The previous dispatch's run id, to skip its finished runs and carry on its stopped ones"
+        required: false
+        default: ""
+      hours:
+        description: "Hours of running per job before a run stops and is saved (a step still going 50 min later is ended; its last hourly save stands)"
+        required: false
+        default: "4.5"
+      max_parallel:
+        description: "Most jobs at once (empty: GitHub's limit)"
+        required: false
+        default: ""
+      pin:
+        description: "Floating-point kernels: off (as the pilot ran; rows depend on the CPU model) or portable (rows repeat on any CPU, about 2x the CPU). Same for every dispatch of a campaign"
+        required: false
+        type: choice
+        options: ["off", "portable"]
+        default: "off"
+      fast:
+        description: "fast606's cuts to the gpbo7 family's decisions (1, picks kept to round-off) or BoTorch's own path (0). The cutcheck runs ignore it"
+        required: false
+        type: choice
+        options: ["1", "0"]
+        default: "1"
+      tests:
+        description: "Run the tests job (the slow no-truth test and stage 0's other tests, about 2 CPU-h); only on a first dispatch (no resume_run_id)"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: twin-stage0-606-${{ inputs.branch }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.14.4"
+  TWIN_PIN: ${{ inputs.pin }}
+  S0_FAST: ${{ inputs.fast }}
+  PYTHONHASHSEED: "0"
+  PIP_TIMEOUT: "600"
+  PIP_RETRIES: "2"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  MALLOC_ARENA_MAX: "2"
+  ROOT: out/twin6/checks/pilot606/stage0/runs
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      packs: ${{ steps.plan.outputs.packs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own (setup-python has no 3.14.4 for Ubuntu 26.04; as in the deployed pilot606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The packs
+        id: plan
+        working-directory: vertical-lab
+        env:
+          RUN_GROUPS: ${{ inputs.groups }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          args=()
+          [ -n "$RUN_GROUPS" ] && args+=(--groups "$RUN_GROUPS")
+          [ -n "$ONLY" ] && args+=(--only "$ONLY")
+          packs=$(python out/twin6/checks/pilot606/stage0/jobs_s0.py packs "${args[@]}")
+          echo "packs=$packs" >> "$GITHUB_OUTPUT"
+          python out/twin6/checks/pilot606/stage0/jobs_s0.py table "${args[@]}" >> "$GITHUB_STEP_SUMMARY"
+
+  run:
+    needs: plan
+    if: needs.plan.outputs.packs != '[]'
+    runs-on: ubuntu-latest
+    # a hosted job's limit is 6 h: set-up (about 5 min), the hours of running, the last hour's step, the save, uploads
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ inputs.max_parallel != '' && fromJSON(inputs.max_parallel) || 256 }}
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.packs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own (setup-python has no 3.14.4 for Ubuntu 26.04; as in the deployed pilot606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The pinned environment
+        working-directory: vertical-lab
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          python -m pip install -r out/twin6/requirements.txt
+          nproc
+          free -g
+          grep -m1 "model name" /proc/cpuinfo
+      - name: The pack's runs (restored, skipped if done, else run and saved at the hours)
+        id: run
+        timeout-minutes: 335
+        working-directory: vertical-lab
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+          HOURS: ${{ inputs.hours }}
+          MEMBERS: ${{ matrix.members }}
+        run: |
+          set +e
+          bash out/twin6/checks/pilot606/stage0/run_pack.sh "$ROOT" "$HOURS" $MEMBERS
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/rec"
+          python out/twin6/checks/pilot606/stage0/jobs_s0.py status "$ROOT" > "$RUNNER_TEMP/rec/status_${{ matrix.pack }}.json"
+          python out/twin6/checks/pilot606/stage0/jobs_s0.py collect "$ROOT" "$RUNNER_TEMP/rec/collected_${{ matrix.pack }}.json"
+          cp "$ROOT/pack_exit.txt" "$RUNNER_TEMP/rec/exit_${{ matrix.pack }}.txt"
+      - name: Upload run 1's directory
+        if: always() && matrix.m1 != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage0-${{ matrix.m1 }}
+          path: vertical-lab/${{ env.ROOT }}/${{ matrix.m1 }}/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+          overwrite: true
+      - name: Upload run 2's directory
+        if: always() && matrix.m2 != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage0-${{ matrix.m2 }}
+          path: vertical-lab/${{ env.ROOT }}/${{ matrix.m2 }}/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+          overwrite: true
+      - name: Upload run 3's directory
+        if: always() && matrix.m3 != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage0-${{ matrix.m3 }}
+          path: vertical-lab/${{ env.ROOT }}/${{ matrix.m3 }}/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+          overwrite: true
+      - name: Upload run 4's directory
+        if: always() && matrix.m4 != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage0-${{ matrix.m4 }}
+          path: vertical-lab/${{ env.ROOT }}/${{ matrix.m4 }}/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+          overwrite: true
+      - name: Upload the pack's records (no checkpoints)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage0rec-${{ matrix.pack }}
+          path: ${{ runner.temp }}/rec/
+          if-no-files-found: warn
+          retention-days: 90
+          overwrite: true
+      - name: Fail if a run raised (exit 3 is a run stopped and saved, to be carried on)
+        if: steps.run.outputs.exit != '0'
+        run: |
+          echo "run_pack.sh exited ${{ steps.run.outputs.exit }}"
+          exit 1
+
+  tests:
+    if: inputs.tests && inputs.resume_run_id == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own (setup-python has no 3.14.4 for Ubuntu 26.04; as in the deployed pilot606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The pinned environment
+        working-directory: vertical-lab
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          python -m pip install -r out/twin6/requirements.txt pytest
+          grep -m1 "model name" /proc/cpuinfo
+      - name: Stage 0's tests
+        working-directory: vertical-lab
+        run: |
+          set +e
+          mkdir -p "$RUNNER_TEMP/tests"
+          rc=0
+          NO_TRUTH_SLOW=1 /usr/bin/time -v python -m pytest twin/tests/test_no_truth.py -q -rA -p no:cacheprovider \
+            > "$RUNNER_TEMP/tests/test_no_truth_slow.txt" 2>&1 || rc=1
+          /usr/bin/time -v python -m pytest twin/tests/test_fast606.py twin/tests/test_arms_s0.py twin/tests/test_noisefix606.py \
+            -q -rA -p no:cacheprovider > "$RUNNER_TEMP/tests/test_stage0.txt" 2>&1 || rc=1
+          tail -n 25 "$RUNNER_TEMP/tests/"*.txt
+          for f in "$RUNNER_TEMP/tests/"*.txt; do echo "- $(basename "$f"): $(grep -E '[0-9]+ (passed|failed)' "$f" | tail -n 1)" >> "$GITHUB_STEP_SUMMARY"; done
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage0-tests
+          path: ${{ runner.temp }}/tests/
+          retention-days: 90
+          overwrite: true
+
+  collect:
+    needs: [plan, run]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.packs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: stage0rec-*
+          path: ${{ runner.temp }}/rec
+          merge-multiple: true
+      - name: Merge the packs' records; list the runs waiting on a checkpoint
+        run: |
+          mkdir -p "$RUNNER_TEMP/collected"
+          python3 - "$RUNNER_TEMP/rec" "$RUNNER_TEMP/collected" >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json, sys
+          from pathlib import Path
+          src, out = Path(sys.argv[1]), Path(sys.argv[2])
+          st, rows, ex = {}, {}, {}
+          for f in sorted(src.glob("status_*.json")):
+              st.update(json.loads(f.read_text()))
+          for f in sorted(src.glob("collected_*.json")):
+              for r in json.loads(f.read_text()):
+                  rows[r["name"]] = r
+          for f in sorted(src.glob("exit_*.txt")):
+              for line in f.read_text().splitlines():
+                  if line.strip():
+                      n, rc = line.split()[:2]
+                      ex[n] = rc
+          (out / "status.json").write_text(json.dumps(st, indent=1))
+          (out / "collected.json").write_text(json.dumps([rows[k] for k in sorted(rows)], indent=1))
+          (out / "exits.json").write_text(json.dumps(ex, indent=1))
+          done = sorted(k for k, v in st.items() if v.get("status") == "done")
+          stopped = {k: v.get("day") for k, v in st.items() if v.get("status") == "stopped"}
+          other = sorted(k for k, v in st.items() if v.get("status") not in ("done", "stopped"))
+          bad = sorted(k for k, v in ex.items() if v not in ("0", "3", "skip"))
+          print(f"**Finished:** {len(done)}  \n**Waiting on a checkpoint:** {len(stopped)}  \n"
+                f"**Neither:** {len(other)}  \n**Raised:** {len(bad)}")
+          for k, d in sorted(stopped.items()):
+              print(f"- `{k}` stopped at day {d}")
+          for k in other:
+              print(f"- `{k}`: no row and no checkpoint")
+          for k in bad:
+              print(f"- `{k}` exited {ex[k]}")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage0-collected
+          path: ${{ runner.temp }}/collected/
+          retention-days: 90
+          overwrite: true

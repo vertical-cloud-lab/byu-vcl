@@ -1,0 +1,16 @@
+......sss....                                                            [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[tiered]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[expert]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[random_uniform]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[bofn7_noreuse]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[pkgfn3_ga]
+PASSED ../..twin/tests/test_no_truth.py::test_detects_the_bound_expert
+PASSED ../..twin/tests/test_no_truth.py::test_detects_an_unsealed_view
+PASSED ../..twin/tests/test_no_truth.py::test_detects_an_unsealed_lazy_map
+PASSED ../..twin/tests/test_no_truth.py::test_proxy_probe
+SKIPPED [3] ../..twin/tests/test_no_truth.py:595: the first aluminum view with three tests takes the engine 60+ simulated days (NO_TRUTH_SLOW=1)
+10 passed, 3 skipped, 1 deselected in 612.22s (0:10:12)
+CPU 309.62+0.99 s wall 616.69 s maxrss 831648 KB

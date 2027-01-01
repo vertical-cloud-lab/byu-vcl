@@ -1,0 +1,2445 @@
+{
+ "refused": [
+  {
+   "day": 65.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 139.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 187.0
+    }
+   ]
+  },
+  {
+   "day": 65.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 138.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 186.0
+    }
+   ]
+  },
+  {
+   "day": 65.67,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 136.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 184.0
+    }
+   ]
+  },
+  {
+   "day": 66.08,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 126.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 174.0
+    }
+   ]
+  },
+  {
+   "day": 66.29,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 121.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 169.0
+    }
+   ]
+  },
+  {
+   "day": 66.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 115.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 163.0
+    }
+   ]
+  },
+  {
+   "day": 67.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 95.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 143.0
+    }
+   ]
+  },
+  {
+   "day": 67.67,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 88.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 136.0
+    }
+   ]
+  },
+  {
+   "day": 68.29,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 73.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 121.0
+    }
+   ]
+  },
+  {
+   "day": 73.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 115.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 163.0
+    }
+   ]
+  },
+  {
+   "day": 73.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 114.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 162.0
+    }
+   ]
+  },
+  {
+   "day": 73.62,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 113.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 161.0
+    }
+   ]
+  },
+  {
+   "day": 73.71,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 111.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 159.0
+    }
+   ]
+  },
+  {
+   "day": 74.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 95.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 143.0
+    }
+   ]
+  },
+  {
+   "day": 74.42,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 94.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 142.0
+    }
+   ]
+  },
+  {
+   "day": 74.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 91.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 139.0
+    }
+   ]
+  },
+  {
+   "day": 74.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 90.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 138.0
+    }
+   ]
+  },
+  {
+   "day": 74.67,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 88.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 136.0
+    }
+   ]
+  },
+  {
+   "day": 74.75,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 86.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 134.0
+    }
+   ]
+  },
+  {
+   "day": 75.17,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 76.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 124.0
+    }
+   ]
+  },
+  {
+   "day": 75.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 71.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 119.0
+    }
+   ]
+  },
+  {
+   "day": 80.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 115.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 163.0
+    }
+   ]
+  },
+  {
+   "day": 80.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 114.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 162.0
+    }
+   ]
+  },
+  {
+   "day": 81.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 95.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 143.0
+    }
+   ]
+  },
+  {
+   "day": 81.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 91.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 139.0
+    }
+   ]
+  },
+  {
+   "day": 81.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 90.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 138.0
+    }
+   ]
+  },
+  {
+   "day": 81.62,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 89.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 137.0
+    }
+   ]
+  },
+  {
+   "day": 81.71,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 87.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 135.0
+    }
+   ]
+  },
+  {
+   "day": 82.25,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 74.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 122.0
+    }
+   ]
+  },
+  {
+   "day": 95.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 91.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 139.0
+    }
+   ]
+  },
+  {
+   "day": 95.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 90.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 138.0
+    }
+   ]
+  },
+  {
+   "day": 95.62,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 89.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 137.0
+    }
+   ]
+  },
+  {
+   "day": 95.71,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 87.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 135.0
+    }
+   ]
+  },
+  {
+   "day": 96.12,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 77.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 125.0
+    }
+   ]
+  },
+  {
+   "day": 97.12,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 53.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 101.0
+    }
+   ]
+  },
+  {
+   "day": 121.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 139.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 187.0
+    }
+   ]
+  },
+  {
+   "day": 121.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 138.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 186.0
+    }
+   ]
+  },
+  {
+   "day": 121.62,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 137.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 185.0
+    }
+   ]
+  },
+  {
+   "day": 121.67,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 136.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 184.0
+    }
+   ]
+  },
+  {
+   "day": 121.71,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 135.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 183.0
+    }
+   ]
+  },
+  {
+   "day": 122.29,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 121.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 169.0
+    }
+   ]
+  },
+  {
+   "day": 122.42,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 118.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 166.0
+    }
+   ]
+  },
+  {
+   "day": 122.46,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 117.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 165.0
+    }
+   ]
+  },
+  {
+   "day": 122.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 115.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 163.0
+    }
+   ]
+  },
+  {
+   "day": 122.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 114.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 162.0
+    }
+   ]
+  },
+  {
+   "day": 123.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 95.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 143.0
+    }
+   ]
+  },
+  {
+   "day": 123.5,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 92.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 140.0
+    }
+   ]
+  },
+  {
+   "day": 123.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 91.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 139.0
+    }
+   ]
+  },
+  {
+   "day": 123.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 90.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 138.0
+    }
+   ]
+  },
+  {
+   "day": 123.67,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 88.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 136.0
+    }
+   ]
+  },
+  {
+   "day": 123.71,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 87.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 135.0
+    }
+   ]
+  },
+  {
+   "day": 124.12,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 77.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 125.0
+    }
+   ]
+  },
+  {
+   "day": 124.33,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 72.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 120.0
+    }
+   ]
+  },
+  {
+   "day": 129.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 5.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 120.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 163.0
+    }
+   ]
+  },
+  {
+   "day": 129.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 5.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 119.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 162.0
+    }
+   ]
+  },
+  {
+   "day": 130.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 5.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 100.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 143.0
+    }
+   ]
+  },
+  {
+   "day": 130.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 5.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 96.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 139.0
+    }
+   ]
+  },
+  {
+   "day": 130.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 5.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 95.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 138.0
+    }
+   ]
+  },
+  {
+   "day": 130.62,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 5.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 94.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 137.0
+    }
+   ]
+  },
+  {
+   "day": 130.67,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 5.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 93.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 136.0
+    }
+   ]
+  },
+  {
+   "day": 131.25,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 5.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 79.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 122.0
+    }
+   ]
+  },
+  {
+   "day": 142.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 24.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 163.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 187.0
+    }
+   ]
+  },
+  {
+   "day": 142.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 24.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 162.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 186.0
+    }
+   ]
+  },
+  {
+   "day": 142.67,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 24.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 160.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 184.0
+    }
+   ]
+  },
+  {
+   "day": 143.08,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 24.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 150.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 174.0
+    }
+   ]
+  },
+  {
+   "day": 143.29,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 24.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 145.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 169.0
+    }
+   ]
+  },
+  {
+   "day": 143.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 24.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 138.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 162.0
+    }
+   ]
+  },
+  {
+   "day": 144.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 24.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 119.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 143.0
+    }
+   ]
+  },
+  {
+   "day": 144.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 24.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 115.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 139.0
+    }
+   ]
+  },
+  {
+   "day": 144.62,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 24.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 113.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 137.0
+    }
+   ]
+  },
+  {
+   "day": 145.25,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 24.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 98.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 122.0
+    }
+   ]
+  },
+  {
+   "day": 170.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 139.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 187.0
+    }
+   ]
+  },
+  {
+   "day": 170.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 138.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 186.0
+    }
+   ]
+  },
+  {
+   "day": 171.21,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 123.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 171.0
+    }
+   ]
+  },
+  {
+   "day": 171.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 115.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 163.0
+    }
+   ]
+  },
+  {
+   "day": 171.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 114.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 162.0
+    }
+   ]
+  },
+  {
+   "day": 172.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 95.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 143.0
+    }
+   ]
+  },
+  {
+   "day": 172.5,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 92.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 140.0
+    }
+   ]
+  },
+  {
+   "day": 172.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 91.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 139.0
+    }
+   ]
+  },
+  {
+   "day": 172.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 90.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 138.0
+    }
+   ]
+  },
+  {
+   "day": 172.67,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 88.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 136.0
+    }
+   ]
+  },
+  {
+   "day": 172.71,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 87.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 135.0
+    }
+   ]
+  },
+  {
+   "day": 173.12,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 77.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 125.0
+    }
+   ]
+  },
+  {
+   "day": 173.33,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 72.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 120.0
+    }
+   ]
+  },
+  {
+   "day": 177.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 139.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 187.0
+    }
+   ]
+  },
+  {
+   "day": 177.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 139.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 187.0
+    }
+   ]
+  },
+  {
+   "day": 177.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 138.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 186.0
+    }
+   ]
+  },
+  {
+   "day": 177.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 138.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 186.0
+    }
+   ]
+  },
+  {
+   "day": 177.62,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 137.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 185.0
+    }
+   ]
+  },
+  {
+   "day": 177.62,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 137.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 185.0
+    }
+   ]
+  },
+  {
+   "day": 177.67,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 136.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 184.0
+    }
+   ]
+  },
+  {
+   "day": 177.67,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 136.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 184.0
+    }
+   ]
+  },
+  {
+   "day": 177.71,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 135.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 183.0
+    }
+   ]
+  },
+  {
+   "day": 177.71,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 135.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 183.0
+    }
+   ]
+  },
+  {
+   "day": 178.08,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 126.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 174.0
+    }
+   ]
+  },
+  {
+   "day": 178.08,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 126.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 174.0
+    }
+   ]
+  },
+  {
+   "day": 178.29,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 121.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 169.0
+    }
+   ]
+  },
+  {
+   "day": 178.29,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 121.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 169.0
+    }
+   ]
+  },
+  {
+   "day": 178.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 119.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 167.0
+    }
+   ]
+  },
+  {
+   "day": 178.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 119.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 167.0
+    }
+   ]
+  },
+  {
+   "day": 178.42,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 118.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 166.0
+    }
+   ]
+  },
+  {
+   "day": 178.42,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 118.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 166.0
+    }
+   ]
+  },
+  {
+   "day": 178.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 115.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 163.0
+    }
+   ]
+  },
+  {
+   "day": 178.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 115.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 163.0
+    }
+   ]
+  },
+  {
+   "day": 178.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 114.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 162.0
+    }
+   ]
+  },
+  {
+   "day": 178.58,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 114.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 162.0
+    }
+   ]
+  },
+  {
+   "day": 179.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 95.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 143.0
+    }
+   ]
+  },
+  {
+   "day": 179.38,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 95.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 143.0
+    }
+   ]
+  },
+  {
+   "day": 179.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 91.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 139.0
+    }
+   ]
+  },
+  {
+   "day": 179.54,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 91.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 139.0
+    }
+   ]
+  },
+  {
+   "day": 179.62,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 89.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 137.0
+    }
+   ]
+  },
+  {
+   "day": 179.62,
+   "role": "utah_midi",
+   "pre": [],
+   "cands": [
+    {
+     "station": "utah_midi",
+     "queue_wait_h": 0.0,
+     "ship_h": 24.0,
+     "window_h": 50.0,
+     "slot_in_h": 89.0
+    },
+    {
+     "station": "lpbf_3dpt",
+     "queue_wait_h": 0.0,
+     "ship_h": 72.0,
+     "window_h": 98.0,
+     "slot_in_h": 137.0
+    }
+   ]
+  }
+ ],
+ "admitted": [
+  {
+   "day": 69.29,
+   "ends_day": 73.11,
+   "reprint": false,
+   "lot": 10
+  },
+  {
+   "day": 76.38,
+   "ends_day": 79.9,
+   "reprint": false,
+   "lot": 14
+  },
+  {
+   "day": 83.25,
+   "ends_day": 86.52,
+   "reprint": false,
+   "lot": 21
+  },
+  {
+   "day": 98.12,
+   "ends_day": 107.39,
+   "reprint": false,
+   "lot": 33
+  },
+  {
+   "day": 125.33,
+   "ends_day": 135.87,
+   "reprint": false,
+   "lot": 52
+  },
+  {
+   "day": 132.25,
+   "ends_day": 136.96,
+   "reprint": false,
+   "lot": 58
+  },
+  {
+   "day": 140.54,
+   "ends_day": 149.46,
+   "reprint": false,
+   "lot": 68
+  },
+  {
+   "day": 146.25,
+   "ends_day": 150.6,
+   "reprint": false,
+   "lot": 70
+  },
+  {
+   "day": 174.33,
+   "ends_day": 177.12,
+   "reprint": false,
+   "lot": 86
+  }
+ ],
+ "refused_by_day": {
+  "65": 3,
+  "66": 3,
+  "67": 2,
+  "68": 1,
+  "73": 4,
+  "74": 6,
+  "75": 2,
+  "80": 2,
+  "81": 5,
+  "82": 1,
+  "95": 4,
+  "96": 1,
+  "97": 1,
+  "121": 5,
+  "122": 5,
+  "123": 6,
+  "124": 2,
+  "129": 2,
+  "130": 5,
+  "131": 1,
+  "142": 3,
+  "143": 3,
+  "144": 3,
+  "145": 1,
+  "170": 2,
+  "171": 3,
+  "172": 6,
+  "173": 2,
+  "177": 10,
+  "178": 12,
+  "179": 6
+ }
+}

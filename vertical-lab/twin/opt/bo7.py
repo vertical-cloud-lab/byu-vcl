@@ -27,7 +27,9 @@ polish, every limit exact, the lab's 0.001 wt% grid, net3's distances) and chang
   2014; Gardner et al. 2014), per dollar (the cost line of ``acqopt.CostModel``, the only custom piece).
 * **The mineral-burden cap** (``MBS_CAP``): the planner's utility is 0 above MBS 0.174 by a rule the lab knows
   (USGS prices and import reliance), and MBS is linear in the amounts, so it is a linear limit of the search, exact
-  like the others.
+  like the others. Since PR 606 the objective is 0 above it too (``Acq.MBS_ZERO``), so a tested design above the cap
+  (a reference such as Scalmalloy, the old start's, or random search's) is worth 0 to the incumbent and to the
+  recommendation, as in the planner's score; before, it counted at its uncapped utility.
 * **Refits at growing intervals** (``REFIT_GROWTH``): a model's hyperparameters are refitted when its rows have
   grown by 10 % since the last fit (and at the first ``REFIT_MIN`` rows); in between, new rows are added with
   ``condition_on_observations``, which keeps the hyperparameters and updates the posterior. The old planners refitted
@@ -83,6 +85,12 @@ CU_OUT = ("ys", "log_el", "log_rate", "log_por", "log_crack")
 AL_DENSE, CU_DENSE = 0.995, 0.99        # the planners' density bars (policies.al_obs_utility, cu_obs_utility)
 CRACK_FREE = 0.05                       # crack-free: crack density below 0.05 (policies2.Base2.observed)
 AL_MBS_MAX = 0.174                      # policies.al_obs_utility: 0 above this mineral-burden score
+# PR 606: ``Acq``'s objective is 0 above AL_MBS_MAX too. The search's own limit is checked in exact arithmetic
+# (``Domain.check_exact``), so a design the search keeps can sit on the limit, and summed in another order its MBS can
+# read a few 1e-17 above 0.174; this margin keeps such a design inside, as the search does. 1e-12 is far above the
+# round-off (under 1e-15 for 15 elements) and far below the distances that occur: of 4,332 aluminum designs tested in
+# 39 traces of round 8 and PR 606, the closest to the cap is 1.45e-6 from it (out/twin6/checks/pilot606/mbs/)
+AL_MBS_TOL = 1e-12
 PRINT_G, SCREEN_G = 30.0, 450.0         # powder a lot needs for its next step (policies2.Base2.advance2)
 
 # copper's corrosion term (issue 591 step 6). The reported score compares the long-term rate with wrought C71500's
@@ -225,8 +233,16 @@ def _z(dom, design, proc=None):
     return z
 
 
-def data_al(pol, v, dom) -> Data:
+def data_al(pol, v, dom, nine: bool | None = None) -> Data:
+    """Aluminum's rows. ``nine`` (stage 0, ``noisefix606``; None: the planner's own mode, or the module's): the crack
+    rows are each build's nine-cube mean (V2) with its known variance in ``D.yvar["log_crack"]`` (V3), and a build's
+    pass (``D.obs``) reads that mean; off, the bars cube alone, as the pilot ran."""
+    from twin.opt import noisefix606 as NF
+    if nine is None:
+        nine = NF.fixed(pol)
     D = Data(AL_OUT)
+    D.nine = bool(nine)
+    D.yvar = {"log_crack": []} if nine else {}
     lots = v["lots"]
     for lid, L in lots.items():
         if L.get("gas"):
@@ -249,7 +265,14 @@ def data_al(pol, v, dom) -> Data:
         D.q["log_por"][0].append(x)
         D.q["log_por"][1].append(math.log(max(1.0 - rho, LOG_POR_FLOOR)))
         D.q["log_crack"][0].append(x)
-        D.q["log_crack"][1].append(math.log(max(float(m["crack_density"]), 0.0) + CRACK_OFF))
+        if nine:
+            c9 = NF.nine_cubes(B)
+            D.q["log_crack"][1].append(c9["y"])
+            D.yvar["log_crack"].append(c9["var"])
+            crack = c9["mean"]
+        else:
+            D.q["log_crack"][1].append(math.log(max(float(m["crack_density"]), 0.0) + CRACK_OFF))
+            crack = float(m["crack_density"])
         t = tested.get(bid)
         if t is not None:
             tm = t["measured"]
@@ -259,7 +282,7 @@ def data_al(pol, v, dom) -> Data:
             D.q["log_el"][1].append(math.log(max(float(tm["el_pct"]), EL_FLOOR)))
             D.base.append(x)
             D.obs.append(P1.al_obs_utility(tm["ys_MPa"], tm["el_pct"], v["designs"][B["design"]], rho,
-                                           float(m["crack_density"]) < CRACK_FREE))
+                                           crack < CRACK_FREE))
     return D
 
 
@@ -385,6 +408,11 @@ def censored_model(model, X, bound, sd):
 
 
 # ================================================================================================== the models
+
+SAAS_SEEDED = False     # saasbo7's NUTS key: False, JAX key 0 at every fit (the pilot); True (stage 0's arms_s0.install),
+#                         seed*7919 + n_fit, the fit's own
+
+
 class Fit:
     """One measured quantity's model, refitted at growing intervals and conditioned on new rows in between.
 
@@ -423,7 +451,11 @@ class Fit:
             warnings.simplefilter("ignore")
             if self.kind == "saas":
                 from botorch.fit import fit_fully_bayesian_model_nuts
-                fit_fully_bayesian_model_nuts(m, disable_progbar=True)
+                # NUTS runs in NumPyro, which ignores torch's seed above: without ``seed`` every chain, in every run,
+                # starts from JAX key 0 (the pilot's saasbo7). Stage 0 (``arms_s0.install``) sets SAAS_SEEDED, so each
+                # chain gets this fit's own key, as gpbo7_cal's do (calib606._FitNUTS); review 2, 2026-12-31.
+                kw = dict(seed=int(self.seed * 7919 + self.n_fit) % (1 << 31)) if SAAS_SEEDED else {}
+                fit_fully_bayesian_model_nuts(m, disable_progbar=True, **kw)
             else:
                 from botorch.fit import fit_gpytorch_mll
                 from gpytorch.mlls import ExactMarginalLogLikelihood
@@ -589,14 +621,24 @@ class Acq:
     other outputs' samples are the same); ``models={SCORE: model}``: one model of the planner's utility itself in place
     of the quantity models, the objective that output and no constraints (the bar is inside the score);
     ``incumbent="best_f"``: BoTorch's ``qLogExpectedImprovement`` at ``best_f`` (the best observed utility) in place of
-    qLogNEI's noisy incumbent, with the same objective, constraints, sampler and designs in flight (``X_pending``)."""
+    qLogNEI's noisy incumbent, with the same objective, constraints, sampler and designs in flight (``X_pending``).
+
+    **The mineral-burden cap** (``MBS_ZERO``, PR 606): for aluminum the objective is 0 wherever the design's
+    mineral-burden score is above ``AL_MBS_MAX``, the rule of the planner's own score (``policies.al_obs_utility``)
+    and of the truth, computed from the amounts in X by ``usgs.mineral_burden``'s formula (``mbs_row``). The objective
+    is evaluated on every row BoTorch passes it, so the cap applies alike to the baseline (qLogNEI's incumbent), the
+    designs in flight (``X_pending``), the candidates, ``bofn7``'s reprints (its objective is this one) and the
+    recommendation rule (``recommend``, ``confirm606``), and with either set of models (the quantity models or the score
+    model ``SCORE``, which can smooth over the zeros its rows hold). Before it, a tested design above the cap counted at
+    its uncapped utility. ``MBS_ZERO = False`` only reproduces the runs made before the fix."""
 
     kind = "qlognei_made_per_usd"
     MC = 64
     PRUNE_PENDING = True
+    MBS_ZERO = True
 
     def __init__(self, campaign, models, base, pending, made, cost, dom, seed=0, ref_rate=9.0, mc=None,
-                 use_made=True, constraints=True, incumbent="noisy", best_f=None):
+                 use_made=True, constraints=True, incumbent="noisy", best_f=None, scatter=False):
         torch = _t()
         from botorch.acquisition.logei import qLogNoisyExpectedImprovement
         from botorch.acquisition.objective import GenericMCObjective
@@ -615,35 +657,56 @@ class Acq:
         ix = {k: i for i, k in enumerate(names)}
         hi = torch.as_tensor(dom.hi, dtype=torch.double)
         crow = torch.as_tensor(cmdri_row(dom), dtype=torch.double)
+        mrow = torch.as_tensor(mbs_row(dom), dtype=torch.double)
+        cap = al and bool(self.MBS_ZERO)
         ni = dom.ix.get("Ni")
         ref_c = usgs.mineral_burden({"Al": 89.65, "Si": 10.0, "Mg": 0.35})["cmdri_log"]
 
+        def over_cap(X):
+            """Rows of X (unit coordinates, (..., d)) above the mineral-burden cap: MBS_lin = sum_i NIR_i (c_i / c_Al)
+            w_i / 100 > ``AL_MBS_MAX`` (``policies.al_obs_utility``'s rule; ``AL_MBS_TOL`` for round-off). (...)"""
+            return ((X[..., :dom.E] * hi) * mrow).sum(-1) > AL_MBS_MAX + AL_MBS_TOL
+
         def objective(Z, X=None):
-            if score:
-                return Z[..., 0]
-            ys = Z[..., ix["ys"]]
-            el = torch.exp(Z[..., ix["log_el"]])
             # a fully Bayesian model's samples carry its MCMC draws as a batch dimension just before q (``MCMC_DIM``),
-            # which X does not: the terms computed from X get that dimension too (saasbo7)
-            xb = (lambda t: t.unsqueeze(-2)) if Z.dim() == X.dim() + 2 else (lambda t: t)
-            if al:
-                w = X[..., :dom.E] * hi
-                cm = (w * crow).sum(-1)
-                dc = xb(_desir_t(1.5 * ref_c - cm, 0.0, 1.5 * ref_c))
-                u = (_desir_t(ys, 150.0, 400.0) * _desir_t(el, 2.0, 15.0) * dc).clamp_min(0.0) ** (1.0 / 3.0)
+            # which X does not: the terms computed from X get that dimension too (saasbo7, and gpbo7_cal's porosity)
+            xb = (lambda t: t.unsqueeze(-2)) if (X is not None and Z.dim() == X.dim() + 2) else (lambda t: t)
+            if score:
+                u = Z[..., 0]
             else:
-                rate = torch.exp(Z[..., ix["log_rate"]])
-                w_ni = xb(X[..., ni] * hi[ni])
-                u = (_desir_t(ys, 100.0, 400.0) * _desir_t(el, 5.0, 35.0)
-                     * _desir_t(3.0 * ref_rate - rate, 0.0, 2.5 * ref_rate)
-                     * _desir_t(30.0 - w_ni, 0.0, 30.0)).clamp_min(0.0) ** 0.25
+                ys = Z[..., ix["ys"]]
+                el = torch.exp(Z[..., ix["log_el"]])
+                if al:
+                    w = X[..., :dom.E] * hi
+                    cm = (w * crow).sum(-1)
+                    dc = xb(_desir_t(1.5 * ref_c - cm, 0.0, 1.5 * ref_c))
+                    u = (_desir_t(ys, 150.0, 400.0) * _desir_t(el, 2.0, 15.0) * dc).clamp_min(0.0) ** (1.0 / 3.0)
+                else:
+                    rate = torch.exp(Z[..., ix["log_rate"]])
+                    w_ni = xb(X[..., ni] * hi[ni])
+                    u = (_desir_t(ys, 100.0, 400.0) * _desir_t(el, 5.0, 35.0)
+                         * _desir_t(3.0 * ref_rate - rate, 0.0, 2.5 * ref_rate)
+                         * _desir_t(30.0 - w_ni, 0.0, 30.0)).clamp_min(0.0) ** 0.25
+            if cap:
+                # PR 606: 0 above the cap, as the planner's score and the truth give (``MBS_ZERO``). Rows under it keep
+                # their value bit for bit, so a decision with no row above the cap is the one made before the fix
+                if X is None:
+                    raise ValueError("the mineral-burden cap is computed from the designs: the objective needs X")
+                u = torch.where(xb(over_cap(X)), torch.zeros((), dtype=u.dtype), u)
             return u
 
         lp = math.log(1.0 - (AL_DENSE if al else CU_DENSE))
         lc = math.log(CRACK_FREE + CRACK_OFF)
         cons = [lambda Z: Z[..., ix["log_por"]] - lp, lambda Z: Z[..., ix["log_crack"]] - lc] \
             if (constraints and not score) else []
+        if cons and scatter:
+            # stage 0 (``noisefix606``, V1): the bars apply to a new build, the latent sample plus a draw of the model's
+            # noise (the porosity model's, the crack model's learned extra), from fixed draws shared by every candidate
+            from twin.opt import noisefix606 as NF
+            cons = NF.scatter_cons(al, models, ix, seed=int(seed) % (1 << 30))
+        self.scatter = NF.scatter_info(cons) if (cons and scatter) else None
         self.objective_fn, self.cons = objective, cons          # round 8: the recommendation rule (``recommend``)
+        self.over_cap = over_cap if cap else None               # PR 606: the cap's rule on unit rows (None: off)
         self.model = ModelListGP(*[models[k] for k in names])
         Xb = torch.as_tensor(np.asarray(base, float), dtype=torch.double).reshape(-1, dom.d)
         Xp = torch.as_tensor(np.asarray(pending, float), dtype=torch.double).reshape(-1, dom.d)
@@ -752,8 +815,15 @@ class _BO7(GG._Opt):
             if self.al and self.MBS_CAP:
                 add_cap(self.dom, mbs_row(self.dom), AL_MBS_MAX, f"MBS <= {AL_MBS_MAX}")
             names = AL_OUT if self.al else CU_OUT
+            from twin.opt import noisefix606 as NF
+            self.noise_mode = NF.MODE                         # stage 0: read once, kept (and checkpointed)
             self.fits = {k: Fit(k, self.KIND, (self.REFIT_GROWTH_BY or {}).get(k, self.REFIT_GROWTH), self.REFIT_MIN,
                                 seed=int(self.seed) * 31 + i) for i, k in enumerate(names)}
+            if self.al and NF.fixed(self) and self.KIND == "gp":
+                # V2 + V3: the crack model on each build's nine-cube mean with its known variance and a learned extra
+                # (a fully Bayesian SAAS model can't take both; saasbo7 keeps its own learned noise on V2's rows)
+                f = self.fits["log_crack"]
+                self.fits["log_crack"] = NF.FixedNoiseFit(f.name, "gp", f.growth, f.n_min, seed=f.seed)
             self.made_m = MadeModel(list(range(self.dom.E + 3)), self.REFIT_GROWTH, seed=int(self.seed))
             self.counts.update(fit=0, cond=0, rebuild=0, made_fit=0)
         self.node = getattr(self, "node", None)
@@ -773,13 +843,21 @@ class _BO7(GG._Opt):
     def data(self, v) -> Data:
         return data_al(self, v, self.dom) if self.al else data_cu(self, v, self.dom)
 
+    def scatter_on(self) -> bool:
+        """Stage 0's V1: the acquisition's bars apply to a new build (``noisefix606``)."""
+        from twin.opt import noisefix606 as NF
+        return NF.fixed(self)
+
     def update_models(self, D: Data):
         what = {}
         for k, f in self.fits.items():
             X, Y = D.q[k]
             if not len(X):
                 return None
-            w = f.update(np.array(X), np.array(Y))
+            if (getattr(D, "yvar", None) or {}).get(k) is not None and hasattr(f, "V"):
+                w = f.update(np.array(X), np.array(Y), np.array(D.yvar[k]))      # V3: each row's known variance
+            else:
+                w = f.update(np.array(X), np.array(Y))
             what[k] = w
             if w in ("fit", "cond", "rebuild"):
                 self.counts[w] += 1
@@ -792,6 +870,12 @@ class _BO7(GG._Opt):
             self.counts["made_fit_error"] = self.counts.get("made_fit_error", 0) + 1
         what["made"] = mw
         return what
+
+    def acq_draws(self) -> int:
+        """Hyperparameter draws the acquisition carries, for its thinking time: 16 for saasbo7's fully Bayesian models
+        (NUTS at BoTorch's defaults keeps 16), 1 for MAP models. A hook so that an arm with one fully Bayesian model
+        among MAP ones (``arms606.GPBO7Cal``) is charged for the ensemble its acquisition becomes."""
+        return 16 if self.KIND == "saas" else 1
 
     def _charge_fit(self, what, n):
         led = getattr(self, "think", None)
@@ -823,6 +907,11 @@ class _BO7(GG._Opt):
             self.counts["cens_rows"] = self.counts.get("cens_rows", 0) + info["n"]
             self.last_cens = dict(info, ids=[int(i) if isinstance(i, (int, np.integer)) else str(i) for i in cz[3]])
         return models
+
+    def acq_kw(self, D) -> dict:
+        """Extra keyword arguments of every ``Acq`` a decision builds (PR 606: ``arms606.GPBO7EI`` passes round 8's
+        ablation (d), ``incumbent="best_f"``). None for ``gpbo7``, so its acquisition is unchanged."""
+        return {}
 
     def cu_ref_rate(self, v):
         """Copper's reference rate and its scale (``cu_reference``); ``CU_RATE="r30"`` keeps the old rule."""
@@ -879,7 +968,8 @@ class _BO7(GG._Opt):
         models = self.acq_models(D)
         for i in range(self.N_PICK):
             acq = Acq(self.key, models, D.base, np.array(pend), self.made_m, cost,
-                      dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=getattr(D, 'cu_ref', (None, 9.0))[1], mc=self.MC)
+                      dom, seed=int(self.opt_rng.integers(1 << 30)), ref_rate=getattr(D, 'cu_ref', (None, 9.0))[1], mc=self.MC,
+                      scatter=self.scatter_on(), **self.acq_kw(D))
             gseed = int(self.opt_rng.integers(1 << 30))
             taboo = [(U_made, self.D_TAKEN), (dom.comp_u(np.array(picked)) if picked else np.zeros((0, dom.E)),
                                               self.D_BATCH)]
@@ -892,6 +982,7 @@ class _BO7(GG._Opt):
             res = AO.optimize(acq, dom, seeds_i, seed=gseed, cfg=cfg, exclude=np.array(picked) if picked else None,
                               taboo=taboo)
             last_pop = res.get("pop")
+            self._last_scatter = getattr(acq, "scatter", None)
             n_eval += acq.n_eval
             n_search += 1
             n_ga += res.get("ga_acq_evals", 0)
@@ -929,7 +1020,7 @@ class _BO7(GG._Opt):
         if led is not None:
             from twin.opt import think6
             nrow = sum(len(D.q[k][0]) for k in D.q) // max(len(D.q), 1) + len(pend)
-            think6.charge(led, "acq", GG.opt_acq_s(nrow, n_ga, n_pol, 16 if self.KIND == "saas" else 1, n_search))
+            think6.charge(led, "acq", GG.opt_acq_s(nrow, n_ga, n_pol, self.acq_draws(), n_search))
         wall = time.perf_counter() - t0
         self._log7(v, D, Xp, what, picks, t_fit, wall)
         self.n_dec += 1
@@ -939,7 +1030,8 @@ class _BO7(GG._Opt):
         self.last_decision = dict(day=round(v["now_h"] / 24.0, 4), n_base=len(D.base), n_q={k: len(D.q[k][0]) for k in D.q},
                                   n_lots=len(D.made[1]), n_fail_lots=int(sum(1 for y in D.made[1] if y < 0.5)),
                                   pending=int(len(Xp)), what=what, picks=picks, fit_s=round(t_fit, 4),
-                                  wall_s=round(wall, 4), cu_ref=getattr(D, "cu_ref", None))
+                                  wall_s=round(wall, 4), cu_ref=getattr(D, "cu_ref", None),
+                                  noise=getattr(self, "noise_mode", "pilot"), scatter=getattr(self, "_last_scatter", None))
         if self.CU_CENSORED and not self.al:                  # round 8: the censored rows this decision used
             self.last_decision["cens"] = getattr(self, "last_cens", None)
         if not self.log.on:
@@ -996,8 +1088,13 @@ class RandomFiltered(GG.RandomUniform):
         first = getattr(self, "dom", None) is None
         super()._setup_opt()
         if first:
+            from twin.opt import noisefix606 as NF
+            self.noise_mode = NF.MODE                         # stage 0: read once, kept
             self.fits = {k: Fit(k, "gp", (self.REFIT_GROWTH_BY or {}).get(k, self.REFIT_GROWTH), self.REFIT_MIN,
                                 seed=int(self.seed) * 31 + i) for i, k in enumerate(("log_por", "log_crack"))}
+            if self.al and NF.fixed(self):                    # V2 + V3, as gpbo7's
+                f = self.fits["log_crack"]
+                self.fits["log_crack"] = NF.FixedNoiseFit(f.name, "gp", f.growth, f.n_min, seed=f.seed)
             self.made_m = MadeModel(list(range(self.dom.E + 3)), self.REFIT_GROWTH, seed=int(self.seed))
             self.counts.update(filt_calls=0, filt_cands=0, filt_kept=0, filt_short=0, filt_models=0)
 
@@ -1006,7 +1103,9 @@ class RandomFiltered(GG.RandomUniform):
         measurements in view ``v``."""
         torch = _t()
         from torch.distributions import Normal
-        D = data_al(None, v, self.dom) if self.al else data_cu(None, v, self.dom)
+        from twin.opt import noisefix606 as NF
+        on = NF.fixed(self)
+        D = data_al(None, v, self.dom, nine=on) if self.al else data_cu(None, v, self.dom)
         X = torch.as_tensor(self.dom.to_unit(np.asarray(Z, float)), dtype=torch.double)
         P = np.ones((len(Z), 3))
         with warnings.catch_warnings():
@@ -1017,7 +1116,10 @@ class RandomFiltered(GG.RandomUniform):
             for j, k in enumerate(("log_por", "log_crack")):
                 Xk, Yk = D.q[k]
                 if len(Xk) >= 2:
-                    self.fits[k].update(np.array(Xk), np.array(Yk))
+                    if (getattr(D, "yvar", None) or {}).get(k) is not None and hasattr(self.fits[k], "V"):
+                        self.fits[k].update(np.array(Xk), np.array(Yk), np.array(D.yvar[k]))
+                    else:
+                        self.fits[k].update(np.array(Xk), np.array(Yk))
                     live.append((j, k))
         with torch.no_grad(), warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -1027,7 +1129,10 @@ class RandomFiltered(GG.RandomUniform):
             for j, k in live:
                 f = self.fits[k]
                 post = f.model.posterior(X)
-                mu, sd = post.mean.reshape(-1), post.variance.clamp_min(1e-12).sqrt().reshape(-1)
+                var = post.variance.clamp_min(1e-12).reshape(-1)
+                if on:                                        # V1: a new build's probability of meeting the bar
+                    var = var + NF.new_build_var(f.model).reshape(-1)[0]
+                mu, sd = post.mean.reshape(-1), var.sqrt()
                 P[:, j + 1] = Normal(0.0, 1.0).cdf((bars[k] - mu) / sd).numpy()
                 self.counts["filt_models"] += 1
         return P

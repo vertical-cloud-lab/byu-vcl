@@ -1,0 +1,18 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[saasbo7]
+  /home/runner/.local/lib/python3.14/site-packages/botorch/models/utils/assorted.py:279: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.5038], dtype=torch.float64), mean = tensor([0.5500], dtype=torch.float64)).Please consider scaling the input to zero mean and unit variance.
+    check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[saasbo7]
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bo7.py:865: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_cal]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[saasbo7]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[pkgfn_authors]
+3 passed, 25 deselected, 2 warnings in 2207.57s (0:36:47)
+exit 0

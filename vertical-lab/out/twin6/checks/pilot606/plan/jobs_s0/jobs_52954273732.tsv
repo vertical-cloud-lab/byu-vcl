@@ -1,0 +1,16 @@
+tests	2026-12-31T11:13:04Z	2026-12-31T11:24:29Z	success
+plan	2026-12-31T11:12:56Z	2026-12-31T11:14:52Z	success
+run (paired_conv-01, conventional_random_filtered_s0 conventional_random_filtered_pn_s0, conventi...	2026-12-31T11:15:00Z	2026-12-31T11:37:58Z	success
+run (paired_conv-06, conventional_random_filtered_s5 conventional_random_filtered_pn_s5, conventi...	2026-12-31T11:14:59Z	2026-12-31T11:39:44Z	success
+run (paired_conv-02, conventional_random_filtered_s1 conventional_random_filtered_pn_s1, conventi...	2026-12-31T11:14:58Z	2026-12-31T11:33:03Z	success
+run (paired_auto-01, vertical_random_filtered_s0 vertical_random_filtered_pn_s0, vertical_random_...	2026-12-31T11:14:59Z	2026-12-31T12:16:01Z	success
+run (paired_conv-08, conventional_random_filtered_s7 conventional_random_filtered_pn_s7, conventi...	2026-12-31T11:15:00Z	2026-12-31T11:48:32Z	success
+run (paired_auto-02, vertical_random_filtered_s1 vertical_random_filtered_pn_s1, vertical_random_...	2026-12-31T11:14:59Z	2026-12-31T12:12:06Z	success
+run (paired_conv-05, conventional_random_filtered_s4 conventional_random_filtered_pn_s4, conventi...	2026-12-31T11:15:00Z	2026-12-31T11:49:55Z	success
+run (paired_auto-04, vertical_random_filtered_s3 vertical_random_filtered_pn_s3, vertical_random_...	2026-12-31T11:14:59Z	2026-12-31T12:03:24Z	success
+run (paired_conv-03, conventional_random_filtered_s2 conventional_random_filtered_pn_s2, conventi...	2026-12-31T11:14:59Z	2026-12-31T11:31:26Z	success
+run (paired_auto_slow-01, vertical_bofn7_pn_s3_d240, vertical_bofn7_pn_s3_d240)	2026-12-31T11:14:55Z	2026-12-31T11:42:07Z	success
+run (paired_auto-03, vertical_random_filtered_s2 vertical_random_filtered_pn_s2, vertical_random_...	2026-12-31T11:14:58Z	2026-12-31T11:47:00Z	success
+run (paired_conv-07, conventional_random_filtered_s6 conventional_random_filtered_pn_s6, conventi...	2026-12-31T11:15:11Z	2026-12-31T11:33:27Z	success
+run (paired_conv-04, conventional_random_filtered_s3 conventional_random_filtered_pn_s3, conventi...	2026-12-31T11:14:56Z	2026-12-31T11:45:52Z	success
+collect	2026-12-31T12:16:04Z	2026-12-31T12:16:09Z	success

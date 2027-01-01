@@ -1,0 +1,649 @@
+{
+ "seed": 4,
+ "campaign": "flaime_al",
+ "oracle": 0.87754,
+ "oracle_k2": 0.87755,
+ "design": {
+  "Mn": 1.58092,
+  "Cr": 0.0698,
+  "Zr": 0.48078,
+  "Mg": 0.0,
+  "Si": 0.0,
+  "Cu": 0.0,
+  "Ti": 0.0,
+  "Fe": 0.5,
+  "Ni": 0.0,
+  "Ce": 0.0,
+  "Sc": 0.0,
+  "Li": 1.98784,
+  "Er": 0.0,
+  "Zn": 0.0,
+  "Sn": 0.09407,
+  "superheat_K": 83.16041,
+  "pour_mbar": 170.64941,
+  "amplitude": 1.0,
+  "P_W": 167.37708,
+  "v_mm_s": 2000.0,
+  "h_um": 60.0,
+  "t_um": 20.0,
+  "T0_C": 177.22325
+ },
+ "open_liquidus_C": null,
+ "evals": 11651,
+ "cpu_s": 27.4,
+ "wall_s": 256.5,
+ "ga": [
+  {
+   "restart": 0,
+   "value": 0.87604,
+   "evals": 3200
+  },
+  {
+   "restart": 1,
+   "value": 0.87736,
+   "evals": 3199
+  },
+  {
+   "restart": 2,
+   "value": 0.87753,
+   "evals": 3198
+  }
+ ],
+ "climbs": [
+  {
+   "start": 0.87753,
+   "end": 0.87755
+  },
+  {
+   "start": 0.87604,
+   "end": 0.87667
+  },
+  {
+   "start": 0.83899,
+   "end": 0.87613
+  }
+ ],
+ "log": {
+  "starts": [
+   {
+    "what": "run round 7 conventional gpbo7 s0 (0.7802 at s0)",
+    "value": 0.72035
+   },
+   {
+    "what": "run round 7 conventional gpbo7 s0 (0.7802 at s0), at its true superheat",
+    "value": 0.72118
+   },
+   {
+    "what": "run round 7 conventional gpbo7 s1 (0.7225 at s1)",
+    "value": 0.70757
+   },
+   {
+    "what": "run round 7 conventional gpbo7 s1 (0.7225 at s1), at its true superheat",
+    "value": 0.70741
+   },
+   {
+    "what": "run round 7 conventional gpbo s0 (0.4511 at s0)",
+    "value": 0.50615
+   },
+   {
+    "what": "run round 7 conventional gpbo s0 (0.4511 at s0), at its true superheat",
+    "value": 0.50629
+   },
+   {
+    "what": "run round 7 conventional random_uniform s0 (0.7384 at s0)",
+    "value": 0.72401
+   },
+   {
+    "what": "run round 7 conventional random_uniform s0 (0.7384 at s0), at its true superheat",
+    "value": 0.72408
+   },
+   {
+    "what": "run round 7 conventional random_uniform s1 (0.6687 at s1)",
+    "value": 0.59895
+   },
+   {
+    "what": "run round 7 conventional random_uniform s1 (0.6687 at s1), at its true superheat",
+    "value": 0.59915
+   },
+   {
+    "what": "run round 7 conventional random_uniform s2 (0.6217 at s2)",
+    "value": 0.67811
+   },
+   {
+    "what": "run round 7 conventional random_uniform s2 (0.6217 at s2), at its true superheat",
+    "value": 0.67872
+   },
+   {
+    "what": "run round 7 vertical gpbo7 s0 (0.8230 at s0)",
+    "value": 0.83346
+   },
+   {
+    "what": "run round 7 vertical gpbo7 s0 (0.8230 at s0), at its true superheat",
+    "value": 0.85145
+   },
+   {
+    "what": "run round 7 vertical gpbo7 s3 (0.8621 at s3)",
+    "value": 0.83887
+   },
+   {
+    "what": "run round 7 vertical gpbo7 s3 (0.8621 at s3), at its true superheat",
+    "value": 0.83899
+   },
+   {
+    "what": "run round 7 vertical gpbo s0 (0.6654 at s0)",
+    "value": 0.69763
+   },
+   {
+    "what": "run round 7 vertical gpbo s0 (0.6654 at s0), at its true superheat",
+    "value": 0.69558
+   },
+   {
+    "what": "run round 7 vertical gpbo s3 (0.7537 at s3)",
+    "value": 0.71062
+   },
+   {
+    "what": "run round 7 vertical gpbo s3 (0.7537 at s3), at its true superheat",
+    "value": 0.71479
+   },
+   {
+    "what": "run round 7 vertical random_uniform s0 (0.5202 at s0)",
+    "value": 0.46494
+   },
+   {
+    "what": "run round 7 vertical random_uniform s0 (0.5202 at s0), at its true superheat",
+    "value": 0.46458
+   },
+   {
+    "what": "run round 7 vertical random_uniform s1 (0.7196 at s1)",
+    "value": 0.69863
+   },
+   {
+    "what": "run round 7 vertical random_uniform s1 (0.7196 at s1), at its true superheat",
+    "value": 0.69865
+   },
+   {
+    "what": "run round 7 vertical random_uniform s2 (0.3869 at s2)",
+    "value": 0.37084
+   },
+   {
+    "what": "run round 7 vertical random_uniform s2 (0.3869 at s2), at its true superheat",
+    "value": 0.38098
+   },
+   {
+    "what": "run round 7 vertical random_uniform s3 (0.6883 at s3)",
+    "value": 0.64596
+   },
+   {
+    "what": "run round 7 vertical random_uniform s3 (0.6883 at s3), at its true superheat",
+    "value": 0.63177
+   },
+   {
+    "what": "run round 8 conventional gpbo7 s0 (0.7842 at s0)",
+    "value": 0.69109
+   },
+   {
+    "what": "run round 8 conventional gpbo7 s0 (0.7842 at s0), at its true superheat",
+    "value": 0.69079
+   },
+   {
+    "what": "run round 8 conventional gpbo7 s1 (0.7493 at s1)",
+    "value": 0.80839
+   },
+   {
+    "what": "run round 8 conventional gpbo7 s1 (0.7493 at s1), at its true superheat",
+    "value": 0.80761
+   },
+   {
+    "what": "run round 8 conventional gpbo s1 (0.1757 at s1)",
+    "value": 0.15818
+   },
+   {
+    "what": "run round 8 conventional gpbo s1 (0.1757 at s1), at its true superheat",
+    "value": 0.15845
+   },
+   {
+    "what": "run round 8 conventional random_filtered s0 (0.6652 at s0)",
+    "value": 0.67199
+   },
+   {
+    "what": "run round 8 conventional random_filtered s0 (0.6652 at s0), at its true superheat",
+    "value": 0.67202
+   },
+   {
+    "what": "run round 8 conventional random_filtered s1 (0.5017 at s1)",
+    "value": 0.50389
+   },
+   {
+    "what": "run round 8 conventional random_filtered s1 (0.5017 at s1), at its true superheat",
+    "value": 0.50371
+   },
+   {
+    "what": "run round 8 vertical gpbo7 s0 (0.8505 at s0)",
+    "value": 0.78929
+   },
+   {
+    "what": "run round 8 vertical gpbo7 s0 (0.8505 at s0), at its true superheat",
+    "value": 0.80126
+   },
+   {
+    "what": "run round 8 vertical gpbo7 s2 (0.8332 at s2)",
+    "value": 0.75398
+   },
+   {
+    "what": "run round 8 vertical gpbo7 s2 (0.8332 at s2), at its true superheat",
+    "value": 0.75525
+   },
+   {
+    "what": "run round 8 vertical gpbo7 s3 (0.8446 at s3)",
+    "value": 0.79596
+   },
+   {
+    "what": "run round 8 vertical gpbo7 s3 (0.8446 at s3), at its true superheat",
+    "value": 0.79656
+   },
+   {
+    "what": "run round 8 vertical gpbo s0 (0.6542 at s0)",
+    "value": 0.5991
+   },
+   {
+    "what": "run round 8 vertical gpbo s0 (0.6542 at s0), at its true superheat",
+    "value": 0.59932
+   },
+   {
+    "what": "run round 8 vertical gpbo s1 (0.6295 at s1)",
+    "value": 0.63511
+   },
+   {
+    "what": "run round 8 vertical gpbo s1 (0.6295 at s1), at its true superheat",
+    "value": 0.63381
+   },
+   {
+    "what": "run round 8 vertical gpbo s2 (0.5184 at s2)",
+    "value": 0.52686
+   },
+   {
+    "what": "run round 8 vertical gpbo s2 (0.5184 at s2), at its true superheat",
+    "value": 0.52683
+   },
+   {
+    "what": "run round 8 vertical gpbo s3 (0.7054 at s3)",
+    "value": 0.70991
+   },
+   {
+    "what": "run round 8 vertical gpbo s3 (0.7054 at s3), at its true superheat",
+    "value": 0.71141
+   },
+   {
+    "what": "run round 8 vertical random_filtered s0 (0.7655 at s0)",
+    "value": 0.77433
+   },
+   {
+    "what": "run round 8 vertical random_filtered s0 (0.7655 at s0), at its true superheat",
+    "value": 0.76825
+   },
+   {
+    "what": "run round 8 vertical random_filtered s1 (0.7854 at s1)",
+    "value": 0.68122
+   },
+   {
+    "what": "run round 8 vertical random_filtered s1 (0.7854 at s1), at its true superheat",
+    "value": 0.68121
+   },
+   {
+    "what": "run round 8 vertical random_filtered s2 (0.7838 at s2)",
+    "value": 0.74611
+   },
+   {
+    "what": "run round 8 vertical random_filtered s2 (0.7838 at s2), at its true superheat",
+    "value": 0.75041
+   },
+   {
+    "what": "run round 8 vertical random_filtered s3 (0.8161 at s3)",
+    "value": 0.76596
+   },
+   {
+    "what": "run round 8 vertical random_filtered s3 (0.8161 at s3), at its true superheat",
+    "value": 0.76561
+   },
+   {
+    "what": "run round 8 vertical random_uniform s0 (0.7482 at s0)",
+    "value": 0.71472
+   },
+   {
+    "what": "run round 8 vertical random_uniform s0 (0.7482 at s0), at its true superheat",
+    "value": 0.71492
+   },
+   {
+    "what": "run round 8 vertical random_uniform s1 (0.7518 at s1)",
+    "value": 0.69423
+   },
+   {
+    "what": "run round 8 vertical random_uniform s1 (0.7518 at s1), at its true superheat",
+    "value": 0.68896
+   },
+   {
+    "what": "run round 8 vertical random_uniform s2 (0.5369 at s2)",
+    "value": 0.5563
+   },
+   {
+    "what": "run round 8 vertical random_uniform s2 (0.5369 at s2), at its true superheat",
+    "value": 0.55643
+   },
+   {
+    "what": "run round 8 vertical random_uniform s3 (0.7055 at s3)",
+    "value": 0.67181
+   },
+   {
+    "what": "run round 8 vertical random_uniform s3 (0.7055 at s3), at its true superheat",
+    "value": 0.67195
+   },
+   {
+    "what": "run issue 605 conventional bofn7 s0 (0.7704 at s0)",
+    "value": 0.69846
+   },
+   {
+    "what": "run issue 605 conventional bofn7 s0 (0.7704 at s0), at its true superheat",
+    "value": 0.69854
+   },
+   {
+    "what": "run issue 605 conventional bofn7 s1 (0.7658 at s1)",
+    "value": 0.78298
+   },
+   {
+    "what": "run issue 605 conventional bofn7 s1 (0.7658 at s1), at its true superheat",
+    "value": 0.78464
+   },
+   {
+    "what": "run issue 605 conventional gpbo7 s0 (0.7557 at s0)",
+    "value": 0.71668
+   },
+   {
+    "what": "run issue 605 conventional gpbo7 s0 (0.7557 at s0), at its true superheat",
+    "value": 0.71652
+   },
+   {
+    "what": "run issue 605 conventional gpbo7 s1 (0.7793 at s1)",
+    "value": 0.76968
+   },
+   {
+    "what": "run issue 605 conventional gpbo7 s1 (0.7793 at s1), at its true superheat",
+    "value": 0.76913
+   },
+   {
+    "what": "run issue 605 conventional random_uniform s1 (0.4335 at s1)",
+    "value": 0.39787
+   },
+   {
+    "what": "run issue 605 conventional random_uniform s1 (0.4335 at s1), at its true superheat",
+    "value": 0.39794
+   },
+   {
+    "what": "run issue 605 vertical bofn7 s1 (0.8167 at s1)",
+    "value": 0.75207
+   },
+   {
+    "what": "run issue 605 vertical bofn7 s1 (0.8167 at s1), at its true superheat",
+    "value": 0.75279
+   },
+   {
+    "what": "run issue 605 vertical gpbo7 s0 (0.8350 at s0)",
+    "value": 0.76589
+   },
+   {
+    "what": "run issue 605 vertical gpbo7 s0 (0.8350 at s0), at its true superheat",
+    "value": 0.77573
+   },
+   {
+    "what": "run issue 605 vertical gpbo7 s1 (0.8629 at s1)",
+    "value": 0.79598
+   },
+   {
+    "what": "run issue 605 vertical gpbo7 s1 (0.8629 at s1), at its true superheat",
+    "value": 0.79692
+   },
+   {
+    "what": "run issue 605 vertical random_uniform s0 (0.7483 at s0)",
+    "value": 0.71472
+   },
+   {
+    "what": "run issue 605 vertical random_uniform s0 (0.7483 at s0), at its true superheat",
+    "value": 0.71493
+   },
+   {
+    "what": "run issue 605 vertical random_uniform s1 (0.7432 at s1)",
+    "value": 0.0
+   },
+   {
+    "what": "run issue 605 vertical random_uniform s1 (0.7432 at s1), at its true superheat",
+    "value": 0.74163
+   },
+   {
+    "what": "round 7's oracle design for seed 0",
+    "value": 0.0
+   },
+   {
+    "what": "round 7's oracle design for seed 1",
+    "value": 0.0
+   },
+   {
+    "what": "round 7's oracle design for seed 2",
+    "value": 0.0
+   },
+   {
+    "what": "round 7's oracle design for seed 3",
+    "value": 0.0
+   }
+  ],
+  "random": {
+   "n": 1000,
+   "positive": 14,
+   "best": 0.80313
+  }
+ },
+ "top": [
+  {
+   "u": 0.87754,
+   "design": {
+    "Mn": 1.5809,
+    "Cr": 0.0698,
+    "Zr": 0.4808,
+    "Mg": 0.0,
+    "Si": 0.0,
+    "Cu": 0.0,
+    "Ti": 0.0,
+    "Fe": 0.5,
+    "Ni": 0.0,
+    "Ce": 0.0,
+    "Sc": 0.0,
+    "Li": 1.9878,
+    "Er": 0.0,
+    "Zn": 0.0,
+    "Sn": 0.0941,
+    "superheat_K": 83.1604,
+    "pour_mbar": 170.6494,
+    "amplitude": 1.0,
+    "P_W": 167.3771,
+    "v_mm_s": 2000.0,
+    "h_um": 60.0,
+    "t_um": 20.0,
+    "T0_C": 177.2232
+   }
+  },
+  {
+   "u": 0.87752,
+   "design": {
+    "Mn": 1.5781,
+    "Cr": 0.0696,
+    "Zr": 0.4817,
+    "Mg": 0.0,
+    "Si": 0.0,
+    "Cu": 0.0,
+    "Ti": 0.0,
+    "Fe": 0.5,
+    "Ni": 0.0,
+    "Ce": 0.0,
+    "Sc": 0.0,
+    "Li": 2.0,
+    "Er": 0.0,
+    "Zn": 0.0,
+    "Sn": 0.0949,
+    "superheat_K": 83.7312,
+    "pour_mbar": 182.0346,
+    "amplitude": 0.9842,
+    "P_W": 169.4351,
+    "v_mm_s": 2000.0,
+    "h_um": 60.0001,
+    "t_um": 20.0175,
+    "T0_C": 165.1608
+   }
+  },
+  {
+   "u": 0.87752,
+   "design": {
+    "Mn": 1.5746,
+    "Cr": 0.0696,
+    "Zr": 0.4779,
+    "Mg": 0.0,
+    "Si": 0.0,
+    "Cu": 0.0,
+    "Ti": 0.0,
+    "Fe": 0.5,
+    "Ni": 0.0,
+    "Ce": 0.0,
+    "Sc": 0.0,
+    "Li": 2.0,
+    "Er": 0.0,
+    "Zn": 0.0,
+    "Sn": 0.0945,
+    "superheat_K": 84.6896,
+    "pour_mbar": 175.2306,
+    "amplitude": 0.9741,
+    "P_W": 168.8468,
+    "v_mm_s": 1999.0658,
+    "h_um": 60.0001,
+    "t_um": 20.0404,
+    "T0_C": 174.2972
+   }
+  },
+  {
+   "u": 0.87752,
+   "design": {
+    "Mn": 1.5809,
+    "Cr": 0.0698,
+    "Zr": 0.4808,
+    "Mg": 0.0,
+    "Si": 0.0,
+    "Cu": 0.0,
+    "Ti": 0.0,
+    "Fe": 0.5,
+    "Ni": 0.0,
+    "Ce": 0.0,
+    "Sc": 0.0,
+    "Li": 1.9857,
+    "Er": 0.0,
+    "Zn": 0.0,
+    "Sn": 0.0941,
+    "superheat_K": 83.1604,
+    "pour_mbar": 144.538,
+    "amplitude": 0.999,
+    "P_W": 167.3771,
+    "v_mm_s": 1999.7963,
+    "h_um": 60.0018,
+    "t_um": 20.0004,
+    "T0_C": 177.2232
+   }
+  },
+  {
+   "u": 0.87752,
+   "design": {
+    "Mn": 1.5809,
+    "Cr": 0.0698,
+    "Zr": 0.4808,
+    "Mg": 0.0,
+    "Si": 0.0,
+    "Cu": 0.0,
+    "Ti": 0.0,
+    "Fe": 0.5,
+    "Ni": 0.0,
+    "Ce": 0.0,
+    "Sc": 0.0,
+    "Li": 1.9857,
+    "Er": 0.0,
+    "Zn": 0.0,
+    "Sn": 0.0941,
+    "superheat_K": 83.1604,
+    "pour_mbar": 144.538,
+    "amplitude": 0.999,
+    "P_W": 167.3771,
+    "v_mm_s": 1999.7963,
+    "h_um": 60.0018,
+    "t_um": 20.0004,
+    "T0_C": 177.2232
+   }
+  }
+ ],
+ "budget": {
+  "N_RANDOM": 1000,
+  "N_GA": 3,
+  "GA_POP": 64,
+  "GA_GENS": 50,
+  "CLIMB_STEPS": 400,
+  "TOP_CLIMB": 3,
+  "name": "lean"
+ },
+ "references": {
+  "AlSi10Mg": {
+   "utility": 0.45035,
+   "proc": {
+    "superheat_K": 250.0,
+    "pour_mbar": 233.6901,
+    "amplitude": 1.0,
+    "P_W": 180.1953,
+    "v_mm_s": 2000.0,
+    "h_um": 60.0,
+    "t_um": 20.0,
+    "T0_C": 25.0
+   }
+  },
+  "Al-Mn-Cr-Zr": {
+   "utility": 0.78187,
+   "proc": {
+    "superheat_K": 50.0,
+    "pour_mbar": 207.4462,
+    "amplitude": 1.0,
+    "P_W": 204.6706,
+    "v_mm_s": 2000.0,
+    "h_um": 60.0,
+    "t_um": 20.0,
+    "T0_C": 25.0
+   }
+  },
+  "Al-Zr": {
+   "utility": 0.57593,
+   "proc": {
+    "superheat_K": 50.0,
+    "pour_mbar": 238.0659,
+    "amplitude": 1.0,
+    "P_W": 225.8863,
+    "v_mm_s": 1307.2997,
+    "h_um": 60.0,
+    "t_um": 20.0,
+    "T0_C": 200.0
+   }
+  },
+  "Scalmalloy": {
+   "utility": 0.0,
+   "proc": {
+    "superheat_K": 112.3677,
+    "pour_mbar": 400.0,
+    "amplitude": 0.9771,
+    "P_W": 400.0,
+    "v_mm_s": 406.7195,
+    "h_um": 71.4487,
+    "t_um": 40.5935,
+    "T0_C": 80.4738
+   }
+  }
+ },
+ "references_cpu_s": 5.5
+}

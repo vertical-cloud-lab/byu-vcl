@@ -100,6 +100,10 @@ def trace_campaign(c):
                                    skip=bool(B.get("skip")), tested=bool(B.get("tested")),
                                    all_meas=[[_f(mm.get("rel_density")), _f(mm.get("crack_density"))]
                                              for mm in B["measured"]],
+                                   # PR 606 stage 0: each cube's own print settings, so that all nine cubes can be
+                                   # placed (in all_meas's order; the bars cube is all_params[bars_at])
+                                   all_params=[{k: _f(x, 4) for k, x in (mm.get("params") or {}).items()}
+                                               for mm in B["measured"]],
                                    all_true=[[_f(pp.get("porosity")), _f(pp.get("crack_density"))] for pp in parts]))
         else:
             for dpid, Dp in c.deposits.items():

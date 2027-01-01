@@ -1,0 +1,3 @@
+277 runs -> /tmp/msnt-jobtest/d1/collected/collected.json
+
+--- stderr ---

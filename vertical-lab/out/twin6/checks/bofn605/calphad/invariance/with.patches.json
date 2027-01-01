@@ -1,0 +1,14 @@
+{
+ "bofn7": "registered in bench6.make_policies",
+ "calphad7": "calphad7-1",
+ "shift_K": 70.0,
+ "kappa_rms": 0.3,
+ "argv": [
+  "vertical",
+  "random_uniform",
+  "0",
+  "45",
+  "/tmp/runs605/chk/with",
+  "a7=edge,lots,targets"
+ ]
+}

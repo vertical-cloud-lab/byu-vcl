@@ -1,0 +1,5 @@
+vertical_gpbo7_s0 795 picks 1.5 cpu s
+vertical_gpbo7_s2 723 picks 1.4 cpu s
+vertical_gpbo7_s3 792 picks 1.5 cpu s
+conventional_gpbo7_s0 360 picks 0.7 cpu s
+conventional_gpbo7_s1 336 picks 0.7 cpu s

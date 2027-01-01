@@ -1,0 +1,11 @@
+$ /tmp/venv606/bin/python /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py job 28 flaime_al big
+# cap 4.0 GB, limit 3600 s
+28 flaime_al GA 0 0.88548 evals 17515
+28 flaime_al GA 1 0.886 evals 28944
+28 flaime_al GA 2 0.88603 evals 40372
+28 flaime_al GA 3 0.88605 evals 51809
+28 flaime_al climb 0 0.88605 -> 0.88605
+28 flaime_al climb 1 0.84486 -> 0.88316
+28 flaime_al climb 2 0.82067 -> 0.84215
+28 flaime_al climb 3 0.81259 -> 0.84241
+done 28 flaime_al 0.88605 cpu 44.2 refs 2.1

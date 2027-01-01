@@ -1,0 +1,31 @@
+vertical_gpbo7_cal_s0: resuming from out/twin6/checks/pilot606/pilot/vertical_gpbo7_cal_s0/vertical_gpbo7_cal_s0.ckpt.xz; stop at 4.0 h; memory restart at 0.6 of the cap (7812 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'cal': "log_por: FullyBayesianSingleTaskGP (Matern-5/2, BoTorch's dimension-scaled priors; hyperparameters sampled by NUTS, 128 warmup, 128 samples, thinning 8: 16 draws) in place of gpbo7's MAP SingleTaskGP; every other model gpbo7's. Chosen by next-30-day predictive checks on traced gpbo7 runs (out/twin6/checks/pilot606/calib/calib606.md)"}
+Traceback (most recent call last):
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py", line 316, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py", line 256, in main
+    out, tw = B6.simulate(cfg, ckpt=str(CKPT), stop_at=stop_at)
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/bench6.py", line 496, in simulate
+    s = tw.run()
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/campaign.py", line 1375, in run
+    return self.run_async(verbose)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py", line 231, in run_async
+    return _run_async(self, *aa, **kw)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/round6.py", line 874, in run_async
+    acts = c.policy.propose(v, self.N_ASK) or []
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/round6b.py", line 807, in propose
+    return self.inner.propose(v, n_free)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bo7.py", line 979, in propose
+    self._log7(v, D, Xp, what, picks, t_fit, wall)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bo7.py", line 1001, in _log7
+    self.log.write(rec, arr)
+    ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/gpbo_ga.py", line 150, in write
+    with open(self.dir / "decisions.jsonl", "a") as fh:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/twin6/checks/pilot606/pilot/vertical_gpbo7_cal_s0/logs_vertical_gpbo7_cal_s0/onr_cu_gpbo7_cal_s0/decisions.jsonl'

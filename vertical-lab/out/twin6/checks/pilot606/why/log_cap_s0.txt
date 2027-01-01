@@ -1,0 +1,12 @@
+vertical_gpbo7_s0 d161.417 full_capped s0 (dropped 2) true 0.000 (density) P(dens) 0.33 P(crack) 0.93
+vertical_gpbo7_s0 d161.417 full_capped s1 (dropped 2) true 0.000 (density) P(dens) 0.30 P(crack) 0.84
+vertical_gpbo7_s0 d161.417 full_capped s2 (dropped 2) true 0.000 (density) P(dens) 0.34 P(crack) 0.96
+vertical_gpbo7_s0 d161.417 full_capped s3 (dropped 2) true 0.000 (density) P(dens) 0.34 P(crack) 0.96
+vertical_gpbo7_s0 d180.125 full_capped s0 (dropped 2) true 0.000 (density) P(dens) 0.80 P(crack) 0.99
+vertical_gpbo7_s0 d180.125 full_capped s1 (dropped 2) true 0.000 (density) P(dens) 0.82 P(crack) 0.99
+vertical_gpbo7_s0 d180.125 full_capped s2 (dropped 2) true 0.000 (density) P(dens) 0.81 P(crack) 0.99
+vertical_gpbo7_s0 d180.125 full_capped s3 (dropped 2) true 0.000 (density) P(dens) 0.80 P(crack) 0.99
+vertical_gpbo7_s0 d200.417 full_capped s0 (dropped 2) true 0.000 (density) P(dens) 0.74 P(crack) 0.84
+vertical_gpbo7_s0 d200.417 full_capped s1 (dropped 2) true 0.000 (density) P(dens) 0.83 P(crack) 0.79
+vertical_gpbo7_s0 d200.417 full_capped s2 (dropped 2) true 0.000 (weak) P(dens) 0.73 P(crack) 0.99
+vertical_gpbo7_s0 d200.417 full_capped s3 (dropped 2) true 0.000 (density) P(dens) 0.67 P(crack) 0.95

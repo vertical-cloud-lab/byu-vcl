@@ -1,0 +1,94 @@
+..........FFFFFFF....                                                    [100%]
+=================================== FAILURES ===================================
+__________________ test_model_decision_reads_no_truth[gpbo7] ___________________
+twin/tests/test_no_truth.py:595: in test_model_decision_reads_no_truth
+    os.environ.setdefault("PKGFN_AUTHORS_TRY", "1")     # built for the check, though not ready for a campaign
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: no aluminum view with three tests
+E   assert None is not None
+_______________ test_model_decision_reads_no_truth[gpbo7_score] ________________
+twin/tests/test_no_truth.py:595: in test_model_decision_reads_no_truth
+    os.environ.setdefault("PKGFN_AUTHORS_TRY", "1")     # built for the check, though not ready for a campaign
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: no aluminum view with three tests
+E   assert None is not None
+_________________ test_model_decision_reads_no_truth[gpbo7_ei] _________________
+twin/tests/test_no_truth.py:595: in test_model_decision_reads_no_truth
+    os.environ.setdefault("PKGFN_AUTHORS_TRY", "1")     # built for the check, though not ready for a campaign
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: no aluminum view with three tests
+E   assert None is not None
+__________________ test_model_decision_reads_no_truth[bofn7] ___________________
+twin/tests/test_no_truth.py:595: in test_model_decision_reads_no_truth
+    os.environ.setdefault("PKGFN_AUTHORS_TRY", "1")     # built for the check, though not ready for a campaign
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: no aluminum view with three tests
+E   assert None is not None
+______________ test_model_decision_reads_no_truth[bofn7_noreuse] _______________
+twin/tests/test_no_truth.py:595: in test_model_decision_reads_no_truth
+    os.environ.setdefault("PKGFN_AUTHORS_TRY", "1")     # built for the check, though not ready for a campaign
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: no aluminum view with three tests
+E   assert None is not None
+_____________ test_model_decision_reads_no_truth[random_filtered] ______________
+twin/tests/test_no_truth.py:595: in test_model_decision_reads_no_truth
+    os.environ.setdefault("PKGFN_AUTHORS_TRY", "1")     # built for the check, though not ready for a campaign
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: no aluminum view with three tests
+E   assert None is not None
+________________ test_model_decision_reads_no_truth[pkgfn3_ga] _________________
+twin/tests/test_no_truth.py:595: in test_model_decision_reads_no_truth
+    os.environ.setdefault("PKGFN_AUTHORS_TRY", "1")     # built for the check, though not ready for a campaign
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: no aluminum view with three tests
+E   assert None is not None
+==================================== PASSES ====================================
+============================== slowest durations ===============================
+560.96s call     test_no_truth.py::test_model_decision_reads_no_truth[gpbo7]
+266.19s call     test_no_truth.py::test_detects_the_old_funnel
+141.49s call     test_no_truth.py::test_campaign_reads_no_truth[random_filtered]
+140.02s call     test_no_truth.py::test_campaign_reads_no_truth[gpbo7_ei]
+138.45s call     test_no_truth.py::test_campaign_reads_no_truth[bofn7_noreuse]
+134.75s call     test_no_truth.py::test_campaign_reads_no_truth[tiered]
+129.36s call     test_no_truth.py::test_campaign_reads_no_truth[gpbo7]
+126.83s call     test_no_truth.py::test_campaign_reads_no_truth[gpbo7_score]
+120.28s call     test_no_truth.py::test_campaign_reads_no_truth[pkgfn3_ga]
+119.17s call     test_no_truth.py::test_campaign_reads_no_truth[bofn7]
+116.49s call     test_no_truth.py::test_campaign_reads_no_truth[random_uniform]
+81.91s call     test_no_truth.py::test_campaign_reads_no_truth[expert]
+0.01s call     test_no_truth.py::test_proxy_probe
+0.01s teardown test_no_truth.py::test_campaign_reads_no_truth[tiered]
+
+(49 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[tiered]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[expert]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[random_uniform]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[random_filtered]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[pkgfn3_ga]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7_score]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7_ei]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[bofn7]
+PASSED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[bofn7_noreuse]
+PASSED ../..twin/tests/test_no_truth.py::test_detects_the_old_funnel
+PASSED ../..twin/tests/test_no_truth.py::test_detects_the_bound_expert
+PASSED ../..twin/tests/test_no_truth.py::test_detects_an_unsealed_view
+PASSED ../..twin/tests/test_no_truth.py::test_proxy_probe
+FAILED ../..twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7] - AssertionError: no aluminum view with three tests
+assert None is not None
+FAILED ../..twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_score] - AssertionError: no aluminum view with three tests
+assert None is not None
+FAILED ../..twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_ei] - AssertionError: no aluminum view with three tests
+assert None is not None
+FAILED ../..twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7] - AssertionError: no aluminum view with three tests
+assert None is not None
+FAILED ../..twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7_noreuse] - AssertionError: no aluminum view with three tests
+assert None is not None
+FAILED ../..twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[random_filtered] - AssertionError: no aluminum view with three tests
+assert None is not None
+FAILED ../..twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[pkgfn3_ga] - AssertionError: no aluminum view with three tests
+assert None is not None
+7 failed, 14 passed in 2076.65s (0:34:36)
+Command exited with non-zero status 1
+CPU 880.08+1.53 s wall 2081.19 s maxrss 911256 KB

@@ -1,0 +1,43 @@
+loaded vertical_gpbo7_cal_s6.ckpt.xz in 4.3 s: hour 8616.0 (day 359), pin {'pin': 'portable', 'late': False}, fast False, {'VmPeak_MB': 1882.8, 'VmSize_MB': 1577.6, 'VmHWM_MB': 1242.4, 'VmRSS_MB': 937.4}
+state0: {"hour": 8616.0, "day": 359.0, "cache_n": 2, "cache_t_h": 8604.0, "counts": {"decisions": 251, "picks": 753, "polished": 0, "ga_only": 753, "none": 0, "off_grid": 1, "evals": 1499409, "failed": 156, "inflight": 49, "stale_private": 0, "fit": 192, "cond": 526, "rebuild": 0, "made_fit": 22, "old_start": 1032, "warm": 502, "replan_held": 1413}, "confirm_rejected": {"763:print:capacity": 6, "1131:print:capacity": 6, "1064:print:capacity": 6, "1369:print:capacity": 108, "1371:print:capacity": 108, "1367:print:capacity": 108}, "status_log": {"ok": 1779, "capacity": 28052, "kanban": 192}, "wip": {"waiting": 17, "limit": 73.2, "pending_powders": 10, "budget_left": Infinity}, "REPLAN_H": 24.0, "N_PICK": 3, "N_ASK": 24, "DT_H": 1.0, "loop": {"g": 8616.0, "step": 8616, "q": 43, "ends": 424}}
+  day 347 {'asked': 24, 'proposed': 547, 'held': 0, 'pending': 21, 'st': {'capacity': 539, 'ok': 8}}
+  day 348 {'asked': 21, 'proposed': 504, 'held': 0, 'pending': 19, 'st': {'capacity': 502, 'ok': 2}}
+  day 349 {'asked': 20, 'proposed': 158, 'held': 0, 'pending': 12, 'st': {'capacity': 121, 'ok': 37}}
+  day 350 {'asked': 24, 'proposed': 72, 'held': 0, 'pending': 40, 'st': {'capacity': 59, 'ok': 13}}
+  day 351 {'asked': 24, 'proposed': 196, 'held': 0, 'pending': 36, 'st': {'capacity': 178, 'ok': 18}}
+  day 352 {'asked': 24, 'proposed': 287, 'held': 0, 'pending': 42, 'st': {'capacity': 278, 'ok': 9}}
+  day 353 {'asked': 24, 'proposed': 419, 'held': 0, 'pending': 36, 'st': {'capacity': 414, 'ok': 5}}
+  day 354 {'asked': 24, 'proposed': 521, 'held': 0, 'pending': 26, 'st': {'capacity': 514, 'ok': 7}}
+  day 355 {'asked': 24, 'proposed': 568, 'held': 0, 'pending': 19, 'st': {'capacity': 563, 'ok': 5}}
+  day 356 {'asked': 19, 'proposed': 141, 'held': 0, 'pending': 13, 'st': {'capacity': 109, 'ok': 32}}
+  day 357 {'asked': 24, 'proposed': 69, 'held': 0, 'pending': 43, 'st': {'ok': 7, 'capacity': 62}}
+  day 358 {'asked': 24, 'proposed': 182, 'held': 0, 'pending': 40, 'st': {'capacity': 166, 'ok': 16}}
+hour 8616.0 (day 359.0): replan_held, cpu 0.01 s, acts 8, submitted [('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('powder', 'capacity')], wip {'waiting': 17, 'limit': 73.2, 'pending_powders': 10, 'budget_left': inf}, cache 2->1
+hour 8617.0 (day 359.0417): replan_held, cpu 0.01 s, acts 9, submitted [('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('powder', 'capacity')], wip {'waiting': 17, 'limit': 73.2, 'pending_powders': 9, 'budget_left': inf}, cache 1->1
+hour 8618.0 (day 359.0833): replan_held, cpu 0.01 s, acts 10, submitted [('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('test', 'ok'), ('powder', 'capacity')], wip {'waiting': 17, 'limit': 73.2, 'pending_powders': 9, 'budget_left': inf}, cache 1->1
+hour 8619.0 (day 359.125): no search, cpu 0.01 s, acts 9, submitted [('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('print', 'capacity'), ('powder', 'ok')], wip {'waiting': 17, 'limit': 73.2, 'pending_powders': 9, 'budget_left': inf}, cache 1->1
+hour 8620.0: full search 1 saved (193 MB, 1 s); stopping
+done: stopped at the target search; wall 7 s, cpu 7 s (process 12 s), {'VmPeak_MB': 2085.3, 'VmSize_MB': 1679.6, 'VmHWM_MB': 1384.6, 'VmRSS_MB': 988.4}
+	Command being timed: "python out/twin6/checks/pilot606/stage0/slow/snap606.py /tmp/slow/vertical_gpbo7_cal_s6.ckpt.xz /tmp/slow/s1 1"
+	User time (seconds): 12.34
+	System time (seconds): 2.04
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1417796
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 847493
+	Voluntary context switches: 184
+	Involuntary context switches: 90
+	Swaps: 0
+	File system inputs: 5360
+	File system outputs: 1885696
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,1075 @@
+{
+ "name": "conventional_saasbo7_s3",
+ "cfg": {
+  "lab": "conventional",
+  "plan": "external",
+  "policy": "saasbo7",
+  "stock": "generous",
+  "seed": 3,
+  "days": 1826,
+  "opts": {
+   "lab": "conventional",
+   "decisions": "nominal",
+   "atom": "derived",
+   "used": true,
+   "hpc": {
+    "scale": 64
+   },
+   "dec4": true,
+   "r6c": true,
+   "a7": "edge,lots,targets,ids,keyed,routes"
+  }
+ },
+ "switches": {
+  "a7": "edge,lots,targets,ids,keyed,routes",
+  "WARM_GENS": 25,
+  "CU_LIQUIDUS_CAP": true,
+  "REFIT_GROWTH_BY": {
+   "log_por": 0.05
+  },
+  "CU_CENSORED": false,
+  "confirm": {
+   "on": true,
+   "days": {
+    "flaime_al": [
+     270,
+     300
+    ]
+   },
+   "top_k": 3,
+   "quant": 0.1
+  },
+  "calphad7": "calphad7-1",
+  "DEFER_SIMS": true,
+  "BOFN7_RELEASE": true
+ },
+ "rec": [
+  {
+   "flaime_al": {
+    "day": 120.0,
+    "best_true": 0.5365,
+    "rows": {
+     "ys": 5,
+     "log_el": 5,
+     "log_por": 13,
+     "log_crack": 13
+    },
+    "n_new": 2,
+    "n_capped": 1,
+    "rec_conf": null,
+    "rec": {
+     "design": 32,
+     "mean": 0.0,
+     "q": 0.0,
+     "p_feas": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "true_parts": [
+      0.0
+     ]
+    },
+    "rec_q": {
+     "design": 32,
+     "mean": 0.0,
+     "q": 0.0,
+     "p_feas": 0.0,
+     "n": 1,
+     "true": 0.0,
+     "true_parts": [
+      0.0
+     ]
+    },
+    "top5": [
+     [
+      32,
+      0.0,
+      0.0,
+      1
+     ],
+     [
+      40,
+      0.0,
+      0.0,
+      1
+     ]
+    ],
+    "cpu_s": 0.99
+   },
+   "onr_cu": {
+    "day": 120.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 0,
+     "log_el": 0,
+     "log_rate": 0,
+     "log_por": 4,
+     "log_crack": 4
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 150.0,
+    "best_true": 0.5783,
+    "rows": {
+     "ys": 14,
+     "log_el": 14,
+     "log_por": 21,
+     "log_crack": 21
+    },
+    "n_new": 10,
+    "n_capped": 1,
+    "rec_conf": null,
+    "rec": {
+     "design": 73,
+     "mean": 0.5792,
+     "q": 0.5427,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.5783,
+     "true_parts": [
+      0.5783
+     ]
+    },
+    "rec_q": {
+     "design": 73,
+     "mean": 0.5792,
+     "q": 0.5427,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.5783,
+     "true_parts": [
+      0.5783
+     ]
+    },
+    "top5": [
+     [
+      73,
+      0.5792,
+      0.5427,
+      1
+     ],
+     [
+      60,
+      0.4939,
+      0.4771,
+      1
+     ],
+     [
+      69,
+      0.4471,
+      0.0,
+      1
+     ],
+     [
+      50,
+      0.3618,
+      0.274,
+      1
+     ],
+     [
+      48,
+      0.1381,
+      0.0,
+      1
+     ]
+    ],
+    "cpu_s": 1.54
+   },
+   "onr_cu": {
+    "day": 150.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 0,
+     "log_el": 0,
+     "log_rate": 0,
+     "log_por": 8,
+     "log_crack": 8
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 180.0,
+    "best_true": 0.7441,
+    "rows": {
+     "ys": 22,
+     "log_el": 22,
+     "log_por": 33,
+     "log_crack": 33
+    },
+    "n_new": 18,
+    "n_capped": 1,
+    "rec_conf": null,
+    "rec": {
+     "design": 96,
+     "mean": 0.8826,
+     "q": 0.8581,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7441,
+     "true_parts": [
+      0.7441
+     ]
+    },
+    "rec_q": {
+     "design": 96,
+     "mean": 0.8826,
+     "q": 0.8581,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7441,
+     "true_parts": [
+      0.7441
+     ]
+    },
+    "top5": [
+     [
+      96,
+      0.8826,
+      0.8581,
+      1
+     ],
+     [
+      88,
+      0.712,
+      0.6976,
+      1
+     ],
+     [
+      102,
+      0.6869,
+      0.667,
+      1
+     ],
+     [
+      81,
+      0.6717,
+      0.65,
+      1
+     ],
+     [
+      73,
+      0.5795,
+      0.5508,
+      1
+     ]
+    ],
+    "cpu_s": 2.01
+   },
+   "onr_cu": {
+    "day": 180.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 0,
+     "log_el": 0,
+     "log_rate": 0,
+     "log_por": 12,
+     "log_crack": 12
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 210.0,
+    "best_true": 0.7441,
+    "rows": {
+     "ys": 30,
+     "log_el": 30,
+     "log_por": 39,
+     "log_crack": 39
+    },
+    "n_new": 26,
+    "n_capped": 1,
+    "rec_conf": null,
+    "rec": {
+     "design": 96,
+     "mean": 0.8748,
+     "q": 0.8531,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7441,
+     "true_parts": [
+      0.7441
+     ]
+    },
+    "rec_q": {
+     "design": 96,
+     "mean": 0.8748,
+     "q": 0.8531,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7441,
+     "true_parts": [
+      0.7441
+     ]
+    },
+    "top5": [
+     [
+      96,
+      0.8748,
+      0.8531,
+      1
+     ],
+     [
+      127,
+      0.7585,
+      0.7379,
+      1
+     ],
+     [
+      113,
+      0.7582,
+      0.7429,
+      1
+     ],
+     [
+      88,
+      0.7137,
+      0.6978,
+      1
+     ],
+     [
+      102,
+      0.6824,
+      0.6625,
+      1
+     ]
+    ],
+    "cpu_s": 2.63
+   },
+   "onr_cu": {
+    "day": 210.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 0,
+     "log_el": 0,
+     "log_rate": 0,
+     "log_por": 16,
+     "log_crack": 16
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 240.0,
+    "best_true": 0.773,
+    "rows": {
+     "ys": 37,
+     "log_el": 37,
+     "log_por": 48,
+     "log_crack": 48
+    },
+    "n_new": 33,
+    "n_capped": 1,
+    "rec_conf": null,
+    "rec": {
+     "design": 96,
+     "mean": 0.8677,
+     "q": 0.8485,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7441,
+     "true_parts": [
+      0.7441
+     ]
+    },
+    "rec_q": {
+     "design": 96,
+     "mean": 0.8677,
+     "q": 0.8485,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7441,
+     "true_parts": [
+      0.7441
+     ]
+    },
+    "top5": [
+     [
+      96,
+      0.8677,
+      0.8485,
+      1
+     ],
+     [
+      127,
+      0.7584,
+      0.7399,
+      1
+     ],
+     [
+      113,
+      0.7579,
+      0.7423,
+      1
+     ],
+     [
+      129,
+      0.7397,
+      0.7214,
+      1
+     ],
+     [
+      88,
+      0.7104,
+      0.6967,
+      1
+     ]
+    ],
+    "cpu_s": 2.43
+   },
+   "onr_cu": {
+    "day": 240.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 0,
+     "log_el": 0,
+     "log_rate": 0,
+     "log_por": 20,
+     "log_crack": 20
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 270.0,
+    "best_true": 0.7947,
+    "rows": {
+     "ys": 45,
+     "log_el": 45,
+     "log_por": 58,
+     "log_crack": 58
+    },
+    "n_new": 41,
+    "n_capped": 1,
+    "rec_conf": null,
+    "rec": {
+     "design": 96,
+     "mean": 0.7709,
+     "q": 0.7443,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7441,
+     "true_parts": [
+      0.7441
+     ]
+    },
+    "rec_q": {
+     "design": 96,
+     "mean": 0.7709,
+     "q": 0.7443,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7441,
+     "true_parts": [
+      0.7441
+     ]
+    },
+    "top5": [
+     [
+      96,
+      0.7709,
+      0.7443,
+      1
+     ],
+     [
+      167,
+      0.765,
+      0.7313,
+      1
+     ],
+     [
+      185,
+      0.7646,
+      0.7241,
+      1
+     ],
+     [
+      175,
+      0.7597,
+      0.7234,
+      1
+     ],
+     [
+      150,
+      0.7572,
+      0.7261,
+      1
+     ]
+    ],
+    "cpu_s": 2.39
+   },
+   "onr_cu": {
+    "day": 270.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 0,
+     "log_el": 0,
+     "log_rate": 0,
+     "log_por": 20,
+     "log_crack": 20
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 300.0,
+    "best_true": 0.7957,
+    "rows": {
+     "ys": 56,
+     "log_el": 56,
+     "log_por": 68,
+     "log_crack": 68
+    },
+    "n_new": 50,
+    "n_capped": 1,
+    "rec_conf": {
+     "design": 185,
+     "mean": 0.7689,
+     "q": 0.7723,
+     "p_feas": 0.9678,
+     "n": 2,
+     "true": 0.7633,
+     "true_parts": [
+      0.7632,
+      0.7633
+     ]
+    },
+    "rec": {
+     "design": 96,
+     "mean": 0.8667,
+     "q": 0.8464,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7441,
+     "true_parts": [
+      0.7441
+     ]
+    },
+    "rec_q": {
+     "design": 96,
+     "mean": 0.8667,
+     "q": 0.8464,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.7441,
+     "true_parts": [
+      0.7441
+     ]
+    },
+    "top5": [
+     [
+      96,
+      0.8667,
+      0.8464,
+      1
+     ],
+     [
+      185,
+      0.7689,
+      0.7723,
+      2
+     ],
+     [
+      113,
+      0.7599,
+      0.7384,
+      1
+     ],
+     [
+      160,
+      0.7416,
+      0.7216,
+      1
+     ],
+     [
+      167,
+      0.7407,
+      0.7321,
+      2
+     ]
+    ],
+    "cpu_s": 2.15
+   },
+   "onr_cu": {
+    "day": 300.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 0,
+     "log_el": 0,
+     "log_rate": 0,
+     "log_por": 25,
+     "log_crack": 25
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 330.0,
+    "best_true": 0.8096,
+    "rows": {
+     "ys": 66,
+     "log_el": 66,
+     "log_por": 80,
+     "log_crack": 80
+    },
+    "n_new": 56,
+    "n_capped": 1,
+    "rec_conf": {
+     "design": 96,
+     "mean": 0.7971,
+     "q": 0.764,
+     "p_feas": 1.0,
+     "n": 2,
+     "true": 0.7437,
+     "true_parts": [
+      0.7441,
+      0.7433
+     ]
+    },
+    "rec": {
+     "design": 96,
+     "mean": 0.7971,
+     "q": 0.764,
+     "p_feas": 1.0,
+     "n": 2,
+     "true": 0.7437,
+     "true_parts": [
+      0.7441,
+      0.7433
+     ]
+    },
+    "rec_q": {
+     "design": 96,
+     "mean": 0.7971,
+     "q": 0.764,
+     "p_feas": 1.0,
+     "n": 2,
+     "true": 0.7437,
+     "true_parts": [
+      0.7441,
+      0.7433
+     ]
+    },
+    "top5": [
+     [
+      96,
+      0.7971,
+      0.764,
+      2
+     ],
+     [
+      133,
+      0.7656,
+      0.7607,
+      1
+     ],
+     [
+      167,
+      0.7505,
+      0.7208,
+      2
+     ],
+     [
+      181,
+      0.7499,
+      0.7245,
+      1
+     ],
+     [
+      150,
+      0.7467,
+      0.7101,
+      1
+     ]
+    ],
+    "cpu_s": 1.39
+   },
+   "onr_cu": {
+    "day": 330.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 0,
+     "log_el": 0,
+     "log_rate": 0,
+     "log_por": 29,
+     "log_crack": 29
+    },
+    "n_new": 0,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  },
+  {
+   "flaime_al": {
+    "day": 365.0,
+    "best_true": 0.8096,
+    "rows": {
+     "ys": 74,
+     "log_el": 74,
+     "log_por": 88,
+     "log_crack": 88
+    },
+    "n_new": 64,
+    "n_capped": 1,
+    "rec_conf": {
+     "design": 96,
+     "mean": 0.8058,
+     "q": 0.773,
+     "p_feas": 0.9971,
+     "n": 2,
+     "true": 0.7437,
+     "true_parts": [
+      0.7441,
+      0.7433
+     ]
+    },
+    "rec": {
+     "design": 248,
+     "mean": 0.8912,
+     "q": 0.8658,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.741,
+     "true_parts": [
+      0.741
+     ]
+    },
+    "rec_q": {
+     "design": 248,
+     "mean": 0.8912,
+     "q": 0.8658,
+     "p_feas": 1.0,
+     "n": 1,
+     "true": 0.741,
+     "true_parts": [
+      0.741
+     ]
+    },
+    "top5": [
+     [
+      248,
+      0.8912,
+      0.8658,
+      1
+     ],
+     [
+      269,
+      0.8144,
+      0.7563,
+      1
+     ],
+     [
+      96,
+      0.8058,
+      0.773,
+      2
+     ],
+     [
+      222,
+      0.7734,
+      0.7217,
+      1
+     ],
+     [
+      185,
+      0.7603,
+      0.7277,
+      2
+     ]
+    ],
+    "cpu_s": 1.65
+   },
+   "onr_cu": {
+    "day": 365.0,
+    "best_true": 0.0,
+    "rows": {
+     "ys": 1,
+     "log_el": 1,
+     "log_rate": 1,
+     "log_por": 34,
+     "log_crack": 34
+    },
+    "n_new": 1,
+    "n_capped": 0,
+    "rec": null,
+    "rec_q": null,
+    "rec_conf": null,
+    "why": "fewer than 2 rows of a quantity, or no new alloy tested",
+    "cpu_s": 0.0
+   }
+  }
+ ],
+ "confirm": [
+  {
+   "day": 270.0,
+   "campaign": "flaime_al",
+   "rows": {
+    "ys": 45,
+    "log_el": 45,
+    "log_por": 58,
+    "log_crack": 58
+   },
+   "n_new": 41,
+   "n_capped": 1,
+   "sent": [
+    {
+     "design": 96,
+     "how": "same lot",
+     "kind": "print",
+     "lot": 97,
+     "of_build": 106,
+     "mean": 0.7709,
+     "q": 0.7443,
+     "p_feas": 1.0,
+     "n_tests": 1,
+     "true_before": 0.7441,
+     "true_parts_before": [
+      0.7441
+     ]
+    },
+    {
+     "design": 167,
+     "how": "same lot",
+     "kind": "print",
+     "lot": 168,
+     "of_build": 189,
+     "mean": 0.765,
+     "q": 0.7313,
+     "p_feas": 1.0,
+     "n_tests": 1,
+     "true_before": 0.775,
+     "true_parts_before": [
+      0.775
+     ]
+    },
+    {
+     "design": 185,
+     "how": "same lot",
+     "kind": "print",
+     "lot": 186,
+     "of_build": 195,
+     "mean": 0.7646,
+     "q": 0.7241,
+     "p_feas": 1.0,
+     "n_tests": 1,
+     "true_before": 0.7632,
+     "true_parts_before": [
+      0.7632
+     ]
+    }
+   ],
+   "cpu_s": 2.48
+  },
+  {
+   "day": 300.0,
+   "campaign": "flaime_al",
+   "rows": {
+    "ys": 56,
+    "log_el": 56,
+    "log_por": 68,
+    "log_crack": 68
+   },
+   "n_new": 50,
+   "n_capped": 1,
+   "sent": [
+    {
+     "design": 113,
+     "how": "same lot",
+     "kind": "print",
+     "lot": 114,
+     "of_build": 123,
+     "mean": 0.7599,
+     "q": 0.7384,
+     "p_feas": 1.0,
+     "n_tests": 1,
+     "true_before": 0.6915,
+     "true_parts_before": [
+      0.6915
+     ]
+    },
+    {
+     "design": 160,
+     "how": "same lot",
+     "kind": "print",
+     "lot": 161,
+     "of_build": 177,
+     "mean": 0.7416,
+     "q": 0.7216,
+     "p_feas": 1.0,
+     "n_tests": 1,
+     "true_before": 0.7261,
+     "true_parts_before": [
+      0.7261
+     ]
+    },
+    {
+     "design": 129,
+     "how": "same lot",
+     "kind": "print",
+     "lot": 130,
+     "of_build": 147,
+     "mean": 0.7362,
+     "q": 0.7157,
+     "p_feas": 1.0,
+     "n_tests": 1,
+     "true_before": 0.7307,
+     "true_parts_before": [
+      0.7307
+     ]
+    }
+   ],
+   "cpu_s": 2.16
+  }
+ ],
+ "outcome": {
+  "flaime_al": [
+   {
+    "day_sent": 270.0,
+    "design": 96,
+    "builds": [
+     {
+      "build": 247,
+      "rel_density": 0.99819,
+      "crack": 0.0972,
+      "tested": true,
+      "measured_u": 0.0,
+      "true_u": 0.7433
+     }
+    ],
+    "t_sent_h": 6480.0
+   },
+   {
+    "day_sent": 270.0,
+    "design": 167,
+    "builds": [
+     {
+      "build": 216,
+      "rel_density": 0.99535,
+      "crack": 0.0507,
+      "tested": true,
+      "measured_u": 0.0,
+      "true_u": 0.7745
+     }
+    ],
+    "t_sent_h": 6480.0
+   },
+   {
+    "day_sent": 270.0,
+    "design": 185,
+    "builds": [
+     {
+      "build": 215,
+      "rel_density": 0.9955,
+      "crack": 0.0,
+      "tested": true,
+      "measured_u": 0.8006,
+      "true_u": 0.7633
+     }
+    ],
+    "t_sent_h": 6480.0
+   },
+   {
+    "day_sent": 300.0,
+    "design": 113,
+    "builds": [
+     {
+      "build": 236,
+      "rel_density": 0.99521,
+      "crack": 0.0,
+      "tested": true,
+      "measured_u": 0.5796,
+      "true_u": 0.6908
+     }
+    ],
+    "t_sent_h": 7200.0
+   },
+   {
+    "day_sent": 300.0,
+    "design": 160,
+    "builds": [
+     {
+      "build": 237,
+      "rel_density": 0.99612,
+      "crack": 0.0,
+      "tested": true,
+      "measured_u": 0.7796,
+      "true_u": 0.7255
+     }
+    ],
+    "t_sent_h": 7200.0
+   },
+   {
+    "day_sent": 300.0,
+    "design": 129,
+    "builds": [
+     {
+      "build": 238,
+      "rel_density": 0.99679,
+      "crack": 0.0,
+      "tested": true,
+      "measured_u": 0.6066,
+      "true_u": 0.729
+     }
+    ],
+    "t_sent_h": 7200.0
+   }
+  ]
+ },
+ "cpu_hook_s": 22.0,
+ "cpu_run_s": 4701.8
+}

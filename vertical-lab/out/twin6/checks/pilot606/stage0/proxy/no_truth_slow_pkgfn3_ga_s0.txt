@@ -1,0 +1,7 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[pkgfn3_ga]
+1 passed, 28 deselected in 180.47s (0:03:00)
+CPU 182.06+0.38 s wall 182.46 s maxrss 779064 KB
+exit 0

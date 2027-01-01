@@ -1,0 +1,4 @@
+{"restart": 1, "day": 164.0, "vmsize_mb": 4816.0, "cap_mb": 7812.5, "bytes": 7135880, "wall_s": 820.4, "cpu_s": 880.7, "job_wall_s": 822.4, "VmPeak_MB": 4901.8, "VmSize_MB": 4830.5, "VmHWM_MB": 4124.6, "VmRSS_MB": 4053.7}
+{"restart": 2, "day": 219.0, "vmsize_mb": 4787.2, "cap_mb": 7812.5, "bytes": 7961572, "wall_s": 875.7, "cpu_s": 947.0, "job_wall_s": 1699.8, "VmPeak_MB": 4916.2, "VmSize_MB": 4808.2, "VmHWM_MB": 4127.9, "VmRSS_MB": 4019.6}
+{"restart": 3, "day": 256.0, "vmsize_mb": 5342.5, "cap_mb": 7812.5, "bytes": 11684424, "wall_s": 4078.4, "cpu_s": 4132.2, "job_wall_s": 5779.8, "VmPeak_MB": 5860.8, "VmSize_MB": 5322.7, "VmHWM_MB": 5067.0, "VmRSS_MB": 4529.2}
+{"restart": 4, "day": 287.0, "vmsize_mb": 4692.1, "cap_mb": 7812.5, "bytes": 21401520, "wall_s": 5093.9, "cpu_s": 5187.0, "job_wall_s": 10875.7, "VmPeak_MB": 5345.1, "VmSize_MB": 4711.1, "VmHWM_MB": 4553.9, "VmRSS_MB": 3920.0}

@@ -1,0 +1,24 @@
+r7 d214.292: 52 picks, 10.1 cpu s
+   best_f           n 8 feasible 2  log acq: seed 0 -10.87, seeds 1-4 -10.88, 1024 draws -10.90
+   full             n 8 feasible 0  log acq: seed 0 -10.69, seeds 1-4 -11.10, 1024 draws -10.97
+   full_capped      n 4 feasible 0  log acq: seed 0 -10.78, seeds 1-4 -10.93, 1024 draws -10.88
+   no_density       n 8 feasible 7  log acq: seed 0 -14.53, seeds 1-4 -13.76, 1024 draws -13.78
+   no_made          n 8 feasible 0  log acq: seed 0 -12.45, seeds 1-4 -12.77, 1024 draws -12.69
+   score_gp         n 8 feasible 8  log acq: seed 0 -14.46, seeds 1-4 -20.03, 1024 draws -14.91
+   score_gp_tested  n 8 feasible 1  log acq: seed 0 -15.04, seeds 1-4 -32.88, 1024 draws -16.53
+r7 d270.458: 52 picks, 10.2 cpu s
+   best_f           n 8 feasible 3  log acq: seed 0 -13.42, seeds 1-4 -17.11, 1024 draws -14.11
+   full             n 8 feasible 5  log acq: seed 0 -11.90, seeds 1-4 -12.47, 1024 draws -12.40
+   full_capped      n 4 feasible 4  log acq: seed 0 -12.30, seeds 1-4 -12.69, 1024 draws -12.66
+   no_density       n 8 feasible 0  log acq: seed 0 -25.78, seeds 1-4 -31.11, 1024 draws -18.07
+   no_made          n 8 feasible 6  log acq: seed 0 -12.30, seeds 1-4 -14.77, 1024 draws -13.10
+   score_gp         n 8 feasible 7  log acq: seed 0 -26.37, seeds 1-4 -28.34, 1024 draws -21.08
+   score_gp_tested  n 8 feasible 8  log acq: seed 0 -12.91, seeds 1-4 -13.66, 1024 draws -13.66
+r7 d330: 52 picks, 19.3 cpu s
+   best_f           n 8 feasible 7  log acq: seed 0 -44.63, seeds 1-4 -43.31, 1024 draws -39.18
+   full             n 8 feasible 0  log acq: seed 0 -13.77, seeds 1-4 -33.26, 1024 draws -15.72
+   full_capped      n 4 feasible 3  log acq: seed 0 -23.31, seeds 1-4 -29.28, 1024 draws -18.67
+   no_density       n 8 feasible 1  log acq: seed 0 -29.83, seeds 1-4 -32.30, 1024 draws -24.98
+   no_made          n 8 feasible 0  log acq: seed 0 -15.17, seeds 1-4 -32.91, 1024 draws -17.07
+   score_gp         n 8 feasible 3  log acq: seed 0 -48.20, seeds 1-4 -48.30, 1024 draws -44.40
+   score_gp_tested  n 8 feasible 2  log acq: seed 0 -47.76, seeds 1-4 -46.76, 1024 draws -43.89

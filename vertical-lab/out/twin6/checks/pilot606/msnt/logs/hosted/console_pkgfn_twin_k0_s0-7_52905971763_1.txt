@@ -1,0 +1,8 @@
+05:22:58 done /home/runner/work/_temp/out/pkgfn_twin_k0_s0-7/results/k0/pkgfn_twin_s0.json cpu 833.3s wall 834.0s
+05:44:03 done /home/runner/work/_temp/out/pkgfn_twin_k0_s0-7/results/k0/pkgfn_twin_s1.json cpu 1260.3s wall 1261.3s
+06:07:31 done /home/runner/work/_temp/out/pkgfn_twin_k0_s0-7/results/k0/pkgfn_twin_s2.json cpu 1402.9s wall 1404.0s
+06:22:13 done /home/runner/work/_temp/out/pkgfn_twin_k0_s0-7/results/k0/pkgfn_twin_s3.json cpu 878.4s wall 879.0s
+06:40:43 done /home/runner/work/_temp/out/pkgfn_twin_k0_s0-7/results/k0/pkgfn_twin_s4.json cpu 1106.1s wall 1107.0s
+06:55:00 done /home/runner/work/_temp/out/pkgfn_twin_k0_s0-7/results/k0/pkgfn_twin_s5.json cpu 852.1s wall 852.9s
+07:13:50 done /home/runner/work/_temp/out/pkgfn_twin_k0_s0-7/results/k0/pkgfn_twin_s6.json cpu 1125.7s wall 1126.5s
+07:29:40 done /home/runner/work/_temp/out/pkgfn_twin_k0_s0-7/results/k0/pkgfn_twin_s7.json cpu 946.0s wall 946.6s

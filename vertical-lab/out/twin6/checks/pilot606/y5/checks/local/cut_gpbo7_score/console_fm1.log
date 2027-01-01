@@ -1,0 +1,8 @@
+$ /tmp/venv606/bin/python /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py vertical gpbo7_score 0 365 /tmp/c606/cut_gpbo7_score/fm1 fast=1 models=30 prune=1 fit_max=0 node_cap=0 gate_rows=900 hours=5.0 fast_map=1 save_every=0 name=vertical_gpbo7_score_s0_fm1
+# cap 5.7 GB, limit 19440 s
+vertical_gpbo7_score_s0_fm1: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (5859 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 0.0, 'rec_days': [120, 150, 180, 210, 240, 270, 300, 330, 365], 'models': 30, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'fast_map': True, 'prune': True, 'fit_max': 0, 'gate_rows': 900, 'pin': '', 'threads': 1, 'node_cap': 0}
+confirm day 300 flaime_al: 689 (same lot), 646 (same lot), 683 (same lot)
+confirm day 330 flaime_al: 955 (same lot), 896 (same lot), 722 (same lot)
+flaime_al best_new 0.8265200631171714 tested 414
+onr_cu best_new 0.0 tested 1
+written vertical_gpbo7_score_s0_fm1 cpu_run_s 811.3 hook 82.2 {'VmPeak_MB': 1757.5, 'VmSize_MB': 1693.4, 'VmHWM_MB': 1249.2, 'VmRSS_MB': 1185.1}

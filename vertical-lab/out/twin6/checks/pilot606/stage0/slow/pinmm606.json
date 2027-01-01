@@ -1,0 +1,35 @@
+{
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "runs": [
+  {
+   "pin": "portable",
+   "state": "portable",
+   "late": false,
+   "MKL_CBWR": "COMPATIBLE",
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "R": 4.97,
+   "sample": 5.61,
+   "chol": 4.08
+  },
+  {
+   "pin": "avx2",
+   "state": "avx2",
+   "late": false,
+   "MKL_CBWR": null,
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "R": 19.58,
+   "sample": 29.05,
+   "chol": 8.67
+  },
+  {
+   "pin": "off",
+   "state": "off",
+   "late": false,
+   "MKL_CBWR": null,
+   "ATEN_CPU_CAPABILITY": null,
+   "R": 19.08,
+   "sample": 28.59,
+   "chol": 8.68
+  }
+ ]
+}

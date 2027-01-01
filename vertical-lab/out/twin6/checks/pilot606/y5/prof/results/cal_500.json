@@ -1,0 +1,78 @@
+{
+ "state": "vertical_gpbo7_cal_s0.d365.ckpt.xz",
+ "N": 500,
+ "kind": "gpbo7_cal",
+ "pin": {
+  "pin": "portable",
+  "late": false
+ },
+ "parts": [
+  "acq"
+ ],
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "load_s": 3.36,
+ "cond_s": {
+  "ys": 0.05,
+  "log_el": 0.05,
+  "log_por": 0.37,
+  "log_crack": 0.06
+ },
+ "rows": {
+  "ys": 443,
+  "log_el": 443,
+  "log_por": 500,
+  "log_crack": 500
+ },
+ "kinds": {
+  "ys": "SingleTaskGP",
+  "log_el": "SingleTaskGP",
+  "log_por": "FullyBayesianSingleTaskGP",
+  "log_crack": "SingleTaskGP"
+ },
+ "acq_build_s": 23.59,
+ "prunes": [
+  {
+   "n_in": 493,
+   "n_out": 151,
+   "s": 12.934
+  },
+  {
+   "n_in": 443,
+   "n_out": 143,
+   "s": 10.329
+  },
+  {
+   "n_in": 493,
+   "n_out": 151,
+   "s": 12.59
+  },
+  {
+   "n_in": 443,
+   "n_out": 143,
+   "s": 10.413
+  }
+ ],
+ "n_base_kept": 149,
+ "n_pend": 6,
+ "chunk": 8,
+ "acq_botorch_per_cand_s": 0.30124,
+ "acq_botorch_n": 64,
+ "fast_engaged": true,
+ "fast_chunk": 64,
+ "acq_fast_per_cand_s": 0.00488,
+ "fast_stats": {
+  "fast": 1,
+  "slow": 1,
+  "fallback": 0,
+  "checked": 1,
+  "mismatch": 0,
+  "max_abs_obj": 0.0,
+  "max_rel_obj": 0.0,
+  "max_abs_samples": 6.712639333272818e-10,
+  "map_dup": 3,
+  "map_nodup": 0,
+  "slow_cpu_s": 0.5291183100000012
+ },
+ "acq_fast_vs_botorch_max_abs": 4.681197651734692e-10,
+ "total_cpu_s": 72.9
+}

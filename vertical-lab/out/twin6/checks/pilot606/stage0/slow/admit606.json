@@ -1,0 +1,80 @@
+{
+ "ckpt": "/tmp/slow/vertical_gpbo7_cal_s6.ckpt.xz",
+ "picks": "/tmp/slow/fw_picks_now.jsonl",
+ "n_standin": 9,
+ "from_hour": 8616.0,
+ "days": {
+  "359": {
+   "calls": 24,
+   "full": 8,
+   "hours": [
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    16.0
+   ],
+   "admitted_new": 23,
+   "rejected_new": 28
+  },
+  "360": {
+   "calls": 23,
+   "full": 1,
+   "hours": [
+    16.0
+   ],
+   "admitted_new": 3,
+   "rejected_new": 30
+  },
+  "361": {
+   "calls": 24,
+   "full": 1,
+   "hours": [
+    16.0
+   ],
+   "admitted_new": 0,
+   "rejected_new": 40
+  },
+  "362": {
+   "calls": 23,
+   "full": 1,
+   "hours": [
+    10.0
+   ],
+   "admitted_new": 3,
+   "rejected_new": 15
+  },
+  "363": {
+   "calls": 21,
+   "full": 1,
+   "hours": [
+    10.0
+   ],
+   "admitted_new": 4,
+   "rejected_new": 33
+  },
+  "364": {
+   "calls": 24,
+   "full": 1,
+   "hours": [
+    12.0
+   ],
+   "admitted_new": 2,
+   "rejected_new": 38
+  },
+  "365": {
+   "calls": 1,
+   "full": 0,
+   "hours": [],
+   "admitted_new": 0,
+   "rejected_new": 1
+  }
+ },
+ "searches_total": 13,
+ "cpu_s": 36.9,
+ "wall_s": 100.2,
+ "end": "dict"
+}

@@ -1,0 +1,2 @@
+vertical_tiered_s0_scrhalf 0
+vertical_tiered_s0_scrright 0

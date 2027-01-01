@@ -1,0 +1,2 @@
+vertical_gpbo7_s0_cf 0
+vertical_gpbo7_s0_nf 0

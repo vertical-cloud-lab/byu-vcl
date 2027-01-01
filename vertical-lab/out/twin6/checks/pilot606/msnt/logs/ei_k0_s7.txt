@@ -1,0 +1,25 @@
+05:10:18 start ei kappa=0 seed=7 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=2558
+05:10:27 ei_nofloor k0 s7 it 1 full $   4210 best -0.0306 0.3s
+05:10:27 ei_nofloor k0 s7 it 2 full $   8420 best -0.0170 0.4s
+05:10:27 ei_nofloor k0 s7 it 3 full $  12630 best 0.0001 0.4s
+05:10:27 ei_nofloor k0 s7 it 4 full $  16830 best 0.0001 0.4s
+05:10:27 ei_nofloor k0 s7 it 5 full $  21030 best 0.1109 0.5s
+05:10:27 ei_nofloor k0 s7 it 6 full $  25240 best 0.1109 0.4s
+05:10:27 ei_nofloor k0 s7 it 7 full $  29440 best 0.1109 0.4s
+05:10:27 ei_nofloor k0 s7 it 8 full $  33650 best 0.1109 0.3s
+05:10:27 ei_nofloor k0 s7 it 9 full $  37860 best 0.1109 0.4s
+05:10:27 ei_nofloor k0 s7 it 10 full $  42070 best 0.1109 0.3s
+05:10:27 ei_nofloor k0 s7 it 11 full $  46270 best 0.1474 0.5s
+05:10:27 ei_nofloor k0 s7 it 12 full $  50470 best 0.1525 0.4s
+05:10:27 ei_nofloor k0 s7 it 13 full $  54670 best 0.1565 0.3s
+05:10:27 ei_nofloor k0 s7 it 14 full $  58870 best 0.1565 0.4s
+05:10:27 ei_nofloor k0 s7 it 15 full $  63080 best 0.1565 0.4s
+05:10:27 ei_nofloor k0 s7 it 16 full $  67290 best 0.1565 0.4s
+05:10:27 ei_nofloor k0 s7 it 17 full $  71500 best 0.1565 0.4s
+05:10:27 ei_nofloor k0 s7 it 18 full $  75710 best 0.1565 0.4s
+05:10:27 ei_nofloor k0 s7 it 19 full $  79920 best 0.1565 0.4s
+05:10:27 ei_nofloor k0 s7 it 20 full $  84120 best 0.1664 0.3s
+05:10:27 ei_nofloor k0 s7 it 21 full $  88320 best 0.1664 0.4s
+05:10:27 ei_nofloor k0 s7 it 22 full $  92520 best 0.1664 0.4s
+05:10:27 ei_nofloor k0 s7 it 23 full $  96720 best 0.1990 0.4s
+05:10:27 done ei kappa=0 seed=7: final best 0.1990 spent $96720 cpu 8.9s wall 8.9s

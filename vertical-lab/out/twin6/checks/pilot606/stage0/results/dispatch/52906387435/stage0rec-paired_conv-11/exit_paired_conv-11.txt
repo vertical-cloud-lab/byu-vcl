@@ -1,0 +1,2 @@
+conventional_gpbo7_cal_s2 0
+conventional_gpbo7_cal_pn_s2 0

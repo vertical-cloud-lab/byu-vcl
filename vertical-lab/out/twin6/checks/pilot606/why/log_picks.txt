@@ -1,0 +1,5 @@
+vertical_gpbo7_s0 795 picks, 330 unmatched, 436 built
+vertical_gpbo7_s2 723 picks, 302 unmatched, 395 built
+vertical_gpbo7_s3 792 picks, 274 unmatched, 447 built
+conventional_gpbo7_s0 360 picks, 278 unmatched, 71 built
+conventional_gpbo7_s1 336 picks, 257 unmatched, 70 built

@@ -1,0 +1,6 @@
+conventional_bofn7_s7: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (7812 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True}
+confirm day 270 flaime_al: 118 (same lot), 148 (same lot), 120 (same lot)
+confirm day 300 flaime_al: 146 (same lot), 47 (new lot), 58 (same lot)
+flaime_al best_new 0.7849913660787683 tested 23
+onr_cu best_new 0.0 tested 1
+written conventional_bofn7_s7 cpu_run_s 2131.8 hook 23.7 {'VmPeak_MB': 1791.6, 'VmSize_MB': 1727.6, 'VmHWM_MB': 1273.8, 'VmRSS_MB': 1210.0}

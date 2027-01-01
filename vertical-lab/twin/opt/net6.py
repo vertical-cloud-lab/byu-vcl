@@ -212,6 +212,19 @@ class _Six:
 
     # ------------------------------------------------------------------------------------------ a large pool
     def sim_of(self, v, did):
+        """The open calculation's features for design ``did``: the result filed under that id, else (stage 0, PR 606,
+        2026-12-31) the result for the same composition on the lab's 0.001 wt% grid, from the view's results or from
+        the planner's memory of the results it chose its designs by (``admitted``).
+
+        Round 6's engine keyed a design by its composition alone, so the lot the planner made of a pool design had the
+        pool design's id, and the engine kept that design's result visible after the stream's pool moved on
+        (``Twin6._keep_visible``). Round 8's engine (``a7.lots``: a design keyed by composition and settings;
+        ``a7.ids``: the lab's designs numbered apart from the stream's) gives the lot a new lab id, which
+        ``_keep_visible`` doesn't recognize as a stream candidate, so the result was neither filed under the lab's id
+        nor kept, and the pool's eviction (8,192 designs) dropped it. ``_cands_al`` then skipped every lot, and stage
+        0's ``pkgfn3_ga`` printed nothing after its start (stage0/faults/faults_s0.md, fault 1). The open node is a
+        function of the composition alone (``bo7``, ``calphad7``), and ``bofn7.calphad`` already reads it by
+        composition. On round 6's engine both fallbacks find nothing the id lookup missed."""
         sims = v["sims"]
         key = (len(sims), v.get("sims_rev"), id(sims))
         if key != self._six_key:
@@ -220,6 +233,7 @@ class _Six:
                 if s["kind"] == kind:
                     idx[s["design"]] = s["out"]
             self._six, self._six_key = idx, key
+            self.__dict__.pop("_six_comp", None)     # the composition index, rebuilt on the next miss
             if len(self._sf) > 8 * len(idx) + 4096:
                 self._sf = {}
         f = self._sf.get(did)
@@ -227,12 +241,67 @@ class _Six:
             return f
         o = self._six.get(did)
         if o is None:
-            return None
+            o = self._sim_by_comp(v, did)
+        if o is None:
+            f = self._feat_by_comp(v, did)
+            if f is not None:
+                self._sf[did] = f
+            return f
         f = (np.array([min(1.3 * o["kou_K"] / 500, 2), (o["liquidus_C"] - 600) / 300]) if self.al else
              np.array([o["freezing_range_K"] / 200, o["beta_900"], o["kappa_700"] * 5,
                        (o["liquidus_C"] - 1000) / 300]))
         self._sf[did] = f
         return f
+
+    def _comp_key(self, comp):
+        return tuple(round(float(comp.get(e, 0.0)), 3) for e in self.space.elements)
+
+    def _sim_by_comp(self, v, did):
+        """``sim_of``'s fallback: the open result for ``did``'s composition from the view's results (an index built
+        once per state of ``v["sims"]``, over the results ``sim_of`` reads, the first in the list winning, leaving out
+        a result whose design the view no longer holds), else from the planner's memory (``admitted``), else None."""
+        designs = v["designs"]
+        if did not in designs:
+            return None
+        k = self._comp_key(designs[did])
+        cidx = self.__dict__.get("_six_comp")
+        if cidx is None:
+            cidx, kind = {}, self.sim_kind
+            for s in reversed(v["sims"]):
+                if s["kind"] == kind and s["design"] in designs:
+                    cidx[self._comp_key(designs[s["design"]])] = s["out"]
+            self._six_comp = cidx
+        o = cidx.get(k)
+        if o is None:
+            o = self.__dict__.get("_sim_mem", {}).get(k)
+        return o
+
+    def admitted(self, a):
+        """Stage 0 (PR 606, 2026-12-31): remember the open result of the design a new powder or DED screen was chosen
+        by (``_did``), keyed by its composition, so that the lab's own design made from it finds it after the stream
+        drops it (``sim_of``). The planner's own result, read when it chose the design; nothing else. If the result has
+        already left the view, the features ``sim_of`` cached for the design when it was read are remembered instead."""
+        did, d = a.get("_did"), a.get("design")
+        if did is not None and isinstance(d, dict) and a.get("kind") in ("powder", "blend_ded"):
+            k = self._comp_key(d)
+            o = self._six.get(did)
+            if o is not None:
+                self.__dict__.setdefault("_sim_mem", {}).setdefault(k, o)
+            else:
+                # the design was chosen by the features ``sim_of`` cached while its result was still in the view, and
+                # the stream has since dropped the result (the independent review, 2026-12-31: the automated check
+                # run's one lot never offered from day 123): remember those features instead
+                f = self._sf.get(did)
+                if f is not None:
+                    self.__dict__.setdefault("_sf_mem", {}).setdefault(k, f)
+        return super().admitted(a)
+
+    def _feat_by_comp(self, v, did):
+        """``sim_of``'s last fallback: the features remembered for ``did``'s composition (``admitted``), else None."""
+        mem = self.__dict__.get("_sf_mem")
+        if not mem or did not in v["designs"]:
+            return None
+        return mem.get(self._comp_key(v["designs"][did]))
 
     def _prescreen(self, v, free):
         px = self._px

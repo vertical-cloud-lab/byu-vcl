@@ -1,0 +1,24 @@
+00:51:49 start random_feasible kappa=1 seed=3 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=8535
+00:51:49 random_feasible k1 s3 $   4410 y -0.1581 best 0.0852 draws 21 rejected 20
+00:51:49 random_feasible k1 s3 $   8860 y -0.0826 best 0.0852 draws 46 rejected 44
+00:51:49 random_feasible k1 s3 $  13070 y 0.0493 best 0.0852 draws 47 rejected 44
+00:51:49 random_feasible k1 s3 $  17620 y -0.1757 best 0.0852 draws 82 rejected 78
+00:51:49 random_feasible k1 s3 $  22180 y -0.0976 best 0.0852 draws 118 rejected 113
+00:51:49 random_feasible k1 s3 $  26390 y -0.2294 best 0.0852 draws 119 rejected 113
+00:51:49 random_feasible k1 s3 $  31220 y -0.2597 best 0.0852 draws 182 rejected 175
+00:51:49 random_feasible k1 s3 $  35500 y -0.0521 best 0.0852 draws 190 rejected 182
+00:51:50 random_feasible k1 s3 $  39760 y 0.0545 best 0.0852 draws 196 rejected 187
+00:51:50 random_feasible k1 s3 $  44290 y -0.0880 best 0.0852 draws 229 rejected 219
+00:51:50 random_feasible k1 s3 $  48500 y -0.1183 best 0.0852 draws 230 rejected 219
+00:51:50 random_feasible k1 s3 $  52740 y -0.0018 best 0.0852 draws 234 rejected 222
+00:51:50 random_feasible k1 s3 $  56960 y -0.1500 best 0.0852 draws 236 rejected 223
+00:51:50 random_feasible k1 s3 $  61240 y -0.1872 best 0.0852 draws 244 rejected 230
+00:51:50 random_feasible k1 s3 $  65960 y -0.3129 best 0.0852 draws 296 rejected 281
+00:51:50 random_feasible k1 s3 $  70480 y 0.0200 best 0.0852 draws 328 rejected 312
+00:51:50 random_feasible k1 s3 $  74830 y -0.1949 best 0.0852 draws 343 rejected 326
+00:51:50 random_feasible k1 s3 $  79040 y -0.1264 best 0.0852 draws 344 rejected 326
+00:51:50 random_feasible k1 s3 $  83450 y -0.2153 best 0.0852 draws 365 rejected 346
+00:51:50 random_feasible k1 s3 $  87680 y -0.1236 best 0.0852 draws 368 rejected 348
+00:51:50 random_feasible k1 s3 $  91930 y -0.1939 best 0.0852 draws 373 rejected 352
+00:51:50 random_feasible k1 s3 $  96330 y 0.0516 best 0.0852 draws 393 rejected 371
+00:51:50 done random_feasible kappa=1 seed=3: final best 0.0852 spent $96330 cpu 0.1s wall 0.4s

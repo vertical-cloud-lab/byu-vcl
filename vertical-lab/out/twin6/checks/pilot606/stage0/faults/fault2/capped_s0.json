@@ -1,0 +1,28 @@
+{
+ "conventional_random_filtered_s0": {
+  "tested": 25,
+  "over_cap": 0,
+  "u_pos": 8,
+  "feasible": 10,
+  "B": 0.6877,
+  "R": 0.6511,
+  "fail": 0.6206896551724138,
+  "reached": false,
+  "days": 365.0,
+  "usd": 300000.0,
+  "cpu_h": 0.7679444444444444
+ },
+ "conventional_random_filtered_pn_s0": {
+  "tested": 25,
+  "over_cap": 0,
+  "u_pos": 7,
+  "feasible": 7,
+  "B": 0.7307,
+  "R": 0.7307,
+  "fail": 0.6774193548387096,
+  "reached": false,
+  "days": 365.0,
+  "usd": 300000.0,
+  "cpu_h": 0.732111111111111
+ }
+}

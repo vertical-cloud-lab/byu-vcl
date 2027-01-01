@@ -1,0 +1,325 @@
+{
+ "seed": 27,
+ "campaign": "onr_cu",
+ "oracle": 0.7782,
+ "oracle_k2": 0.7782,
+ "design": {
+  "Ni": 7.08304,
+  "Al": 6.32614,
+  "Fe": 1.65673,
+  "Mn": 2.91321,
+  "Cr": 0.0,
+  "Si": 0.0,
+  "Nb": 0.0,
+  "Ti": 0.19033,
+  "superheat_K": 50.0,
+  "pour_mbar": 400.0,
+  "amplitude": 0.3,
+  "P_W": 200.0,
+  "v_mm_min": 1500.0,
+  "feed_g_min": 2.92316
+ },
+ "open_liquidus_C": 1107.7,
+ "evals": 43457,
+ "cpu_s": 57.2,
+ "wall_s": 57.3,
+ "ga": [
+  {
+   "restart": 0,
+   "value": 0.7779,
+   "evals": 11508
+  },
+  {
+   "restart": 1,
+   "value": 0.77819,
+   "evals": 11510
+  },
+  {
+   "restart": 2,
+   "value": 0.7782,
+   "evals": 11518
+  },
+  {
+   "restart": 3,
+   "value": 0.7782,
+   "evals": 11517
+  }
+ ],
+ "climbs": [
+  {
+   "start": 0.7782,
+   "end": 0.7782
+  },
+  {
+   "start": 0.75637,
+   "end": 0.765
+  },
+  {
+   "start": 0.70468,
+   "end": 0.74838
+  },
+  {
+   "start": 0.69195,
+   "end": 0.74464
+  }
+ ],
+ "log": {
+  "starts": [
+   {
+    "what": "run round 7 vertical gpbo7 s3 (0.6230 at s3)",
+    "value": 0.56531
+   },
+   {
+    "what": "run round 7 vertical gpbo7 s3 (0.6230 at s3), at its true superheat",
+    "value": 0.56361
+   },
+   {
+    "what": "run round 7 vertical gpbo s3 (0.3713 at s3)",
+    "value": 0.35823
+   },
+   {
+    "what": "run round 7 vertical gpbo s3 (0.3713 at s3), at its true superheat",
+    "value": 0.35759
+   },
+   {
+    "what": "run round 8 conventional random_filtered s1 (0.3822 at s1)",
+    "value": 0.47239
+   },
+   {
+    "what": "run round 8 conventional random_filtered s1 (0.3822 at s1), at its true superheat",
+    "value": 0.47238
+   },
+   {
+    "what": "run round 8 conventional random_uniform s1 (0.4212 at s1)",
+    "value": 0.0
+   },
+   {
+    "what": "run round 8 conventional random_uniform s1 (0.4212 at s1), at its true superheat",
+    "value": 0.0
+   },
+   {
+    "what": "run round 8 vertical gpbo7 s2 (0.2810 at s2)",
+    "value": 0.0
+   },
+   {
+    "what": "run round 8 vertical gpbo7 s2 (0.2810 at s2), at its true superheat",
+    "value": 0.0
+   },
+   {
+    "what": "run round 8 vertical gpbo7 s3 (0.7346 at s3)",
+    "value": 0.71836
+   },
+   {
+    "what": "run round 8 vertical gpbo7 s3 (0.7346 at s3), at its true superheat",
+    "value": 0.71507
+   },
+   {
+    "what": "run round 8 vertical gpbo s1 (0.6180 at s1)",
+    "value": 0.61125
+   },
+   {
+    "what": "run round 8 vertical gpbo s1 (0.6180 at s1), at its true superheat",
+    "value": 0.60345
+   },
+   {
+    "what": "run round 8 vertical gpbo s2 (0.2810 at s2)",
+    "value": 0.0
+   },
+   {
+    "what": "run round 8 vertical gpbo s2 (0.2810 at s2), at its true superheat",
+    "value": 0.0
+   },
+   {
+    "what": "run round 8 vertical gpbo s3 (0.7044 at s3)",
+    "value": 0.72077
+   },
+   {
+    "what": "run round 8 vertical gpbo s3 (0.7044 at s3), at its true superheat",
+    "value": 0.71953
+   },
+   {
+    "what": "run issue 605 conventional bofn7 s1 (0.4174 at s1)",
+    "value": 0.43017
+   },
+   {
+    "what": "run issue 605 conventional bofn7 s1 (0.4174 at s1), at its true superheat",
+    "value": 0.43025
+   },
+   {
+    "what": "run issue 605 conventional random_uniform s1 (0.4033 at s1)",
+    "value": 0.41858
+   },
+   {
+    "what": "run issue 605 conventional random_uniform s1 (0.4033 at s1), at its true superheat",
+    "value": 0.41867
+   },
+   {
+    "what": "round 7's oracle design for seed 0",
+    "value": 0.75543
+   },
+   {
+    "what": "round 7's oracle design for seed 1",
+    "value": 0.0
+   },
+   {
+    "what": "round 7's oracle design for seed 2",
+    "value": 0.0
+   },
+   {
+    "what": "round 7's oracle design for seed 3",
+    "value": 0.75637
+   },
+   {
+    "what": "round 7's oracle design for seed 6",
+    "value": 0.0
+   }
+  ],
+  "random": {
+   "n": 6000,
+   "positive": 232,
+   "best": 0.70468
+  }
+ },
+ "top": [
+  {
+   "u": 0.7782,
+   "design": {
+    "Ni": 7.083,
+    "Al": 6.3261,
+    "Fe": 1.6567,
+    "Mn": 2.9132,
+    "Cr": 0.0,
+    "Si": 0.0,
+    "Nb": 0.0,
+    "Ti": 0.1903,
+    "superheat_K": 50.0,
+    "pour_mbar": 400.0,
+    "amplitude": 0.3,
+    "P_W": 200.0,
+    "v_mm_min": 1500.0,
+    "feed_g_min": 2.9232
+   }
+  },
+  {
+   "u": 0.7782,
+   "design": {
+    "Ni": 7.083,
+    "Al": 6.3261,
+    "Fe": 1.6567,
+    "Mn": 2.9146,
+    "Cr": 0.0,
+    "Si": 0.0,
+    "Nb": 0.0,
+    "Ti": 0.1903,
+    "superheat_K": 50.02,
+    "pour_mbar": 301.1128,
+    "amplitude": 0.385,
+    "P_W": 200.0262,
+    "v_mm_min": 1499.9085,
+    "feed_g_min": 2.9232
+   }
+  },
+  {
+   "u": 0.7782,
+   "design": {
+    "Ni": 7.083,
+    "Al": 6.3261,
+    "Fe": 1.6567,
+    "Mn": 2.9146,
+    "Cr": 0.0,
+    "Si": 0.0,
+    "Nb": 0.0,
+    "Ti": 0.1903,
+    "superheat_K": 50.02,
+    "pour_mbar": 301.1128,
+    "amplitude": 0.385,
+    "P_W": 200.0262,
+    "v_mm_min": 1499.9085,
+    "feed_g_min": 2.9232
+   }
+  },
+  {
+   "u": 0.7782,
+   "design": {
+    "Ni": 7.0845,
+    "Al": 6.3278,
+    "Fe": 1.6566,
+    "Mn": 2.9077,
+    "Cr": 0.0,
+    "Si": 0.0,
+    "Nb": 0.0,
+    "Ti": 0.1895,
+    "superheat_K": 50.0633,
+    "pour_mbar": 279.0618,
+    "amplitude": 0.4066,
+    "P_W": 200.0,
+    "v_mm_min": 1499.931,
+    "feed_g_min": 2.9432
+   }
+  },
+  {
+   "u": 0.7782,
+   "design": {
+    "Ni": 7.0849,
+    "Al": 6.3257,
+    "Fe": 1.6566,
+    "Mn": 2.9069,
+    "Cr": 0.0,
+    "Si": 0.0,
+    "Nb": 0.0,
+    "Ti": 0.1893,
+    "superheat_K": 50.1298,
+    "pour_mbar": 283.6053,
+    "amplitude": 0.4068,
+    "P_W": 200.0459,
+    "v_mm_min": 1499.9403,
+    "feed_g_min": 2.9417
+   }
+  }
+ ],
+ "budget": {
+  "N_RANDOM": 6000,
+  "N_GA": 4,
+  "GA_POP": 96,
+  "GA_GENS": 120,
+  "CLIMB_STEPS": 1500,
+  "TOP_CLIMB": 4,
+  "name": "big"
+ },
+ "references": {
+  "C71500 70-30 Cu-Ni": {
+   "utility": 0.0,
+   "proc": {
+    "superheat_K": 50.0,
+    "pour_mbar": 249.1429,
+    "amplitude": 0.3,
+    "P_W": 912.0556,
+    "v_mm_min": 565.4584,
+    "feed_g_min": 2.0
+   }
+  },
+  "C70600 90-10 Cu-Ni": {
+   "utility": 0.4459,
+   "proc": {
+    "superheat_K": 50.0,
+    "pour_mbar": 400.0,
+    "amplitude": 0.3,
+    "P_W": 200.0,
+    "v_mm_min": 1500.0,
+    "feed_g_min": 4.7593
+   }
+  },
+  "C95800 NAB": {
+   "utility": 0.54629,
+   "proc": {
+    "superheat_K": 250.0,
+    "pour_mbar": 400.0,
+    "amplitude": 0.3,
+    "P_W": 1000.0,
+    "v_mm_min": 200.0,
+    "feed_g_min": 4.2061
+   }
+  }
+ },
+ "references_cpu_s": 4.3
+}

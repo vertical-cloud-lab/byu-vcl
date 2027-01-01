@@ -1,0 +1,32 @@
+{
+ "state": "vertical_gpbo7_cal_s0.d365.ckpt.xz",
+ "N": 1500,
+ "kind": "gpbo7_cal",
+ "pin": {
+  "pin": "portable",
+  "late": false
+ },
+ "parts": [
+  "acq"
+ ],
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "load_s": 4.49,
+ "cond_s": {
+  "ys": 2.38,
+  "log_el": 2.23,
+  "log_por": 27.06,
+  "log_crack": 3.43
+ },
+ "rows": {
+  "ys": 1328,
+  "log_el": 1328,
+  "log_por": 1500,
+  "log_crack": 1500
+ },
+ "kinds": {
+  "ys": "SingleTaskGP",
+  "log_el": "SingleTaskGP",
+  "log_por": "FullyBayesianSingleTaskGP",
+  "log_crack": "SingleTaskGP"
+ }
+}

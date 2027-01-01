@@ -1,0 +1,62 @@
+day 300: 2 searches at hours [3.0, 13.0], pending [33, 34], s [912, 874] (sum 1785), day cpu 1841.0
+day 301: 1 searches at hours [2.0], pending [35], s [889] (sum 889), day cpu 889.0
+day 302: 1 searches at hours [2.0], pending [34], s [857] (sum 857), day cpu 856.9
+day 303: 1 searches at hours [2.0], pending [31], s [1046] (sum 1046), day cpu 1101.4
+day 304: 4 searches at hours [2.0, 14.0, 15.0, 23.0], pending [29, 27, 29, 30], s [1065, 1099, 1279, 1271] (sum 4714), day cpu 4690.2
+day 305: 1 searches at hours [23.0], pending [28], s [1290] (sum 1290), day cpu None
+day 306: 1 searches at hours [17.0], pending [27], s [1314] (sum 1314), day cpu 1313.9
+day 307: 1 searches at hours [8.0], pending [30], s [1271] (sum 1271), day cpu 1271.2
+day 308: 1 searches at hours [0.0], pending [32], s [1297] (sum 1297), day cpu 1296.4
+day 309: 4 searches at hours [0.0, 14.0, 15.0, 23.0], pending [30, 30, 33, 34], s [1498, 1496, 1363, 1251] (sum 5608), day cpu 5660.4
+day 310: 1 searches at hours [23.0], pending [31], s [1224] (sum 1224), day cpu 1224.2
+day 311: 1 searches at hours [15.0], pending [30], s [1084] (sum 1084), day cpu 1085.9
+day 312: 1 searches at hours [13.0], pending [28], s [1085] (sum 1085), day cpu 1086.7
+day 313: 2 searches at hours [3.0, 20.0], pending [27, 28], s [1074, 1226] (sum 2299), day cpu 2371.0
+day 314: 1 searches at hours [9.0], pending [28], s [1214] (sum 1214), day cpu None
+day 315: 2 searches at hours [1.0, 16.0], pending [28, 30], s [1117, 1099] (sum 2216), day cpu 2214.6
+day 316: 1 searches at hours [16.0], pending [27], s [1292] (sum 1292), day cpu 1290.8
+day 317: 3 searches at hours [2.0, 10.0, 18.0], pending [29, 29, 30], s [1262, 1276, 1132] (sum 3670), day cpu 3660.9
+day 318: 1 searches at hours [3.0], pending [32], s [1282] (sum 1282), day cpu 1278.2
+day 319: 7 searches at hours [3.0, 11.0, 12.0, 13.0, 14.0, 15.0, 23.0], pending [29, 31, 34, 36, 37, 40, 42], s [1278, 1138, 1113, 1266, 1379, 1385, 1379] (sum 8939), day cpu 8974.6
+day 320: 1 searches at hours [13.0], pending [43], s [1705] (sum 1705), day cpu None
+day 321: 1 searches at hours [5.0], pending [42], s [1628] (sum 1628), day cpu 1628.3
+day 322: 1 searches at hours [0.0], pending [41], s [1690] (sum 1690), day cpu 1688.7
+day 323: 1 searches at hours [0.0], pending [36], s [1751] (sum 1751), day cpu None
+day 324: 1 searches at hours [0.0], pending [36], s [1427] (sum 1427), day cpu 1538.5
+day 325: 1 searches at hours [0.0], pending [34], s [1250] (sum 1250), day cpu 1249.5
+day 326: 7 searches at hours [0.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0], pending [27, 28, 31, 34, 37, 40, 43], s [1170, 1263, 1418, 1463, 1389, 1677, 1377] (sum 9757), day cpu 5197.0
+day 327: 1 searches at hours [4.0], pending [43], s [1570] (sum 1570), day cpu None
+day 328: 2 searches at hours [5.0, 10.0], pending [38, 40], s [1341, 1211] (sum 2553), day cpu 2551.7
+day 329: 1 searches at hours [16.0], pending [36], s [1808] (sum 1808), day cpu None
+day 330: 1 searches at hours [17.0], pending [33], s [1529] (sum 1529), day cpu 1680.9
+day 331: 1 searches at hours [18.0], pending [33], s [1815] (sum 1815), day cpu 1810.5
+day 332: 1 searches at hours [19.0], pending [33], s [1790] (sum 1790), day cpu None
+day 333: 1 searches at hours [9.0], pending [36], s [1605] (sum 1605), day cpu 1605.3
+day 334: 0 searches at hours [], pending [], s [] (sum 0), day cpu 2.3
+day 335: 2 searches at hours [8.0, 14.0], pending [34, 37], s [1608, 1603] (sum 3211), day cpu 3207.2
+day 336: 1 searches at hours [11.0], pending [33], s [1512] (sum 1512), day cpu None
+day 337: 8 searches at hours [2.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 23.0], pending [30, 32, 34, 37, 40, 43, 46, 47], s [1622, 1606, 1615, 1712, 1707, 1720, 1896, 1916] (sum 13794), day cpu 13957.5
+day 338: 1 searches at hours [23.0], pending [47], s [999] (sum 999), day cpu None
+day 339: 1 searches at hours [23.0], pending [44], s [1161] (sum 1161), day cpu 1159.9
+day 340: 1 searches at hours [23.0], pending [41], s [1199] (sum 1199), day cpu 1196.0
+day 341: 0 searches at hours [], pending [], s [] (sum 0), day cpu 1.1
+day 342: 2 searches at hours [7.0, 15.0], pending [39, 41], s [1326, 1376] (sum 2703), day cpu 2693.5
+day 343: 1 searches at hours [17.0], pending [39], s [1218] (sum 1218), day cpu None
+day 344: 3 searches at hours [14.0, 15.0, 23.0], pending [38, 41, 42], s [1506, 1474, 1742] (sum 4722), day cpu 4796.4
+day 345: 0 searches at hours [], pending [], s [] (sum 0), day cpu None
+day 346: 2 searches at hours [1.0, 21.0], pending [39, 40], s [1545, 1621] (sum 3166), day cpu 3160.2
+day 347: 1 searches at hours [11.0], pending [42], s [2323] (sum 2323), day cpu None
+day 348: 1 searches at hours [2.0], pending [42], s [2381] (sum 2381), day cpu 2382.1
+day 349: 2 searches at hours [9.0, 20.0], pending [41, 42], s [2309, 2371] (sum 4679), day cpu None
+day 350: 1 searches at hours [15.0], pending [37], s [2840] (sum 2840), day cpu None
+day 351: 5 searches at hours [0.0, 12.0, 13.0, 14.0, 15.0], pending [39, 41, 43, 45, 48], s [2979, 2938, 2669, 2980, 3047] (sum 14613), day cpu 14579.3
+day 352: 1 searches at hours [1.0], pending [51], s [1976] (sum 1976), day cpu None
+day 353: 1 searches at hours [0.0], pending [49], s [1903] (sum 1903), day cpu None
+day 354: 1 searches at hours [1.0], pending [43], s [1799] (sum 1799), day cpu None
+day 355: 1 searches at hours [4.0], pending [41], s [2037] (sum 2037), day cpu 238.3
+day 356: 2 searches at hours [9.0, 13.0], pending [40, 43], s [2081, 1984] (sum 4065), day cpu 2026.1
+day 357: 1 searches at hours [14.0], pending [43], s [2055] (sum 2055), day cpu None
+day 358: 3 searches at hours [10.0, 11.0, 12.0], pending [44, 47, 50], s [2865, 2542, 2760] (sum 8167), day cpu 6112.4
+day 359: 5 searches at hours [4.0, 5.0, 6.0, 7.0, 8.0], pending [50, 52, 55, 58, 60], s [2811, 3361, 3444, 3297, 4000] (sum 16914), day cpu None
+burst days (2+ searches an hour apart): [319, 326, 337, 351, 358, 359] | repeated records: 9
+{"mean_searches_per_day": 1.75, "mean_wall_per_search_s": 1673, "max_searches_in_a_day": 8}

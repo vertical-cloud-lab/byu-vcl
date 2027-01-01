@@ -1,0 +1,25 @@
+01:55:36 start saasbo kappa=0 seed=0 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=28497
+01:56:15 saasbo k0 s0 it  1 $   4210 y -0.3000 best 0.1417 logNEI -2.03 bound 7 fit 18.7s acq 2.6s
+01:56:43 saasbo k0 s0 it  2 $   8420 y 0.0404 best 0.1417 logNEI -2.13 bound 5 fit 12.5s acq 2.8s
+01:57:09 saasbo k0 s0 it  3 $  12630 y 0.0034 best 0.1417 logNEI -2.94 bound 5 fit 12.2s acq 2.9s
+01:57:41 saasbo k0 s0 it  4 $  16840 y -0.1334 best 0.1417 logNEI -2.99 bound 3 fit 13.7s acq 3.7s
+01:58:11 saasbo k0 s0 it  5 $  21050 y -0.0373 best 0.1417 logNEI -3.53 bound 4 fit 13.8s acq 3.4s
+01:58:40 saasbo k0 s0 it  6 $  25260 y 0.0447 best 0.1417 logNEI -3.53 bound 2 fit 14.0s acq 3.1s
+01:59:07 saasbo k0 s0 it  7 $  29470 y -0.2412 best 0.1417 logNEI -3.80 bound 3 fit 13.8s acq 2.8s
+01:59:38 saasbo k0 s0 it  8 $  33680 y -0.0282 best 0.1417 logNEI -3.57 bound 2 fit 13.6s acq 3.6s
+02:00:10 saasbo k0 s0 it  9 $  37890 y 0.0220 best 0.1417 logNEI -3.53 bound 3 fit 14.5s acq 3.2s
+02:00:45 saasbo k0 s0 it 10 $  42100 y 0.0125 best 0.1417 logNEI -3.97 bound 3 fit 15.1s acq 3.4s
+02:01:23 saasbo k0 s0 it 11 $  46310 y -0.0900 best 0.1417 logNEI -4.15 bound 5 fit 15.8s acq 3.1s
+02:02:04 saasbo k0 s0 it 12 $  50520 y -0.1917 best 0.1417 logNEI -4.55 bound 4 fit 17.7s acq 3.7s
+02:02:49 saasbo k0 s0 it 13 $  54730 y 0.0911 best 0.1417 logNEI -4.43 bound 2 fit 18.5s acq 4.1s
+02:03:36 saasbo k0 s0 it 14 $  58940 y 0.1334 best 0.1417 logNEI -4.94 bound 2 fit 19.6s acq 3.9s
+02:04:19 saasbo k0 s0 it 15 $  63150 y -0.0426 best 0.1417 logNEI -4.68 bound 1 fit 19.4s acq 4.1s
+02:05:04 saasbo k0 s0 it 16 $  67360 y -0.0426 best 0.1417 logNEI -4.29 bound 5 fit 19.7s acq 4.0s
+02:05:50 saasbo k0 s0 it 17 $  71570 y 0.1231 best 0.1417 logNEI -4.59 bound 1 fit 19.6s acq 4.2s
+02:06:36 saasbo k0 s0 it 18 $  75780 y 0.3026 best 0.3026 logNEI -4.52 bound 1 fit 20.5s acq 3.9s
+02:07:31 saasbo k0 s0 it 19 $  79990 y 0.0144 best 0.3026 logNEI -4.26 bound 3 fit 20.8s acq 4.3s
+02:08:22 saasbo k0 s0 it 20 $  84200 y 0.0771 best 0.3026 logNEI -5.02 bound 2 fit 22.2s acq 4.0s
+02:09:01 saasbo k0 s0 it 21 $  88410 y 0.2677 best 0.3026 logNEI -4.95 bound 2 fit 20.2s acq 3.3s
+02:09:37 saasbo k0 s0 it 22 $  92620 y 0.2084 best 0.3026 logNEI -4.94 bound 1 fit 20.2s acq 3.6s
+02:10:04 saasbo k0 s0 it 23 $  96830 y 0.3421 best 0.3421 logNEI -5.04 bound 2 fit 20.9s acq 3.1s
+02:10:04 done saasbo kappa=0 seed=0: final best 0.3421 spent $96830 cpu 477.7s wall 868.1s

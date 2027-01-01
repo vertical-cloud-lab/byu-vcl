@@ -1,0 +1,479 @@
+...FF....F                                                               [100%]
+=================================== FAILURES ===================================
+________________ test_model_decision_reads_no_truth[gpbo7_cal] _________________
+
+arm = 'gpbo7_cal'
+
+    @pytest.mark.skipif(not SLOW, reason="the first aluminum view with three tests takes the engine 60+ simulated days "
+                                          "(NO_TRUTH_SLOW=1)")
+    @pytest.mark.parametrize("arm", [a for a in MODEL_ARMS if a in ARMS])
+    def test_model_decision_reads_no_truth(arm):
+        if arm == "pkgfn_authors":
+            pytest.importorskip("twin.opt.pkgfn_authors_s0")
+            os.environ.setdefault("PKGFN_AUTHORS_TRY", "1")     # built for the check, though not ready for a campaign
+        v, tw = informative_view()
+        assert v is not None, "no aluminum view with three tests"
+>       recs = decide_on_view(arm, v, tw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+twin/tests/test_no_truth.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+twin/tests/test_no_truth.py:570: in decide_on_view
+    w.final_scan()
+twin/tests/test_no_truth.py:427: in final_scan
+    s = Scan(self.hidden()).walk(p, "planner")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <twin.tests.test_no_truth.Scan object at 0x7f2ee3408160>
+root = <twin.opt.arms606.GPBO7Cal object at 0x7f2ee19757f0>, path = 'planner'
+max_depth = 40
+
+    def walk(self, root, path="planner", max_depth=40):
+        seen = set()
+        stack = [(root, path, 0)]
+        n = 0
+        while stack:
+            o, p, dpt = stack.pop()
+            if id(o) in seen or isinstance(o, LEAF) or dpt > max_depth:
+                continue
+            seen.add(id(o))
+            n += 1
+            if n > self.MAX_NODES:
+                self.hits.append((p, f"scan stopped at {self.MAX_NODES} objects"))
+                return self
+            if getattr(o, "_no_truth_watch", False):          # this test's own wrappers (``Watch.wrap``)
+                continue
+            w = self.what(o)
+            if w is not None:
+                self.hits.append((p, w))
+                continue
+            try:
+                import torch
+                if isinstance(o, torch.Tensor):
+                    continue
+            except ImportError:                              # pragma: no cover
+                pass
+            kids = []
+            if isinstance(o, dict):
+                for k, x in o.items():
+                    bk = _bad_key(k)
+                    if bk is not None:
+                        self.hits.append((f"{p}[{k!r}]", f"a key naming the truth ({bk})"))
+                        continue
+                    kids.append((x, f"{p}[{k!r}]"))
+                    if not isinstance(k, LEAF):
+                        kids.append((k, f"{p}<key>"))
+            elif isinstance(o, (list, tuple, set, frozenset)):
+                kids = [(x, f"{p}[{i}]") for i, x in enumerate(o)]
+            elif isinstance(o, types.MethodType):
+                kids = [(o.__self__, f"{p}.__self__"), (o.__func__, f"{p}.__func__")]
+            elif isinstance(o, types.FunctionType):
+                for i, c in enumerate(o.__closure__ or ()):
+                    try:
+                        kids.append((c.cell_contents, f"{p}.<closure {i}>"))
+                    except ValueError:
+                        pass
+                kids += [(o.__defaults__, f"{p}.__defaults__"), (o.__kwdefaults__, f"{p}.__kwdefaults__")]
+            elif isinstance(o, functools.partial):
+                kids = [(o.func, f"{p}.func"), (o.args, f"{p}.args"), (o.keywords, f"{p}.keywords")]
+            elif isinstance(o, types.ModuleType):
+                continue                                     # a module's code is not data the planner holds
+            if not isinstance(o, (types.FunctionType, types.MethodType, functools.partial)):
+                # an object's attributes, a container subclass's too (round 6's lazy design maps, ``round6._Lazy``,
+                # are dicts that held the campaign as ``_camp``: ``v["designs"]._camp.truth``)
+                d = getattr(o, "__dict__", None)
+                if isinstance(d, dict):
+                    kids += [(x, f"{p}.{k}") for k, x in d.items()]
+                for s in getattr(type(o), "__slots__", ()) or ():
+>                   if isinstance(s, str) and hasattr(o, s):
+                                              ^^^^^^^^^^^^^
+E                   TypeError: descriptor '__weakref__' for 'ArrayImpl' objects doesn't apply to a 'jaxlib._jax.ArrayImpl' object
+
+twin/tests/test_no_truth.py:209: TypeError
+_________________ test_model_decision_reads_no_truth[saasbo7] __________________
+
+arm = 'saasbo7'
+
+    @pytest.mark.skipif(not SLOW, reason="the first aluminum view with three tests takes the engine 60+ simulated days "
+                                          "(NO_TRUTH_SLOW=1)")
+    @pytest.mark.parametrize("arm", [a for a in MODEL_ARMS if a in ARMS])
+    def test_model_decision_reads_no_truth(arm):
+        if arm == "pkgfn_authors":
+            pytest.importorskip("twin.opt.pkgfn_authors_s0")
+            os.environ.setdefault("PKGFN_AUTHORS_TRY", "1")     # built for the check, though not ready for a campaign
+        v, tw = informative_view()
+        assert v is not None, "no aluminum view with three tests"
+>       recs = decide_on_view(arm, v, tw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+twin/tests/test_no_truth.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+twin/tests/test_no_truth.py:570: in decide_on_view
+    w.final_scan()
+twin/tests/test_no_truth.py:427: in final_scan
+    s = Scan(self.hidden()).walk(p, "planner")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <twin.tests.test_no_truth.Scan object at 0x7f2e80a48a50>
+root = <twin.opt.bo7._saas_cls.<locals>.SAASBO7 object at 0x7f2ee1993230>
+path = 'planner', max_depth = 40
+
+    def walk(self, root, path="planner", max_depth=40):
+        seen = set()
+        stack = [(root, path, 0)]
+        n = 0
+        while stack:
+            o, p, dpt = stack.pop()
+            if id(o) in seen or isinstance(o, LEAF) or dpt > max_depth:
+                continue
+            seen.add(id(o))
+            n += 1
+            if n > self.MAX_NODES:
+                self.hits.append((p, f"scan stopped at {self.MAX_NODES} objects"))
+                return self
+            if getattr(o, "_no_truth_watch", False):          # this test's own wrappers (``Watch.wrap``)
+                continue
+            w = self.what(o)
+            if w is not None:
+                self.hits.append((p, w))
+                continue
+            try:
+                import torch
+                if isinstance(o, torch.Tensor):
+                    continue
+            except ImportError:                              # pragma: no cover
+                pass
+            kids = []
+            if isinstance(o, dict):
+                for k, x in o.items():
+                    bk = _bad_key(k)
+                    if bk is not None:
+                        self.hits.append((f"{p}[{k!r}]", f"a key naming the truth ({bk})"))
+                        continue
+                    kids.append((x, f"{p}[{k!r}]"))
+                    if not isinstance(k, LEAF):
+                        kids.append((k, f"{p}<key>"))
+            elif isinstance(o, (list, tuple, set, frozenset)):
+                kids = [(x, f"{p}[{i}]") for i, x in enumerate(o)]
+            elif isinstance(o, types.MethodType):
+                kids = [(o.__self__, f"{p}.__self__"), (o.__func__, f"{p}.__func__")]
+            elif isinstance(o, types.FunctionType):
+                for i, c in enumerate(o.__closure__ or ()):
+                    try:
+                        kids.append((c.cell_contents, f"{p}.<closure {i}>"))
+                    except ValueError:
+                        pass
+                kids += [(o.__defaults__, f"{p}.__defaults__"), (o.__kwdefaults__, f"{p}.__kwdefaults__")]
+            elif isinstance(o, functools.partial):
+                kids = [(o.func, f"{p}.func"), (o.args, f"{p}.args"), (o.keywords, f"{p}.keywords")]
+            elif isinstance(o, types.ModuleType):
+                continue                                     # a module's code is not data the planner holds
+            if not isinstance(o, (types.FunctionType, types.MethodType, functools.partial)):
+                # an object's attributes, a container subclass's too (round 6's lazy design maps, ``round6._Lazy``,
+                # are dicts that held the campaign as ``_camp``: ``v["designs"]._camp.truth``)
+                d = getattr(o, "__dict__", None)
+                if isinstance(d, dict):
+                    kids += [(x, f"{p}.{k}") for k, x in d.items()]
+                for s in getattr(type(o), "__slots__", ()) or ():
+>                   if isinstance(s, str) and hasattr(o, s):
+                                              ^^^^^^^^^^^^^
+E                   TypeError: descriptor '__weakref__' for 'ArrayImpl' objects doesn't apply to a 'jaxlib._jax.ArrayImpl' object
+
+twin/tests/test_no_truth.py:209: TypeError
+______________ test_model_decision_reads_no_truth[pkgfn_authors] _______________
+
+arm = 'pkgfn_authors'
+
+    @pytest.mark.skipif(not SLOW, reason="the first aluminum view with three tests takes the engine 60+ simulated days "
+                                          "(NO_TRUTH_SLOW=1)")
+    @pytest.mark.parametrize("arm", [a for a in MODEL_ARMS if a in ARMS])
+    def test_model_decision_reads_no_truth(arm):
+        if arm == "pkgfn_authors":
+            pytest.importorskip("twin.opt.pkgfn_authors_s0")
+            os.environ.setdefault("PKGFN_AUTHORS_TRY", "1")     # built for the check, though not ready for a campaign
+        v, tw = informative_view()
+        assert v is not None, "no aluminum view with three tests"
+>       recs = decide_on_view(arm, v, tw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+twin/tests/test_no_truth.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+twin/tests/test_no_truth.py:569: in decide_on_view
+    p.propose(_with_calphad(v), 24)
+twin/tests/test_no_truth.py:392: in propose
+    acts = _o(v, n)
+           ^^^^^^^^
+twin/opt/bofn7.py:836: in propose
+    acts = self._propose(v, n)
+           ^^^^^^^^^^^^^^^^^^^
+twin/opt/pkgfn_authors_s0.py:498: in _propose
+    gcost["P"] = float(np.median(cost(np.array(Zp)))) if Zp else UNAVAILABLE
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+twin/opt/pkgfn_authors_s0.py:564: in pk_decide
+    warnings.simplefilter("ignore")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+algo = 'pKGFN', remaining_budget = inf
+problem = <twin.opt.pkgfn_authors_s0.TwinProblem object at 0x7f2ee3614980>
+model = <[AttributeError("'GaussianProcessNetwork' object has no attribute '_modules'") raised in repr()] GaussianProcessNetwork object at 0x7f2ee3614d70>
+best_obs_val = None, best_post_mean = tensor(0., dtype=torch.float64)
+best_design = tensor([[0.3582, 0.8891, 0.1369, 0.0481, 0.8114, 0.7736, 0.6021, 0.5565, 0.9744,
+         0.9335, 0.5696, 0.4243, 0.3821, 0.9320, 0.9097, 0.9155, 0.6898, 0.0229,
+         0.2713, 0.9827, 0.4750, 0.8183, 0.4831]], dtype=torch.float64)
+objective = GenericMCObjective(), impose_assump = True
+X_fantasies_candidates = tensor([[0.9270, 0.0717, 0.2899, 0.7739, 0.4897, 0.0857, 0.0197, 0.3439, 0.2744,
+         0.0978, 0.8186, 0.9805, 0.29...0.3821, 0.9320, 0.9097, 0.9155, 0.6898, 0.0229,
+         0.2713, 0.9827, 0.4750, 0.8183, 0.4831]], dtype=torch.float64)
+
+    def get_suggested_node_and_input(
+        algo: str,
+        remaining_budget: float,
+        problem: SyntheticTestFunction,
+        model: Model,
+        best_obs_val: Optional[float] = None,
+        best_post_mean: Optional[float] = None,
+        best_design: Optional[Tensor] = None,
+        objective: Optional[MCAcquisitionObjective] = None,
+        impose_assump: Optional[bool] = True,
+        X_fantasies_candidates: Optional[Tensor] = None,
+    ) -> Tuple[
+        Tensor, Optional[int], Optional[Union[List[Tensor], Tensor]], Optional[List[Tensor]]
+    ]:
+        """Optimize an acquisition function and return suggested node(s) and input to be evaluated
+    
+        Args:
+            algo (str): A string representing the name of the algorithm.
+            problem (SyntheticTestFunction): A function network test problem.
+            model (Model): A GaussianProcessNetwork class model
+            best_obs_val (Optional[Tensor], optional): A value of current best final node output found so far. Defaults to Float.
+    
+        Returns:
+            Tuple[Tensor, Optional[int], Optional[Union[List[Tensor], Tensor]], Optional[List[Tensor]]]:
+            A four-element tuple containing:
+                - A tensor of suggested input to be evaluated;
+                - A suggested node index to be evaluated;
+                - A list of acquisition function values for the optimal candidate at each node;
+                - A list of tensors of the optimal candidate for each node (for KGFN only, otherwise return None).
+        """
+        if algo == "Random":
+            new_x = (
+                torch.rand([1, problem.dim]) * (problem.bounds[1] - problem.bounds[0])
+                + problem.bounds[0]
+            )
+            return new_x, None, None, None
+    
+        elif algo == "EI":
+            acquisition_function = ExpectedImprovement(model=model, best_f=best_obs_val)
+            new_x, acqf_val = optimize_acqf(
+                acq_function=acquisition_function,
+                bounds=problem.bounds.to(torch.double),
+                q=1,
+                num_restarts=20,
+                raw_samples=100,
+                options={},
+            )
+            return new_x, None, acqf_val, None
+    
+        elif algo == "KG":
+            acquisition_function = vanillaKG(
+                model=model, num_fantasies=8, current_value=best_post_mean
+            )
+            new_x, acqf_val = botorch_optimize_acqf(
+                acq_function=acquisition_function,
+                bounds=problem.bounds.to(torch.double),
+                q=1,
+                num_restarts=20,
+                raw_samples=100,
+                options={},
+            )
+            return new_x, None, acqf_val, None
+    
+        elif algo == "KGFN":
+            if isinstance(problem, AckleyFunctionNetwork):
+                rad = 0.4
+            elif isinstance(problem, Freesolv3FunctionNetwork):
+                rad = 0.1
+            elif isinstance(problem, AckleyMatyasFunctionNetwork):
+                rad = 2
+            else:
+                rad = 0.2
+            logger.info(f"Generating initial points for Full-KGFN with radius: {rad}.")
+            X_fantasies_candidates_Lo = generate_X_fantasies_candidates_RaLo(
+                radius=rad,
+                no_random=0,
+                no_local=10,
+                problem=problem,
+                best_design=best_design,
+                include_best=True,
+            )
+            X_fantasies_candidates_TS = generate_X_fantasies_candidates_TS(
+                no_points=10,
+                model=model,
+                problem=problem,
+                objective=objective,
+            )
+            X_fantasies_candidates = torch.cat(
+                (X_fantasies_candidates_TS, X_fantasies_candidates_Lo), dim=0
+            )
+            acquisition_function = FullKnowledgeGradientFN(
+                d=problem.dim,
+                model=model,
+                problem_bounds=problem.bounds.to(torch.double),
+                X_fantasies_candidates=X_fantasies_candidates,
+                num_fantasies=8,
+                inner_sampler=SobolQMCNormalSampler(sample_shape=torch.Size([128])),
+                current_value=best_post_mean,
+            )
+            new_x, acqf_val = botorch_optimize_acqf(
+                acq_function=acquisition_function,
+                bounds=problem.bounds.to(torch.double),
+                q=1,
+                num_restarts=10 * problem.dim,
+                raw_samples=100 * problem.dim,
+                options={"batch_limit": 1},
+            )
+            return new_x, None, acqf_val, None
+    
+        elif algo == "pKGFN":
+            logger.info(f"Imposing upstream-downstream restriction: {impose_assump}")
+            node_candidate = []
+            node_best_acq_vals = []
+            if isinstance(problem, AckleyFunctionNetwork):
+                rad = 0.4
+            elif isinstance(problem, Freesolv3FunctionNetwork):
+                rad = 0.1
+            elif isinstance(problem, AckleyMatyasFunctionNetwork):
+                rad = 2
+            else:
+                rad = 0.2
+            logger.info(
+                f"Generating initial points for par-KGFN (Disc) with radius: {rad}."
+            )
+            X_fantasies_candidates_Lo = generate_X_fantasies_candidates_RaLo(
+                radius=rad,
+                no_random=0,
+                no_local=10,
+                problem=problem,
+                best_design=best_design,
+                include_best=True,
+            )
+            X_fantasies_candidates_TS = generate_X_fantasies_candidates_TS(
+                no_points=10,
+                model=model,
+                problem=problem,
+                objective=objective,
+            )
+            X_fantasies_candidates = torch.cat(
+                (X_fantasies_candidates_TS, X_fantasies_candidates_Lo), dim=0
+            )
+            for j in model.node_groups:
+                eval_cost = [problem.node_costs[k] for k in j]
+                eval_cost = sum(eval_cost)
+                logger.info(f"Starting DKGFN optimization at node {j}")
+                if remaining_budget < eval_cost:
+                    acqf_val = -torch.inf
+                    node_candidate.append([])
+                else:
+                    t0 = time.time()
+                    X_evaluation_mask = torch.zeros(problem.n_nodes, dtype=int)
+                    X_evaluation_mask[j] = 1
+                    acq_function = PartialKnowledgeGradientFN(
+                        model=model,
+                        d=problem.dim,
+                        q=1,
+                        node_dim=problem.node_dims[j[0]],
+                        num_fantasies=8,
+                        X_fantasies_candidates=X_fantasies_candidates,
+                        problem_bounds=problem.bounds,
+                        objective=objective,
+                        X_evaluation_mask=X_evaluation_mask,
+                        inner_sampler=SobolQMCNormalSampler(torch.Size([64])),
+                        current_value=best_post_mean,
+                    )
+                    candidate, acqf_val = optimize_discrete_acqf_for_function_network(
+                        acq_function=acq_function,
+                        bounds=problem.bounds.to(**tkwargs),
+                        parent_bounds=problem.parent_bounds,
+                        num_restarts=problem.dim * 10,
+                        raw_samples=problem.dim * 100,
+                        impose_assump=impose_assump,
+                    )
+                    del acq_function
+                    gc.collect()
+                    logger.info(
+                        f"Best candidate {candidate} for node {j} with acqf_val (before divided by cost) {acqf_val:.4f}"
+                    )
+                    logger.info(
+                        f"pKGFN optimization at node {j} took {time.time()-t0:.4f} seconds"
+                    )
+                    node_candidate.append(candidate)
+>               node_best_acq_vals.append(acqf_val / eval_cost)
+                                          ^^^^^^^^^^^^^^^^^^^^
+E               ZeroDivisionError: division by zero
+
+twin/opt/vendor_pkgfn/partial_kgfn/run_one_trial_pkgfn.py:246: ZeroDivisionError
+=============================== warnings summary ===============================
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_score]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_ei]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_cal]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[saasbo7]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7_noreuse]
+  /home/runner/.local/lib/python3.14/site-packages/botorch/models/utils/assorted.py:279: InputDataWarning: Data (outcome observations) is not standardized (std = tensor([0.5038], dtype=torch.float64), mean = tensor([0.5500], dtype=torch.float64)).Please consider scaling the input to zero mean and unit variance.
+    check_standardization(Y=train_Y, raise_on_fail=raise_on_fail)
+
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_score]
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/arms606.py:121: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)), np.array(D.made[1]))
+
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_ei]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_cal]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[saasbo7]
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bo7.py:856: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)),
+
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7]
+twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7_noreuse]
+  /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bofn7.py:714: UserInputWarning: Using an input transform with `SingleTaskVariationalGP`. If this model is trained in minibatches, a input transform with learnable parameters would update its parameters for each minibatch, which is undesirable. If you do intend to train in minibatches, we recommend you not use a input transform and instead pre-transform your whole data set before fitting the model.
+    mw = self.made_m.update(np.array(D.made[0]) if D.made[0] else np.zeros((0, self.dom.d)), np.array(D.made[1]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_score]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_ei]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[bofn7_noreuse]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[random_filtered]
+PASSED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[pkgfn3_ga]
+FAILED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[gpbo7_cal] - TypeError: descriptor '__weakref__' for 'ArrayImpl' objects doesn't apply to a 'jaxlib._jax.ArrayImpl' object
+FAILED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[saasbo7] - TypeError: descriptor '__weakref__' for 'ArrayImpl' objects doesn't apply to a 'jaxlib._jax.ArrayImpl' object
+FAILED twin/tests/test_no_truth.py::test_model_decision_reads_no_truth[pkgfn_authors] - ZeroDivisionError: division by zero
+3 failed, 7 passed, 18 deselected, 12 warnings in 1101.62s (0:18:21)
+Command exited with non-zero status 1
+	Command being timed: "timeout 7000 python -m pytest twin/tests/test_no_truth.py -q -rA -p no:cacheprovider -k model_decision"
+	User time (seconds): 768.80
+	System time (seconds): 44.29
+	Percent of CPU this job got: 73%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:28.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2896100
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 15981945
+	Voluntary context switches: 38601
+	Involuntary context switches: 308431
+	Swaps: 0
+	File system inputs: 248
+	File system outputs: 208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

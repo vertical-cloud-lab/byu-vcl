@@ -1,0 +1,27 @@
+search 1 hour 8620.0: orig idx 251, picks equal True, state bitwise True, cpu 219.44 s (without checks 172.49), orig wall 2811.1039 s
+   pick 1: z equal True (max diff 0), value cut -14.330373630812694 orig -14.33037363081304 (diff 3.46e-13)
+   pick 2: z equal True (max diff 0), value cut -14.427887574298008 orig -14.427887569036198 (diff -5.26e-09)
+   pick 3: z equal True (max diff 0), value cut -15.068294231373851 orig -15.068294231374352 (diff 5.01e-13)
+search 2 hour 8621.0: orig idx 252, picks equal True, state bitwise True, cpu 212.33 s (without checks 168.96), orig wall 3361.4504 s
+   pick 1: z equal True (max diff 0), value cut -14.610981720791713 orig -14.610981720793177 (diff 1.46e-12)
+   pick 2: z equal True (max diff 0), value cut -15.201256650660037 orig -15.201256650660037 (diff 0)
+   pick 3: z equal True (max diff 0), value cut -15.206404888202576 orig -15.206404888202576 (diff 0)
+search 3 hour 8622.0: orig idx 253, picks equal True, state bitwise True, cpu 217.28 s (without checks 169.71), orig wall 3444.3868 s
+   pick 1: z equal True (max diff 0), value cut -14.982798992652206 orig -14.982798992652778 (diff 5.72e-13)
+   pick 2: z equal True (max diff 0), value cut -14.655515576807648 orig -14.6555155760799 (diff -7.28e-10)
+   pick 3: z equal True (max diff 0), value cut -14.45767899936131 orig -14.457678999362368 (diff 1.06e-12)
+search 4 hour 8623.0: orig idx 254, picks equal True, state bitwise True, cpu 223.26 s (without checks 177.31), orig wall 3297.2926 s
+   pick 1: z equal True (max diff 0), value cut -15.391226888386704 orig -15.391226888385859 (diff -8.46e-13)
+   pick 2: z equal True (max diff 0), value cut -15.744662958964 orig -15.744662958964533 (diff 5.33e-13)
+   pick 3: z equal True (max diff 0), value cut -14.676841783837828 orig -14.676841783836618 (diff -1.21e-12)
+search 5 hour 8624.0: orig idx 255, picks equal True, state bitwise True, cpu 223.63 s (without checks 175.09), orig wall 3999.965 s
+   pick 1: z equal True (max diff 0), value cut -15.301028565137994 orig -15.301028565137994 (diff 0)
+   pick 2: z equal True (max diff 0), value cut -15.715444780400606 orig -15.715444772536305 (diff -7.86e-09)
+   pick 3: z equal True (max diff 0), value cut -15.836880611198747 orig -15.836880611200328 (diff 1.58e-12)
+search 6 hour 8625.0: orig idx None, picks equal None, state bitwise None, cpu 374.49 s (without checks 327.91), orig wall None s
+search 7 hour 8626.0: orig idx None, picks equal None, state bitwise None, cpu 222.16 s (without checks 174.62), orig wall None s
+shadow: {'max_abs_obj': 7.786892242123145e-10, 'max_rel_obj': 8.943455684100237e-10, 'max_abs_samples': 5.3890232720732456e-08, 'checked_calls': 56, 'fast_calls': 763, 'fallbacks': 0, 'CHECK': 16}
+ranks: {'run': 'fast1', 'pick': 1, 'n_scored': 2526, 'n_distinct': 2526, 'min_gap': 6.643574579356937e-13, 'min_gap_top10': 6.643574579356937e-13}
+ranks: {'run': 'fast1', 'pick': 2, 'n_scored': 997, 'n_distinct': 997, 'min_gap': 1.90075510886345e-09, 'min_gap_top10': 1.90075510886345e-09}
+ranks: {'run': 'fast1', 'pick': 3, 'n_scored': 1010, 'n_distinct': 1010, 'min_gap': 6.394884621840902e-13, 'min_gap_top10': 6.394884621840902e-13}
+replay: {'run': 'fast1', 'snap': 'snap1.pkl', 'picks_bitwise_equal_forward': [True, True, True], 'cpu_s': 178.19}

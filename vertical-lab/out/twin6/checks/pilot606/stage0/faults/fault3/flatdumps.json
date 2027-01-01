@@ -1,0 +1,570 @@
+{
+ "conventional_bofn7_noreuse_s0": {
+  "flaime_al": {
+   "dumps": 120,
+   "decisions": 120,
+   "flat": []
+  },
+  "onr_cu": {
+   "dumps": 6,
+   "decisions": 6,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_pn_s0": {
+  "flaime_al": {
+   "dumps": 123,
+   "decisions": 123,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_pn_s1": {
+  "flaime_al": {
+   "dumps": 103,
+   "decisions": 103,
+   "flat": []
+  },
+  "onr_cu": {
+   "dumps": 17,
+   "decisions": 17,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_pn_s2": {
+  "flaime_al": {
+   "dumps": 99,
+   "decisions": 99,
+   "flat": []
+  },
+  "onr_cu": {
+   "dumps": 3,
+   "decisions": 3,
+   "flat": [
+    [
+     "d00000",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00000",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00000",
+     "log_rate",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00001",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00001",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00001",
+     "log_rate",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00002",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00002",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00002",
+     "log_rate",
+     3,
+     [
+      "log_crack"
+     ]
+    ]
+   ]
+  }
+ },
+ "conventional_bofn7_pn_s3": {
+  "flaime_al": {
+   "dumps": 119,
+   "decisions": 119,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_pn_s4": {
+  "flaime_al": {
+   "dumps": 144,
+   "decisions": 144,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_pn_s5": {
+  "flaime_al": {
+   "dumps": 132,
+   "decisions": 132,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_pn_s6": {
+  "flaime_al": {
+   "dumps": 61,
+   "decisions": 61,
+   "flat": []
+  },
+  "onr_cu": {
+   "dumps": 14,
+   "decisions": 14,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_pn_s7": {
+  "flaime_al": {
+   "dumps": 89,
+   "decisions": 89,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_s0": {
+  "flaime_al": {
+   "dumps": 124,
+   "decisions": 124,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_s1": {
+  "flaime_al": {
+   "dumps": 116,
+   "decisions": 116,
+   "flat": []
+  },
+  "onr_cu": {
+   "dumps": 19,
+   "decisions": 19,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_s2": {
+  "flaime_al": {
+   "dumps": 122,
+   "decisions": 122,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_s3": {
+  "flaime_al": {
+   "dumps": 128,
+   "decisions": 128,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_s4": {
+  "flaime_al": {
+   "dumps": 119,
+   "decisions": 119,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_s5": {
+  "flaime_al": {
+   "dumps": 115,
+   "decisions": 115,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_s6": {
+  "flaime_al": {
+   "dumps": 63,
+   "decisions": 63,
+   "flat": []
+  },
+  "onr_cu": {
+   "dumps": 14,
+   "decisions": 14,
+   "flat": []
+  }
+ },
+ "conventional_bofn7_s7": {
+  "flaime_al": {
+   "dumps": 83,
+   "decisions": 83,
+   "flat": []
+  }
+ },
+ "vertical_bofn7_noreuse_s0_d240": {
+  "flaime_al": {
+   "dumps": 69,
+   "decisions": 69,
+   "flat": []
+  }
+ },
+ "vertical_bofn7_pn_s0_d240": {
+  "flaime_al": {
+   "dumps": 100,
+   "decisions": 100,
+   "flat": []
+  }
+ },
+ "vertical_bofn7_pn_s1_d240": {
+  "flaime_al": {
+   "dumps": 146,
+   "decisions": 146,
+   "flat": []
+  },
+  "onr_cu": {
+   "dumps": 3,
+   "decisions": 3,
+   "flat": []
+  }
+ },
+ "vertical_bofn7_pn_s2_d240": {
+  "flaime_al": {
+   "dumps": 107,
+   "decisions": 107,
+   "flat": []
+  }
+ },
+ "vertical_bofn7_pn_s3_d240": {
+  "flaime_al": {
+   "dumps": 115,
+   "decisions": 115,
+   "flat": [
+    [
+     "d00000",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00000",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00001",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00001",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00002",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00002",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00003",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00003",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00004",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00004",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00005",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00005",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00006",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00006",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00007",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00007",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00008",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00008",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00009",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00009",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00010",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00010",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00011",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00011",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00012",
+     "ys",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00012",
+     "log_el",
+     3,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00013",
+     "ys",
+     4,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00013",
+     "log_el",
+     4,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00014",
+     "ys",
+     4,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00014",
+     "log_el",
+     4,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00015",
+     "ys",
+     4,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00015",
+     "log_el",
+     4,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00016",
+     "ys",
+     5,
+     [
+      "log_crack"
+     ]
+    ],
+    [
+     "d00016",
+     "log_el",
+     5,
+     [
+      "log_crack"
+     ]
+    ]
+   ]
+  }
+ },
+ "vertical_bofn7_s0_d240": {
+  "flaime_al": {
+   "dumps": 72,
+   "decisions": 72,
+   "flat": []
+  }
+ },
+ "vertical_bofn7_s1_d240": {
+  "flaime_al": {
+   "dumps": 150,
+   "decisions": 150,
+   "flat": []
+  },
+  "onr_cu": {
+   "dumps": 7,
+   "decisions": 7,
+   "flat": []
+  }
+ },
+ "vertical_bofn7_s2_d240": {
+  "flaime_al": {
+   "dumps": 119,
+   "decisions": 119,
+   "flat": []
+  }
+ },
+ "vertical_bofn7_s3_d240": {
+  "flaime_al": {
+   "dumps": 92,
+   "decisions": 92,
+   "flat": []
+  }
+ }
+}

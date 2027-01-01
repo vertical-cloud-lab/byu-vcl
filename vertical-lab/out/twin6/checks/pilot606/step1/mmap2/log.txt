@@ -1,0 +1,5 @@
+r6c_vertical_parallel_bofn7_generous_s0_a7-edge,lots,targets,ids,keyed,routes 1373.6 s
+flaime_al best_new 0.5573276374427756 tested 13
+onr_cu best_new 0.0 tested 1
+written vertical_bofn7_s0 cpu_run_s 1252.1 hook 8.9
+memory {'VmPeak_MB': 2049.7, 'VmSize_MB': 1985.7, 'VmHWM_MB': 1506.4, 'VmRSS_MB': 1442.6}

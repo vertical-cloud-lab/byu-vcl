@@ -1,0 +1,34 @@
+04:45:19 start bofn_reuse kappa=1 seed=15 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=45090
+04:45:27 bofn_reuse k1 s15 it  1 full  $   4210 best 0.1199 logEI -1.88 bound 4/7 6.8s
+04:45:34 bofn_reuse k1 s15 it  2 reuse $   6910 best 0.1199 logEI -3.44 bound 2/2 7.1s
+04:45:41 bofn_reuse k1 s15 it  3 full  $  11120 best 0.1199 logEI -3.33 bound 2/7 7.3s
+04:45:51 bofn_reuse k1 s15 it  4 reuse $  13820 best 0.1199 logEI -3.85 bound 2/2 9.7s
+04:46:00 bofn_reuse k1 s15 it  5 reuse $  16520 best 0.1199 logEI -3.92 bound 2/2 9.0s
+04:46:09 bofn_reuse k1 s15 it  6 full  $  20730 best 0.1199 logEI -3.81 bound 4/7 9.3s
+04:46:19 bofn_reuse k1 s15 it  7 reuse $  23430 best 0.1199 logEI -4.17 bound 2/2 10.4s
+04:46:31 bofn_reuse k1 s15 it  8 full  $  27640 best 0.1199 logEI -3.85 bound 5/7 12.0s
+04:46:47 bofn_reuse k1 s15 it  9 full  $  31850 best 0.1942 logEI -4.10 bound 2/7 15.8s
+04:47:02 bofn_reuse k1 s15 it 10 full  $  36060 best 0.1942 logEI -3.09 bound 2/7 15.1s
+04:47:24 bofn_reuse k1 s15 it 11 reuse $  38760 best 0.1942 logEI -3.53 bound 0/2 21.8s
+04:47:42 bofn_reuse k1 s15 it 12 full  $  42970 best 0.1942 logEI -4.38 bound 2/7 17.5s
+04:48:07 bofn_reuse k1 s15 it 13 reuse $  45670 best 0.1942 logEI -3.78 bound 0/2 25.5s
+04:48:28 bofn_reuse k1 s15 it 14 reuse $  48370 best 0.1942 logEI -5.36 bound 1/2 20.9s
+04:48:51 bofn_reuse k1 s15 it 15 reuse $  51070 best 0.1942 logEI -4.95 bound 0/2 22.8s
+04:49:12 bofn_reuse k1 s15 it 16 reuse $  53770 best 0.1942 logEI -5.10 bound 1/2 21.7s
+04:49:36 bofn_reuse k1 s15 it 17 full  $  57980 best 0.1942 logEI -5.31 bound 3/7 23.5s
+04:50:01 bofn_reuse k1 s15 it 18 full  $  62190 best 0.1942 logEI -5.15 bound 4/7 24.9s
+04:50:28 bofn_reuse k1 s15 it 19 reuse $  64890 best 0.1942 logEI -5.24 bound 2/2 27.1s
+04:50:54 bofn_reuse k1 s15 it 20 reuse $  67590 best 0.1942 logEI -5.69 bound 1/2 26.3s
+04:51:27 bofn_reuse k1 s15 it 21 reuse $  70290 best 0.1942 logEI -5.18 bound 0/2 32.7s
+04:51:58 bofn_reuse k1 s15 it 22 reuse $  72990 best 0.1942 logEI -5.43 bound 0/2 30.9s
+04:52:31 bofn_reuse k1 s15 it 23 reuse $  75690 best 0.1942 logEI -5.54 bound 1/2 33.3s
+04:53:04 bofn_reuse k1 s15 it 24 reuse $  78390 best 0.1942 logEI -5.77 bound 2/2 32.8s
+04:53:39 bofn_reuse k1 s15 it 25 reuse $  81090 best 0.2139 logEI -5.78 bound 0/2 34.9s
+04:54:14 bofn_reuse k1 s15 it 26 reuse $  83790 best 0.2139 logEI -6.03 bound 0/2 35.3s
+04:54:50 bofn_reuse k1 s15 it 27 reuse $  86490 best 0.2139 logEI -6.28 bound 2/2 36.0s
+04:55:29 bofn_reuse k1 s15 it 28 reuse $  89190 best 0.2139 logEI -6.21 bound 0/2 38.7s
+04:56:09 bofn_reuse k1 s15 it 29 reuse $  91890 best 0.2139 logEI -6.29 bound 1/2 39.9s
+04:56:48 bofn_reuse k1 s15 it 30 reuse $  94590 best 0.2139 logEI -6.42 bound 0/2 38.7s
+04:57:22 bofn_reuse k1 s15 it 31 reuse $  97290 best 0.2139 logEI -3.10 bound 0/2 34.3s
+04:57:50 bofn_reuse k1 s15 it 32 reuse $  99990 best 0.2185 logEI -5.16 bound 0/2 28.5s
+04:58:00 done bofn_reuse kappa=1 seed=15: final best 0.2185 spent $99990 cpu 737.7s wall 760.4s

@@ -1,0 +1,2 @@
+vertical_random_filtered_s1 0
+vertical_random_filtered_pn_s1 0

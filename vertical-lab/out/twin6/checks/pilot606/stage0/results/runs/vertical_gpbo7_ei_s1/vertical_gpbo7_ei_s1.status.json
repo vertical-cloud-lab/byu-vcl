@@ -1,0 +1,151 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 3643.6,
+  "cpu_seconds": 3643.0,
+  "loadavg_start": [
+   2.22,
+   2.17,
+   2.15
+  ],
+  "loadavg_end": [
+   2.22,
+   2.17,
+   2.15
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 0.0,
+    "cpu_seconds": 203.3,
+    "wall_seconds": 203.3,
+    "to_day": 120.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 120.0,
+    "cpu_seconds": 864.7,
+    "wall_seconds": 864.7,
+    "to_day": 240.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 240.0,
+    "cpu_seconds": 261.5,
+    "wall_seconds": 261.5,
+    "to_day": 265.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 265.0,
+    "cpu_seconds": 220.1,
+    "wall_seconds": 220.1,
+    "to_day": 281.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 281.0,
+    "cpu_seconds": 218.5,
+    "wall_seconds": 218.5,
+    "to_day": 298.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 298.0,
+    "cpu_seconds": 136.4,
+    "wall_seconds": 136.4,
+    "to_day": 304.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 304.0,
+    "cpu_seconds": 233.2,
+    "wall_seconds": 233.2,
+    "to_day": 320.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 320.0,
+    "cpu_seconds": 85.1,
+    "wall_seconds": 85.2,
+    "to_day": 324.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 324.0,
+    "cpu_seconds": 159.3,
+    "wall_seconds": 159.3,
+    "to_day": 330.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 330.0,
+    "cpu_seconds": 154.0,
+    "wall_seconds": 154.1,
+    "to_day": 334.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 334.0,
+    "cpu_seconds": 166.6,
+    "wall_seconds": 166.7,
+    "to_day": 340.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 340.0,
+    "cpu_seconds": 128.2,
+    "wall_seconds": 128.3,
+    "to_day": 344.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 344.0,
+    "cpu_seconds": 167.4,
+    "wall_seconds": 167.4,
+    "to_day": 349.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 349.0,
+    "cpu_seconds": 122.7,
+    "wall_seconds": 122.8,
+    "to_day": 354.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 354.0,
+    "cpu_seconds": 146.6,
+    "wall_seconds": 146.6,
+    "to_day": 356.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 356.0,
+    "cpu_seconds": 123.0,
+    "wall_seconds": 123.0,
+    "to_day": 362.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 362.0,
+    "cpu_seconds": 252.2,
+    "wall_seconds": 252.3,
+    "to_day": 365.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 365.0,
+    "cpu_seconds": 0.2,
+    "wall_seconds": 0.2,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 1559.8,
+ "VmSize_MB": 1495.8,
+ "VmHWM_MB": 1012.7,
+ "VmRSS_MB": 948.8
+}

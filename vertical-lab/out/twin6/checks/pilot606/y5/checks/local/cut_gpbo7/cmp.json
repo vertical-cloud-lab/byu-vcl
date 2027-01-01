@@ -1,0 +1,38 @@
+{
+ "a": "/tmp/c606/cut_gpbo7/fm1",
+ "b": "/tmp/c606/cut_gpbo7/fm0",
+ "campaigns": {
+  "flaime_al": {
+   "decisions_a": 256,
+   "decisions_b": 264,
+   "compared": 256,
+   "same_before_first_difference": 179,
+   "within_1e9_before_first_difference": 0,
+   "first_difference": {
+    "i": 179,
+    "day_a": 311.4583,
+    "day_b": 311.4583
+   },
+   "wall_s_a": 657.6,
+   "wall_s_b": 3127.9,
+   "wall_s_a_before": 398.4,
+   "wall_s_b_before": 931.0
+  }
+ },
+ "row_same": {
+  "flaime_al": {
+   "best_new": false,
+   "n_new_alloys": false,
+   "spent": false,
+   "demonstrated": false,
+   "spend_curve": false
+  },
+  "onr_cu": {
+   "best_new": true,
+   "n_new_alloys": true,
+   "spent": false,
+   "demonstrated": false,
+   "spend_curve": false
+  }
+ }
+}

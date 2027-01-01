@@ -1,0 +1,17 @@
+............                                                             [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED twin/tests/test_noisefix606.py::test_nine_cubes_is_part2s_crack_row
+PASSED twin/tests/test_noisefix606.py::test_data_al_nine_rows_and_pass
+PASSED twin/tests/test_noisefix606.py::test_fixed_noise_fit_is_part2s_and_conditions_with_each_rows_variance
+PASSED twin/tests/test_noisefix606.py::test_build_scatter_adds_fixed_draws_of_the_noise
+PASSED twin/tests/test_noisefix606.py::test_new_build_var_reads_each_kind_of_model
+PASSED twin/tests/test_noisefix606.py::test_pilot_mode_planners_are_the_pilots
+PASSED twin/tests/test_noisefix606.py::test_fixed_mode_gpbo7_family[gpbo7]
+PASSED twin/tests/test_noisefix606.py::test_fixed_mode_gpbo7_family[gpbo7_ei]
+PASSED twin/tests/test_noisefix606.py::test_fixed_mode_score_arm_reads_the_nine_cube_pass
+PASSED twin/tests/test_noisefix606.py::test_fixed_mode_random_filtered_uses_the_predictive_probability
+PASSED twin/tests/test_noisefix606.py::test_fixed_mode_bofn7_crack_node_and_constraints
+PASSED twin/tests/test_noisefix606.py::test_mode_is_read_once_and_kept
+12 passed, 5 deselected in 36.08s
+exit 0

@@ -1,0 +1,24 @@
+d214.292: 13 tested (2 above the cap), best observed 0.729, E[max] 0.723 (under the cap 0.724), max posterior mean under / above the cap 0.7234550158094445 / 0.0
+d214.292: 48 of round 8's picks scored again (truth differs from round 8's by at most 0.00e+00)
+d214.292 full s0 true 0.000 (density) P(dens) 0.76 P(crack) 0.99 full -10.68 same as round 8: True
+d214.292 full_capped s0 true 0.000 (density) P(dens) 0.83 P(crack) 1.00 full -10.75
+d214.292 full_capped s1 true 0.000 (density) P(dens) 0.82 P(crack) 1.00 full -10.79
+d214.292 full_capped s2 true 0.000 (density) P(dens) 0.83 P(crack) 1.00 full -10.79
+d214.292 full_capped s3 true 0.000 (density) P(dens) 0.91 P(crack) 1.00 full -10.79
+d214.292 done, 17.7 cpu s
+d270.458: 88 tested (2 above the cap), best observed 0.867, E[max] 0.836 (under the cap 0.836), max posterior mean under / above the cap 0.7825695172425282 / 0.001093966240752275
+d270.458: 48 of round 8's picks scored again (truth differs from round 8's by at most 0.00e+00)
+d270.458 full s0 true 0.000 (density) P(dens) 0.94 P(crack) 1.00 full -11.61 same as round 8: True
+d270.458 full_capped s0 true 0.718 (feasible) P(dens) 0.95 P(crack) 1.00 full -12.07
+d270.458 full_capped s1 true 0.703 (feasible) P(dens) 0.95 P(crack) 1.00 full -12.24
+d270.458 full_capped s2 true 0.701 (feasible) P(dens) 0.99 P(crack) 1.00 full -12.37
+d270.458 full_capped s3 true 0.557 (feasible) P(dens) 0.98 P(crack) 0.81 full -12.53
+d270.458 done, 24.9 cpu s
+d330: 283 tested (2 above the cap), best observed 0.871, E[max] 0.848 (under the cap 0.847), max posterior mean under / above the cap 0.8013597001095867 / 0.0012045728161005243
+d330: 48 of round 8's picks scored again (truth differs from round 8's by at most 0.00e+00)
+d330 full s0 true 0.000 (density) P(dens) 0.14 P(crack) 0.81 full -13.95 same as round 8: True
+d330 full_capped s0 true 0.000 (crack) P(dens) 0.46 P(crack) 0.29 full -48.86
+d330 full_capped s1 true 0.732 (feasible) P(dens) 0.85 P(crack) 0.99 full -14.76
+d330 full_capped s2 true 0.765 (feasible) P(dens) 0.96 P(crack) 0.46 full -14.81
+d330 full_capped s3 true 0.708 (feasible) P(dens) 0.69 P(crack) 0.95 full -14.82
+d330 done, 70.4 cpu s

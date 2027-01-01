@@ -1,0 +1,1328 @@
+{
+ "records": 265,
+ "decisions": 256,
+ "repeated_records": 9,
+ "days": [
+  {
+   "day": 300,
+   "searches": 2,
+   "hours": [
+    3.0,
+    13.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    33,
+    34
+   ],
+   "n_base": [
+    274,
+    276
+   ],
+   "wall_s": [
+    912,
+    874
+   ],
+   "wall_sum_s": 1785,
+   "cpu_day_s": 1841.0
+  },
+  {
+   "day": 301,
+   "searches": 1,
+   "hours": [
+    2.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    35
+   ],
+   "n_base": [
+    279
+   ],
+   "wall_s": [
+    889
+   ],
+   "wall_sum_s": 889,
+   "cpu_day_s": 889.0
+  },
+  {
+   "day": 302,
+   "searches": 1,
+   "hours": [
+    2.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    34
+   ],
+   "n_base": [
+    282
+   ],
+   "wall_s": [
+    857
+   ],
+   "wall_sum_s": 857,
+   "cpu_day_s": 856.9
+  },
+  {
+   "day": 303,
+   "searches": 1,
+   "hours": [
+    2.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    31
+   ],
+   "n_base": [
+    286
+   ],
+   "wall_s": [
+    1046
+   ],
+   "wall_sum_s": 1046,
+   "cpu_day_s": 1101.4
+  },
+  {
+   "day": 304,
+   "searches": 4,
+   "hours": [
+    2.0,
+    14.0,
+    15.0,
+    23.0
+   ],
+   "hourly_run": 1,
+   "pending": [
+    29,
+    27,
+    29,
+    30
+   ],
+   "n_base": [
+    289,
+    294,
+    295,
+    297
+   ],
+   "wall_s": [
+    1065,
+    1099,
+    1279,
+    1271
+   ],
+   "wall_sum_s": 4714,
+   "cpu_day_s": 4690.2
+  },
+  {
+   "day": 305,
+   "searches": 1,
+   "hours": [
+    23.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    28
+   ],
+   "n_base": [
+    300
+   ],
+   "wall_s": [
+    1290
+   ],
+   "wall_sum_s": 1290,
+   "cpu_day_s": null
+  },
+  {
+   "day": 306,
+   "searches": 1,
+   "hours": [
+    17.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    27
+   ],
+   "n_base": [
+    303
+   ],
+   "wall_s": [
+    1314
+   ],
+   "wall_sum_s": 1314,
+   "cpu_day_s": 1313.9
+  },
+  {
+   "day": 307,
+   "searches": 1,
+   "hours": [
+    8.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    30
+   ],
+   "n_base": [
+    303
+   ],
+   "wall_s": [
+    1271
+   ],
+   "wall_sum_s": 1271,
+   "cpu_day_s": 1271.2
+  },
+  {
+   "day": 308,
+   "searches": 1,
+   "hours": [
+    0.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    32
+   ],
+   "n_base": [
+    303
+   ],
+   "wall_s": [
+    1297
+   ],
+   "wall_sum_s": 1297,
+   "cpu_day_s": 1296.4
+  },
+  {
+   "day": 309,
+   "searches": 4,
+   "hours": [
+    0.0,
+    14.0,
+    15.0,
+    23.0
+   ],
+   "hourly_run": 1,
+   "pending": [
+    30,
+    30,
+    33,
+    34
+   ],
+   "n_base": [
+    305,
+    308,
+    308,
+    310
+   ],
+   "wall_s": [
+    1498,
+    1496,
+    1363,
+    1251
+   ],
+   "wall_sum_s": 5608,
+   "cpu_day_s": 5660.4
+  },
+  {
+   "day": 310,
+   "searches": 1,
+   "hours": [
+    23.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    31
+   ],
+   "n_base": [
+    312
+   ],
+   "wall_s": [
+    1224
+   ],
+   "wall_sum_s": 1224,
+   "cpu_day_s": 1224.2
+  },
+  {
+   "day": 311,
+   "searches": 1,
+   "hours": [
+    15.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    30
+   ],
+   "n_base": [
+    315
+   ],
+   "wall_s": [
+    1084
+   ],
+   "wall_sum_s": 1084,
+   "cpu_day_s": 1085.9
+  },
+  {
+   "day": 312,
+   "searches": 1,
+   "hours": [
+    13.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    28
+   ],
+   "n_base": [
+    319
+   ],
+   "wall_s": [
+    1085
+   ],
+   "wall_sum_s": 1085,
+   "cpu_day_s": 1086.7
+  },
+  {
+   "day": 313,
+   "searches": 2,
+   "hours": [
+    3.0,
+    20.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    27,
+    28
+   ],
+   "n_base": [
+    321,
+    322
+   ],
+   "wall_s": [
+    1074,
+    1226
+   ],
+   "wall_sum_s": 2299,
+   "cpu_day_s": 2371.0
+  },
+  {
+   "day": 314,
+   "searches": 1,
+   "hours": [
+    9.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    28
+   ],
+   "n_base": [
+    324
+   ],
+   "wall_s": [
+    1214
+   ],
+   "wall_sum_s": 1214,
+   "cpu_day_s": null
+  },
+  {
+   "day": 315,
+   "searches": 2,
+   "hours": [
+    1.0,
+    16.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    28,
+    30
+   ],
+   "n_base": [
+    326,
+    327
+   ],
+   "wall_s": [
+    1117,
+    1099
+   ],
+   "wall_sum_s": 2216,
+   "cpu_day_s": 2214.6
+  },
+  {
+   "day": 316,
+   "searches": 1,
+   "hours": [
+    16.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    27
+   ],
+   "n_base": [
+    330
+   ],
+   "wall_s": [
+    1292
+   ],
+   "wall_sum_s": 1292,
+   "cpu_day_s": 1290.8
+  },
+  {
+   "day": 317,
+   "searches": 3,
+   "hours": [
+    2.0,
+    10.0,
+    18.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    29,
+    29,
+    30
+   ],
+   "n_base": [
+    331,
+    333,
+    335
+   ],
+   "wall_s": [
+    1262,
+    1276,
+    1132
+   ],
+   "wall_sum_s": 3670,
+   "cpu_day_s": 3660.9
+  },
+  {
+   "day": 318,
+   "searches": 1,
+   "hours": [
+    3.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    32
+   ],
+   "n_base": [
+    336
+   ],
+   "wall_s": [
+    1282
+   ],
+   "wall_sum_s": 1282,
+   "cpu_day_s": 1278.2
+  },
+  {
+   "day": 319,
+   "searches": 7,
+   "hours": [
+    3.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    23.0
+   ],
+   "hourly_run": 4,
+   "pending": [
+    29,
+    31,
+    34,
+    36,
+    37,
+    40,
+    42
+   ],
+   "n_base": [
+    339,
+    340,
+    340,
+    341,
+    343,
+    343,
+    344
+   ],
+   "wall_s": [
+    1278,
+    1138,
+    1113,
+    1266,
+    1379,
+    1385,
+    1379
+   ],
+   "wall_sum_s": 8939,
+   "cpu_day_s": 8974.6
+  },
+  {
+   "day": 320,
+   "searches": 1,
+   "hours": [
+    13.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    43
+   ],
+   "n_base": [
+    346
+   ],
+   "wall_s": [
+    1705
+   ],
+   "wall_sum_s": 1705,
+   "cpu_day_s": null
+  },
+  {
+   "day": 321,
+   "searches": 1,
+   "hours": [
+    5.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    42
+   ],
+   "n_base": [
+    350
+   ],
+   "wall_s": [
+    1628
+   ],
+   "wall_sum_s": 1628,
+   "cpu_day_s": 1628.3
+  },
+  {
+   "day": 322,
+   "searches": 1,
+   "hours": [
+    0.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    41
+   ],
+   "n_base": [
+    354
+   ],
+   "wall_s": [
+    1690
+   ],
+   "wall_sum_s": 1690,
+   "cpu_day_s": 1688.7
+  },
+  {
+   "day": 323,
+   "searches": 1,
+   "hours": [
+    0.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    36
+   ],
+   "n_base": [
+    359
+   ],
+   "wall_s": [
+    1751
+   ],
+   "wall_sum_s": 1751,
+   "cpu_day_s": null
+  },
+  {
+   "day": 324,
+   "searches": 1,
+   "hours": [
+    0.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    36
+   ],
+   "n_base": [
+    361
+   ],
+   "wall_s": [
+    1427
+   ],
+   "wall_sum_s": 1427,
+   "cpu_day_s": 1538.5
+  },
+  {
+   "day": 325,
+   "searches": 1,
+   "hours": [
+    0.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    34
+   ],
+   "n_base": [
+    364
+   ],
+   "wall_s": [
+    1250
+   ],
+   "wall_sum_s": 1250,
+   "cpu_day_s": 1249.5
+  },
+  {
+   "day": 326,
+   "searches": 7,
+   "hours": [
+    0.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0
+   ],
+   "hourly_run": 5,
+   "pending": [
+    27,
+    28,
+    31,
+    34,
+    37,
+    40,
+    43
+   ],
+   "n_base": [
+    371,
+    373,
+    373,
+    373,
+    373,
+    373,
+    373
+   ],
+   "wall_s": [
+    1170,
+    1263,
+    1418,
+    1463,
+    1389,
+    1677,
+    1377
+   ],
+   "wall_sum_s": 9757,
+   "cpu_day_s": 5197.0
+  },
+  {
+   "day": 327,
+   "searches": 1,
+   "hours": [
+    4.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    43
+   ],
+   "n_base": [
+    376
+   ],
+   "wall_s": [
+    1570
+   ],
+   "wall_sum_s": 1570,
+   "cpu_day_s": null
+  },
+  {
+   "day": 328,
+   "searches": 2,
+   "hours": [
+    5.0,
+    10.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    38,
+    40
+   ],
+   "n_base": [
+    381,
+    382
+   ],
+   "wall_s": [
+    1341,
+    1211
+   ],
+   "wall_sum_s": 2553,
+   "cpu_day_s": 2551.7
+  },
+  {
+   "day": 329,
+   "searches": 1,
+   "hours": [
+    16.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    36
+   ],
+   "n_base": [
+    386
+   ],
+   "wall_s": [
+    1808
+   ],
+   "wall_sum_s": 1808,
+   "cpu_day_s": null
+  },
+  {
+   "day": 330,
+   "searches": 1,
+   "hours": [
+    17.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    33
+   ],
+   "n_base": [
+    391
+   ],
+   "wall_s": [
+    1529
+   ],
+   "wall_sum_s": 1529,
+   "cpu_day_s": 1680.9
+  },
+  {
+   "day": 331,
+   "searches": 1,
+   "hours": [
+    18.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    33
+   ],
+   "n_base": [
+    392
+   ],
+   "wall_s": [
+    1815
+   ],
+   "wall_sum_s": 1815,
+   "cpu_day_s": 1810.5
+  },
+  {
+   "day": 332,
+   "searches": 1,
+   "hours": [
+    19.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    33
+   ],
+   "n_base": [
+    392
+   ],
+   "wall_s": [
+    1790
+   ],
+   "wall_sum_s": 1790,
+   "cpu_day_s": null
+  },
+  {
+   "day": 333,
+   "searches": 1,
+   "hours": [
+    9.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    36
+   ],
+   "n_base": [
+    392
+   ],
+   "wall_s": [
+    1605
+   ],
+   "wall_sum_s": 1605,
+   "cpu_day_s": 1605.3
+  },
+  {
+   "day": 334,
+   "searches": 0,
+   "hours": [],
+   "hourly_run": 0,
+   "pending": [],
+   "n_base": [],
+   "wall_s": [],
+   "wall_sum_s": 0,
+   "cpu_day_s": 2.3
+  },
+  {
+   "day": 335,
+   "searches": 2,
+   "hours": [
+    8.0,
+    14.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    34,
+    37
+   ],
+   "n_base": [
+    393,
+    393
+   ],
+   "wall_s": [
+    1608,
+    1603
+   ],
+   "wall_sum_s": 3211,
+   "cpu_day_s": 3207.2
+  },
+  {
+   "day": 336,
+   "searches": 1,
+   "hours": [
+    11.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    33
+   ],
+   "n_base": [
+    399
+   ],
+   "wall_s": [
+    1512
+   ],
+   "wall_sum_s": 1512,
+   "cpu_day_s": null
+  },
+  {
+   "day": 337,
+   "searches": 8,
+   "hours": [
+    2.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    23.0
+   ],
+   "hourly_run": 5,
+   "pending": [
+    30,
+    32,
+    34,
+    37,
+    40,
+    43,
+    46,
+    47
+   ],
+   "n_base": [
+    404,
+    405,
+    406,
+    406,
+    406,
+    406,
+    406,
+    408
+   ],
+   "wall_s": [
+    1622,
+    1606,
+    1615,
+    1712,
+    1707,
+    1720,
+    1896,
+    1916
+   ],
+   "wall_sum_s": 13794,
+   "cpu_day_s": 13957.5
+  },
+  {
+   "day": 338,
+   "searches": 1,
+   "hours": [
+    23.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    47
+   ],
+   "n_base": [
+    413
+   ],
+   "wall_s": [
+    999
+   ],
+   "wall_sum_s": 999,
+   "cpu_day_s": null
+  },
+  {
+   "day": 339,
+   "searches": 1,
+   "hours": [
+    23.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    44
+   ],
+   "n_base": [
+    417
+   ],
+   "wall_s": [
+    1161
+   ],
+   "wall_sum_s": 1161,
+   "cpu_day_s": 1159.9
+  },
+  {
+   "day": 340,
+   "searches": 1,
+   "hours": [
+    23.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    41
+   ],
+   "n_base": [
+    421
+   ],
+   "wall_s": [
+    1199
+   ],
+   "wall_sum_s": 1199,
+   "cpu_day_s": 1196.0
+  },
+  {
+   "day": 341,
+   "searches": 0,
+   "hours": [],
+   "hourly_run": 0,
+   "pending": [],
+   "n_base": [],
+   "wall_s": [],
+   "wall_sum_s": 0,
+   "cpu_day_s": 1.1
+  },
+  {
+   "day": 342,
+   "searches": 2,
+   "hours": [
+    7.0,
+    15.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    39,
+    41
+   ],
+   "n_base": [
+    425,
+    426
+   ],
+   "wall_s": [
+    1326,
+    1376
+   ],
+   "wall_sum_s": 2703,
+   "cpu_day_s": 2693.5
+  },
+  {
+   "day": 343,
+   "searches": 1,
+   "hours": [
+    17.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    39
+   ],
+   "n_base": [
+    430
+   ],
+   "wall_s": [
+    1218
+   ],
+   "wall_sum_s": 1218,
+   "cpu_day_s": null
+  },
+  {
+   "day": 344,
+   "searches": 3,
+   "hours": [
+    14.0,
+    15.0,
+    23.0
+   ],
+   "hourly_run": 1,
+   "pending": [
+    38,
+    41,
+    42
+   ],
+   "n_base": [
+    434,
+    434,
+    436
+   ],
+   "wall_s": [
+    1506,
+    1474,
+    1742
+   ],
+   "wall_sum_s": 4722,
+   "cpu_day_s": 4796.4
+  },
+  {
+   "day": 345,
+   "searches": 0,
+   "hours": [],
+   "hourly_run": 0,
+   "pending": [],
+   "n_base": [],
+   "wall_s": [],
+   "wall_sum_s": 0,
+   "cpu_day_s": null
+  },
+  {
+   "day": 346,
+   "searches": 2,
+   "hours": [
+    1.0,
+    21.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    39,
+    40
+   ],
+   "n_base": [
+    440,
+    441
+   ],
+   "wall_s": [
+    1545,
+    1621
+   ],
+   "wall_sum_s": 3166,
+   "cpu_day_s": 3160.2
+  },
+  {
+   "day": 347,
+   "searches": 1,
+   "hours": [
+    11.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    42
+   ],
+   "n_base": [
+    442
+   ],
+   "wall_s": [
+    2323
+   ],
+   "wall_sum_s": 2323,
+   "cpu_day_s": null
+  },
+  {
+   "day": 348,
+   "searches": 1,
+   "hours": [
+    2.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    42
+   ],
+   "n_base": [
+    444
+   ],
+   "wall_s": [
+    2381
+   ],
+   "wall_sum_s": 2381,
+   "cpu_day_s": 2382.1
+  },
+  {
+   "day": 349,
+   "searches": 2,
+   "hours": [
+    9.0,
+    20.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    41,
+    42
+   ],
+   "n_base": [
+    445,
+    447
+   ],
+   "wall_s": [
+    2309,
+    2371
+   ],
+   "wall_sum_s": 4679,
+   "cpu_day_s": null
+  },
+  {
+   "day": 350,
+   "searches": 1,
+   "hours": [
+    15.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    37
+   ],
+   "n_base": [
+    455
+   ],
+   "wall_s": [
+    2840
+   ],
+   "wall_sum_s": 2840,
+   "cpu_day_s": null
+  },
+  {
+   "day": 351,
+   "searches": 5,
+   "hours": [
+    0.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0
+   ],
+   "hourly_run": 3,
+   "pending": [
+    39,
+    41,
+    43,
+    45,
+    48
+   ],
+   "n_base": [
+    456,
+    457,
+    458,
+    459,
+    459
+   ],
+   "wall_s": [
+    2979,
+    2938,
+    2669,
+    2980,
+    3047
+   ],
+   "wall_sum_s": 14613,
+   "cpu_day_s": 14579.3
+  },
+  {
+   "day": 352,
+   "searches": 1,
+   "hours": [
+    1.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    51
+   ],
+   "n_base": [
+    459
+   ],
+   "wall_s": [
+    1976
+   ],
+   "wall_sum_s": 1976,
+   "cpu_day_s": null
+  },
+  {
+   "day": 353,
+   "searches": 1,
+   "hours": [
+    0.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    49
+   ],
+   "n_base": [
+    463
+   ],
+   "wall_s": [
+    1903
+   ],
+   "wall_sum_s": 1903,
+   "cpu_day_s": null
+  },
+  {
+   "day": 354,
+   "searches": 1,
+   "hours": [
+    1.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    43
+   ],
+   "n_base": [
+    470
+   ],
+   "wall_s": [
+    1799
+   ],
+   "wall_sum_s": 1799,
+   "cpu_day_s": null
+  },
+  {
+   "day": 355,
+   "searches": 1,
+   "hours": [
+    4.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    41
+   ],
+   "n_base": [
+    475
+   ],
+   "wall_s": [
+    2037
+   ],
+   "wall_sum_s": 2037,
+   "cpu_day_s": 238.3
+  },
+  {
+   "day": 356,
+   "searches": 2,
+   "hours": [
+    9.0,
+    13.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    40,
+    43
+   ],
+   "n_base": [
+    478,
+    478
+   ],
+   "wall_s": [
+    2081,
+    1984
+   ],
+   "wall_sum_s": 4065,
+   "cpu_day_s": 2026.1
+  },
+  {
+   "day": 357,
+   "searches": 1,
+   "hours": [
+    14.0
+   ],
+   "hourly_run": 0,
+   "pending": [
+    43
+   ],
+   "n_base": [
+    480
+   ],
+   "wall_s": [
+    2055
+   ],
+   "wall_sum_s": 2055,
+   "cpu_day_s": null
+  },
+  {
+   "day": 358,
+   "searches": 3,
+   "hours": [
+    10.0,
+    11.0,
+    12.0
+   ],
+   "hourly_run": 2,
+   "pending": [
+    44,
+    47,
+    50
+   ],
+   "n_base": [
+    482,
+    482,
+    482
+   ],
+   "wall_s": [
+    2865,
+    2542,
+    2760
+   ],
+   "wall_sum_s": 8167,
+   "cpu_day_s": 6112.4
+  },
+  {
+   "day": 359,
+   "searches": 5,
+   "hours": [
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0
+   ],
+   "hourly_run": 4,
+   "pending": [
+    50,
+    52,
+    55,
+    58,
+    60
+   ],
+   "n_base": [
+    485,
+    486,
+    486,
+    486,
+    487
+   ],
+   "wall_s": [
+    2811,
+    3361,
+    3444,
+    3297,
+    4000
+   ],
+   "wall_sum_s": 16914,
+   "cpu_day_s": null
+  }
+ ],
+ "burst_days": [
+  319,
+  326,
+  337,
+  351,
+  358,
+  359
+ ],
+ "summary": {
+  "mean_searches_per_day": 1.75,
+  "mean_wall_per_search_s": 1673,
+  "max_searches_in_a_day": 8
+ }
+}

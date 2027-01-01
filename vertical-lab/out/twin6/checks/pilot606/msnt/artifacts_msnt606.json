@@ -1,0 +1,182 @@
+{
+ "msnt606-bofn_reuse_k0.5_s0-10": {
+  "run_id": 52905971763,
+  "artifact_id": 18308362708,
+  "bytes": 44528,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-bofn_reuse_k0.5_s11-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18308657941,
+  "bytes": 36532,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-bofn_reuse_k0_s0-10": {
+  "run_id": 52905971763,
+  "artifact_id": 18308900600,
+  "bytes": 44234,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-bofn_reuse_k0_s11-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18307906632,
+  "bytes": 36333,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-collected": {
+  "run_id": 52905971763,
+  "artifact_id": 18313035789,
+  "bytes": 637096,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-ei_k0.5_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18306380444,
+  "bytes": 84833,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-ei_k0_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18304639838,
+  "bytes": 83046,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-ei_k1_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18305164190,
+  "bytes": 42136,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-eifn_k0.5_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18305834083,
+  "bytes": 61239,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-eifn_k0_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18305313650,
+  "bytes": 61009,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-eifn_k1_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18306946065,
+  "bytes": 61798,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k0.5_s0-3": {
+  "run_id": 52905971763,
+  "artifact_id": 18308785652,
+  "bytes": 94655,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k0.5_s12-15": {
+  "run_id": 52905971763,
+  "artifact_id": 18309967278,
+  "bytes": 98696,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k0.5_s16-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18306844594,
+  "bytes": 94865,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k0.5_s4-7": {
+  "run_id": 52905971763,
+  "artifact_id": 18308572291,
+  "bytes": 91660,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k0.5_s8-11": {
+  "run_id": 52905971763,
+  "artifact_id": 18307408886,
+  "bytes": 100820,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k0_s0-7": {
+  "run_id": 52905971763,
+  "artifact_id": 18311514872,
+  "bytes": 185968,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k0_s16-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18308246866,
+  "bytes": 96242,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k0_s8-15": {
+  "run_id": 52905971763,
+  "artifact_id": 18312726487,
+  "bytes": 201505,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k1_s0-3": {
+  "run_id": 52905971763,
+  "artifact_id": 18307997834,
+  "bytes": 77594,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k1_s12-15": {
+  "run_id": 52905971763,
+  "artifact_id": 18308498192,
+  "bytes": 101102,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k1_s16-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18307779973,
+  "bytes": 109249,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k1_s4-7": {
+  "run_id": 52905971763,
+  "artifact_id": 18310401574,
+  "bytes": 107654,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-pkgfn_twin_k1_s8-11": {
+  "run_id": 52905971763,
+  "artifact_id": 18308420745,
+  "bytes": 92331,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-saasbo_k0.5_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18307819505,
+  "bytes": 65287,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-saasbo_k0_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18309291951,
+  "bytes": 64239,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-saasbo_k1_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18309051166,
+  "bytes": 67260,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-tiered_k0.5_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18306197430,
+  "bytes": 63124,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-tiered_k0_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18305304422,
+  "bytes": 63778,
+  "expires": "2027-03-31T05:05:48Z"
+ },
+ "msnt606-tiered_k1_s0-19": {
+  "run_id": 52905971763,
+  "artifact_id": 18306496819,
+  "bytes": 62703,
+  "expires": "2027-03-31T05:05:48Z"
+ }
+}

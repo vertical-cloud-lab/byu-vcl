@@ -189,12 +189,50 @@ class Random(Base):
         return acts[:n]
 
 
+# Stage 0 (PR 606, 2026-12-31): a proxy not the truth's own. ``Tiered.proxy`` below holds the hidden truth's own
+# coefficients (aluminum: truth_al.H_SS, MPa per wt%^0.75; copper: 14 MPa per wt% Al, 2.6 Ni and 6 Mn, from
+# truth_cu.CuTruth.strength), which no real screen would know. ``mis_proxy`` is TieredMis's proxy (round 2's copper
+# investigation): every strengthening coefficient, aluminum's and copper's, off by its own lognormal factor (sigma 0.4,
+# a factor of 1.5 at one sigma), drawn per seed by ``proxy_factors`` from a stream of its own. A planner with
+# ``proxy_f`` set to ``proxy_factors(seed)`` ranks by it (stage 0's ``tiered`` and ``pkgfn3_ga``,
+# twin/opt/arms_s0.py); one without it (every older arm) ranks as before, so old rows reproduce.
+# Review 2 (2026-12-31): with median factor 1 it is still centered on the truth and ranks designs almost as the truth's
+# coefficients do (median Spearman 0.96, stage0/review/proxy_corr_s0.txt); plan606.md states it as a difference.
+# Decision 10 (Sterling, 2026-12-31): stage 0's ``tiered`` and ``pkgfn3_ga`` now rank by a proxy fitted to the start
+# data (``proxy_fit``, twin/opt/proxy_s0.py); this one survives only as the labeled upper bound ``*_knowstruth``.
+PROXY_SIGMA = 0.4
+PROXY_KEYS = ("Al", "Ni", "Mn", "Mg", "Cu", "Zn", "Si", "Cr", "Li", "Fe", "Ti", "Zr", "Sc", "Er", "Ce", "Sn",
+              "ppt_Sc", "ppt_Zr")
+
+
+def proxy_factors(seed: int, sigma: float = PROXY_SIGMA) -> dict:
+    """TieredMis's per-seed factors (the same draw: stream 91,000 + seed)."""
+    r = np.random.default_rng(91_000 + seed)
+    return {k: float(np.exp(r.normal(0.0, sigma))) for k in PROXY_KEYS}
+
+
+def mis_proxy(al: bool, f: dict, comp, out):
+    """TieredMis's proxy with factors ``f`` (each truth coefficient times its factor; ``Tiered.proxy`` when every
+    factor is 1)."""
+    if al:
+        ss = sum(dict(Mg=18, Cu=12, Zn=4, Si=8, Mn=32, Cr=25, Li=12, Fe=20, Ni=10, Ti=15, Zr=15, Sc=20, Er=10,
+                      Ce=5, Sn=2).get(e, 0) * f.get(e, 1.0) * w ** 0.75 for e, w in comp.items() if e != "Al")
+        ppt = 300 * f["ppt_Sc"] * math.sqrt(comp.get("Sc", 0)) + 120 * f["ppt_Zr"] * math.sqrt(comp.get("Zr", 0))
+        b = usgs.mineral_burden(comp)["cmdri_log"]
+        return ss + ppt - 3000 * b
+    ni, al_ = comp.get("Ni", 0), comp.get("Al", 0)
+    return (14 * f["Al"] * al_ + 2.6 * f["Ni"] * ni + 6 * f["Mn"] * comp.get("Mn", 0) - 3 * ni
+            - 200 * out.get("beta_900", 0))
+
+
 class Tiered(Base):
     """Screen with the open CALPHAD node, then make the shortlist in order."""
     name = "tiered"
     N_SCREEN = 256
     KEEP = 24
     sim_kind = "sim_open"           # "sim_tc": screen with Thermo-Calc instead ($10 a call)
+    proxy_f = None                  # stage 0: ``proxy_factors(seed)`` ranks by the truth's coefficients with error
+    proxy_fit = None                # stage 0, decision 10: a ``proxy_s0.Proxy``, fitted to the start data
 
     def __init__(self, key, seed=0):
         super().__init__(key, seed)
@@ -202,6 +240,13 @@ class Tiered(Base):
         self.shortlist = []
 
     def proxy(self, comp, out):
+        fp = getattr(self, "proxy_fit", None)   # stage 0, decision 10 (twin/opt/proxy_s0.py): the lab's start data;
+        if fp is not None:                      # 0 for every design until they can support a fit
+            x = fp.value(comp, out)
+            return 0.0 if x is None else float(x)
+        f = getattr(self, "proxy_f", None)      # stage 0 (see ``mis_proxy``); None: the old proxy, the truth's own
+        if f is not None:
+            return mis_proxy(self.al, f, comp, out)
         if self.al:
             ss = sum(dict(Mg=18, Cu=12, Zn=4, Si=8, Mn=32, Cr=25, Li=12, Fe=20, Ni=10, Ti=15, Zr=15, Sc=20, Er=10,
                           Ce=5, Sn=2).get(e, 0) * w ** 0.75 for e, w in comp.items() if e != "Al")
@@ -269,16 +314,7 @@ class TieredMis(Tiered):
         self.f = {k: float(np.exp(r.normal(0.0, self.SIGMA))) for k in self.KEYS}
 
     def proxy(self, comp, out):
-        f = self.f
-        if self.al:
-            ss = sum(dict(Mg=18, Cu=12, Zn=4, Si=8, Mn=32, Cr=25, Li=12, Fe=20, Ni=10, Ti=15, Zr=15, Sc=20, Er=10,
-                          Ce=5, Sn=2).get(e, 0) * f.get(e, 1.0) * w ** 0.75 for e, w in comp.items() if e != "Al")
-            ppt = 300 * f["ppt_Sc"] * math.sqrt(comp.get("Sc", 0)) + 120 * f["ppt_Zr"] * math.sqrt(comp.get("Zr", 0))
-            b = usgs.mineral_burden(comp)["cmdri_log"]
-            return ss + ppt - 3000 * b
-        ni, al = comp.get("Ni", 0), comp.get("Al", 0)
-        return (14 * f["Al"] * al + 2.6 * f["Ni"] * ni + 6 * f["Mn"] * comp.get("Mn", 0) - 3 * ni
-                - 200 * out.get("beta_900", 0))
+        return mis_proxy(self.al, self.f, comp, out)       # stage 0: the same formula, moved to ``mis_proxy``
 
 
 class TieredScreenOnly(Tiered):

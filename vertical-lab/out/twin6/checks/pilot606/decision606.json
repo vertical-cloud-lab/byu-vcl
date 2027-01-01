@@ -1,0 +1,1690 @@
+{
+ "rows": [
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.1022762549113505,
+    0.29631160964266023,
+    0.13916693733579766
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.17925160062993614,
+   "sd": 0.10304132615111103,
+   "n_0.05": 36,
+   "n_0.10": 11
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    -0.6111,
+    0.0,
+    0.8101
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.06633333333333336,
+   "sd": 0.7129182585215035,
+   "n_0.05": 1598,
+   "n_0.10": 401
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    -0.037024999999999975,
+    0.457125,
+    0.8095000000000001
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.40986666666666666,
+   "sd": 0.4252365888047892,
+   "n_0.05": 570,
+   "n_0.10": 144
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.08498088285535077,
+    0.04939292456148492,
+    0.02852195233922905
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.05429858658535491,
+   "sd": 0.02854736150111592,
+   "n_0.05": 5,
+   "n_0.10": 3
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.0,
+    0.0,
+    0.8101
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.27003333333333335,
+   "sd": 0.4677114530705158,
+   "n_0.05": 689,
+   "n_0.10": 174
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.574075,
+    0.22385000000000005,
+    0.43430000000000013
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.4107416666666667,
+   "sd": 0.17629700496132464,
+   "n_0.05": 100,
+   "n_0.10": 27
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    0.1963488221279709,
+    0.31479125249544426,
+    0.1391819371571703
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.21677400392686183,
+   "sd": 0.08956868284748104,
+   "n_0.05": 28,
+   "n_0.10": 9
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    -0.6217,
+    -0.5046,
+    0.1775
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": -0.3162666666666667,
+   "sd": 0.4316042670471798,
+   "n_0.05": 587,
+   "n_0.10": 149
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    -0.05665000000000009,
+    0.1397750000000001,
+    0.1841250000000001
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.08908333333333336,
+   "sd": 0.12814204602055235,
+   "n_0.05": 54,
+   "n_0.10": 15
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    0.017295372055999736,
+    0.03359517853524574,
+    0.24691868508117532,
+    0.11064498499656861
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": 0.10211355516724735,
+   "sd": 0.10476991149959695,
+   "n_0.05": 37,
+   "n_0.10": 11
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended, day 365",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    -0.6111,
+    -0.7518,
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": -0.340725,
+   "sd": 0.3976063159709614,
+   "n_0.05": 499,
+   "n_0.10": 127
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    -0.6111,
+    -0.56385,
+    0.23327499999999998,
+    0.3752
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": -0.14161875,
+   "sd": 0.5184395871969237,
+   "n_0.05": 846,
+   "n_0.10": 213
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    -0.09407256721662038,
+    -0.12225285283448595,
+    -0.01847964285278403,
+    -1.49998213726521e-05
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": -0.05870501568131575,
+   "sd": 0.05874177925259846,
+   "n_0.05": 13,
+   "n_0.10": 5
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.010600000000000054,
+    -0.1804,
+    0.5046,
+    0.6326
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": 0.24185000000000004,
+   "sd": 0.3887993269884436,
+   "n_0.05": 477,
+   "n_0.10": 121
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.019625000000000115,
+    0.01935000000000009,
+    0.3173499999999999,
+    0.625375
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": 0.24542500000000003,
+   "sd": 0.28961512031775316,
+   "n_0.05": 266,
+   "n_0.10": 68
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    0.281008345326385,
+    0.7345851513211682
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.33853116554918444,
+   "sd": 0.370655490004093,
+   "n_0.05": 434,
+   "n_0.10": 110
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0,
+    0.5233
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.17443333333333333,
+   "sd": 0.30212739586693116,
+   "n_0.05": 289,
+   "n_0.10": 74
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0,
+    0.130825
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.04360833333333333,
+   "sd": 0.07553184896673279,
+   "n_0.05": 20,
+   "n_0.10": 7
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.0,
+    0.281008345326385,
+    0.7345851513211682
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.33853116554918444,
+   "sd": 0.370655490004093,
+   "n_0.05": 434,
+   "n_0.10": 110
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.0,
+    0.0,
+    0.5233
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.17443333333333333,
+   "sd": 0.30212739586693116,
+   "n_0.05": 289,
+   "n_0.10": 74
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.0,
+    0.0,
+    0.130825
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.04360833333333333,
+   "sd": 0.07553184896673279,
+   "n_0.05": 20,
+   "n_0.10": 7
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    0.0,
+    0.0,
+    0.030202957374801498
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": 0.010067652458267165,
+   "sd": 0.017437685570664437,
+   "n_0.05": 4,
+   "n_0.10": 4
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    0.0,
+    0.0,
+    -0.16680000000000006
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": -0.05560000000000002,
+   "sd": 0.09630202490082962,
+   "n_0.05": 32,
+   "n_0.10": 10
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    0.0,
+    0.0,
+    -0.23777500000000004
+   ],
+   "seeds": [
+    0,
+    2,
+    3
+   ],
+   "n": 3,
+   "mean": -0.07925833333333335,
+   "sd": 0.1372794602565633,
+   "n_0.05": 62,
+   "n_0.10": 17
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended, day 365",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.0,
+    0.6180257942175088,
+    0.281008345326385,
+    0.7043821939463667
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": 0.4008540833725651,
+   "sd": 0.32369731900038695,
+   "n_0.05": 331,
+   "n_0.10": 85
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.0,
+    0.5812,
+    0.0,
+    0.6901
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": 0.317825,
+   "sd": 0.36967577122842843,
+   "n_0.05": 431,
+   "n_0.10": 110
+  },
+  {
+   "src": "round 8",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.0,
+    0.1453,
+    0.0,
+    0.36860000000000004
+   ],
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "n": 4,
+   "mean": 0.128475,
+   "sd": 0.17412136332646455,
+   "n_0.05": 98,
+   "n_0.10": 26
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.7842309322816289,
+    0.7493221490320698
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.7667765406568494,
+   "sd": 0.024684237358734557,
+   "n_0.05": 5,
+   "n_0.10": 3
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.7281,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.36405,
+   "sd": 0.5148444473819253,
+   "n_0.05": 835,
+   "n_0.10": 210
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.7146,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.3573,
+   "sd": 0.5052985058359069,
+   "n_0.05": 804,
+   "n_0.10": 203
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.11898224307443639,
+    0.2476115122087974
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.1832968776416169,
+   "sd": 0.09095462846397614,
+   "n_0.05": 28,
+   "n_0.10": 9
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.7281,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.36405,
+   "sd": 0.5148444473819253,
+   "n_0.05": 835,
+   "n_0.10": 210
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.7146,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.3573,
+   "sd": 0.5052985058359069,
+   "n_0.05": 804,
+   "n_0.10": 203
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    0.7842309322816289,
+    0.5736281600028167
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.6789295461422228,
+   "sd": 0.14891864841503435,
+   "n_0.05": 72,
+   "n_0.10": 20
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    0.7281,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.36405,
+   "sd": 0.5148444473819253,
+   "n_0.05": 835,
+   "n_0.10": 210
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    0.7146,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.3573,
+   "sd": 0.5052985058359069,
+   "n_0.05": 804,
+   "n_0.10": 203
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    0.6652486892071925,
+    0.5017106368232724
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.5834796630152325,
+   "sd": 0.1156388658227107,
+   "n_0.05": 44,
+   "n_0.10": 13
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended, day 365",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.0,
+    0.17569398902925312
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.08784699451462656,
+   "sd": 0.12423441105629977,
+   "n_0.05": 51,
+   "n_0.10": 15
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.4211751247929187
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": -0.21058756239645934,
+   "sd": 0.29781578680816323,
+   "n_0.05": 281,
+   "n_0.10": 72
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.4212
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": -0.2106,
+   "sd": 0.29783337623577383,
+   "n_0.05": 281,
+   "n_0.10": 72
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.1053
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": -0.05265,
+   "sd": 0.07445834405894346,
+   "n_0.05": 20,
+   "n_0.10": 7
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.0,
+    -0.38223569367213805
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": -0.19111784683606903,
+   "sd": 0.27028145100711276,
+   "n_0.05": 232,
+   "n_0.10": 60
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-random_filtered",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo7-gpbo",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.03893943112078063
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": -0.019469715560390316,
+   "sd": 0.02753433580105047,
+   "n_0.05": 5,
+   "n_0.10": 3
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended, day 365",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.4212
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": -0.2106,
+   "sd": 0.29783337623577383,
+   "n_0.05": 281,
+   "n_0.10": 72
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "random_filtered-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.1053
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": -0.05265,
+   "sd": 0.07445834405894346,
+   "n_0.05": 20,
+   "n_0.10": 7
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.4211751247929187
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": -0.21058756239645934,
+   "sd": 0.29781578680816323,
+   "n_0.05": 281,
+   "n_0.10": 72
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended, day 365",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.4212
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": -0.2106,
+   "sd": 0.29783337623577383,
+   "n_0.05": 281,
+   "n_0.10": 72
+  },
+  {
+   "src": "round 8",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended, mean of days 270-365",
+   "comparison": "gpbo-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.1053
+   ],
+   "seeds": [
+    0,
+    1
+   ],
+   "n": 2,
+   "mean": -0.05265,
+   "sd": 0.07445834405894346,
+   "n_0.05": 20,
+   "n_0.10": 7
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "bofn7-gpbo7",
+   "per_seed": [
+    -0.04620000000000002
+   ],
+   "n": 1,
+   "mean": -0.04620000000000002,
+   "sd": null,
+   "n_0.05": null,
+   "n_0.10": null
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended (measured rule)",
+   "comparison": "bofn7-gpbo7",
+   "per_seed": [
+    -0.774477
+   ],
+   "n": 1,
+   "mean": -0.774477,
+   "sd": null,
+   "n_0.05": null,
+   "n_0.10": null
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "bofn7-random_uniform",
+   "per_seed": [
+    0.12119999999999997
+   ],
+   "n": 1,
+   "mean": 0.12119999999999997,
+   "sd": null,
+   "n_0.05": null,
+   "n_0.10": null
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended (measured rule)",
+   "comparison": "bofn7-random_uniform",
+   "per_seed": [
+    0.0
+   ],
+   "n": 1,
+   "mean": 0.0,
+   "sd": null,
+   "n_0.05": null,
+   "n_0.10": null
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0867,
+    0.1674
+   ],
+   "n": 2,
+   "mean": 0.12705,
+   "sd": 0.05706351724175438,
+   "n_0.05": 13,
+   "n_0.10": 5
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "flaime_al",
+   "measure": "recommended (measured rule)",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.711128,
+    0.774477
+   ],
+   "n": 2,
+   "mean": 0.7428025,
+   "sd": 0.04479450748138659,
+   "n_0.05": 9,
+   "n_0.10": 4
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "bofn7-gpbo7",
+   "per_seed": [
+    0.0
+   ],
+   "n": 1,
+   "mean": 0.0,
+   "sd": null,
+   "n_0.05": null,
+   "n_0.10": null
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended (measured rule)",
+   "comparison": "bofn7-gpbo7",
+   "per_seed": [
+    0.0
+   ],
+   "n": 1,
+   "mean": 0.0,
+   "sd": null,
+   "n_0.05": null,
+   "n_0.10": null
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "bofn7-random_uniform",
+   "per_seed": [
+    0.0
+   ],
+   "n": 1,
+   "mean": 0.0,
+   "sd": null,
+   "n_0.05": null,
+   "n_0.10": null
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended (measured rule)",
+   "comparison": "bofn7-random_uniform",
+   "per_seed": [
+    0.0
+   ],
+   "n": 1,
+   "mean": 0.0,
+   "sd": null,
+   "n_0.05": null,
+   "n_0.10": null
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "issue 605",
+   "lab": "vertical",
+   "campaign": "onr_cu",
+   "measure": "recommended (measured rule)",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    0.0
+   ],
+   "n": 2,
+   "mean": 0.0,
+   "sd": 0.0,
+   "n_0.05": 2,
+   "n_0.10": 2
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "bofn7-gpbo7",
+   "per_seed": [
+    0.014699999999999935,
+    -0.013499999999999956
+   ],
+   "n": 2,
+   "mean": 0.0005999999999999894,
+   "sd": 0.019940411229460563,
+   "n_0.05": 4,
+   "n_0.10": 5
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended (measured rule)",
+   "comparison": "bofn7-gpbo7",
+   "per_seed": [
+    0.770369,
+    -0.779342
+   ],
+   "n": 2,
+   "mean": -0.004486500000000004,
+   "sd": 1.0958111569793856,
+   "n_0.05": 3772,
+   "n_0.10": 945
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "bofn7-random_uniform",
+   "per_seed": [
+    0.7704,
+    0.33230000000000004
+   ],
+   "n": 2,
+   "mean": 0.55135,
+   "sd": 0.3097834808378264,
+   "n_0.05": 304,
+   "n_0.10": 78
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended (measured rule)",
+   "comparison": "bofn7-random_uniform",
+   "per_seed": [
+    0.770369,
+    -0.433542
+   ],
+   "n": 2,
+   "mean": 0.1684135,
+   "sd": 0.8512936320450776,
+   "n_0.05": 2278,
+   "n_0.10": 571
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.7557,
+    0.3458
+   ],
+   "n": 2,
+   "mean": 0.5507500000000001,
+   "sd": 0.28984306960836587,
+   "n_0.05": 266,
+   "n_0.10": 68
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "flaime_al",
+   "measure": "recommended (measured rule)",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    0.3458
+   ],
+   "n": 2,
+   "mean": 0.1729,
+   "sd": 0.24451752493430814,
+   "n_0.05": 190,
+   "n_0.10": 49
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "bofn7-gpbo7",
+   "per_seed": [
+    0.0,
+    0.4174
+   ],
+   "n": 2,
+   "mean": 0.2087,
+   "sd": 0.29514637046726494,
+   "n_0.05": 276,
+   "n_0.10": 71
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended (measured rule)",
+   "comparison": "bofn7-gpbo7",
+   "per_seed": [
+    0.0,
+    0.417401
+   ],
+   "n": 2,
+   "mean": 0.2087005,
+   "sd": 0.2951470775740461,
+   "n_0.05": 276,
+   "n_0.10": 71
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "bofn7-random_uniform",
+   "per_seed": [
+    0.0,
+    0.014100000000000001
+   ],
+   "n": 2,
+   "mean": 0.007050000000000001,
+   "sd": 0.009970205614730322,
+   "n_0.05": 3,
+   "n_0.10": 4
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended (measured rule)",
+   "comparison": "bofn7-random_uniform",
+   "per_seed": [
+    0.0,
+    0.014132000000000033
+   ],
+   "n": 2,
+   "mean": 0.007066000000000017,
+   "sd": 0.009992833031728314,
+   "n_0.05": 4,
+   "n_0.10": 3
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "best tested",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.4033
+   ],
+   "n": 2,
+   "mean": -0.20165,
+   "sd": 0.2851761648525346,
+   "n_0.05": 258,
+   "n_0.10": 66
+  },
+  {
+   "src": "issue 605",
+   "lab": "conventional",
+   "campaign": "onr_cu",
+   "measure": "recommended (measured rule)",
+   "comparison": "gpbo7-random_uniform",
+   "per_seed": [
+    0.0,
+    -0.403269
+   ],
+   "n": 2,
+   "mean": -0.2016345,
+   "sd": 0.2851542445423178,
+   "n_0.05": 258,
+   "n_0.10": 66
+  }
+ ],
+ "pooled": {
+  "aluminum, best tested, model-based arm against model-based or filtered arm (gpbo7 - filtered random, bofn7 - gpbo7)": {
+   "sd": 0.05074511832770401,
+   "df": 4,
+   "n_005": 11,
+   "n_010": 5
+  },
+  "aluminum, best tested, any arm against uniform random search": {
+   "sd": 0.14070331641420777,
+   "df": 14,
+   "n_005": 65,
+   "n_010": 18
+  },
+  "aluminum, recommended at day 365 (round 8's posterior-mean rule, no confirmation), every comparison": {
+   "sd": 0.4569424530957662,
+   "df": 17,
+   "n_005": 658,
+   "n_010": 166
+  },
+  "aluminum, recommended, mean of days 270-365 (round 8), every comparison": {
+   "sd": 0.36626924034736025,
+   "df": 17,
+   "n_005": 424,
+   "n_010": 108
+  }
+ }
+}

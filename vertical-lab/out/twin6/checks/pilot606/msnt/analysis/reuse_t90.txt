@@ -1,0 +1,5 @@
+BOFN with reuse minus BOFN without reuse, paired by seed (simulated; exploratory)
+
+kappa = 0: 20 pairs; reach T90 by $100k 17 vs 12; $ to T90 -10.2k [-18.8, -1.6], p = 0.055; B at $100k +10.0 points [+2.2, +17.8], p = 0.038
+kappa = 0.5: 20 pairs; reach T90 by $100k 11 vs 7; $ to T90 -11.1k [-18.1, -4.1], p = 0.013; B at $100k +7.9 points [+0.7, +15.2], p = 0.068
+kappa = 1: 20 pairs; reach T90 by $100k 15 vs 15; $ to T90 -0.4k [-5.6, +4.8], p = 0.896; B at $100k +1.7 points [-4.4, +7.9], p = 0.633

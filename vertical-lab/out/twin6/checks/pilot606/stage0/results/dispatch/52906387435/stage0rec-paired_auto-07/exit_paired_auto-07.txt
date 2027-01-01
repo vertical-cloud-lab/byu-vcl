@@ -1,0 +1,2 @@
+vertical_gpbo7_score_s2 0
+vertical_gpbo7_score_pn_s2 0

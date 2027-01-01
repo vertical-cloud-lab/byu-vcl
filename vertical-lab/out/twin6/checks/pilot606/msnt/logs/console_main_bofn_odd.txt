@@ -1,0 +1,8 @@
+03:13:55 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k1/bofn_reuse_s1.json cpu 1011.5s wall 1460.4s
+03:29:01 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k1/bofn_reuse_s3.json cpu 827.1s wall 905.6s
+03:41:29 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k1/bofn_reuse_s5.json cpu 693.8s wall 747.7s
+03:52:51 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k1/bofn_reuse_s7.json cpu 643.3s wall 682.8s
+04:08:46 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k1/bofn_reuse_s9.json cpu 938.8s wall 954.2s
+04:19:01 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k1/bofn_reuse_s11.json cpu 613.6s wall 615.4s
+04:29:13 done /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/msnt/results/k1/bofn_reuse_s13.json cpu 601.5s wall 612.1s
+04:29:13 stop: --stop-after-s 5400 reached; later cells left for a resume

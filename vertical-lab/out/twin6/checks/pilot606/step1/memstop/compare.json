@@ -1,0 +1,286 @@
+{
+ "restarted": "step1/memstop",
+ "unbroken": "measure/conventional_gpbo7_cal_s0",
+ "restarted_to_day": 168.0,
+ "unbroken_to_day": 163.0,
+ "restarts": [
+  {
+   "restart": 1,
+   "day": 129.0,
+   "vmsize_mb": 2752.0,
+   "cap_mb": 7812.5,
+   "bytes": 6872248,
+   "wall_s": 273.3,
+   "cpu_s": 272.9,
+   "job_wall_s": 274.5,
+   "VmPeak_MB": 2839.2,
+   "VmSize_MB": 2788.0,
+   "VmHWM_MB": 2224.2,
+   "VmRSS_MB": 2175.5,
+   "next_day_vmsize_mb": 1364.9,
+   "next_day_rss_mb": 694.0
+  },
+  {
+   "restart": 2,
+   "day": 144.0,
+   "vmsize_mb": 2760.9,
+   "cap_mb": 7812.5,
+   "bytes": 6920556,
+   "wall_s": 122.8,
+   "cpu_s": 122.4,
+   "job_wall_s": 398.8,
+   "VmPeak_MB": 2830.9,
+   "VmSize_MB": 2760.3,
+   "VmHWM_MB": 2216.0,
+   "VmRSS_MB": 2145.7,
+   "next_day_vmsize_mb": 1423.1,
+   "next_day_rss_mb": 782.6
+  },
+  {
+   "restart": 3,
+   "day": 166.0,
+   "vmsize_mb": 2791.0,
+   "cap_mb": 7812.5,
+   "bytes": 7016440,
+   "wall_s": 263.6,
+   "cpu_s": 237.3,
+   "job_wall_s": 663.8,
+   "VmPeak_MB": 2846.1,
+   "VmSize_MB": 2776.2,
+   "VmHWM_MB": 2239.2,
+   "VmRSS_MB": 2169.6,
+   "next_day_vmsize_mb": 1366.3,
+   "next_day_rss_mb": 695.7
+  }
+ ],
+ "logs": {
+  "flaime_al_gpbo7_cal_s0": {
+   "compared": 22,
+   "only_restarted": 2,
+   "only_unbroken": 0,
+   "differing": [
+    {
+     "file": "d00014.npz",
+     "key": "log_por_Y",
+     "shapes": [
+      [
+       12
+      ],
+      [
+       12
+      ]
+     ],
+     "max_abs_diff": 3.907985046680551e-14
+    },
+    {
+     "file": "d00015.npz",
+     "key": "log_por_Y",
+     "shapes": [
+      [
+       12
+      ],
+      [
+       12
+      ]
+     ],
+     "max_abs_diff": 3.907985046680551e-14
+    },
+    {
+     "file": "d00016.npz",
+     "key": "log_por_Y",
+     "shapes": [
+      [
+       13
+      ],
+      [
+       13
+      ]
+     ],
+     "max_abs_diff": 3.907985046680551e-14
+    },
+    {
+     "file": "d00017.npz",
+     "key": "log_por_Y",
+     "shapes": [
+      [
+       13
+      ],
+      [
+       13
+      ]
+     ],
+     "max_abs_diff": 3.907985046680551e-14
+    },
+    {
+     "file": "d00018.npz",
+     "key": "log_por_Y",
+     "shapes": [
+      [
+       15
+      ],
+      [
+       15
+      ]
+     ],
+     "max_abs_diff": 3.907985046680551e-14
+    },
+    {
+     "file": "d00019.npz",
+     "key": "log_por_Y",
+     "shapes": [
+      [
+       16
+      ],
+      [
+       16
+      ]
+     ],
+     "max_abs_diff": 3.907985046680551e-14
+    },
+    {
+     "file": "d00020.npz",
+     "key": "obs",
+     "shapes": [
+      [
+       9
+      ],
+      [
+       9
+      ]
+     ],
+     "max_abs_diff": 2.220446049250313e-16
+    },
+    {
+     "file": "d00020.npz",
+     "key": "ys_Y",
+     "shapes": [
+      [
+       9
+      ],
+      [
+       9
+      ]
+     ],
+     "max_abs_diff": 1.1368683772161603e-13
+    },
+    {
+     "file": "d00020.npz",
+     "key": "log_por_Y",
+     "shapes": [
+      [
+       16
+      ],
+      [
+       16
+      ]
+     ],
+     "max_abs_diff": 3.907985046680551e-14
+    },
+    {
+     "file": "d00021.npz",
+     "key": "Xp",
+     "shapes": [
+      [
+       8,
+       23
+      ],
+      [
+       8,
+       23
+      ]
+     ],
+     "max_abs_diff": 0.7428028674811873,
+     "rows_differing": 3,
+     "rows": 8
+    },
+    {
+     "file": "d00021.npz",
+     "key": "obs",
+     "shapes": [
+      [
+       9
+      ],
+      [
+       9
+      ]
+     ],
+     "max_abs_diff": 2.220446049250313e-16
+    },
+    {
+     "file": "d00021.npz",
+     "key": "ys_Y",
+     "shapes": [
+      [
+       9
+      ],
+      [
+       9
+      ]
+     ],
+     "max_abs_diff": 1.1368683772161603e-13
+    },
+    {
+     "file": "d00021.npz",
+     "key": "log_por_Y",
+     "shapes": [
+      [
+       16
+      ],
+      [
+       16
+      ]
+     ],
+     "max_abs_diff": 3.907985046680551e-14
+    }
+   ]
+  },
+  "onr_cu_gpbo7_cal_s0": {
+   "compared": 0,
+   "only_restarted": 0,
+   "only_unbroken": 0,
+   "differing": []
+  }
+ },
+ "counts": {
+  "days_compared": 164,
+  "last_day": 163.0,
+  "differing_days": []
+ },
+ "common_last_day": 163.0,
+ "peak_vmsize_mb_restarted": 2791.0,
+ "peak_vmpeak_mb_restarted": 2805.6,
+ "peak_vmpeak_mb_unbroken_same_days": 4480.2,
+ "same_run": false,
+ "same_picks": false,
+ "max_abs_diff": 0.7428028674811873,
+ "first_differing": {
+  "file": "d00014.npz",
+  "key": "log_por_Y",
+  "shapes": [
+   [
+    12
+   ],
+   [
+    12
+   ]
+  ],
+  "max_abs_diff": 3.907985046680551e-14
+ },
+ "first_pick_differing": {
+  "file": "d00021.npz",
+  "key": "Xp",
+  "shapes": [
+   [
+    8,
+    23
+   ],
+   [
+    8,
+    23
+   ]
+  ],
+  "max_abs_diff": 0.7428028674811873,
+  "rows_differing": 3,
+  "rows": 8
+ }
+}

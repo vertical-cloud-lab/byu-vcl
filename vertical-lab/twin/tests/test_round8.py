@@ -255,6 +255,10 @@ def test_acquisition_ablation_switches_are_off_by_default_and_each_changes_its_o
     from twin.opt import acqopt as AO
     from twin.opt import bo7
     dom = AO.Domain(AL)
+    # PR 606: the designs come from gpbo7's own search region, which keeps aluminum under the mineral-burden cap
+    # (``_BO7.MBS_CAP``). Since the objective is 0 above the cap (``Acq.MBS_ZERO``), designs drawn without that limit
+    # (most of them) all scored the same floor, and the switches' effects could not be seen among them
+    bo7.add_cap(dom, bo7.mbs_row(dom), bo7.AL_MBS_MAX, f"MBS <= {bo7.AL_MBS_MAX}")
     rng = np.random.default_rng(4)
     n = 40
     Z = dom.sample_uniform(n, rng)

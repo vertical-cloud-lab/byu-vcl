@@ -1,0 +1,29 @@
+conventional_tiered_s1_d160: fresh; stop at 2.0 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 1.0, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'pin': 'portable'}
+proxy_s0 flaime_al s1: day 56.583: 1 start designs read, no fit yet (needs 3)
+proxy_s0 onr_cu s1: day 116.5: 1 start designs read, no fit yet (needs 3)
+flaime_al best_new 0.0 tested 9
+onr_cu best_new 0.0 tested 0
+written conventional_tiered_s1_d160 cpu_run_s 361.6 hook 3.9 {'VmPeak_MB': 1472.6, 'VmSize_MB': 1408.6, 'VmHWM_MB': 950.5, 'VmRSS_MB': 887.0}
+	Command being timed: "python out/twin6/checks/pilot606/pilot606.py conventional tiered 1 160 /tmp/s0proxy/conventional_tiered_s1_d160 hours=2 fast=1 name=conventional_tiered_s1_d160"
+	User time (seconds): 383.31
+	System time (seconds): 0.74
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:30.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 973320
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 65
+	Minor (reclaiming a frame) page faults: 172541
+	Voluntary context switches: 631
+	Involuntary context switches: 38239
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2832
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

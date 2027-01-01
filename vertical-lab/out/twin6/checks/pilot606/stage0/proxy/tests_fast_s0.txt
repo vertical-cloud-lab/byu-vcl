@@ -1,0 +1,214 @@
+..................................................................FF.... [ 79%]
+...................                                                      [100%]
+=================================== FAILURES ===================================
+_ test_part2_rule_reproduces_the_replays_picks[vertical_random_filtered_s3-180] _
+
+name = 'vertical_random_filtered_s3', day = 180
+
+    @pytest.mark.parametrize("name,day", [("conventional_gpbo7_s0", 365), ("conventional_bofn7_s2", 240),
+                                          ("vertical_gpbo7_score_s1", 300), ("vertical_random_filtered_s3", 180),
+                                          ("vertical_bofn7_s5", 365)])
+    def test_part2_rule_reproduces_the_replays_picks(name, day):
+        """``confirm606.rank(rule="part2")`` on a pilot run's view gives part 2's replay's pick (``V23|obs``) and its
+        stated posterior mean, from the same rows: the rule in every arm is the one part 2 chose and checked."""
+        f = PILOT / "noise" / "replay" / f"{name}.jsonl"
+        rec = {int(round(json.loads(x)["day"])): json.loads(x) for x in f.read_text().splitlines() if x.strip()}[day]
+        want = rec["recs"]["V23|obs"]
+        v = _trace_view(name, day)
+        seed = int(name.rsplit("_s", 1)[1])
+        sc, info = CF.rank("flaime_al", v, seed=seed, rule="part2")
+        best = max(sc, key=lambda d: (sc[d]["mean"], -d))
+        assert best == want["design"]
+        # the numbers to round-off: the replay ran on another runner's CPU (its kernels; plan606 section 5)
+>       assert sc[best]["mean"] == pytest.approx(want["mean"], abs=1e-4)
+E       assert 0.28938629810120103 == 0.29004 ± 1.0e-04
+E         
+E         comparison failed
+E         Obtained: 0.28938629810120103
+E         Expected: 0.29004 ± 1.0e-04
+
+twin/tests/test_noisefix606.py:328: AssertionError
+_____ test_part2_rule_reproduces_the_replays_picks[vertical_bofn7_s5-365] ______
+
+name = 'vertical_bofn7_s5', day = 365
+
+    @pytest.mark.parametrize("name,day", [("conventional_gpbo7_s0", 365), ("conventional_bofn7_s2", 240),
+                                          ("vertical_gpbo7_score_s1", 300), ("vertical_random_filtered_s3", 180),
+                                          ("vertical_bofn7_s5", 365)])
+    def test_part2_rule_reproduces_the_replays_picks(name, day):
+        """``confirm606.rank(rule="part2")`` on a pilot run's view gives part 2's replay's pick (``V23|obs``) and its
+        stated posterior mean, from the same rows: the rule in every arm is the one part 2 chose and checked."""
+        f = PILOT / "noise" / "replay" / f"{name}.jsonl"
+        rec = {int(round(json.loads(x)["day"])): json.loads(x) for x in f.read_text().splitlines() if x.strip()}[day]
+        want = rec["recs"]["V23|obs"]
+        v = _trace_view(name, day)
+        seed = int(name.rsplit("_s", 1)[1])
+        sc, info = CF.rank("flaime_al", v, seed=seed, rule="part2")
+        best = max(sc, key=lambda d: (sc[d]["mean"], -d))
+        assert best == want["design"]
+        # the numbers to round-off: the replay ran on another runner's CPU (its kernels; plan606 section 5)
+>       assert sc[best]["mean"] == pytest.approx(want["mean"], abs=1e-4)
+E       assert 0.6518297209530504 == 0.65047 ± 1.0e-04
+E         
+E         comparison failed
+E         Obtained: 0.6518297209530504
+E         Expected: 0.65047 ± 1.0e-04
+
+twin/tests/test_noisefix606.py:328: AssertionError
+==================================== PASSES ====================================
+_______________ test_fitted_proxy_follows_the_data[0-flaime_al] ________________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 flaime_al s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 79.5 MPa) {"b0":235.382,"k":{"Mn":4.201,"Cr":-0.2176,"Zr":25.178,"Mg":1.4274,"Si":-11.7303,"Cu":5.0666,"Ti":69.1798,"Fe":104.2429,"Ni":238.6364,"Ce":-0.6094,"Li":11.7859,"Zn":3.4115,"Sn":-189.4941},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 79.5 MPa) {"b0":164.618,"k":{"Mn":-4.201,"Cr":0.2176,"Zr":-25.178,"Mg":-1.4274,"Si":11.7303,"Cu":-5.0666,"Ti":-69.1798,"Fe":-104.2429,"Ni":-238.6364,"Ce":0.6094,"Li":-11.7859,"Zn":-3.4115,"Sn":189.4941},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 79.5 MPa) {"b0":235.382,"k":{"Mn":4.201,"Cr":-0.2176,"Zr":25.178,"Mg":1.4274,"Si":-11.7303,"Cu":5.0666,"Ti":69.1798,"Fe":104.2429,"Ni":238.6364,"Ce":-0.6094,"Li":11.7859,"Zn":3.4115,"Sn":-189.4941},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 79.5 MPa) {"b0":164.618,"k":{"Mn":-4.201,"Cr":0.2176,"Zr":-25.178,"Mg":-1.4274,"Si":11.7303,"Cu":-5.0666,"Ti":-69.1798,"Fe":-104.2429,"Ni":-238.6364,"Ce":0.6094,"Li":-11.7859,"Zn":-3.4115,"Sn":189.4941},"designs":[0,1,2,3,4,5,6,7]}
+_________________ test_fitted_proxy_follows_the_data[0-onr_cu] _________________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 onr_cu s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 20.0 MPa) {"b0":199.578,"k":{"Ni":-6.4777,"Al":1.8503,"Fe":4.87,"Mn":-16.2279,"Si":-56.2114,"Nb":-65.3206,"Ti":-1.2185},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 20.0 MPa) {"b0":200.422,"k":{"Ni":6.4777,"Al":-1.8503,"Fe":-4.87,"Mn":16.2279,"Si":56.2114,"Nb":65.3206,"Ti":1.2185},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 20.0 MPa) {"b0":199.578,"k":{"Ni":-6.4777,"Al":1.8503,"Fe":4.87,"Mn":-16.2279,"Si":-56.2114,"Nb":-65.3206,"Ti":-1.2185},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s0: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 20.0 MPa) {"b0":200.422,"k":{"Ni":6.4777,"Al":-1.8503,"Fe":-4.87,"Mn":16.2279,"Si":56.2114,"Nb":65.3206,"Ti":1.2185},"designs":[0,1,2,3,4,5,6,7]}
+_______________ test_fitted_proxy_follows_the_data[3-flaime_al] ________________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 flaime_al s3: day 200.0: 8 start designs read, fitted (alpha 0.1, leave-one-out rmse 69.0 MPa) {"b0":224.66,"k":{"Mn":4.1891,"Cr":-7.2432,"Zr":93.4823,"Mg":1.1305,"Si":-3.2447,"Cu":-4.3916,"Ti":-87.0745,"Fe":-47.9224,"Ni":-111.5221,"Ce":-7.1278,"Sc":31.206,"Li":6.0445,"Er":-18.7466,"Zn":3.2107,"Sn":-765.1793},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s3: day 200.0: 8 start designs read, fitted (alpha 0.1, leave-one-out rmse 69.0 MPa) {"b0":175.34,"k":{"Mn":-4.1891,"Cr":7.2432,"Zr":-93.4823,"Mg":-1.1305,"Si":3.2447,"Cu":4.3916,"Ti":87.0745,"Fe":47.9224,"Ni":111.5221,"Ce":7.1278,"Sc":-31.206,"Li":-6.0445,"Er":18.7466,"Zn":-3.2107,"Sn":765.1793},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s3: day 200.0: 8 start designs read, fitted (alpha 0.1, leave-one-out rmse 69.0 MPa) {"b0":224.66,"k":{"Mn":4.1891,"Cr":-7.2432,"Zr":93.4823,"Mg":1.1305,"Si":-3.2447,"Cu":-4.3916,"Ti":-87.0745,"Fe":-47.9224,"Ni":-111.5221,"Ce":-7.1278,"Sc":31.206,"Li":6.0445,"Er":-18.7466,"Zn":3.2107,"Sn":-765.1793},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s3: day 200.0: 8 start designs read, fitted (alpha 0.1, leave-one-out rmse 69.0 MPa) {"b0":175.34,"k":{"Mn":-4.1891,"Cr":7.2432,"Zr":-93.4823,"Mg":-1.1305,"Si":3.2447,"Cu":4.3916,"Ti":87.0745,"Fe":47.9224,"Ni":111.5221,"Ce":7.1278,"Sc":-31.206,"Li":-6.0445,"Er":18.7466,"Zn":-3.2107,"Sn":765.1793},"designs":[0,1,2,3,4,5,6,7]}
+_________________ test_fitted_proxy_follows_the_data[3-onr_cu] _________________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 onr_cu s3: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 61.3 MPa) {"b0":216.094,"k":{"Ni":1.3882,"Al":-9.2319,"Fe":-19.5168,"Mn":44.184,"Cr":92.512,"Si":1.9297,"Nb":31.0013,"Ti":230.2348},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s3: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 61.3 MPa) {"b0":183.906,"k":{"Ni":-1.3882,"Al":9.2319,"Fe":19.5168,"Mn":-44.184,"Cr":-92.512,"Si":-1.9297,"Nb":-31.0013,"Ti":-230.2348},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s3: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 61.3 MPa) {"b0":216.094,"k":{"Ni":1.3882,"Al":-9.2319,"Fe":-19.5168,"Mn":44.184,"Cr":92.512,"Si":1.9297,"Nb":31.0013,"Ti":230.2348},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s3: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 61.3 MPa) {"b0":183.906,"k":{"Ni":-1.3882,"Al":9.2319,"Fe":19.5168,"Mn":-44.184,"Cr":-92.512,"Si":-1.9297,"Nb":-31.0013,"Ti":-230.2348},"designs":[0,1,2,3,4,5,6,7]}
+_______________ test_fitted_proxy_follows_the_data[6-flaime_al] ________________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 flaime_al s6: day 200.0: 8 start designs read, fitted (alpha 3.16228, leave-one-out rmse 50.3 MPa) {"b0":178.802,"k":{"Mn":-0.1173,"Cr":-0.5618,"Zr":-18.345,"Mg":-2.4654,"Si":-0.0532,"Ti":-16.7334,"Fe":-7.4985,"Ni":19.6009,"Sc":1.265,"Li":7.3279,"Er":-4.143,"Zn":0.3368,"Sn":104.1676},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s6: day 200.0: 8 start designs read, fitted (alpha 3.16228, leave-one-out rmse 50.3 MPa) {"b0":221.198,"k":{"Mn":0.1173,"Cr":0.5618,"Zr":18.345,"Mg":2.4654,"Si":0.0532,"Ti":16.7334,"Fe":7.4985,"Ni":-19.6009,"Sc":-1.265,"Li":-7.3279,"Er":4.143,"Zn":-0.3368,"Sn":-104.1676},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s6: day 200.0: 8 start designs read, fitted (alpha 3.16228, leave-one-out rmse 50.3 MPa) {"b0":178.802,"k":{"Mn":-0.1173,"Cr":-0.5618,"Zr":-18.345,"Mg":-2.4654,"Si":-0.0532,"Ti":-16.7334,"Fe":-7.4985,"Ni":19.6009,"Sc":1.265,"Li":7.3279,"Er":-4.143,"Zn":0.3368,"Sn":104.1676},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s6: day 200.0: 8 start designs read, fitted (alpha 3.16228, leave-one-out rmse 50.3 MPa) {"b0":221.198,"k":{"Mn":0.1173,"Cr":0.5618,"Zr":18.345,"Mg":2.4654,"Si":0.0532,"Ti":16.7334,"Fe":7.4985,"Ni":-19.6009,"Sc":-1.265,"Li":-7.3279,"Er":4.143,"Zn":-0.3368,"Sn":-104.1676},"designs":[0,1,2,3,4,5,6,7]}
+_________________ test_fitted_proxy_follows_the_data[6-onr_cu] _________________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 onr_cu s6: day 200.0: 8 start designs read, fitted (alpha 0.316228, leave-one-out rmse 31.1 MPa) {"b0":181.129,"k":{"Ni":1.4237,"Al":0.9889,"Fe":-0.8201,"Mn":-1.1388,"Cr":-50.0804,"Si":-41.5819,"Nb":35.4032,"Ti":0.6823},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s6: day 200.0: 8 start designs read, fitted (alpha 0.316228, leave-one-out rmse 31.1 MPa) {"b0":218.871,"k":{"Ni":-1.4237,"Al":-0.9889,"Fe":0.8201,"Mn":1.1388,"Cr":50.0804,"Si":41.5819,"Nb":-35.4032,"Ti":-0.6823},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s6: day 200.0: 8 start designs read, fitted (alpha 0.316228, leave-one-out rmse 31.1 MPa) {"b0":181.129,"k":{"Ni":1.4237,"Al":0.9889,"Fe":-0.8201,"Mn":-1.1388,"Cr":-50.0804,"Si":-41.5819,"Nb":35.4032,"Ti":0.6823},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s6: day 200.0: 8 start designs read, fitted (alpha 0.316228, leave-one-out rmse 31.1 MPa) {"b0":218.871,"k":{"Ni":-1.4237,"Al":-0.9889,"Fe":0.8201,"Mn":1.1388,"Cr":50.0804,"Si":41.5819,"Nb":-35.4032,"Ti":-0.6823},"designs":[0,1,2,3,4,5,6,7]}
+____________ test_fitted_proxy_ignores_the_truth_tables[flaime_al] _____________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 flaime_al s1: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 63.4 MPa) {"b0":219.676,"k":{"Mn":9.2384,"Cr":-0.1912,"Zr":72.2486,"Mg":-5.4551,"Si":-3.6955,"Cu":-9.2691,"Ti":-37.6886,"Ni":-185.1528,"Sc":31.4755,"Er":-57.3373,"Sn":-1573.9539},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 flaime_al s1: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 63.4 MPa) {"b0":219.676,"k":{"Mn":9.2384,"Cr":-0.1912,"Zr":72.2486,"Mg":-5.4551,"Si":-3.6955,"Cu":-9.2691,"Ti":-37.6886,"Ni":-185.1528,"Sc":31.4755,"Er":-57.3373,"Sn":-1573.9539},"designs":[0,1,2,3,4,5,6,7]}
+______________ test_fitted_proxy_ignores_the_truth_tables[onr_cu] ______________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 onr_cu s1: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 7.6 MPa) {"b0":199.816,"k":{"Ni":0.5799,"Al":15.4367,"Fe":7.278,"Mn":-9.7478,"Ti":-103.2846},"designs":[0,1,2,3,4,5,6,7]}
+proxy_s0 onr_cu s1: day 200.0: 8 start designs read, fitted (alpha 0.001, leave-one-out rmse 7.6 MPa) {"b0":199.816,"k":{"Ni":0.5799,"Al":15.4367,"Fe":7.278,"Mn":-9.7478,"Ti":-103.2846},"designs":[0,1,2,3,4,5,6,7]}
+________________ test_no_proxy_before_three_readings[flaime_al] ________________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 flaime_al s2: day 200.0: 2 start designs read, no fit yet (needs 3)
+proxy_s0 flaime_al s2: day 200.0: 3 start designs read, fitted (alpha 3.16228, leave-one-out rmse 36.4 MPa) {"b0":177.291,"k":{"Mn":-0.1453,"Cr":-0.0561,"Zr":7.1683,"Mg":-0.0989,"Si":-0.4908},"designs":[0,1,2]}
+_________________ test_no_proxy_before_three_readings[onr_cu] __________________
+----------------------------- Captured stdout call -----------------------------
+proxy_s0 onr_cu s2: day 200.0: 2 start designs read, no fit yet (needs 3)
+proxy_s0 onr_cu s2: day 200.0: 3 start designs read, fitted (alpha 1000, leave-one-out rmse 36.7 MPa) {"b0":179.985,"k":{"Ni":-0.0002,"Al":0.0031,"Fe":0.0038,"Mn":0.0007},"designs":[0,1,2]}
+=========================== short test summary info ============================
+PASSED twin/tests/test_proxy_s0.py::test_fitted_proxy_follows_the_data[0-flaime_al]
+PASSED twin/tests/test_proxy_s0.py::test_fitted_proxy_follows_the_data[0-onr_cu]
+PASSED twin/tests/test_proxy_s0.py::test_fitted_proxy_follows_the_data[3-flaime_al]
+PASSED twin/tests/test_proxy_s0.py::test_fitted_proxy_follows_the_data[3-onr_cu]
+PASSED twin/tests/test_proxy_s0.py::test_fitted_proxy_follows_the_data[6-flaime_al]
+PASSED twin/tests/test_proxy_s0.py::test_fitted_proxy_follows_the_data[6-onr_cu]
+PASSED twin/tests/test_proxy_s0.py::test_detects_proxies_built_from_the_truth[0-flaime_al]
+PASSED twin/tests/test_proxy_s0.py::test_detects_proxies_built_from_the_truth[0-onr_cu]
+PASSED twin/tests/test_proxy_s0.py::test_detects_proxies_built_from_the_truth[3-flaime_al]
+PASSED twin/tests/test_proxy_s0.py::test_detects_proxies_built_from_the_truth[3-onr_cu]
+PASSED twin/tests/test_proxy_s0.py::test_detects_proxies_built_from_the_truth[6-flaime_al]
+PASSED twin/tests/test_proxy_s0.py::test_detects_proxies_built_from_the_truth[6-onr_cu]
+PASSED twin/tests/test_proxy_s0.py::test_fitted_proxy_ignores_the_truth_tables[flaime_al]
+PASSED twin/tests/test_proxy_s0.py::test_fitted_proxy_ignores_the_truth_tables[onr_cu]
+PASSED twin/tests/test_proxy_s0.py::test_start_designs_are_the_old_start[flaime_al]
+PASSED twin/tests/test_proxy_s0.py::test_start_designs_are_the_old_start[onr_cu]
+PASSED twin/tests/test_proxy_s0.py::test_no_proxy_before_three_readings[flaime_al]
+PASSED twin/tests/test_proxy_s0.py::test_no_proxy_before_three_readings[onr_cu]
+PASSED twin/tests/test_proxy_s0.py::test_fit_basics[flaime_al]
+PASSED twin/tests/test_proxy_s0.py::test_fit_basics[onr_cu]
+PASSED twin/tests/test_proxy_s0.py::test_readings_of_other_designs_are_ignored
+PASSED twin/tests/test_proxy_s0.py::test_arms_are_built_as_stated
+PASSED twin/tests/test_proxy_s0.py::test_fitted_arms_checkpoint_by_reference
+PASSED twin/tests/test_arms_s0.py::test_fixed_proxy_is_tiered_mis[flaime_al]
+PASSED twin/tests/test_arms_s0.py::test_fixed_proxy_is_tiered_mis[onr_cu]
+PASSED twin/tests/test_arms_s0.py::test_old_proxy_unchanged
+PASSED twin/tests/test_arms_s0.py::test_tiered_screens_the_same_designs[flaime_al]
+PASSED twin/tests/test_arms_s0.py::test_tiered_screens_the_same_designs[onr_cu]
+PASSED twin/tests/test_arms_s0.py::test_open_node_is_sim_open[flaime_al]
+PASSED twin/tests/test_arms_s0.py::test_open_node_is_sim_open[onr_cu]
+PASSED twin/tests/test_arms_s0.py::test_open_cu_free_is_open_cu
+PASSED twin/tests/test_arms_s0.py::test_screen_switch_patches_and_restores
+PASSED twin/tests/test_arms_s0.py::test_wrong_screen_scales_the_open_nodes_error[flaime_al]
+PASSED twin/tests/test_arms_s0.py::test_wrong_screen_scales_the_open_nodes_error[onr_cu]
+PASSED twin/tests/test_arms_s0.py::test_wrong_extreme_screen_inverts_the_crack_gate[flaime_al]
+PASSED twin/tests/test_arms_s0.py::test_wrong_extreme_screen_inverts_the_crack_gate[onr_cu]
+PASSED twin/tests/test_arms_s0.py::test_right_cap_is_the_truth_liquidus
+PASSED twin/tests/test_arms_s0.py::test_expert_holds_its_own_node
+PASSED twin/tests/test_arms_s0.py::test_bofn7_noreuse
+PASSED twin/tests/test_arms_s0.py::test_pkgfn3_ga_proxy
+PASSED twin/tests/test_arms_s0.py::test_install_registers_once
+PASSED twin/tests/test_arms_s0.py::test_sealed_view
+PASSED twin/tests/test_arms_s0.py::test_outside_domain[flaime_al]
+PASSED twin/tests/test_arms_s0.py::test_outside_domain[onr_cu]
+PASSED twin/tests/test_arms_s0.py::test_tiered_and_expert_keep_inside_the_limits
+PASSED twin/tests/test_arms_s0.py::test_stage0_planners_checkpoint_by_reference
+PASSED twin/tests/test_arms_s0.py::test_half_screen
+PASSED twin/tests/test_arms_s0.py::test_sealed_lazy_design_maps
+PASSED twin/tests/test_arms_s0.py::test_observed_reads_the_nine_cubes_when_fixed
+PASSED twin/tests/test_fast606.py::test_rows_agree_with_botorch
+PASSED twin/tests/test_fast606.py::test_a_mismatch_goes_botorchs_way
+PASSED twin/tests/test_noisefix606.py::test_nine_cubes_is_part2s_crack_row
+PASSED twin/tests/test_noisefix606.py::test_data_al_nine_rows_and_pass
+PASSED twin/tests/test_noisefix606.py::test_fixed_noise_fit_is_part2s_and_conditions_with_each_rows_variance
+PASSED twin/tests/test_noisefix606.py::test_build_scatter_adds_fixed_draws_of_the_noise
+PASSED twin/tests/test_noisefix606.py::test_new_build_var_reads_each_kind_of_model
+PASSED twin/tests/test_noisefix606.py::test_pilot_mode_planners_are_the_pilots
+PASSED twin/tests/test_noisefix606.py::test_fixed_mode_gpbo7_family[gpbo7]
+PASSED twin/tests/test_noisefix606.py::test_fixed_mode_gpbo7_family[gpbo7_ei]
+PASSED twin/tests/test_noisefix606.py::test_fixed_mode_score_arm_reads_the_nine_cube_pass
+PASSED twin/tests/test_noisefix606.py::test_fixed_mode_random_filtered_uses_the_predictive_probability
+PASSED twin/tests/test_noisefix606.py::test_fixed_mode_bofn7_crack_node_and_constraints
+PASSED twin/tests/test_noisefix606.py::test_mode_is_read_once_and_kept
+PASSED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[conventional_gpbo7_s0-365]
+PASSED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[conventional_bofn7_s2-240]
+PASSED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_gpbo7_score_s1-300]
+PASSED twin/tests/test_mbs606.py::test_objective_matches_al_obs_utility_below_at_above[base0-Sc]
+PASSED twin/tests/test_mbs606.py::test_objective_matches_al_obs_utility_below_at_above[base1-Er]
+PASSED twin/tests/test_mbs606.py::test_objective_matches_al_obs_utility_below_at_above[base2-Sn]
+PASSED twin/tests/test_mbs606.py::test_score_model_capped
+PASSED twin/tests/test_mbs606.py::test_bofn7_objective_capped
+PASSED twin/tests/test_mbs606.py::test_tested_design_above_cap_is_never_the_incumbent[map]
+PASSED twin/tests/test_mbs606.py::test_tested_design_above_cap_is_never_the_incumbent[fb_por]
+PASSED twin/tests/test_mbs606.py::test_tested_design_above_cap_is_never_the_incumbent[fb_all]
+PASSED twin/tests/test_mbs606.py::test_recommend_scores_capped_design_zero
+PASSED twin/tests/test_mbs606.py::test_capped_alloy_never_recommended_nor_confirmed
+PASSED twin/tests/test_mbs606.py::test_over_cap_is_the_planner_rule
+PASSED twin/tests/test_mbs606.py::test_decision_unchanged_without_rows_above_cap[False]
+PASSED twin/tests/test_mbs606.py::test_decision_unchanged_without_rows_above_cap[True]
+PASSED twin/tests/test_mbs606.py::test_copper_objective_unchanged
+PASSED twin/tests/test_arms606.py::test_score_rows_are_round8s_score_rows
+PASSED twin/tests/test_arms606.py::test_score_rows_copper
+PASSED twin/tests/test_arms606.py::test_gpbo7_score_decides_on_one_model_of_the_score
+PASSED twin/tests/test_arms606.py::test_gpbo7_ei_is_qlogei_at_the_best_observed
+PASSED twin/tests/test_arms606.py::test_gpbo7_is_unchanged_by_the_hook
+PASSED twin/tests/test_arms606.py::test_confirmation_repeats_the_best_test_exactly
+PASSED twin/tests/test_arms606.py::test_confirmation_waits_for_the_printer
+PASSED twin/tests/test_arms606.py::test_confirmation_outcome_reads_each_tests_own_truth
+PASSED twin/tests/test_arms606.py::test_gpbo7_cal_fits_porosity_fully_bayesian_and_is_charged_for_it
+FAILED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_random_filtered_s3-180] - assert 0.28938629810120103 == 0.29004 ± 1.0e-04
+  
+  comparison failed
+  Obtained: 0.28938629810120103
+  Expected: 0.29004 ± 1.0e-04
+FAILED twin/tests/test_noisefix606.py::test_part2_rule_reproduces_the_replays_picks[vertical_bofn7_s5-365] - assert 0.6518297209530504 == 0.65047 ± 1.0e-04
+  
+  comparison failed
+  Obtained: 0.6518297209530504
+  Expected: 0.65047 ± 1.0e-04
+2 failed, 89 passed in 181.76s (0:03:01)
+Command exited with non-zero status 1
+CPU 162.33+6.19 s wall 184.79 s maxrss 1867192 KB
+exit 1

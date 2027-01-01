@@ -1,0 +1,1363 @@
+{
+ "check": "oracle",
+ "what": "oracles for seeds 8-31, aluminum and copper, budget big",
+ "started_utc": "2027-01-01T03:19:19Z",
+ "cpu": "AMD EPYC 9V45 96-Core Processor",
+ "nproc": 4,
+ "env": {
+  "TWIN_PIN": null,
+  "OMP_NUM_THREADS": null,
+  "PYTHONHASHSEED": null,
+  "MALLOC_ARENA_MAX": null
+ },
+ "quick": false,
+ "commit": "86e1752978431fffb010f793c4775d16d5625829",
+ "oracle": {
+  "s8_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "8",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 51.7,
+   "children_cpu_s_so_far": 51.7,
+   "children_maxrss_mb_so_far": 603.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s8_flaime_al.log",
+   "tail": [
+    "8 flaime_al GA 3 0.86879 evals 51896",
+    "8 flaime_al climb 0 0.86879 -> 0.86886",
+    "8 flaime_al climb 1 0.8061 -> 0.846",
+    "8 flaime_al climb 2 0.80266 -> 0.87714",
+    "8 flaime_al climb 3 0.80158 -> 0.81265",
+    "done 8 flaime_al 0.87714 cpu 46.9 refs 2.0"
+   ],
+   "oracle": 0.87714
+  },
+  "s8_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "8",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 70.9,
+   "children_cpu_s_so_far": 122.6,
+   "children_maxrss_mb_so_far": 603.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s8_onr_cu.log",
+   "tail": [
+    "8 onr_cu GA 3 0.77532 evals 42081",
+    "8 onr_cu climb 0 0.77532 -> 0.77532",
+    "8 onr_cu climb 1 0.74635 -> 0.76051",
+    "8 onr_cu climb 2 0.68857 -> 0.75856",
+    "8 onr_cu climb 3 0.68322 -> 0.75924",
+    "done 8 onr_cu 0.77532 cpu 66.1 refs 3.8"
+   ],
+   "oracle": 0.77532
+  },
+  "s9_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "9",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 52.8,
+   "children_cpu_s_so_far": 175.3,
+   "children_maxrss_mb_so_far": 606.5,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s9_flaime_al.log",
+   "tail": [
+    "9 flaime_al GA 3 0.87897 evals 51897",
+    "9 flaime_al climb 0 0.87897 -> 0.87897",
+    "9 flaime_al climb 1 0.80955 -> 0.83615",
+    "9 flaime_al climb 2 0.8082 -> 0.84671",
+    "9 flaime_al climb 3 0.80732 -> 0.83358",
+    "done 9 flaime_al 0.87897 cpu 47.7 refs 2.0"
+   ],
+   "oracle": 0.87897
+  },
+  "s9_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "9",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 60.4,
+   "children_cpu_s_so_far": 235.7,
+   "children_maxrss_mb_so_far": 606.5,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s9_onr_cu.log",
+   "tail": [
+    "9 onr_cu GA 3 0.78017 evals 42305",
+    "9 onr_cu climb 0 0.78017 -> 0.78017",
+    "9 onr_cu climb 1 0.7166 -> 0.77566",
+    "9 onr_cu climb 2 0.71243 -> 0.77687",
+    "9 onr_cu climb 3 0.69401 -> 0.72391",
+    "done 9 onr_cu 0.78017 cpu 55.5 refs 4.1"
+   ],
+   "oracle": 0.78017
+  },
+  "s10_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "10",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 52.3,
+   "children_cpu_s_so_far": 287.9,
+   "children_maxrss_mb_so_far": 612.7,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s10_flaime_al.log",
+   "tail": [
+    "10 flaime_al GA 3 0.92707 evals 51542",
+    "10 flaime_al climb 0 0.92707 -> 0.92707",
+    "10 flaime_al climb 1 0.87272 -> 0.92121",
+    "10 flaime_al climb 2 0.83018 -> 0.88747",
+    "10 flaime_al climb 3 0.81457 -> 0.85926",
+    "done 10 flaime_al 0.92707 cpu 47.3 refs 2.2"
+   ],
+   "oracle": 0.92707
+  },
+  "s10_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "10",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 55.0,
+   "children_cpu_s_so_far": 342.9,
+   "children_maxrss_mb_so_far": 612.7,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s10_onr_cu.log",
+   "tail": [
+    "10 onr_cu GA 3 0.77885 evals 39210",
+    "10 onr_cu climb 0 0.77885 -> 0.77885",
+    "10 onr_cu climb 1 0.75726 -> 0.76407",
+    "10 onr_cu climb 2 0.72618 -> 0.73948",
+    "10 onr_cu climb 3 0.72216 -> 0.73131",
+    "done 10 onr_cu 0.77885 cpu 50.4 refs 3.6"
+   ],
+   "oracle": 0.77885
+  },
+  "s11_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "11",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 51.3,
+   "children_cpu_s_so_far": 394.1,
+   "children_maxrss_mb_so_far": 619.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s11_flaime_al.log",
+   "tail": [
+    "11 flaime_al GA 3 0.9227 evals 51858",
+    "11 flaime_al climb 0 0.9227 -> 0.92284",
+    "11 flaime_al climb 1 0.91954 -> 0.91989",
+    "11 flaime_al climb 2 0.91298 -> 0.91311",
+    "11 flaime_al climb 3 0.86362 -> 0.88564",
+    "done 11 flaime_al 0.92284 cpu 46.4 refs 2.0"
+   ],
+   "oracle": 0.92284
+  },
+  "s11_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "11",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 65.6,
+   "children_cpu_s_so_far": 459.7,
+   "children_maxrss_mb_so_far": 619.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s11_onr_cu.log",
+   "tail": [
+    "11 onr_cu GA 3 0.78049 evals 43306",
+    "11 onr_cu climb 0 0.78049 -> 0.78049",
+    "11 onr_cu climb 1 0.77016 -> 0.77017",
+    "11 onr_cu climb 2 0.74027 -> 0.77014",
+    "11 onr_cu climb 3 0.68867 -> 0.76984",
+    "done 11 onr_cu 0.78049 cpu 60.8 refs 3.9"
+   ],
+   "oracle": 0.78049
+  },
+  "s12_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "12",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 52.3,
+   "children_cpu_s_so_far": 511.9,
+   "children_maxrss_mb_so_far": 619.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s12_flaime_al.log",
+   "tail": [
+    "12 flaime_al GA 3 0.91197 evals 51850",
+    "12 flaime_al climb 0 0.91197 -> 0.91206",
+    "12 flaime_al climb 1 0.85203 -> 0.90051",
+    "12 flaime_al climb 2 0.82827 -> 0.86768",
+    "12 flaime_al climb 3 0.82276 -> 0.85558",
+    "done 12 flaime_al 0.91205 cpu 47.8 refs 2.0"
+   ],
+   "oracle": 0.91205
+  },
+  "s12_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "12",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 67.1,
+   "children_cpu_s_so_far": 628.4,
+   "children_maxrss_mb_so_far": 619.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s12_onr_cu.log",
+   "tail": [
+    "12 onr_cu GA 3 0.77979 evals 42105",
+    "12 onr_cu climb 0 0.77979 -> 0.77979",
+    "12 onr_cu climb 1 0.7694 -> 0.77349",
+    "12 onr_cu climb 2 0.73873 -> 0.77272",
+    "12 onr_cu climb 3 0.72322 -> 0.77858",
+    "done 12 onr_cu 0.77979 cpu 62.3 refs 3.9"
+   ],
+   "oracle": 0.77979
+  },
+  "s13_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "13",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 49.4,
+   "children_cpu_s_so_far": 561.3,
+   "children_maxrss_mb_so_far": 619.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s13_flaime_al.log",
+   "tail": [
+    "13 flaime_al GA 3 0.87069 evals 51939",
+    "13 flaime_al climb 0 0.87069 -> 0.87069",
+    "13 flaime_al climb 1 0.84756 -> 0.86713",
+    "13 flaime_al climb 2 0.83955 -> 0.86544",
+    "13 flaime_al climb 3 0.81641 -> 0.86457",
+    "done 13 flaime_al 0.87069 cpu 44.6 refs 2.1"
+   ],
+   "oracle": 0.87069
+  },
+  "s13_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "13",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 74.9,
+   "children_cpu_s_so_far": 702.9,
+   "children_maxrss_mb_so_far": 619.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s13_onr_cu.log",
+   "tail": [
+    "13 onr_cu GA 3 0.77249 evals 42305",
+    "13 onr_cu climb 0 0.77249 -> 0.77249",
+    "13 onr_cu climb 1 0.75263 -> 0.7672",
+    "13 onr_cu climb 2 0.72897 -> 0.76907",
+    "13 onr_cu climb 3 0.71406 -> 0.76899",
+    "done 13 onr_cu 0.77249 cpu 66.4 refs 6.8"
+   ],
+   "oracle": 0.77249
+  },
+  "s14_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "14",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 70.3,
+   "children_cpu_s_so_far": 773.0,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s14_flaime_al.log",
+   "tail": [
+    "14 flaime_al GA 3 0.91046 evals 51880",
+    "14 flaime_al climb 0 0.91046 -> 0.91046",
+    "14 flaime_al climb 1 0.82107 -> 0.83195",
+    "14 flaime_al climb 2 0.79874 -> 0.8875",
+    "14 flaime_al climb 3 0.78984 -> 0.88719",
+    "done 14 flaime_al 0.91046 cpu 64.3 refs 2.5"
+   ],
+   "oracle": 0.91046
+  },
+  "s14_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "14",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 55.7,
+   "children_cpu_s_so_far": 828.6,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s14_onr_cu.log",
+   "tail": [
+    "14 onr_cu GA 3 0.78769 evals 36491",
+    "14 onr_cu climb 0 0.78769 -> 0.78769",
+    "14 onr_cu climb 1 0.74286 -> 0.75254",
+    "14 onr_cu climb 2 0.7111 -> 0.74572",
+    "14 onr_cu climb 3 0.67455 -> 0.72147",
+    "done 14 onr_cu 0.78769 cpu 51.1 refs 3.6"
+   ],
+   "oracle": 0.78769
+  },
+  "s15_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "15",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 88.4,
+   "children_cpu_s_so_far": 916.9,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s15_flaime_al.log",
+   "tail": [
+    "15 flaime_al GA 3 0.88492 evals 51859",
+    "15 flaime_al climb 0 0.88492 -> 0.88502",
+    "15 flaime_al climb 1 0.83938 -> 0.87975",
+    "15 flaime_al climb 2 0.82557 -> 0.83928",
+    "15 flaime_al climb 3 0.82041 -> 0.84712",
+    "done 15 flaime_al 0.88502 cpu 81.7 refs 3.4"
+   ],
+   "oracle": 0.88502
+  },
+  "s15_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "15",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 97.3,
+   "children_cpu_s_so_far": 1014.2,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s15_onr_cu.log",
+   "tail": [
+    "15 onr_cu GA 3 0.76531 evals 42052",
+    "15 onr_cu climb 0 0.76531 -> 0.76531",
+    "15 onr_cu climb 1 0.72503 -> 0.76114",
+    "15 onr_cu climb 2 0.70823 -> 0.76253",
+    "15 onr_cu climb 3 0.70653 -> 0.76211",
+    "done 15 onr_cu 0.76531 cpu 90.3 refs 5.9"
+   ],
+   "oracle": 0.76531
+  },
+  "s16_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "16",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 76.6,
+   "children_cpu_s_so_far": 1090.7,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s16_flaime_al.log",
+   "tail": [
+    "16 flaime_al GA 3 0.88993 evals 51744",
+    "16 flaime_al climb 0 0.88993 -> 0.88993",
+    "16 flaime_al climb 1 0.80903 -> 0.85474",
+    "16 flaime_al climb 2 0.80425 -> 0.81931",
+    "16 flaime_al climb 3 0.79428 -> 0.80496",
+    "done 16 flaime_al 0.88993 cpu 71.4 refs 2.2"
+   ],
+   "oracle": 0.88993
+  },
+  "s16_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "16",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 81.1,
+   "children_cpu_s_so_far": 1171.7,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s16_onr_cu.log",
+   "tail": [
+    "16 onr_cu GA 3 0.77958 evals 42192",
+    "16 onr_cu climb 0 0.77958 -> 0.77958",
+    "16 onr_cu climb 1 0.72516 -> 0.73949",
+    "16 onr_cu climb 2 0.72275 -> 0.74632",
+    "16 onr_cu climb 3 0.69048 -> 0.76822",
+    "done 16 onr_cu 0.77958 cpu 76.2 refs 3.6"
+   ],
+   "oracle": 0.77958
+  },
+  "s17_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "17",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 69.7,
+   "children_cpu_s_so_far": 1241.2,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s17_flaime_al.log",
+   "tail": [
+    "17 flaime_al GA 3 0.89927 evals 51869",
+    "17 flaime_al climb 0 0.89927 -> 0.89927",
+    "17 flaime_al climb 1 0.81538 -> 0.89899",
+    "17 flaime_al climb 2 0.80595 -> 0.83705",
+    "17 flaime_al climb 3 0.80369 -> 0.83723",
+    "done 17 flaime_al 0.89927 cpu 62.8 refs 3.3"
+   ],
+   "oracle": 0.89927
+  },
+  "s17_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "17",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 95.5,
+   "children_cpu_s_so_far": 1400.2,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s17_onr_cu.log",
+   "tail": [
+    "17 onr_cu GA 3 0.76255 evals 40657",
+    "17 onr_cu climb 0 0.76255 -> 0.76255",
+    "17 onr_cu climb 1 0.74718 -> 0.76038",
+    "17 onr_cu climb 2 0.71927 -> 0.74569",
+    "17 onr_cu climb 3 0.70546 -> 0.72754",
+    "done 17 onr_cu 0.76255 cpu 88.2 refs 5.9"
+   ],
+   "oracle": 0.76255
+  },
+  "s18_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "18",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 63.9,
+   "children_cpu_s_so_far": 1304.8,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s18_flaime_al.log",
+   "tail": [
+    "18 flaime_al GA 3 0.89218 evals 51902",
+    "18 flaime_al climb 0 0.89218 -> 0.89218",
+    "18 flaime_al climb 1 0.83464 -> 0.87193",
+    "18 flaime_al climb 2 0.82123 -> 0.86743",
+    "18 flaime_al climb 3 0.80536 -> 0.8517",
+    "done 18 flaime_al 0.89218 cpu 58.6 refs 2.1"
+   ],
+   "oracle": 0.89218
+  },
+  "s18_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "18",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 86.3,
+   "children_cpu_s_so_far": 1486.4,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s18_onr_cu.log",
+   "tail": [
+    "18 onr_cu GA 3 0.79745 evals 38208",
+    "18 onr_cu climb 0 0.79745 -> 0.79746",
+    "18 onr_cu climb 1 0.79629 -> 0.7963",
+    "18 onr_cu climb 2 0.7752 -> 0.79177",
+    "18 onr_cu climb 3 0.77467 -> 0.79325",
+    "done 18 onr_cu 0.79746 cpu 78.9 refs 6.2"
+   ],
+   "oracle": 0.79746
+  },
+  "s19_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "19",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 85.8,
+   "children_cpu_s_so_far": 1572.1,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s19_flaime_al.log",
+   "tail": [
+    "19 flaime_al GA 3 0.87447 evals 51903",
+    "19 flaime_al climb 0 0.87447 -> 0.87447",
+    "19 flaime_al climb 1 0.82196 -> 0.84483",
+    "19 flaime_al climb 2 0.81598 -> 0.87273",
+    "19 flaime_al climb 3 0.81451 -> 0.8644",
+    "done 19 flaime_al 0.87447 cpu 78.8 refs 3.6"
+   ],
+   "oracle": 0.87447
+  },
+  "s19_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "19",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 102.1,
+   "children_cpu_s_so_far": 1674.2,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s19_onr_cu.log",
+   "tail": [
+    "19 onr_cu GA 3 0.7674 evals 42930",
+    "19 onr_cu climb 0 0.7674 -> 0.7674",
+    "19 onr_cu climb 1 0.75182 -> 0.76694",
+    "19 onr_cu climb 2 0.71673 -> 0.76662",
+    "19 onr_cu climb 3 0.69841 -> 0.7668",
+    "done 19 onr_cu 0.7674 cpu 97.0 refs 4.1"
+   ],
+   "oracle": 0.7674
+  },
+  "s20_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "20",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 76.9,
+   "children_cpu_s_so_far": 1751.0,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s20_flaime_al.log",
+   "tail": [
+    "20 flaime_al GA 3 0.89775 evals 51917",
+    "20 flaime_al climb 0 0.89775 -> 0.89775",
+    "20 flaime_al climb 1 0.85929 -> 0.87233",
+    "20 flaime_al climb 2 0.85502 -> 0.86174",
+    "20 flaime_al climb 3 0.84561 -> 0.89017",
+    "done 20 flaime_al 0.89775 cpu 72.0 refs 2.0"
+   ],
+   "oracle": 0.89775
+  },
+  "s20_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "20",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 58.8,
+   "children_cpu_s_so_far": 1809.5,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s20_onr_cu.log",
+   "tail": [
+    "20 onr_cu GA 3 0.79808 evals 42141",
+    "20 onr_cu climb 0 0.79808 -> 0.79808",
+    "20 onr_cu climb 1 0.73592 -> 0.79369",
+    "20 onr_cu climb 2 0.71639 -> 0.72964",
+    "20 onr_cu climb 3 0.71574 -> 0.79204",
+    "done 20 onr_cu 0.79808 cpu 54.0 refs 3.7"
+   ],
+   "oracle": 0.79808
+  },
+  "s21_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "21",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 77.2,
+   "children_cpu_s_so_far": 1886.6,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s21_flaime_al.log",
+   "tail": [
+    "21 flaime_al GA 3 0.90064 evals 51695",
+    "21 flaime_al climb 0 0.90064 -> 0.90066",
+    "21 flaime_al climb 1 0.82069 -> 0.84219",
+    "21 flaime_al climb 2 0.81667 -> 0.87405",
+    "21 flaime_al climb 3 0.79235 -> 0.85161",
+    "done 21 flaime_al 0.90065 cpu 70.5 refs 3.3"
+   ],
+   "oracle": 0.90065
+  },
+  "s21_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "21",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 91.7,
+   "children_cpu_s_so_far": 1978.2,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s21_onr_cu.log",
+   "tail": [
+    "21 onr_cu GA 3 0.77662 evals 37578",
+    "21 onr_cu climb 0 0.77662 -> 0.77662",
+    "21 onr_cu climb 1 0.74707 -> 0.75458",
+    "21 onr_cu climb 2 0.69374 -> 0.76949",
+    "21 onr_cu climb 3 0.6925 -> 0.7429",
+    "done 21 onr_cu 0.77662 cpu 84.7 refs 6.0"
+   ],
+   "oracle": 0.77662
+  },
+  "s22_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "22",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 75.5,
+   "children_cpu_s_so_far": 2053.6,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s22_flaime_al.log",
+   "tail": [
+    "22 flaime_al GA 3 0.89368 evals 51887",
+    "22 flaime_al climb 0 0.89368 -> 0.89368",
+    "22 flaime_al climb 1 0.83321 -> 0.85381",
+    "22 flaime_al climb 2 0.83115 -> 0.86741",
+    "22 flaime_al climb 3 0.82824 -> 0.89202",
+    "done 22 flaime_al 0.89368 cpu 70.8 refs 2.0"
+   ],
+   "oracle": 0.89368
+  },
+  "s22_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "22",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 76.9,
+   "children_cpu_s_so_far": 2193.0,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s22_onr_cu.log",
+   "tail": [
+    "22 onr_cu GA 3 0.78825 evals 42262",
+    "22 onr_cu climb 0 0.78825 -> 0.78825",
+    "22 onr_cu climb 1 0.76457 -> 0.76979",
+    "22 onr_cu climb 2 0.72237 -> 0.78633",
+    "22 onr_cu climb 3 0.69449 -> 0.78474",
+    "done 22 onr_cu 0.78825 cpu 71.6 refs 3.9"
+   ],
+   "oracle": 0.78825
+  },
+  "s23_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "23",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 63.4,
+   "children_cpu_s_so_far": 2116.5,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s23_flaime_al.log",
+   "tail": [
+    "23 flaime_al GA 3 0.892 evals 51581",
+    "23 flaime_al climb 0 0.892 -> 0.89201",
+    "23 flaime_al climb 1 0.81678 -> 0.87027",
+    "23 flaime_al climb 2 0.81514 -> 0.82462",
+    "23 flaime_al climb 3 0.81457 -> 0.84586",
+    "done 23 flaime_al 0.892 cpu 56.1 refs 3.4"
+   ],
+   "oracle": 0.892
+  },
+  "s23_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "23",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 71.4,
+   "children_cpu_s_so_far": 2264.3,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s23_onr_cu.log",
+   "tail": [
+    "23 onr_cu GA 3 0.76988 evals 38514",
+    "23 onr_cu climb 0 0.76988 -> 0.76988",
+    "23 onr_cu climb 1 0.74179 -> 0.74934",
+    "23 onr_cu climb 2 0.7119 -> 0.74761",
+    "23 onr_cu climb 3 0.70285 -> 0.74656",
+    "done 23 onr_cu 0.76988 cpu 66.1 refs 4.2"
+   ],
+   "oracle": 0.76988
+  },
+  "s24_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "24",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 68.9,
+   "children_cpu_s_so_far": 2333.2,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s24_flaime_al.log",
+   "tail": [
+    "24 flaime_al GA 3 0.874 evals 51450",
+    "24 flaime_al climb 0 0.874 -> 0.87402",
+    "24 flaime_al climb 1 0.87335 -> 0.87335",
+    "24 flaime_al climb 2 0.83129 -> 0.86746",
+    "24 flaime_al climb 3 0.81703 -> 0.86966",
+    "done 24 flaime_al 0.87402 cpu 61.9 refs 3.6"
+   ],
+   "oracle": 0.87402
+  },
+  "s24_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "24",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 73.4,
+   "children_cpu_s_so_far": 2406.1,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s24_onr_cu.log",
+   "tail": [
+    "24 onr_cu GA 3 0.77578 evals 41948",
+    "24 onr_cu climb 0 0.77578 -> 0.77578",
+    "24 onr_cu climb 1 0.71759 -> 0.77391",
+    "24 onr_cu climb 2 0.70152 -> 0.76606",
+    "24 onr_cu climb 3 0.67654 -> 0.71961",
+    "done 24 onr_cu 0.77578 cpu 67.7 refs 4.2"
+   ],
+   "oracle": 0.77578
+  },
+  "s25_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "25",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 72.5,
+   "children_cpu_s_so_far": 2478.0,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s25_flaime_al.log",
+   "tail": [
+    "25 flaime_al GA 3 0.88281 evals 51595",
+    "25 flaime_al climb 0 0.88281 -> 0.88282",
+    "25 flaime_al climb 1 0.84943 -> 0.87851",
+    "25 flaime_al climb 2 0.80214 -> 0.81265",
+    "25 flaime_al climb 3 0.7997 -> 0.87601",
+    "done 25 flaime_al 0.88282 cpu 66.2 refs 2.7"
+   ],
+   "oracle": 0.88282
+  },
+  "s25_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "25",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 73.9,
+   "children_cpu_s_so_far": 2602.6,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s25_onr_cu.log",
+   "tail": [
+    "25 onr_cu GA 3 0.77795 evals 40555",
+    "25 onr_cu climb 0 0.77795 -> 0.77795",
+    "25 onr_cu climb 1 0.7509 -> 0.77491",
+    "25 onr_cu climb 2 0.71421 -> 0.75643",
+    "25 onr_cu climb 3 0.70949 -> 0.77165",
+    "done 25 onr_cu 0.77795 cpu 68.8 refs 4.1"
+   ],
+   "oracle": 0.77795
+  },
+  "s26_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "26",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 51.2,
+   "children_cpu_s_so_far": 2528.9,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s26_flaime_al.log",
+   "tail": [
+    "26 flaime_al GA 3 0.88987 evals 51785",
+    "26 flaime_al climb 0 0.88987 -> 0.88987",
+    "26 flaime_al climb 1 0.85073 -> 0.8814",
+    "26 flaime_al climb 2 0.83018 -> 0.89966",
+    "26 flaime_al climb 3 0.82143 -> 0.84989",
+    "done 26 flaime_al 0.89966 cpu 46.0 refs 2.0"
+   ],
+   "oracle": 0.89966
+  },
+  "s26_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "26",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 67.0,
+   "children_cpu_s_so_far": 2669.3,
+   "children_maxrss_mb_so_far": 648.3,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s26_onr_cu.log",
+   "tail": [
+    "26 onr_cu GA 3 0.78225 evals 40560",
+    "26 onr_cu climb 0 0.78225 -> 0.78226",
+    "26 onr_cu climb 1 0.77312 -> 0.78153",
+    "26 onr_cu climb 2 0.71531 -> 0.75837",
+    "26 onr_cu climb 3 0.71042 -> 0.72431",
+    "done 26 onr_cu 0.78226 cpu 62.0 refs 3.8"
+   ],
+   "oracle": 0.78226
+  },
+  "s27_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "27",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 60.2,
+   "children_cpu_s_so_far": 2729.2,
+   "children_maxrss_mb_so_far": 649.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s27_flaime_al.log",
+   "tail": [
+    "27 flaime_al GA 3 0.90626 evals 51918",
+    "27 flaime_al climb 0 0.90626 -> 0.90626",
+    "27 flaime_al climb 1 0.90526 -> 0.90535",
+    "27 flaime_al climb 2 0.86532 -> 0.87183",
+    "27 flaime_al climb 3 0.80414 -> 0.88184",
+    "done 27 flaime_al 0.90626 cpu 55.2 refs 1.9"
+   ],
+   "oracle": 0.90626
+  },
+  "s27_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "27",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 62.8,
+   "children_cpu_s_so_far": 2840.9,
+   "children_maxrss_mb_so_far": 649.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s27_onr_cu.log",
+   "tail": [
+    "27 onr_cu GA 3 0.7782 evals 42070",
+    "27 onr_cu climb 0 0.7782 -> 0.7782",
+    "27 onr_cu climb 1 0.75637 -> 0.765",
+    "27 onr_cu climb 2 0.70468 -> 0.74838",
+    "27 onr_cu climb 3 0.69195 -> 0.74464",
+    "done 27 onr_cu 0.7782 cpu 57.2 refs 4.3"
+   ],
+   "oracle": 0.7782
+  },
+  "s28_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "28",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 49.0,
+   "children_cpu_s_so_far": 2778.1,
+   "children_maxrss_mb_so_far": 649.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s28_flaime_al.log",
+   "tail": [
+    "28 flaime_al GA 3 0.88605 evals 51809",
+    "28 flaime_al climb 0 0.88605 -> 0.88605",
+    "28 flaime_al climb 1 0.84486 -> 0.88316",
+    "28 flaime_al climb 2 0.82067 -> 0.84215",
+    "28 flaime_al climb 3 0.81259 -> 0.84241",
+    "done 28 flaime_al 0.88605 cpu 44.2 refs 2.1"
+   ],
+   "oracle": 0.88605
+  },
+  "s28_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "28",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 82.7,
+   "children_cpu_s_so_far": 2978.2,
+   "children_maxrss_mb_so_far": 649.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s28_onr_cu.log",
+   "tail": [
+    "28 onr_cu GA 3 0.77695 evals 41890",
+    "28 onr_cu climb 0 0.77695 -> 0.77697",
+    "28 onr_cu climb 1 0.73429 -> 0.77016",
+    "28 onr_cu climb 2 0.71006 -> 0.77653",
+    "28 onr_cu climb 3 0.69352 -> 0.78604",
+    "done 28 onr_cu 0.78604 cpu 77.8 refs 4.2"
+   ],
+   "oracle": 0.78604
+  },
+  "s29_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "29",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 54.7,
+   "children_cpu_s_so_far": 2895.5,
+   "children_maxrss_mb_so_far": 649.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s29_flaime_al.log",
+   "tail": [
+    "29 flaime_al GA 3 0.90392 evals 51895",
+    "29 flaime_al climb 0 0.90392 -> 0.90396",
+    "29 flaime_al climb 1 0.84001 -> 0.88425",
+    "29 flaime_al climb 2 0.82876 -> 0.88158",
+    "29 flaime_al climb 3 0.81532 -> 0.8503",
+    "done 29 flaime_al 0.90396 cpu 49.8 refs 2.0"
+   ],
+   "oracle": 0.90396
+  },
+  "s29_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "29",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 57.5,
+   "children_cpu_s_so_far": 3035.7,
+   "children_maxrss_mb_so_far": 649.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s29_onr_cu.log",
+   "tail": [
+    "29 onr_cu GA 3 0.76945 evals 39324",
+    "29 onr_cu climb 0 0.76945 -> 0.76946",
+    "29 onr_cu climb 1 0.74959 -> 0.76069",
+    "29 onr_cu climb 2 0.69195 -> 0.76417",
+    "29 onr_cu climb 3 0.68946 -> 0.72037",
+    "done 29 onr_cu 0.76946 cpu 52.3 refs 4.2"
+   ],
+   "oracle": 0.76946
+  },
+  "s30_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "30",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 49.9,
+   "children_cpu_s_so_far": 3085.5,
+   "children_maxrss_mb_so_far": 649.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s30_flaime_al.log",
+   "tail": [
+    "30 flaime_al GA 3 0.88394 evals 51885",
+    "30 flaime_al climb 0 0.88394 -> 0.88405",
+    "30 flaime_al climb 1 0.83584 -> 0.86186",
+    "30 flaime_al climb 2 0.83458 -> 0.88322",
+    "30 flaime_al climb 3 0.82818 -> 0.86127",
+    "done 30 flaime_al 0.88404 cpu 45.2 refs 1.9"
+   ],
+   "oracle": 0.88404
+  },
+  "s30_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "30",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 67.2,
+   "children_cpu_s_so_far": 3152.6,
+   "children_maxrss_mb_so_far": 649.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s30_onr_cu.log",
+   "tail": [
+    "30 onr_cu GA 3 0.79177 evals 41896",
+    "30 onr_cu climb 0 0.79177 -> 0.79177",
+    "30 onr_cu climb 1 0.78216 -> 0.7884",
+    "30 onr_cu climb 2 0.7191 -> 0.76112",
+    "30 onr_cu climb 3 0.71901 -> 0.7651",
+    "done 30 onr_cu 0.79177 cpu 62.2 refs 3.8"
+   ],
+   "oracle": 0.79177
+  },
+  "s31_flaime_al": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "31",
+    "flaime_al",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 58.5,
+   "children_cpu_s_so_far": 3210.7,
+   "children_maxrss_mb_so_far": 649.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s31_flaime_al.log",
+   "tail": [
+    "31 flaime_al GA 3 0.9408 evals 51886",
+    "31 flaime_al climb 0 0.9408 -> 0.9408",
+    "31 flaime_al climb 1 0.87714 -> 0.887",
+    "31 flaime_al climb 2 0.82838 -> 0.85251",
+    "31 flaime_al climb 3 0.80934 -> 0.84129",
+    "done 31 flaime_al 0.9408 cpu 53.5 refs 1.9"
+   ],
+   "oracle": 0.9408
+  },
+  "s31_onr_cu": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py",
+    "job",
+    "31",
+    "onr_cu",
+    "big"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 70.8,
+   "children_cpu_s_so_far": 3281.5,
+   "children_maxrss_mb_so_far": 649.9,
+   "cap_gb": 4.0,
+   "limit_s": 3600,
+   "log": "oracle_s31_onr_cu.log",
+   "tail": [
+    "31 onr_cu GA 3 0.78342 evals 39926",
+    "31 onr_cu climb 0 0.78342 -> 0.78343",
+    "31 onr_cu climb 1 0.73936 -> 0.75173",
+    "31 onr_cu climb 2 0.7209 -> 0.76097",
+    "31 onr_cu climb 3 0.70462 -> 0.7624",
+    "done 31 onr_cu 0.78343 cpu 65.9 refs 4.0"
+   ],
+   "oracle": 0.78343
+  }
+ },
+ "ok": true,
+ "ended_utc": "2027-01-01T03:47:16Z"
+}

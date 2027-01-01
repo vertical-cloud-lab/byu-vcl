@@ -1,0 +1,571 @@
+{
+ "rows": [
+  {
+   "seed": 0,
+   "key": "flaime_al",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 119,
+     "limits": {
+      "MBS <= #": 112,
+      "Al >= #": 14,
+      "Mg + Zn + Li <= #": 2,
+      "Cu + Mg <= #": 1
+     }
+    },
+    "passed": {
+     "n": 76,
+     "outside": 3,
+     "limits": {
+      "Al >= #": 3
+     }
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    },
+    "moves": {
+     "n": 60,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    }
+   }
+  },
+  {
+   "seed": 0,
+   "key": "onr_cu",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 28,
+     "limits": {
+      "liquidus <= # degC (open CALPHAD)": 27,
+      "Cu >= #": 2
+     }
+    },
+    "passed": {
+     "n": 165,
+     "outside": 0,
+     "limits": {}
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 0,
+     "limits": {}
+    },
+    "moves": {
+     "n": 52,
+     "outside": 0,
+     "limits": {}
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "key": "flaime_al",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 117,
+     "limits": {
+      "MBS <= #": 111,
+      "Al >= #": 15,
+      "Cu + Mg <= #": 2,
+      "Mg + Zn + Li <= #": 1
+     }
+    },
+    "passed": {
+     "n": 79,
+     "outside": 4,
+     "limits": {
+      "Al >= #": 4
+     }
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    },
+    "moves": {
+     "n": 60,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "key": "onr_cu",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 32,
+     "limits": {
+      "liquidus <= # degC (open CALPHAD)": 29,
+      "Cu >= #": 3
+     }
+    },
+    "passed": {
+     "n": 167,
+     "outside": 0,
+     "limits": {}
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 0,
+     "limits": {}
+    },
+    "moves": {
+     "n": 52,
+     "outside": 0,
+     "limits": {}
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "key": "flaime_al",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 99,
+     "limits": {
+      "MBS <= #": 95,
+      "Al >= #": 14
+     }
+    },
+    "passed": {
+     "n": 90,
+     "outside": 4,
+     "limits": {
+      "Al >= #": 4
+     }
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    },
+    "moves": {
+     "n": 60,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "key": "onr_cu",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 43,
+     "limits": {
+      "liquidus <= # degC (open CALPHAD)": 43
+     }
+    },
+    "passed": {
+     "n": 153,
+     "outside": 0,
+     "limits": {}
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 0,
+     "limits": {}
+    },
+    "moves": {
+     "n": 52,
+     "outside": 0,
+     "limits": {}
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "key": "flaime_al",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 122,
+     "limits": {
+      "MBS <= #": 113,
+      "Al >= #": 15,
+      "Cu + Mg <= #": 2
+     }
+    },
+    "passed": {
+     "n": 70,
+     "outside": 1,
+     "limits": {
+      "Al >= #": 1
+     }
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    },
+    "moves": {
+     "n": 60,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "key": "onr_cu",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 45,
+     "limits": {
+      "liquidus <= # degC (open CALPHAD)": 45,
+      "Cu >= #": 1
+     }
+    },
+    "passed": {
+     "n": 164,
+     "outside": 0,
+     "limits": {}
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 0,
+     "limits": {}
+    },
+    "moves": {
+     "n": 52,
+     "outside": 0,
+     "limits": {}
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "key": "flaime_al",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 115,
+     "limits": {
+      "MBS <= #": 110,
+      "Al >= #": 15,
+      "Cu + Mg <= #": 1
+     }
+    },
+    "passed": {
+     "n": 84,
+     "outside": 1,
+     "limits": {
+      "Al >= #": 1
+     }
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    },
+    "moves": {
+     "n": 60,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "key": "onr_cu",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 37,
+     "limits": {
+      "liquidus <= # degC (open CALPHAD)": 37,
+      "Cu >= #": 1
+     }
+    },
+    "passed": {
+     "n": 173,
+     "outside": 0,
+     "limits": {}
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 0,
+     "limits": {}
+    },
+    "moves": {
+     "n": 52,
+     "outside": 0,
+     "limits": {}
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "key": "flaime_al",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 117,
+     "limits": {
+      "MBS <= #": 116,
+      "Al >= #": 6,
+      "Cu + Mg <= #": 1,
+      "Mg + Zn + Li <= #": 1
+     }
+    },
+    "passed": {
+     "n": 84,
+     "outside": 0,
+     "limits": {}
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    },
+    "moves": {
+     "n": 60,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "key": "onr_cu",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 46,
+     "limits": {
+      "liquidus <= # degC (open CALPHAD)": 46
+     }
+    },
+    "passed": {
+     "n": 163,
+     "outside": 0,
+     "limits": {}
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 0,
+     "limits": {}
+    },
+    "moves": {
+     "n": 52,
+     "outside": 0,
+     "limits": {}
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "key": "flaime_al",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 113,
+     "limits": {
+      "MBS <= #": 106,
+      "Al >= #": 19,
+      "Cu + Mg <= #": 1
+     }
+    },
+    "passed": {
+     "n": 76,
+     "outside": 2,
+     "limits": {
+      "Al >= #": 2
+     }
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    },
+    "moves": {
+     "n": 60,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "key": "onr_cu",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 42,
+     "limits": {
+      "liquidus <= # degC (open CALPHAD)": 41,
+      "Cu >= #": 1
+     }
+    },
+    "passed": {
+     "n": 170,
+     "outside": 0,
+     "limits": {}
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 0,
+     "limits": {}
+    },
+    "moves": {
+     "n": 52,
+     "outside": 0,
+     "limits": {}
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "key": "flaime_al",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 108,
+     "limits": {
+      "MBS <= #": 106,
+      "Al >= #": 12
+     }
+    },
+    "passed": {
+     "n": 86,
+     "outside": 1,
+     "limits": {
+      "Al >= #": 1
+     }
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    },
+    "moves": {
+     "n": 60,
+     "outside": 1,
+     "limits": {
+      "# elements, outside ##": 1
+     }
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "key": "onr_cu",
+   "tiered": {
+    "screened": {
+     "n": 256,
+     "outside": 38,
+     "limits": {
+      "liquidus <= # degC (open CALPHAD)": 36,
+      "Cu >= #": 3
+     }
+    },
+    "passed": {
+     "n": 168,
+     "outside": 0,
+     "limits": {}
+    }
+   },
+   "expert": {
+    "known": {
+     "n": 3,
+     "outside": 0,
+     "limits": {}
+    },
+    "moves": {
+     "n": 52,
+     "outside": 0,
+     "limits": {}
+    }
+   }
+  }
+ ],
+ "traces": {
+  "/tmp/scratch_s0/vertical_expert_s0.trace.json.xz": {
+   "flaime_al": {
+    "n": 9,
+    "outside": 2,
+    "limits": {
+     "# elements, outside ##": 2
+    },
+    "skipped_partial": 0
+   },
+   "onr_cu": {
+    "n": 0,
+    "outside": 0,
+    "limits": {},
+    "skipped_partial": 0
+   }
+  }
+ }
+}

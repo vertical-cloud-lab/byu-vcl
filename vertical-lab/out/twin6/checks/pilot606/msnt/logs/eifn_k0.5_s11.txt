@@ -1,0 +1,25 @@
+05:16:11 start eifn kappa=0.5 seed=11 budget=100000 host_cpu='AMD EPYC 9V74 80-Core Processor' pid=2436
+05:16:11 bofn_reuse k0.5 s11 it  1 full  $   4210 best 0.0963 logEI -2.51 bound 4/7 0.5s
+05:16:12 bofn_reuse k0.5 s11 it  2 full  $   8420 best 0.0963 logEI -2.51 bound 2/7 0.9s
+05:16:13 bofn_reuse k0.5 s11 it  3 full  $  12630 best 0.0963 logEI -3.40 bound 3/7 0.9s
+05:16:14 bofn_reuse k0.5 s11 it  4 full  $  16840 best 0.0963 logEI -3.65 bound 4/7 0.9s
+05:16:15 bofn_reuse k0.5 s11 it  5 full  $  21050 best 0.1378 logEI -3.69 bound 2/7 1.0s
+05:16:16 bofn_reuse k0.5 s11 it  6 full  $  25260 best 0.1378 logEI -4.70 bound 4/7 1.0s
+05:16:17 bofn_reuse k0.5 s11 it  7 full  $  29470 best 0.1378 logEI -5.12 bound 4/7 1.1s
+05:16:19 bofn_reuse k0.5 s11 it  8 full  $  33680 best 0.1378 logEI -4.83 bound 4/7 1.5s
+05:16:20 bofn_reuse k0.5 s11 it  9 full  $  37890 best 0.1378 logEI -5.02 bound 4/7 1.6s
+05:16:22 bofn_reuse k0.5 s11 it 10 full  $  42100 best 0.1459 logEI -4.76 bound 2/7 2.0s
+05:16:24 bofn_reuse k0.5 s11 it 11 full  $  46310 best 0.1579 logEI -4.01 bound 2/7 1.6s
+05:16:26 bofn_reuse k0.5 s11 it 12 full  $  50520 best 0.1579 logEI -5.57 bound 4/7 1.6s
+05:16:27 bofn_reuse k0.5 s11 it 13 full  $  54730 best 0.1579 logEI -6.18 bound 5/7 1.7s
+05:16:29 bofn_reuse k0.5 s11 it 14 full  $  58940 best 0.1579 logEI -6.44 bound 6/7 1.8s
+05:16:31 bofn_reuse k0.5 s11 it 15 full  $  63150 best 0.1579 logEI -5.52 bound 3/7 2.3s
+05:16:33 bofn_reuse k0.5 s11 it 16 full  $  67360 best 0.1579 logEI -6.67 bound 5/7 1.7s
+05:16:35 bofn_reuse k0.5 s11 it 17 full  $  71570 best 0.1579 logEI -6.73 bound 4/7 1.8s
+05:16:37 bofn_reuse k0.5 s11 it 18 full  $  75770 best 0.1579 logEI -6.94 bound 6/7 2.0s
+05:16:39 bofn_reuse k0.5 s11 it 19 full  $  79980 best 0.1579 logEI -7.51 bound 4/7 2.2s
+05:16:41 bofn_reuse k0.5 s11 it 20 full  $  84190 best 0.1579 logEI -7.05 bound 5/7 2.2s
+05:16:43 bofn_reuse k0.5 s11 it 21 full  $  88400 best 0.1579 logEI -7.05 bound 3/7 2.3s
+05:16:46 bofn_reuse k0.5 s11 it 22 full  $  92610 best 0.1579 logEI -7.34 bound 5/7 2.4s
+05:16:49 bofn_reuse k0.5 s11 it 23 full  $  96820 best 0.1579 logEI -7.78 bound 3/7 2.7s
+05:16:56 done eifn kappa=0.5 seed=11: final best 0.1579 spent $96820 cpu 45.5s wall 45.6s

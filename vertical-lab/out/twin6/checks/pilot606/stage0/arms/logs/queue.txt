@@ -1,0 +1,18 @@
+== 00:28:55 start vertical_expert_s0_d75
+== 00:45:00 end vertical_expert_s0_d75 rc=0
+== 00:45:00 start conventional_expert_s0_d75
+== 00:46:48 stopped the queue (conventional_expert_s0_d75 killed at start: seeds/horizons changed, see below)
+== 00:47:06 start conventional_bofn7_noreuse_s2_d100
+== 01:06:56 end conventional_bofn7_noreuse_s2_d100 (queue restarted with longer horizons for the model arms)
+== 01:06:56 start conventional_pkgfn3_ga_s2_d140
+== 01:32:51 end conventional_pkgfn3_ga_s2_d140 rc=0
+== 01:32:51 start vertical_tiered_s1_d60
+== 01:36:23 end vertical_tiered_s1_d60 (queue trimmed: conventional bofn7_noreuse 140 dropped, no model decision reachable in time)
+== 01:36:23 start conventional_tiered_s1_d60
+== 01:42:22 end conventional_tiered_s1_d60 rc=1
+== 01:42:22 start conventional_expert_s1_d60
+== 01:51:43 end conventional_expert_s1_d60 rc=0
+== 01:51:50 start vertical_tiered_s1_d60
+== 02:00:54 end vertical_tiered_s1_d60 rc=0
+== 02:00:54 start conventional_tiered_s1_d60
+== 02:10:06 end conventional_tiered_s1_d60 rc=0

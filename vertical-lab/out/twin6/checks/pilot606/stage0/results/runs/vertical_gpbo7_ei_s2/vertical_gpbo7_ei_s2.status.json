@@ -1,0 +1,102 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 2993.4,
+  "cpu_seconds": 2992.6,
+  "loadavg_start": [
+   2.15,
+   2.16,
+   2.1
+  ],
+  "loadavg_end": [
+   2.19,
+   2.16,
+   2.1
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 0.0,
+    "cpu_seconds": 679.8,
+    "wall_seconds": 680.0,
+    "to_day": 213.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 213.0,
+    "cpu_seconds": 1191.0,
+    "wall_seconds": 1191.1,
+    "to_day": 302.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 302.0,
+    "cpu_seconds": 172.1,
+    "wall_seconds": 172.2,
+    "to_day": 308.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 308.0,
+    "cpu_seconds": 217.9,
+    "wall_seconds": 217.9,
+    "to_day": 323.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 323.0,
+    "cpu_seconds": 128.9,
+    "wall_seconds": 128.9,
+    "to_day": 330.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 330.0,
+    "cpu_seconds": 85.3,
+    "wall_seconds": 85.3,
+    "to_day": 337.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 337.0,
+    "cpu_seconds": 106.0,
+    "wall_seconds": 106.1,
+    "to_day": 343.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 343.0,
+    "cpu_seconds": 107.8,
+    "wall_seconds": 107.9,
+    "to_day": 352.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 352.0,
+    "cpu_seconds": 105.5,
+    "wall_seconds": 105.6,
+    "to_day": 358.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 358.0,
+    "cpu_seconds": 106.9,
+    "wall_seconds": 106.9,
+    "to_day": 364.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 364.0,
+    "cpu_seconds": 91.4,
+    "wall_seconds": 91.5,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 1744.0,
+ "VmSize_MB": 1680.0,
+ "VmHWM_MB": 1234.0,
+ "VmRSS_MB": 1170.2
+}

@@ -1,0 +1,11 @@
+16:12:04 start vertical random_uniform 0
+16:27:58 end vertical random_uniform 0 rc=0
+16:27:58 start vertical random_uniform 1
+16:45:22 end vertical random_uniform 1 rc=0
+16:45:22 start conventional random_uniform 0
+17:20:36 end conventional random_uniform 0 rc=0
+17:20:36 start conventional random_uniform 1
+17:37:30 queue_a stopped after conventional random_uniform 1 (which runs on); conventional gpbo7 0 and 1 launched in parallel
+17:37:30 start conventional gpbo7 0 (parallel)
+17:37:30 start conventional gpbo7 1 (parallel)
+18:07:43 backup: vertical gpbo7 1 through run605.py with the 20:40 deadline (the first run may not reach day 365 in time)

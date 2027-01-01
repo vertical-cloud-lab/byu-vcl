@@ -1,0 +1,4 @@
+[05:57:59] fm1: rc 4, 1212.9 s, timed out False
+[06:47:01] fm0: rc 0, 4154.4 s, timed out False
+{"check": "cut_gpbo7", "ok": false, "verdict": {"ok": false, "campaigns": {"flaime_al": {"decisions": [256, 264], "same": 179, "within_1e9": 0, "first_difference": {"i": 179, "day_a": 311.4583, "day_b": 311.4583}, "planner_wall_s": [657.6, 3127.9]}}, "row_same": {"flaime_al": {"best_new": false, "n_new_alloys": false, "spent": false, "demonstrated": false, "spend_curve": false}, "onr_cu": {"best_new": true, "n_new_alloys": true, "spent": false, "demonstrated": false, "spend_curve": false}}, "aluminum_decisions": 256}}
+rc=1

@@ -1,0 +1,6 @@
+r6c_conventional_external_bofn7_generous_s0_a7-edge,lots,targets,ids,keyed,routes 1173.2 s
+flaime_al best_new 0.0 tested 1
+onr_cu best_new 0.0 tested 0
+written conventional_bofn7_s0 cpu_run_s 482.7 hook 1.0
+memory {'VmPeak_MB': 1473.1, 'VmSize_MB': 1409.1, 'VmHWM_MB': 948.6, 'VmRSS_MB': 884.8}
+queue refusals: {}

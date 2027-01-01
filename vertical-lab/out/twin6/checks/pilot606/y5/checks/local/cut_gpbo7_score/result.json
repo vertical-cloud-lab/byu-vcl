@@ -1,0 +1,287 @@
+{
+ "check": "cut_gpbo7_score",
+ "what": "automated gpbo7_score s0, a year: fast_map=1 against 0 (the one-model list, review finding 5; no hourly save)",
+ "started_utc": "2027-01-01T05:07:21Z",
+ "cpu": "AMD EPYC 9V45 96-Core Processor",
+ "nproc": 4,
+ "env": {
+  "TWIN_PIN": null,
+  "OMP_NUM_THREADS": null,
+  "PYTHONHASHSEED": null,
+  "MALLOC_ARENA_MAX": null
+ },
+ "quick": false,
+ "commit": "511186ccdd717d5bfccb1668d731edee47f3038e",
+ "runs": {
+  "fm1": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py",
+    "vertical",
+    "gpbo7_score",
+    "0",
+    "365",
+    "/tmp/c606/cut_gpbo7_score/fm1",
+    "fast=1",
+    "models=30",
+    "prune=1",
+    "fit_max=0",
+    "node_cap=0",
+    "gate_rows=900",
+    "hours=5.0",
+    "fast_map=1",
+    "save_every=0",
+    "name=vertical_gpbo7_score_s0_fm1"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 831.7,
+   "children_cpu_s_so_far": 831.6,
+   "children_maxrss_mb_so_far": 1249.2,
+   "cap_gb": 5.72,
+   "limit_s": 19440,
+   "log": "console_fm1.log",
+   "tail": [
+    "vertical_gpbo7_score_s0_fm1: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (5859 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 0.0, 'rec_days': [120, 150, 180, 210, 240, 270, 300, 330, 365], 'models': 30, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'fast_map': True, 'prune': True, 'fit_max': 0, 'gate_rows': 900, 'pin': '', 'threads': 1, 'node_cap': 0}",
+    "confirm day 300 flaime_al: 689 (same lot), 646 (same lot), 683 (same lot)",
+    "confirm day 330 flaime_al: 955 (same lot), 896 (same lot), 722 (same lot)",
+    "flaime_al best_new 0.8265200631171714 tested 414",
+    "onr_cu best_new 0.0 tested 1",
+    "written vertical_gpbo7_score_s0_fm1 cpu_run_s 811.3 hook 82.2 {'VmPeak_MB': 1757.5, 'VmSize_MB': 1693.4, 'VmHWM_MB': 1249.2, 'VmRSS_MB': 1185.1}"
+   ],
+   "tag": "fm1",
+   "name": "vertical_gpbo7_score_s0_fm1",
+   "status": {
+    "status": "done",
+    "day": 365,
+    "timing": {
+     "wall_seconds": 811.4,
+     "cpu_seconds": 811.3,
+     "loadavg_start": [
+      0.33,
+      0.87,
+      0.74
+     ],
+     "loadavg_end": [
+      2.21,
+      2.11,
+      1.61
+     ],
+     "vcpus": 4
+    },
+    "VmPeak_MB": 1757.5,
+    "VmSize_MB": 1693.4,
+    "VmHWM_MB": 1249.2,
+    "VmRSS_MB": 1185.1
+   },
+   "mem": {
+    "peak": {
+     "VmPeak_MB": 1638.6,
+     "VmHWM_MB": 1084.6,
+     "VmRSS_MB": 1068.2,
+     "VmSize_MB": 1576.2
+    },
+    "last_day": 365.0,
+    "last_cpu_s": 774.8
+   },
+   "row": true
+  },
+  "fm0": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py",
+    "vertical",
+    "gpbo7_score",
+    "0",
+    "365",
+    "/tmp/c606/cut_gpbo7_score/fm0",
+    "fast=1",
+    "models=30",
+    "prune=1",
+    "fit_max=0",
+    "node_cap=0",
+    "gate_rows=900",
+    "hours=5.0",
+    "fast_map=0",
+    "save_every=0",
+    "name=vertical_gpbo7_score_s0_fm0"
+   ],
+   "rc": 0,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 1709.0,
+   "children_cpu_s_so_far": 2539.5,
+   "children_maxrss_mb_so_far": 1249.2,
+   "cap_gb": 5.72,
+   "limit_s": 19440,
+   "log": "console_fm0.log",
+   "tail": [
+    "vertical_gpbo7_score_s0_fm0: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (5859 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 0.0, 'rec_days': [120, 150, 180, 210, 240, 270, 300, 330, 365], 'models': 30, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'fast_map': False, 'prune': True, 'fit_max': 0, 'gate_rows': 900, 'pin': '', 'threads': 1, 'node_cap': 0}",
+    "confirm day 300 flaime_al: 689 (same lot), 646 (same lot), 683 (same lot)",
+    "confirm day 330 flaime_al: 955 (same lot), 896 (same lot), 722 (same lot)",
+    "flaime_al best_new 0.8265200631171714 tested 414",
+    "onr_cu best_new 0.0 tested 1",
+    "written vertical_gpbo7_score_s0_fm0 cpu_run_s 1690.1 hook 76.9 {'VmPeak_MB': 1749.5, 'VmSize_MB': 1685.5, 'VmHWM_MB': 1238.2, 'VmRSS_MB': 1174.5}"
+   ],
+   "tag": "fm0",
+   "name": "vertical_gpbo7_score_s0_fm0",
+   "status": {
+    "status": "done",
+    "day": 365,
+    "timing": {
+     "wall_seconds": 1691.1,
+     "cpu_seconds": 1690.1,
+     "loadavg_start": [
+      0.33,
+      0.87,
+      0.74
+     ],
+     "loadavg_end": [
+      1.2,
+      1.21,
+      1.33
+     ],
+     "vcpus": 4
+    },
+    "VmPeak_MB": 1749.5,
+    "VmSize_MB": 1685.5,
+    "VmHWM_MB": 1238.2,
+    "VmRSS_MB": 1174.5
+   },
+   "mem": {
+    "peak": {
+     "VmPeak_MB": 1746.7,
+     "VmHWM_MB": 1236.6,
+     "VmRSS_MB": 1124.9,
+     "VmSize_MB": 1634.6
+    },
+    "last_day": 365.0,
+    "last_cpu_s": 1658.5
+   },
+   "row": true
+  }
+ },
+ "compare": {
+  "cmd": [
+   "/tmp/venv606/bin/python",
+   "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/stage0/cut/cut_s0.py",
+   "/tmp/c606/cut_gpbo7_score/fm1",
+   "/tmp/c606/cut_gpbo7_score/fm0",
+   "/tmp/c606/cut_gpbo7_score/cmp.json"
+  ],
+  "rc": 0,
+  "timed_out": false,
+  "out_of_memory": false,
+  "wall_s": 0.9,
+  "children_cpu_s_so_far": 2540.8,
+  "children_maxrss_mb_so_far": 1249.2,
+  "cap_gb": 12.0,
+  "limit_s": 3600,
+  "log": "compare.log",
+  "tail": [
+   "   \"spent\": true,",
+   "   \"demonstrated\": true,",
+   "   \"spend_curve\": true",
+   "  }",
+   " }",
+   "}"
+  ],
+  "result": {
+   "a": "/tmp/c606/cut_gpbo7_score/fm1",
+   "b": "/tmp/c606/cut_gpbo7_score/fm0",
+   "campaigns": {
+    "flaime_al": {
+     "decisions_a": 260,
+     "decisions_b": 260,
+     "compared": 260,
+     "same_before_first_difference": 260,
+     "within_1e9_before_first_difference": 0,
+     "first_difference": null,
+     "wall_s_a": 322.4,
+     "wall_s_b": 1220.2,
+     "wall_s_a_before": 322.4,
+     "wall_s_b_before": 1220.2
+    },
+    "onr_cu": {
+     "decisions_a": 9,
+     "decisions_b": 9,
+     "compared": 9,
+     "same_before_first_difference": 9,
+     "within_1e9_before_first_difference": 0,
+     "first_difference": null,
+     "wall_s_a": 6.8,
+     "wall_s_b": 6.7,
+     "wall_s_a_before": 6.8,
+     "wall_s_b_before": 6.7
+    }
+   },
+   "row_same": {
+    "flaime_al": {
+     "best_new": true,
+     "n_new_alloys": true,
+     "spent": true,
+     "demonstrated": true,
+     "spend_curve": true
+    },
+    "onr_cu": {
+     "best_new": true,
+     "n_new_alloys": true,
+     "spent": true,
+     "demonstrated": true,
+     "spend_curve": true
+    }
+   }
+  }
+ },
+ "verdict": {
+  "ok": true,
+  "campaigns": {
+   "flaime_al": {
+    "decisions": [
+     260,
+     260
+    ],
+    "same": 260,
+    "within_1e9": 0,
+    "first_difference": null,
+    "planner_wall_s": [
+     322.4,
+     1220.2
+    ]
+   },
+   "onr_cu": {
+    "decisions": [
+     9,
+     9
+    ],
+    "same": 9,
+    "within_1e9": 0,
+    "first_difference": null,
+    "planner_wall_s": [
+     6.8,
+     6.7
+    ]
+   }
+  },
+  "row_same": {
+   "flaime_al": {
+    "best_new": true,
+    "n_new_alloys": true,
+    "spent": true,
+    "demonstrated": true,
+    "spend_curve": true
+   },
+   "onr_cu": {
+    "best_new": true,
+    "n_new_alloys": true,
+    "spent": true,
+    "demonstrated": true,
+    "spend_curve": true
+   }
+  },
+  "aluminum_decisions": 260
+ },
+ "ok": true,
+ "ended_utc": "2027-01-01T05:35:51Z"
+}

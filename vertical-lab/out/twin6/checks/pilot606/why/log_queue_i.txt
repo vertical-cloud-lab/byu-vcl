@@ -1,0 +1,10 @@
+vertical_gpbo7_s0 d180: 20 picks, 7.2 cpu s
+   best_f           n 4 feasible 0  log acq: seed 0 -11.05, seeds 1-4 -11.28, 1024 draws -11.22
+   full             n 4 feasible 0  log acq: seed 0 -10.57, seeds 1-4 -11.09, 1024 draws -10.94
+   full_capped      n 4 feasible 0  log acq: seed 0 -11.12, seeds 1-4 -11.34, 1024 draws -11.27
+   no_density       n 4 feasible 0  log acq: seed 0 -14.11, seeds 1-4 -16.55, 1024 draws -13.27
+   score_gp         n 4 feasible 1  log acq: seed 0 -53.90, seeds 1-4 -60.61, 1024 draws -54.28
+vertical_gpbo7_s2 d260: 12 picks, 16.1 cpu s
+   best_f           n 4 feasible 0  log acq: seed 0 -40.62, seeds 1-4 -40.59, 1024 draws -40.57
+   full             n 4 feasible 1  log acq: seed 0 -10.92, seeds 1-4 -10.96, 1024 draws -10.92
+   score_gp         n 4 feasible 4  log acq: seed 0 -43.22, seeds 1-4 -45.75, 1024 draws -31.94

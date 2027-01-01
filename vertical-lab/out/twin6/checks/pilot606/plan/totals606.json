@@ -1,0 +1,972 @@
+{
+ "rows": [
+  {
+   "method": "uniform random",
+   "arm": "random_uniform",
+   "role": "baseline",
+   "lab": "vertical",
+   "y1": {
+    "h": 0.17872916666666666,
+    "hi": 0.17872916666666666,
+    "peak": 0.0005782194892732472,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 0.4053789915376318,
+    "hi": 0.4086381475965715,
+    "peak": 0.0006503283339928096,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 0.6494638814510972,
+    "hi": 0.6590371459134801,
+    "peak": 0.0006842984973400295,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 1.1651194873494146,
+    "hi": 1.1924844559805923,
+    "peak": 0.000724740860809248,
+    "basis": "projected",
+    "where": "hosted"
+   }
+  },
+  {
+   "method": "uniform random",
+   "arm": "random_uniform",
+   "role": "baseline",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.1523645833333333,
+    "hi": 0.1523645833333333,
+    "peak": 0.00041970821894318723,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 0.3033180392379795,
+    "hi": 0.3049120015131367,
+    "peak": 0.0004090859049309647,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 0.45156763198600136,
+    "hi": 0.45634582106094596,
+    "peak": 0.0004036822424338597,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 0.743701485879811,
+    "hi": 0.7573966090918364,
+    "peak": 0.0003972957091308825,
+    "basis": "projected",
+    "where": "hosted"
+   }
+  },
+  {
+   "method": "feasible-only random",
+   "arm": "random_filtered",
+   "role": "baseline",
+   "lab": "vertical",
+   "y1": {
+    "h": 0.6091979166666667,
+    "hi": 0.6091979166666667,
+    "peak": 0.0039575304901112215,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 2.559495299392684,
+    "hi": 2.6279044023190985,
+    "peak": 0.0064073234183059154,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 5.1802662589971735,
+    "hi": 5.409332470063128,
+    "peak": 0.007867877547545029,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 11.716247898946413,
+    "hi": 12.48021899674806,
+    "peak": 0.009909045255574253,
+    "basis": "projected",
+    "where": "hosted"
+   }
+  },
+  {
+   "method": "feasible-only random",
+   "arm": "random_filtered",
+   "role": "baseline",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.25227083333333333,
+    "hi": 0.25227083333333333,
+    "peak": 0.0007093567363113196,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 0.506607055807625,
+    "hi": 0.511658633079987,
+    "peak": 0.0006882713730884225,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 0.7559287678018086,
+    "hi": 0.7704794330757394,
+    "peak": 0.0006787311367891932,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 1.2470517430864247,
+    "hi": 1.2872561703863599,
+    "peak": 0.0006679070853504251,
+    "basis": "projected",
+    "where": "hosted"
+   }
+  },
+  {
+   "method": "tiered CALPHAD screening",
+   "arm": "tiered",
+   "role": "baseline",
+   "lab": "vertical",
+   "y1": {
+    "h": 0.26809375,
+    "hi": 0.26809375,
+    "peak": 0.0008673292339098708,
+    "basis": "estimated: random_uniform x1.5",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 0.6080684873064477,
+    "hi": 0.6129572213948573,
+    "peak": 0.0009754925009892144,
+    "basis": "estimated: random_uniform x1.5",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 0.9741958221766458,
+    "hi": 0.9885557188702201,
+    "peak": 0.0010264477460100443,
+    "basis": "estimated: random_uniform x1.5",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 1.7476792310241218,
+    "hi": 1.7887266839708884,
+    "peak": 0.001087111291213872,
+    "basis": "estimated: random_uniform x1.5",
+    "where": "hosted"
+   }
+  },
+  {
+   "method": "tiered CALPHAD screening",
+   "arm": "tiered",
+   "role": "baseline",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.22854687499999995,
+    "hi": 0.22854687499999995,
+    "peak": 0.0006295623284147808,
+    "basis": "estimated: random_uniform x1.5",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 0.45497705885696926,
+    "hi": 0.45736800226970503,
+    "peak": 0.000613628857396447,
+    "basis": "estimated: random_uniform x1.5",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 0.677351447979002,
+    "hi": 0.684518731591419,
+    "peak": 0.0006055233636507896,
+    "basis": "estimated: random_uniform x1.5",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 1.1155522288197166,
+    "hi": 1.1360949136377545,
+    "peak": 0.0005959435636963238,
+    "basis": "estimated: random_uniform x1.5",
+    "where": "hosted"
+   }
+  },
+  {
+   "method": "researcher-led campaign",
+   "arm": "expert",
+   "role": "baseline",
+   "lab": "vertical",
+   "y1": {
+    "h": 0.16,
+    "hi": 0.32,
+    "peak": 0.001,
+    "basis": "estimated: round 6g",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 0.32,
+    "hi": 0.64,
+    "peak": 0.001,
+    "basis": "estimated: round 6g",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 0.48,
+    "hi": 0.96,
+    "peak": 0.001,
+    "basis": "estimated: round 6g",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 0.8,
+    "hi": 1.6,
+    "peak": 0.001,
+    "basis": "estimated: round 6g",
+    "where": "hosted"
+   }
+  },
+  {
+   "method": "researcher-led campaign",
+   "arm": "expert",
+   "role": "baseline",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.16,
+    "hi": 0.32,
+    "peak": 0.001,
+    "basis": "estimated: round 6g",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 0.32,
+    "hi": 0.64,
+    "peak": 0.001,
+    "basis": "estimated: round 6g",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 0.48,
+    "hi": 0.96,
+    "peak": 0.001,
+    "basis": "estimated: round 6g",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 0.8,
+    "hi": 1.6,
+    "peak": 0.001,
+    "basis": "estimated: round 6g",
+    "where": "hosted"
+   }
+  },
+  {
+   "method": "standard BO",
+   "arm": "gpbo7",
+   "role": "primary",
+   "lab": "vertical",
+   "y1": {
+    "h": 3.5186805555555556,
+    "hi": 3.5186805555555556,
+    "peak": 0.06477347677705123,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 120.71487763467323,
+    "hi": 152.87274455827094,
+    "peak": 0.6837184391362233,
+    "basis": "projected",
+    "where": "ORC"
+   },
+   "y3": {
+    "h": 580.7547292468513,
+    "hi": 825.6028721568367,
+    "peak": 1.9377044039538407,
+    "basis": "projected",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 3437.797385481659,
+    "hi": 5565.597079827835,
+    "peak": 6.288822865024074,
+    "basis": "projected",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "standard BO",
+   "arm": "gpbo7",
+   "role": "primary",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.26714930555555555,
+    "hi": 0.26714930555555555,
+    "peak": 0.0011582015495638805,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 1.537358846324564,
+    "hi": 1.8073099634849723,
+    "peak": 0.006691468878147398,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 5.80730263383936,
+    "hi": 7.8186653270041555,
+    "peak": 0.017549026002837642,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 30.96809983318594,
+    "hi": 48.21802631728481,
+    "peak": 0.054733412834994125,
+    "basis": "projected",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "standard BO, calibrated (fully Bayesian porosity)",
+   "arm": "gpbo7_cal",
+   "role": "ablation",
+   "lab": "vertical",
+   "y1": {
+    "h": 33.43147619047619,
+    "hi": 33.43147619047619,
+    "peak": 0.6433991155787294,
+    "basis": "measured",
+    "where": "ORC"
+   },
+   "y2": {
+    "h": 1273.0209821998376,
+    "hi": 1738.5499581133938,
+    "peak": 7.3687113341114525,
+    "basis": "projected",
+    "where": "ORC"
+   },
+   "y3": {
+    "h": 6331.210220498375,
+    "hi": 10048.434799646431,
+    "peak": 21.55679909573018,
+    "basis": "projected",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 38847.66309348977,
+    "hi": 73014.5978337814,
+    "peak": 72.48309114088535,
+    "basis": "projected",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "standard BO, calibrated (fully Bayesian porosity)",
+   "arm": "gpbo7_cal",
+   "role": "ablation",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.7100868055555556,
+    "hi": 0.7100868055555556,
+    "peak": 0.00421849149270326,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 6.244290584059248,
+    "hi": 7.773942652147271,
+    "peak": 0.030223946601916386,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 25.8831434925158,
+    "hi": 37.48066020499181,
+    "peak": 0.0814657257901045,
+    "basis": "projected",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 144.47198144633742,
+    "hi": 247.74871544974914,
+    "peak": 0.26016766582372497,
+    "basis": "projected",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "standard BO, score only",
+   "arm": "gpbo7_score",
+   "role": "ablation",
+   "lab": "vertical",
+   "y1": {
+    "h": 1.118673611111111,
+    "hi": 1.118673611111111,
+    "peak": 0.015066026816009999,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 20.182799841018756,
+    "hi": 25.415449407520825,
+    "peak": 0.0969076108165834,
+    "basis": "projected",
+    "where": "ORC"
+   },
+   "y3": {
+    "h": 76.38806321974899,
+    "hi": 107.8880615632318,
+    "peak": 0.21579931769330835,
+    "basis": "projected",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 343.27640228644935,
+    "hi": 550.6149056843975,
+    "peak": 0.5298544089546695,
+    "basis": "projected",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "standard BO, score only",
+   "arm": "gpbo7_score",
+   "role": "ablation",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.2096284722222222,
+    "hi": 0.2096284722222222,
+    "peak": 0.0007334790903627034,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 0.6639625099340942,
+    "hi": 0.724628322648831,
+    "peak": 0.0018427704762940408,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 1.6088900202985799,
+    "hi": 1.9644403504851278,
+    "peak": 0.0033918416156633402,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 5.490895246050144,
+    "hi": 7.7971493450057565,
+    "peak": 0.007421169030107482,
+    "basis": "projected",
+    "where": "hosted"
+   }
+  },
+  {
+   "method": "standard BO, EI",
+   "arm": "gpbo7_ei",
+   "role": "ablation",
+   "lab": "vertical",
+   "y1": {
+    "h": 0.9269097222222222,
+    "hi": 0.9269097222222222,
+    "peak": 0.009160957334750908,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 7.740080409603998,
+    "hi": 9.22365524065862,
+    "peak": 0.027960748505626118,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 21.283778776825567,
+    "hi": 28.096675686047007,
+    "peak": 0.046131911167082644,
+    "basis": "projected",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 67.97144668548572,
+    "hi": 100.93564411314416,
+    "peak": 0.08157791629748805,
+    "basis": "projected",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "standard BO, EI",
+   "arm": "gpbo7_ei",
+   "role": "ablation",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.2883090277777778,
+    "hi": 0.2883090277777778,
+    "peak": 0.0011064951457416966,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 0.9283103595782307,
+    "hi": 1.0225449477192532,
+    "peak": 0.0023867657494239343,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 2.0271688046426766,
+    "hi": 2.459952480098056,
+    "peak": 0.0036263887250062707,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 5.562546425789394,
+    "hi": 7.660064268781219,
+    "peak": 0.006046018227381723,
+    "basis": "projected",
+    "where": "hosted"
+   }
+  },
+  {
+   "method": "SAASBO",
+   "arm": "saasbo7",
+   "role": "method",
+   "lab": "vertical",
+   "y1": {
+    "h": 66.86295238095238,
+    "hi": 66.86295238095238,
+    "peak": 1.2867982311574588,
+    "basis": "estimated: gpbo7_cal x2.0",
+    "where": "ORC"
+   },
+   "y2": {
+    "h": 2546.041964399675,
+    "hi": 3477.0999162267876,
+    "peak": 14.737422668222905,
+    "basis": "estimated: gpbo7_cal x2.0",
+    "where": "ORC"
+   },
+   "y3": {
+    "h": 12662.42044099675,
+    "hi": 20096.869599292862,
+    "peak": 43.11359819146036,
+    "basis": "estimated: gpbo7_cal x2.0",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 77695.32618697954,
+    "hi": 146029.1956675628,
+    "peak": 144.9661822817707,
+    "basis": "estimated: gpbo7_cal x2.0",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "SAASBO",
+   "arm": "saasbo7",
+   "role": "method",
+   "lab": "conventional",
+   "y1": {
+    "h": 1.1995381944444443,
+    "hi": 1.1995381944444443,
+    "peak": 0.009444161589692423,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 14.007843467569142,
+    "hi": 17.712524414240384,
+    "peak": 0.07037462325802027,
+    "basis": "projected, exponent of `gpbo7_cal`",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 59.84977563535088,
+    "hi": 87.76779561417952,
+    "peak": 0.19036030580444596,
+    "basis": "projected, exponent of `gpbo7_cal`",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 337.21143681880574,
+    "hi": 584.8463294769631,
+    "peak": 0.6086900378636169,
+    "basis": "projected, exponent of `gpbo7_cal`",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "BOFN with powder reuse",
+   "arm": "bofn7",
+   "role": "method",
+   "lab": "vertical",
+   "y1": {
+    "h": 23.867059027777778,
+    "hi": 23.867059027777778,
+    "peak": 0.42504823969261046,
+    "basis": "measured",
+    "where": "ORC"
+   },
+   "y2": {
+    "h": 633.9490333766515,
+    "hi": 704.5763128893875,
+    "peak": 3.2538099292567417,
+    "basis": "projected",
+    "where": "ORC"
+   },
+   "y3": {
+    "h": 2615.4680151302464,
+    "hi": 3060.010771866264,
+    "peak": 7.848824229245061,
+    "basis": "projected",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 12897.743048142085,
+    "hi": 15988.961983623143,
+    "peak": 21.13692901744546,
+    "basis": "projected",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "BOFN with powder reuse",
+   "arm": "bofn7",
+   "role": "method",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.6044479166666668,
+    "hi": 0.6044479166666668,
+    "peak": 0.004123874003462746,
+    "basis": "measured",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 5.020622136796845,
+    "hi": 5.430131230923694,
+    "peak": 0.021951355297691454,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 17.861261962571252,
+    "hi": 20.350914125290863,
+    "peak": 0.04980969778177256,
+    "basis": "projected",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 81.4645651464602,
+    "hi": 98.44375204247132,
+    "peak": 0.12915933941219526,
+    "basis": "projected",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "BOFN without powder reuse",
+   "arm": "bofn7_noreuse",
+   "role": "ablation",
+   "lab": "vertical",
+   "y1": {
+    "h": 23.867059027777778,
+    "hi": 23.867059027777778,
+    "peak": 0.42504823969261046,
+    "basis": "estimated: bofn7 x1.0",
+    "where": "ORC"
+   },
+   "y2": {
+    "h": 633.9490333766515,
+    "hi": 704.5763128893875,
+    "peak": 3.2538099292567417,
+    "basis": "estimated: bofn7 x1.0",
+    "where": "ORC"
+   },
+   "y3": {
+    "h": 2615.4680151302464,
+    "hi": 3060.010771866264,
+    "peak": 7.848824229245061,
+    "basis": "estimated: bofn7 x1.0",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 12897.743048142085,
+    "hi": 15988.961983623143,
+    "peak": 21.13692901744546,
+    "basis": "estimated: bofn7 x1.0",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "BOFN without powder reuse",
+   "arm": "bofn7_noreuse",
+   "role": "ablation",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.6044479166666668,
+    "hi": 0.6044479166666668,
+    "peak": 0.004123874003462746,
+    "basis": "estimated: bofn7 x1.0",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 5.020622136796845,
+    "hi": 5.430131230923694,
+    "peak": 0.021951355297691454,
+    "basis": "estimated: bofn7 x1.0",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 17.861261962571252,
+    "hi": 20.350914125290863,
+    "peak": 0.04980969778177256,
+    "basis": "estimated: bofn7 x1.0",
+    "where": "hosted"
+   },
+   "y5": {
+    "h": 81.4645651464602,
+    "hi": 98.44375204247132,
+    "peak": 0.12915933941219526,
+    "basis": "estimated: bofn7 x1.0",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "pKGFN (the twin's own, network KG)",
+   "arm": "pkgfn3_ga",
+   "role": "stand-in",
+   "lab": "vertical",
+   "y1": {
+    "h": 35.80058854166667,
+    "hi": 35.80058854166667,
+    "peak": 0.6375723595389157,
+    "basis": "estimated: bofn7 x1.5",
+    "where": "ORC"
+   },
+   "y2": {
+    "h": 950.9235500649772,
+    "hi": 1056.8644693340812,
+    "peak": 4.880714893885113,
+    "basis": "estimated: bofn7 x1.5",
+    "where": "ORC"
+   },
+   "y3": {
+    "h": 3923.2020226953696,
+    "hi": 4590.016157799396,
+    "peak": 11.773236343867591,
+    "basis": "estimated: bofn7 x1.5",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 19346.614572213126,
+    "hi": 23983.442975434715,
+    "peak": 31.70539352616819,
+    "basis": "estimated: bofn7 x1.5",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "pKGFN (the twin's own, network KG)",
+   "arm": "pkgfn3_ga",
+   "role": "stand-in",
+   "lab": "conventional",
+   "y1": {
+    "h": 0.7253375000000001,
+    "hi": 0.7253375000000001,
+    "peak": 0.004948648804155295,
+    "basis": "estimated: bofn7 x1.2",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 6.024746564156215,
+    "hi": 6.5161574771084325,
+    "peak": 0.026341626357229742,
+    "basis": "estimated: bofn7 x1.2",
+    "where": "hosted"
+   },
+   "y3": {
+    "h": 21.433514355085503,
+    "hi": 24.421096950349035,
+    "peak": 0.05977163733812707,
+    "basis": "estimated: bofn7 x1.2",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 97.75747817575224,
+    "hi": 118.13250245096557,
+    "peak": 0.1549912072946343,
+    "basis": "estimated: bofn7 x1.2",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "pKGFN (the authors' partial_kgfn)",
+   "arm": "pkgfn_authors",
+   "role": "method",
+   "lab": "vertical",
+   "y1": {
+    "h": 727.9888223553671,
+    "hi": 7279.888223553671,
+    "peak": 5.201805186036666,
+    "basis": "estimated: PR 656's step time, grown with the data",
+    "where": "ORC"
+   },
+   "y2": {
+    "h": 10780.565671117332,
+    "hi": 107805.65671117333,
+    "peak": 38.76254908645896,
+    "basis": "estimated: PR 656's step time, grown with the data",
+    "where": "ORC"
+   },
+   "y3": {
+    "h": 38682.00772575206,
+    "hi": 386820.07725752064,
+    "peak": 92.79183059691742,
+    "basis": "estimated: PR 656's step time, grown with the data",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 172444.15030653443,
+    "hi": 1724441.5030653444,
+    "peak": 248.32732368293716,
+    "basis": "estimated: PR 656's step time, grown with the data",
+    "where": "ORC"
+   }
+  },
+  {
+   "method": "pKGFN (the authors' partial_kgfn)",
+   "arm": "pkgfn_authors",
+   "role": "method",
+   "lab": "conventional",
+   "y1": {
+    "h": 12.620280520556383,
+    "hi": 126.20280520556383,
+    "peak": 0.03886322709857271,
+    "basis": "estimated: PR 656's step time, grown with the data",
+    "where": "hosted"
+   },
+   "y2": {
+    "h": 61.00890336925359,
+    "hi": 610.0890336925358,
+    "peak": 0.20047420617906214,
+    "basis": "estimated: PR 656's step time, grown with the data",
+    "where": "ORC"
+   },
+   "y3": {
+    "h": 190.9784345786338,
+    "hi": 1909.784345786338,
+    "peak": 0.44656199609730163,
+    "basis": "estimated: PR 656's step time, grown with the data",
+    "where": "ORC"
+   },
+   "y5": {
+    "h": 795.6653179612966,
+    "hi": 7956.653179612967,
+    "peak": 1.1392812038575508,
+    "basis": "estimated: PR 656's step time, grown with the data",
+    "where": "ORC"
+   }
+  }
+ ],
+ "versions": {
+  "recommended": {
+   "seeds": 16,
+   "stages": [
+    {
+     "stage": "2. twin, year 1, both labs (the authors' pKGFN in the conventional lab only)",
+     "hosted": 396.8430827733466,
+     "orc": 2941.2661626984127,
+     "n_runs": 400
+    },
+    {
+     "stage": "2b. twin, conventional lab's year 1 at 16 more seeds (32 in all; seeds606.py)",
+     "hosted": 288.358527217791,
+     "orc": 0.0,
+     "n_runs": 208
+    },
+    {
+     "stage": "2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31)",
+     "hosted": 68.60605555555556,
+     "orc": 381.87294444444444,
+     "n_runs": 64
+    },
+    {
+     "stage": "3a. twin, conventional lab to year 5 (every method but the ablations)",
+     "hosted": 49.80997065790857,
+     "orc": 8713.681712920597,
+     "n_runs": 128
+    },
+    {
+     "stage": "3b. twin, conventional lab's ablations to year 3",
+     "hosted": 326.31896593353343,
+     "orc": 402.7689069913639,
+     "n_runs": 64
+    },
+    {
+     "stage": "4. twin, automated lab to year 2 (the planners that can)",
+     "hosted": 151.8414821165633,
+     "orc": 2180.165172944405,
+     "n_runs": 112
+    },
+    {
+     "stage": "5. twin, screen right and wrong (year 1 automated, year 5 conventional)",
+     "hosted": 217.11222998149597,
+     "orc": 990.97919466195,
+     "n_runs": 256
+    }
+   ]
+  },
+  "cheaper": {
+   "seeds": 16,
+   "stages": [
+    {
+     "stage": "2. twin, year 1, both labs (core methods)",
+     "hosted": 121.58430555555555,
+     "orc": 1451.6801825396824,
+     "n_runs": 224
+    },
+    {
+     "stage": "2b. twin, conventional lab's year 1 at 16 more seeds (core methods; 32 in all)",
+     "hosted": 45.82908333333333,
+     "orc": 0.0,
+     "n_runs": 112
+    },
+    {
+     "stage": "2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31)",
+     "hosted": 68.60605555555556,
+     "orc": 381.87294444444444,
+     "n_runs": 64
+    },
+    {
+     "stage": "3. twin, conventional lab to year 3 (core methods)",
+     "hosted": 389.89812688461654,
+     "orc": 938.403799054503,
+     "n_runs": 112
+    }
+   ]
+  }
+ },
+ "topup": {
+  "stage": "3c (if needed). conventional lab, seeds 16-31 of standard BO, BOFN, the researchers and feasible-only random from year 1 to year 5",
+  "hosted": 26.156494556049463,
+  "orc": 1784.9770841187826,
+  "n_runs": 64
+ }
+}

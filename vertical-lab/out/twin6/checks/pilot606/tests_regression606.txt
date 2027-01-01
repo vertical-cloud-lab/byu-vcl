@@ -1,0 +1,3 @@
+PR 606: twin/tests/test_round7.py, test_round8.py and test_bofn7.py at f2994354 plus the working tree (bo7._BO7.acq_kw hook, arms606, confirm606), 2026-12-25T22:06Z
+
+57 passed, 1 skipped, 46 warnings in 235.14s (0:03:55)

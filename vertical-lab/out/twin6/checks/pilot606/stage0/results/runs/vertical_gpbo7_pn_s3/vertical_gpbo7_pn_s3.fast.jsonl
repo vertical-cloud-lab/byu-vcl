@@ -1,0 +1,2 @@
+{"stopped": true, "t": 1798699726.7, "fast": 0, "slow": 846, "fallback": 30738, "checked": 0, "mismatch": 0, "max_abs_obj": 0.0, "max_rel_obj": 0.0, "max_abs_samples": 0.0, "map_dup": 0, "map_nodup": 3489, "slow_cpu_s": 4166.007014744106}
+{"stopped": false, "t": 1798703093.5, "fast": 0, "slow": 198, "fallback": 7194, "checked": 0, "mismatch": 0, "max_abs_obj": 0.0, "max_rel_obj": 0.0, "max_abs_samples": 0.0, "map_dup": 0, "map_nodup": 861, "slow_cpu_s": 2905.576258048911}

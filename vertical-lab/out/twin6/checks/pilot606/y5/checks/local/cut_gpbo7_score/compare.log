@@ -1,0 +1,48 @@
+$ /tmp/venv606/bin/python /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/stage0/cut/cut_s0.py /tmp/c606/cut_gpbo7_score/fm1 /tmp/c606/cut_gpbo7_score/fm0 /tmp/c606/cut_gpbo7_score/cmp.json
+# cap 12.0 GB, limit 3600 s
+{
+ "a": "/tmp/c606/cut_gpbo7_score/fm1",
+ "b": "/tmp/c606/cut_gpbo7_score/fm0",
+ "campaigns": {
+  "flaime_al": {
+   "decisions_a": 260,
+   "decisions_b": 260,
+   "compared": 260,
+   "same_before_first_difference": 260,
+   "within_1e9_before_first_difference": 0,
+   "first_difference": null,
+   "wall_s_a": 322.4,
+   "wall_s_b": 1220.2,
+   "wall_s_a_before": 322.4,
+   "wall_s_b_before": 1220.2
+  },
+  "onr_cu": {
+   "decisions_a": 9,
+   "decisions_b": 9,
+   "compared": 9,
+   "same_before_first_difference": 9,
+   "within_1e9_before_first_difference": 0,
+   "first_difference": null,
+   "wall_s_a": 6.8,
+   "wall_s_b": 6.7,
+   "wall_s_a_before": 6.8,
+   "wall_s_b_before": 6.7
+  }
+ },
+ "row_same": {
+  "flaime_al": {
+   "best_new": true,
+   "n_new_alloys": true,
+   "spent": true,
+   "demonstrated": true,
+   "spend_curve": true
+  },
+  "onr_cu": {
+   "best_new": true,
+   "n_new_alloys": true,
+   "spent": true,
+   "demonstrated": true,
+   "spend_curve": true
+  }
+ }
+}

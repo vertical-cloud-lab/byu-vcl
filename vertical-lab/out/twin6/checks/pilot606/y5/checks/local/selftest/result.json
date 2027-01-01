@@ -1,0 +1,214 @@
+{
+ "check": "selftest",
+ "what": "the machinery in minutes: a horizon check (tiered s2, hour 480) and a 40-day cut pair (gpbo7)",
+ "started_utc": "2027-01-01T02:41:26Z",
+ "cpu": "AMD EPYC 9V45 96-Core Processor",
+ "nproc": 4,
+ "env": {
+  "TWIN_PIN": "off",
+  "OMP_NUM_THREADS": "1",
+  "PYTHONHASHSEED": "0",
+  "MALLOC_ARENA_MAX": "2"
+ },
+ "quick": true,
+ "commit": "a85668f0e60af064f5762473fa597c52bb794ad5",
+ "runs": {
+  "h1826": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py",
+    "vertical",
+    "tiered",
+    "2",
+    "1826",
+    "/tmp/ck606/selftest/h1826",
+    "fast=1",
+    "models=30",
+    "prune=1",
+    "fit_max=1000",
+    "hours=5.0",
+    "stop_h=480",
+    "name=vertical_tiered_s2"
+   ],
+   "rc": 3,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 23.5,
+   "children_cpu_s_so_far": 23.3,
+   "children_maxrss_mb_so_far": 777.6,
+   "cap_gb": 5.72,
+   "limit_s": 1440,
+   "log": "console_h1826.log",
+   "tail": [
+    "$ /tmp/venv606/bin/python /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py vertical tiered 2 1826 /tmp/ck606/selftest/h1826 fast=1 models=30 prune=1 fit_max=1000 hours=5.0 stop_h=480 name=vertical_tiered_s2",
+    "# cap 5.7 GB, limit 1440 s",
+    "vertical_tiered_s2: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (5859 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330, 665, 695, 1031, 1061, 1761, 1791)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 1.0, 'rec_days': [120, 150, 180, 210, 240, 270, 300, 330, 365, 395, 425, 455, 485, 515, 545, 575, 605, 635, 665, 695, 725, 730, 755, 785, 815, 845, 875, 905, 935, 965, 995, 1025, 1055, 1085, 1096, 1115, 1145, 1175, 1205, 1235, 1265, 1295, 1325, 1355, 1385, 1415, 1445, 1475, 1505, 1535, 1565, 1595, 1625, 1655, 1685, 1715, 1745, 1775, 1805, 1826], 'models': 30, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'fast_map': True, 'prune': True, 'fit_max': 1000, 'gate_rows': 0, 'pin': 'off'}",
+    "vertical_tiered_s2: stopped at day 20.0 and saved (6735216 bytes)"
+   ],
+   "tag": "h1826",
+   "name": "vertical_tiered_s2",
+   "status": {
+    "status": "stopped",
+    "day": 20.0,
+    "bytes": 6735216,
+    "segments": [
+     {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "from_day": 0.0,
+      "cpu_seconds": 19.2,
+      "wall_seconds": 19.2,
+      "to_day": 20.0
+     }
+    ],
+    "job_wall_s": 20.9,
+    "job_cpu_s": 20.9,
+    "VmPeak_MB": 1324.4,
+    "VmSize_MB": 1292.9,
+    "VmHWM_MB": 777.6,
+    "VmRSS_MB": 740.1
+   },
+   "mem": {
+    "peak": {
+     "VmPeak_MB": 1247.5,
+     "VmHWM_MB": 700.9,
+     "VmRSS_MB": 700.9,
+     "VmSize_MB": 1247.5
+    },
+    "last_day": 20.0,
+    "last_cpu_s": 20.7
+   },
+   "row": false
+  },
+  "h365": {
+   "cmd": [
+    "/tmp/venv606/bin/python",
+    "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py",
+    "vertical",
+    "tiered",
+    "2",
+    "365",
+    "/tmp/ck606/selftest/h365",
+    "fast=1",
+    "models=30",
+    "prune=1",
+    "fit_max=1000",
+    "hours=5.0",
+    "stop_h=480",
+    "name=vertical_tiered_s2"
+   ],
+   "rc": 3,
+   "timed_out": false,
+   "out_of_memory": false,
+   "wall_s": 23.5,
+   "children_cpu_s_so_far": 46.6,
+   "children_maxrss_mb_so_far": 777.6,
+   "cap_gb": 5.72,
+   "limit_s": 1440,
+   "log": "console_h365.log",
+   "tail": [
+    "$ /tmp/venv606/bin/python /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py vertical tiered 2 365 /tmp/ck606/selftest/h365 fast=1 models=30 prune=1 fit_max=1000 hours=5.0 stop_h=480 name=vertical_tiered_s2",
+    "# cap 5.7 GB, limit 1440 s",
+    "vertical_tiered_s2: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (5859 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'save_every': 1.0, 'rec_days': [120, 150, 180, 210, 240, 270, 300, 330, 365], 'models': 30, 'screen': 'pilot', 'pin_late': False, 'fast': True, 'fast_map': True, 'prune': True, 'fit_max': 1000, 'gate_rows': 0, 'pin': 'off'}",
+    "vertical_tiered_s2: stopped at day 20.0 and saved (6735216 bytes)"
+   ],
+   "tag": "h365",
+   "name": "vertical_tiered_s2",
+   "status": {
+    "status": "stopped",
+    "day": 20.0,
+    "bytes": 6735216,
+    "segments": [
+     {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "from_day": 0.0,
+      "cpu_seconds": 19.3,
+      "wall_seconds": 19.3,
+      "to_day": 20.0
+     }
+    ],
+    "job_wall_s": 21.0,
+    "job_cpu_s": 21.0,
+    "VmPeak_MB": 1324.3,
+    "VmSize_MB": 1292.8,
+    "VmHWM_MB": 777.5,
+    "VmRSS_MB": 739.9
+   },
+   "mem": {
+    "peak": {
+     "VmPeak_MB": 1247.4,
+     "VmHWM_MB": 700.7,
+     "VmRSS_MB": 700.7,
+     "VmSize_MB": 1247.4
+    },
+    "last_day": 20.0,
+    "last_cpu_s": 20.8
+   },
+   "row": false
+  }
+ },
+ "compare": {
+  "cmd": [
+   "/tmp/venv606/bin/python",
+   "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/y5/horizon/horizon_y5.py",
+   "/tmp/ck606/selftest/h365/vertical_tiered_s2.ckpt.xz",
+   "/tmp/ck606/selftest/h1826/vertical_tiered_s2.ckpt.xz",
+   "/tmp/ck606/selftest/cmp.json"
+  ],
+  "rc": 0,
+  "timed_out": false,
+  "out_of_memory": false,
+  "wall_s": 15.1,
+  "children_cpu_s_so_far": 61.7,
+  "children_maxrss_mb_so_far": 1033.5,
+  "cap_gb": 12.0,
+  "limit_s": 3600,
+  "log": "compare.log",
+  "tail": [
+   "$ /tmp/venv606/bin/python /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/y5/horizon/horizon_y5.py /tmp/ck606/selftest/h365/vertical_tiered_s2.ckpt.xz /tmp/ck606/selftest/h1826/vertical_tiered_s2.ckpt.xz /tmp/ck606/selftest/cmp.json",
+   "# cap 12.0 GB, limit 3600 s",
+   "{\"a\": \"vertical_tiered_s2.ckpt.xz\", \"days\": [365, 1826], \"hour\": [480.0, 480.0], \"h\": [8760.0, 43824.0], \"horizon_h\": {\"flaime_al\": [87648.0, 87648.0], \"onr_cu\": [87648.0, 87648.0]}, \"n_designs\": {\"flaime_al\": 12288, \"onr_cu\": 12288}, \"identical\": true}"
+  ],
+  "result": {
+   "a": "vertical_tiered_s2.ckpt.xz",
+   "b": "vertical_tiered_s2.ckpt.xz",
+   "days": [
+    365,
+    1826
+   ],
+   "hour": [
+    480.0,
+    480.0
+   ],
+   "h": [
+    8760.0,
+    43824.0
+   ],
+   "horizon_h": {
+    "flaime_al": [
+     87648.0,
+     87648.0
+    ],
+    "onr_cu": [
+     87648.0,
+     87648.0
+    ]
+   },
+   "n_designs": {
+    "flaime_al": 12288,
+    "onr_cu": 12288
+   },
+   "counts_a": {
+    "flaime_al": {},
+    "onr_cu": {}
+   },
+   "differences": [],
+   "identical": true
+  }
+ },
+ "verdict": {
+  "ok": true,
+  "differences": []
+ },
+ "ok": true,
+ "ended_utc": "2027-01-01T02:42:05Z"
+}

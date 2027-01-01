@@ -1,0 +1,22 @@
+{
+ "n": 5000,
+ "cpu_s": {
+  "s0_flaime_al": 11.3,
+  "s0_onr_cu": 15.5,
+  "s1_flaime_al": 11.4,
+  "s1_onr_cu": 15.8,
+  "s2_flaime_al": 11.4,
+  "s2_onr_cu": 15.7,
+  "s3_flaime_al": 11.4,
+  "s3_onr_cu": 15.4,
+  "s4_flaime_al": 11.3,
+  "s4_onr_cu": 15.2,
+  "s5_flaime_al": 11.2,
+  "s5_onr_cu": 15.7,
+  "s6_flaime_al": 11.4,
+  "s6_onr_cu": 13.6,
+  "s7_flaime_al": 10.7,
+  "s7_onr_cu": 11.2
+ },
+ "total_cpu_h": 0.058
+}

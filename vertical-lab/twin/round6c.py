@@ -69,6 +69,7 @@ Everything is simulated.
 """
 from __future__ import annotations
 
+import bisect
 import csv
 import dataclasses
 import hashlib

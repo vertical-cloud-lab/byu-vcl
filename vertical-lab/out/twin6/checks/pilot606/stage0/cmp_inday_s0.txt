@@ -1,0 +1,2 @@
+row campaigns identical: {"flaime_al": {"best_new": true, "n_new_alloys": true, "spent": true, "demonstrated": true, "spend_curve": true}, "onr_cu": {"best_new": true, "n_new_alloys": true, "spent": true, "demonstrated": true, "spend_curve": true}}
+decisions: 7 7 picks identical: True

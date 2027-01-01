@@ -1,0 +1,234 @@
+# PR 606's pilot of the digital twin: one simulated year, both labs, 8 paired seeds, round 8's engine with every
+# switch on, on plain GitHub-hosted runners. No Claude, no secrets beyond GITHUB_TOKEN. Everything it runs is
+# simulated. Started by hand only (workflow_dispatch); nothing starts it on its own.
+#
+# To install: copy this file to .github/workflows/pilot606.yml (the Claude app can't write there).
+#
+# Jobs (vertical-lab/out/twin6/checks/pilot606/jobs606.py): in both labs gpbo7, gpbo7_score, gpbo7_ei, gpbo7_cal,
+# bofn7, random_filtered and random_uniform, and saasbo7 in the conventional lab only, seeds 0-7: 120 runs, one run a
+# job. `arms` replaces the list (saasbo7 always runs in the conventional lab only); `only` names single jobs.
+#
+# Each job:
+#   1. checks out the branch, restores its own run directory from a previous dispatch (`resume_run_id`) if given,
+#   2. installs the pinned environment (Python 3.14.4, torch 2.15.0 CPU, out/twin6/requirements.txt, which now pins pymoo 0.6.2),
+#   3. skips itself if that directory already holds the run's row,
+#   4. runs `pilot606.py LAB POLICY SEED 365 DIR hours=5.0` under an address-space cap (3.5 GB; 8 GB for saasbo7,
+#      gpbo7_cal and bofn7: jobs606.MEM_KB), one thread, with its
+#      console log saved in DIR: a run still going at 5 hours stops at its next simulated day and is saved to
+#      DIR/NAME.ckpt.xz, to be carried on by the next dispatch (the 35 minutes to the step's limit cover the last
+#      simulated day, which can take several minutes late in an automated-lab year, and the save),
+#   5. uploads DIR (row, trace, recommendations and confirmations, memory log, decision logs, console logs and any
+#      checkpoint) as the artifact `pilot606-NAME`, kept 90 days.
+# A last job gathers every finished run into `pilot606-collected` (collected.json and status.json) and writes the
+# runs still waiting on a checkpoint to the run's summary. Dispatch again with `resume_run_id` set to this run's id
+# until none waits. Nothing is committed: a later session fetches the artifacts and commits them.
+
+name: twin pilot 606
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to run (its vertical-lab/twin is the engine)"
+        required: true
+        default: claude/issue-605-20261225-1556
+      arms:
+        description: "Planners, comma-separated (empty: the pilot's seven in both labs and saasbo7; saasbo7 runs in the conventional lab only)"
+        required: false
+        default: ""
+      seeds:
+        description: "Seeds, e.g. 0-7 or 0,1"
+        required: false
+        default: "0-7"
+      only:
+        description: "Only these jobs, comma-separated names like vertical_gpbo7_s0 (empty: all)"
+        required: false
+        default: ""
+      resume_run_id:
+        description: "A previous dispatch's run id, to carry on its stopped runs and skip its finished ones"
+        required: false
+        default: ""
+      max_parallel:
+        description: "Most jobs at once (empty: GitHub's limit)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: twin-pilot606-${{ inputs.branch }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.14.4"
+  # round 6's pin (twin/repro.py): rows that reproduce on any of the hosted runners' CPU models
+  TWIN_PIN: portable
+  PYTHONHASHSEED: "0"
+  PIP_TIMEOUT: "600"
+  PIP_RETRIES: "2"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  # a SAAS NUTS fit starts about 20 threads, and glibc gives each its own malloc arena (64 MB of address space
+  # apiece): saasbo7 hit the 3.5 GB address-space cap at its first fit while resident memory was 1.35 GB (PR 606,
+  # measure/conventional_saasbo7_s0). Two arenas take a fit's peak address space from 3.0 to 2.1 GB.
+  MALLOC_ARENA_MAX: "2"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: The jobs
+        id: plan
+        working-directory: vertical-lab
+        env:
+          ARMS: ${{ inputs.arms }}
+          SEEDS: ${{ inputs.seeds }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          args=(--seeds "$SEEDS")
+          [ -n "$ARMS" ] && args+=(--arms "$ARMS")
+          [ -n "$ONLY" ] && args+=(--only "$ONLY")
+          jobs=$(python out/twin6/checks/pilot606/jobs606.py list "${args[@]}")
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+          echo "Jobs: $jobs" >> "$GITHUB_STEP_SUMMARY"
+
+  run:
+    needs: plan
+    if: needs.plan.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    # a hosted job's limit is 6 h: set-up (about 5 min), 5 h of run, the last simulated day, the save and the upload
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ inputs.max_parallel != '' && fromJSON(inputs.max_parallel) || 256 }}
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      JOB: ${{ matrix.job }}
+      DIR: out/twin6/checks/pilot606/pilot/${{ matrix.job }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Restore this run's directory from the previous dispatch
+        if: inputs.resume_run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: pilot606-${{ matrix.job }}
+          path: vertical-lab/${{ env.DIR }}
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: vertical-lab/out/twin6/requirements.txt
+      - name: The pinned environment
+        working-directory: vertical-lab
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          pip install -r out/twin6/requirements.txt
+          nproc
+          grep -m1 "model name" /proc/cpuinfo
+      - name: The run (pilot606.py, stopped and saved at 5 h if still going)
+        id: run
+        timeout-minutes: 335
+        working-directory: vertical-lab
+        run: |
+          mkdir -p "$DIR"
+          if [ -f "$DIR/$JOB.row.pkl.xz" ]; then
+            echo "already done"; echo "exit=0" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          read LAB POLICY SEED DAYS MEMKB < <(python out/twin6/checks/pilot606/jobs606.py spec "$JOB")
+          log="$DIR/console_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.log"
+          set +e
+          bash -c "ulimit -v $MEMKB; exec python out/twin6/checks/pilot606/pilot606.py $LAB $POLICY $SEED $DAYS $DIR hours=5.0" \
+            > "$log" 2>&1
+          rc=$?
+          tail -n 20 "$log"
+          echo "exit=$rc" >> "$GITHUB_OUTPUT"
+          echo "$JOB: exit $rc" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the run's directory (row, trace, recommendations, logs, checkpoint)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pilot606-${{ matrix.job }}
+          path: vertical-lab/${{ env.DIR }}/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+          overwrite: true
+      - name: Fail if the run raised (exit 3 is a run stopped and saved, to be carried on)
+        if: steps.run.outputs.exit != '0' && steps.run.outputs.exit != '3'
+        run: |
+          echo "pilot606.py exited ${{ steps.run.outputs.exit }}"
+          exit 1
+
+  collect:
+    needs: [plan, run]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: vertical-lab/out/twin6/requirements.txt
+      - name: The pinned environment (the rows unpickle against torch)
+        working-directory: vertical-lab
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          pip install -r out/twin6/requirements.txt
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: pilot606-*
+          path: ${{ runner.temp }}/pilot
+      - name: Gather the finished runs; list the ones waiting on a checkpoint
+        working-directory: vertical-lab
+        run: |
+          mkdir -p "$RUNNER_TEMP/collected"
+          for d in "$RUNNER_TEMP"/pilot/pilot606-*; do
+            [ -d "$d" ] || continue
+            n=${d##*/pilot606-}
+            mkdir -p "$RUNNER_TEMP/runs/$n"
+            cp -r "$d"/. "$RUNNER_TEMP/runs/$n/"
+          done
+          python out/twin6/checks/pilot606/jobs606.py status "$RUNNER_TEMP/runs" > "$RUNNER_TEMP/collected/status.json"
+          python out/twin6/checks/pilot606/jobs606.py collect "$RUNNER_TEMP/runs" "$RUNNER_TEMP/collected/collected.json"
+          python - "$RUNNER_TEMP/collected/status.json" >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json, sys
+          st = json.load(open(sys.argv[1]))
+          done = sorted(k for k, v in st.items() if v.get("status") == "done")
+          stopped = {k: v.get("day") for k, v in st.items() if v.get("status") == "stopped"}
+          other = sorted(k for k, v in st.items() if v.get("status") not in ("done", "stopped"))
+          print(f"**Finished:** {len(done)}  \n**Waiting on a checkpoint:** {len(stopped)}  \n**Neither:** {len(other)}")
+          for k, d in sorted(stopped.items()):
+              print(f"- `{k}` stopped at day {d}")
+          for k in other:
+              print(f"- `{k}`: no row and no checkpoint")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pilot606-collected
+          path: ${{ runner.temp }}/collected/
+          retention-days: 90
+          overwrite: true

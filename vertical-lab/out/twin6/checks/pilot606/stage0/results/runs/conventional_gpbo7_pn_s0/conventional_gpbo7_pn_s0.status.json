@@ -1,0 +1,46 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 1340.0,
+  "cpu_seconds": 1339.9,
+  "loadavg_start": [
+   2.38,
+   2.09,
+   1.31
+  ],
+  "loadavg_end": [
+   2.17,
+   2.21,
+   1.79
+  ],
+  "vcpus": 4,
+  "segments": [
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 0.0,
+    "cpu_seconds": 205.6,
+    "wall_seconds": 205.7,
+    "to_day": 120.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 120.0,
+    "cpu_seconds": 506.7,
+    "wall_seconds": 506.7,
+    "to_day": 240.0
+   },
+   {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "from_day": 240.0,
+    "cpu_seconds": 627.6,
+    "wall_seconds": 627.6,
+    "to_day": 365.0
+   }
+  ]
+ },
+ "VmPeak_MB": 1579.7,
+ "VmSize_MB": 1515.7,
+ "VmHWM_MB": 1073.9,
+ "VmRSS_MB": 1010.3
+}

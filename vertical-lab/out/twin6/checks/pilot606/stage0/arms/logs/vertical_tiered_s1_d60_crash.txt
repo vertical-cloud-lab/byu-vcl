@@ -1,0 +1,57 @@
+vertical_tiered_s1: fresh; stop at 0.15 h; memory restart at 0.6 of the cap (3418 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (300, 330)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True, 'noise': 'fixed', 'rule': 'part2', 'legacy': False, 'inday': True, 'keep': [], 'screen': 'pilot', 'pin_late': False}
+Traceback (most recent call last):
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py", line 381, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py", line 306, in main
+    out, tw = B6.simulate(cfg, ckpt=str(CKPT), stop_at=stop_at)
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/bench6.py", line 496, in simulate
+    s = tw.run()
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/campaign.py", line 1375, in run
+    return self.run_async(verbose)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/pilot606.py", line 277, in run_async
+    return _run_async(self, *aa, **kw)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/round6.py", line 874, in run_async
+    acts = c.policy.propose(v, self.N_ASK) or []
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/round6b.py", line 807, in propose
+    return self.inner.propose(v, n_free)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/policies3.py", line 67, in propose
+    fresh = (inner.propose(v, k_new) or []) if k_new > 0 else []
+             ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/policies3.py", line 110, in propose
+    acts.append(self.powder_action(v["design_inputs"][did]))
+                                   ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/round6.py", line 504, in __missing__
+    rec = self._camp._restore(did)
+  File "/home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/round6c.py", line 1252, in _restore
+    j = bisect.bisect_right(starts, did) - 1
+        ^^^^^^
+NameError: name 'bisect' is not defined. Did you forget to import 'bisect'?
+Command exited with non-zero status 1
+	Command being timed: "python out/twin6/checks/pilot606/pilot606.py vertical tiered 1 60 /tmp/s0arms/vertical_tiered_s1_d60 hours=0.15"
+	User time (seconds): 90.72
+	System time (seconds): 0.65
+	Percent of CPU this job got: 43%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:31.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 700188
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 105154
+	Voluntary context switches: 18
+	Involuntary context switches: 35036
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 64
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

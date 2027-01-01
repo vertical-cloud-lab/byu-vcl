@@ -1,0 +1,9 @@
+1 flaime_al GA 0 0.87015 evals 17435
+1 flaime_al GA 1 0.8705 evals 28833
+1 flaime_al GA 2 0.88917 evals 40283
+1 flaime_al GA 3 0.8895 evals 51736
+1 flaime_al climb 0 0.8895 -> 0.88964
+1 flaime_al climb 1 0.8705 -> 0.87093
+1 flaime_al climb 2 0.81672 -> 0.82411
+1 flaime_al climb 3 0.81205 -> 0.86545
+done 1 flaime_al 0.88963 cpu 139.3 refs 11.6

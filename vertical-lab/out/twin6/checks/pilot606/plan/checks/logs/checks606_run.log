@@ -1,0 +1,361 @@
+vertical_gpbo7_ei_s1 120 rows {'ys': 3, 'log_el': 3, 'log_por': 4, 'log_crack': 4} 1.3s
+vertical_gpbo7_cal_s1 120 rows {'ys': 3, 'log_el': 3, 'log_por': 4, 'log_crack': 4} 1.3s
+vertical_bofn7_s1 120 rows {'ys': 4, 'log_el': 4, 'log_por': 5, 'log_crack': 5} 1.4s
+vertical_random_filtered_s6 120 rows {'ys': 3, 'log_el': 3, 'log_por': 14, 'log_crack': 14} 3.5s
+vertical_gpbo7_ei_s1 240 rows {'ys': 204, 'log_el': 204, 'log_por': 228, 'log_crack': 228} 4.9s
+vertical_bofn7_s1 240 rows {'ys': 199, 'log_el': 199, 'log_por': 243, 'log_crack': 243} 5.1s
+vertical_gpbo7_cal_s1 240 rows {'ys': 188, 'log_el': 188, 'log_por': 214, 'log_crack': 214} 7.3s
+vertical_random_filtered_s6 240 rows {'ys': 83, 'log_el': 83, 'log_por': 162, 'log_crack': 162} 11.4s
+vertical_gpbo7_ei_s1 365 rows {'ys': 569, 'log_el': 569, 'log_por': 640, 'log_crack': 640} 66.4s
+vertical_random_filtered_s4 120 rows {'ys': 5, 'log_el': 5, 'log_por': 17, 'log_crack': 17} 2.8s
+vertical_random_filtered_s4 240 rows {'ys': 101, 'log_el': 101, 'log_por': 158, 'log_crack': 158} 11.0s
+vertical_bofn7_s1 365 rows {'ys': 651, 'log_el': 651, 'log_por': 758, 'log_crack': 758} 91.2s
+vertical_gpbo7_cal_s1 365 rows {'ys': 582, 'log_el': 582, 'log_por': 644, 'log_crack': 644} 89.4s
+vertical_gpbo7_s1 120 rows {'ys': 3, 'log_el': 3, 'log_por': 4, 'log_crack': 4} 0.6s
+vertical_gpbo7_score_s1 120 rows {'ys': 3, 'log_el': 3, 'log_por': 4, 'log_crack': 4} 0.6s
+vertical_gpbo7_s1 240 rows {'ys': 169, 'log_el': 169, 'log_por': 224, 'log_crack': 224} 9.9s
+vertical_gpbo7_score_s1 240 rows {'ys': 178, 'log_el': 178, 'log_por': 235, 'log_crack': 235} 9.9s
+vertical_random_filtered_s6 365 rows {'ys': 526, 'log_el': 526, 'log_por': 628, 'log_crack': 628} 110.4s
+vertical_gpbo7_ei_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_ei_s6 240 rows {'ys': 52, 'log_el': 52, 'log_por': 130, 'log_crack': 130} 5.0s
+vertical_random_filtered_s4 365 rows {'ys': 524, 'log_el': 524, 'log_por': 617, 'log_crack': 617} 84.8s
+vertical_random_filtered_s1 120 rows {'ys': 3, 'log_el': 3, 'log_por': 18, 'log_crack': 18} 3.2s
+vertical_gpbo7_score_s1 365 rows {'ys': 507, 'log_el': 507, 'log_por': 617, 'log_crack': 617} 67.8s
+vertical_bofn7_s3 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_s1 365 rows {'ys': 476, 'log_el': 476, 'log_por': 588, 'log_crack': 588} 71.5s
+vertical_bofn7_s4 120 rows {'ys': 9, 'log_el': 9, 'log_por': 17, 'log_crack': 17} 2.9s
+vertical_bofn7_s3 240 rows {'ys': 113, 'log_el': 113, 'log_por': 171, 'log_crack': 171} 9.6s
+vertical_random_filtered_s1 240 rows {'ys': 115, 'log_el': 115, 'log_por': 206, 'log_crack': 206} 13.4s
+vertical_bofn7_s4 240 rows {'ys': 175, 'log_el': 175, 'log_por': 209, 'log_crack': 209} 8.7s
+vertical_gpbo7_ei_s6 365 rows {'ys': 529, 'log_el': 529, 'log_por': 631, 'log_crack': 631} 69.6s
+vertical_gpbo7_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_s6 240 rows {'ys': 50, 'log_el': 50, 'log_por': 105, 'log_crack': 105} 6.8s
+vertical_random_filtered_s1 365 rows {'ys': 430, 'log_el': 430, 'log_por': 552, 'log_crack': 552} 55.9s
+vertical_bofn7_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_bofn7_s6 240 rows {'ys': 46, 'log_el': 46, 'log_por': 128, 'log_crack': 128} 6.4s
+vertical_bofn7_s3 365 rows {'ys': 539, 'log_el': 539, 'log_por': 638, 'log_crack': 638} 69.2s
+vertical_gpbo7_score_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_s6 365 rows {'ys': 524, 'log_el': 524, 'log_por': 606, 'log_crack': 606} 52.2s
+vertical_gpbo7_score_s3 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_score_s6 240 rows {'ys': 36, 'log_el': 36, 'log_por': 121, 'log_crack': 121} 6.1s
+vertical_bofn7_s4 365 rows {'ys': 604, 'log_el': 604, 'log_por': 654, 'log_crack': 654} 72.9s
+vertical_gpbo7_cal_s3 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_score_s3 240 rows {'ys': 90, 'log_el': 90, 'log_por': 174, 'log_crack': 174} 7.4s
+vertical_gpbo7_cal_s3 240 rows {'ys': 153, 'log_el': 153, 'log_por': 182, 'log_crack': 182} 8.4s
+vertical_bofn7_s6 365 rows {'ys': 524, 'log_el': 524, 'log_por': 634, 'log_crack': 634} 54.8s
+vertical_gpbo7_ei_s2 120 rows {'ys': 5, 'log_el': 5, 'log_por': 12, 'log_crack': 12} 2.0s
+vertical_gpbo7_ei_s2 240 rows {'ys': 47, 'log_el': 47, 'log_por': 114, 'log_crack': 114} 9.5s
+vertical_gpbo7_cal_s3 365 rows {'ys': 500, 'log_el': 500, 'log_por': 543, 'log_crack': 543} 44.6s
+vertical_gpbo7_ei_s3 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_score_s3 365 rows {'ys': 373, 'log_el': 373, 'log_por': 535, 'log_crack': 535} 51.4s
+vertical_bofn7_s2 120 rows {'ys': 7, 'log_el': 7, 'log_por': 14, 'log_crack': 14} 2.3s
+vertical_gpbo7_ei_s3 240 rows {'ys': 75, 'log_el': 75, 'log_por': 142, 'log_crack': 142} 5.5s
+vertical_bofn7_s2 240 rows {'ys': 78, 'log_el': 78, 'log_por': 127, 'log_crack': 127} 5.2s
+vertical_gpbo7_score_s6 365 rows {'ys': 447, 'log_el': 447, 'log_por': 593, 'log_crack': 593} 78.1s
+vertical_gpbo7_s4 120 rows {'ys': 9, 'log_el': 9, 'log_por': 15, 'log_crack': 15} 3.1s
+vertical_gpbo7_s4 240 rows {'ys': 132, 'log_el': 132, 'log_por': 157, 'log_crack': 157} 5.4s
+vertical_bofn7_s2 365 rows {'ys': 527, 'log_el': 527, 'log_por': 589, 'log_crack': 589} 42.0s
+vertical_gpbo7_ei_s4 120 rows {'ys': 8, 'log_el': 8, 'log_por': 14, 'log_crack': 14} 1.8s
+vertical_gpbo7_s4 365 rows {'ys': 464, 'log_el': 464, 'log_por': 504, 'log_crack': 504} 27.3s
+vertical_gpbo7_ei_s2 365 rows {'ys': 385, 'log_el': 385, 'log_por': 543, 'log_crack': 543} 59.3s
+vertical_random_uniform_s1 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_ei_s3 365 rows {'ys': 346, 'log_el': 346, 'log_por': 509, 'log_crack': 509} 53.9s
+vertical_gpbo7_ei_s4 240 rows {'ys': 123, 'log_el': 123, 'log_por': 157, 'log_crack': 157} 8.1s
+vertical_random_filtered_s2 120 rows {'ys': 4, 'log_el': 4, 'log_por': 19, 'log_crack': 19} 3.0s
+vertical_gpbo7_cal_s4 120 rows {'ys': 6, 'log_el': 6, 'log_por': 13, 'log_crack': 13} 2.0s
+vertical_gpbo7_cal_s4 240 rows {'ys': 115, 'log_el': 115, 'log_por': 154, 'log_crack': 154} 3.1s
+vertical_random_uniform_s1 240 rows {'ys': 28, 'log_el': 28, 'log_por': 131, 'log_crack': 131} 9.1s
+vertical_random_filtered_s2 240 rows {'ys': 35, 'log_el': 35, 'log_por': 87, 'log_crack': 87} 8.1s
+vertical_random_uniform_s1 365 rows {'ys': 95, 'log_el': 95, 'log_por': 334, 'log_crack': 334} 15.8s
+vertical_random_uniform_s6 120 rows {'ys': 3, 'log_el': 3, 'log_por': 12, 'log_crack': 12} 1.7s
+vertical_random_uniform_s6 240 rows {'ys': 19, 'log_el': 19, 'log_por': 77, 'log_crack': 77} 7.3s
+vertical_gpbo7_cal_s4 365 rows {'ys': 443, 'log_el': 443, 'log_por': 496, 'log_crack': 496} 34.0s
+vertical_gpbo7_s3 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_ei_s4 365 rows {'ys': 409, 'log_el': 409, 'log_por': 491, 'log_crack': 491} 39.5s
+vertical_gpbo7_score_s4 120 rows {'ys': 5, 'log_el': 5, 'log_por': 16, 'log_crack': 16} 2.5s
+vertical_gpbo7_s3 240 rows {'ys': 112, 'log_el': 112, 'log_por': 148, 'log_crack': 148} 4.8s
+vertical_gpbo7_score_s4 240 rows {'ys': 63, 'log_el': 63, 'log_por': 128, 'log_crack': 128} 6.1s
+vertical_random_uniform_s6 365 rows {'ys': 97, 'log_el': 97, 'log_por': 354, 'log_crack': 354} 18.5s
+vertical_gpbo7_cal_s2 120 rows {'ys': 5, 'log_el': 5, 'log_por': 12, 'log_crack': 12} 2.0s
+vertical_gpbo7_cal_s2 240 rows {'ys': 55, 'log_el': 55, 'log_por': 83, 'log_crack': 83} 3.6s
+vertical_random_filtered_s2 365 rows {'ys': 419, 'log_el': 419, 'log_por': 526, 'log_crack': 526} 50.6s
+vertical_gpbo7_s2 120 rows {'ys': 5, 'log_el': 5, 'log_por': 12, 'log_crack': 12} 2.0s
+vertical_gpbo7_s2 240 rows {'ys': 45, 'log_el': 45, 'log_por': 87, 'log_crack': 87} 4.7s
+vertical_gpbo7_s3 365 rows {'ys': 428, 'log_el': 428, 'log_por': 467, 'log_crack': 467} 30.8s
+vertical_bofn7_s5 120 rows {'ys': 11, 'log_el': 11, 'log_por': 14, 'log_crack': 14} 3.8s
+vertical_gpbo7_cal_s2 365 rows {'ys': 450, 'log_el': 450, 'log_por': 504, 'log_crack': 504} 23.8s
+vertical_bofn7_s5 240 rows {'ys': 46, 'log_el': 46, 'log_por': 61, 'log_crack': 61} 5.2s
+vertical_random_filtered_s3 120 rows {'ys': 10, 'log_el': 10, 'log_por': 16, 'log_crack': 16} 3.7s
+vertical_gpbo7_score_s4 365 rows {'ys': 366, 'log_el': 366, 'log_por': 490, 'log_crack': 490} 42.0s
+vertical_gpbo7_cal_s0 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_cal_s0 240 rows {'ys': 52, 'log_el': 52, 'log_por': 86, 'log_crack': 86} 5.3s
+vertical_random_filtered_s3 240 rows {'ys': 84, 'log_el': 84, 'log_por': 124, 'log_crack': 124} 11.5s
+vertical_bofn7_s5 365 rows {'ys': 472, 'log_el': 472, 'log_por': 519, 'log_crack': 519} 28.5s
+vertical_bofn7_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_bofn7_s7 240 rows {'ys': 29, 'log_el': 29, 'log_por': 46, 'log_crack': 46} 3.8s
+vertical_gpbo7_s2 365 rows {'ys': 375, 'log_el': 375, 'log_por': 493, 'log_crack': 493} 55.5s
+vertical_gpbo7_s0 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_cal_s0 365 rows {'ys': 436, 'log_el': 436, 'log_por': 472, 'log_crack': 472} 29.9s
+vertical_bofn7_s0 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_s0 240 rows {'ys': 40, 'log_el': 40, 'log_por': 83, 'log_crack': 83} 8.9s
+vertical_bofn7_s0 240 rows {'ys': 57, 'log_el': 57, 'log_por': 90, 'log_crack': 90} 7.9s
+vertical_random_filtered_s3 365 rows {'ys': 348, 'log_el': 348, 'log_por': 417, 'log_crack': 417} 38.9s
+vertical_gpbo7_ei_s0 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_ei_s0 240 rows {'ys': 51, 'log_el': 51, 'log_por': 82, 'log_crack': 82} 3.7s
+vertical_bofn7_s7 365 rows {'ys': 420, 'log_el': 420, 'log_por': 465, 'log_crack': 465} 26.4s
+vertical_gpbo7_score_s2 120 rows {'ys': 5, 'log_el': 5, 'log_por': 12, 'log_crack': 12} 1.9s
+vertical_gpbo7_score_s2 240 rows {'ys': 59, 'log_el': 59, 'log_por': 112, 'log_crack': 112} 6.9s
+vertical_gpbo7_ei_s0 365 rows {'ys': 375, 'log_el': 375, 'log_por': 441, 'log_crack': 441} 23.5s
+vertical_random_uniform_s3 120 rows {'ys': 3, 'log_el': 3, 'log_por': 10, 'log_crack': 10} 1.4s
+vertical_gpbo7_s0 365 rows {'ys': 390, 'log_el': 390, 'log_por': 451, 'log_crack': 451} 33.9s
+vertical_bofn7_s0 365 rows {'ys': 420, 'log_el': 420, 'log_por': 482, 'log_crack': 482} 32.9s
+vertical_gpbo7_ei_s5 120 rows {'ys': 8, 'log_el': 8, 'log_por': 12, 'log_crack': 12} 3.0s
+vertical_gpbo7_cal_s5 120 rows {'ys': 7, 'log_el': 7, 'log_por': 12, 'log_crack': 12} 3.4s
+vertical_random_uniform_s3 240 rows {'ys': 23, 'log_el': 23, 'log_por': 94, 'log_crack': 94} 6.9s
+vertical_gpbo7_score_s2 365 rows {'ys': 300, 'log_el': 300, 'log_por': 421, 'log_crack': 421} 22.7s
+vertical_gpbo7_cal_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_ei_s5 240 rows {'ys': 39, 'log_el': 39, 'log_por': 50, 'log_crack': 50} 6.9s
+vertical_gpbo7_cal_s5 240 rows {'ys': 37, 'log_el': 37, 'log_por': 50, 'log_crack': 50} 5.4s
+vertical_gpbo7_cal_s7 240 rows {'ys': 29, 'log_el': 29, 'log_por': 44, 'log_crack': 44} 5.6s
+vertical_random_uniform_s3 365 rows {'ys': 88, 'log_el': 88, 'log_por': 273, 'log_crack': 273} 13.8s
+vertical_gpbo7_score_s5 120 rows {'ys': 7, 'log_el': 7, 'log_por': 11, 'log_crack': 11} 1.9s
+vertical_gpbo7_score_s5 240 rows {'ys': 36, 'log_el': 36, 'log_por': 48, 'log_crack': 48} 6.7s
+vertical_gpbo7_cal_s5 365 rows {'ys': 371, 'log_el': 371, 'log_por': 403, 'log_crack': 403} 21.0s
+vertical_gpbo7_cal_s7 365 rows {'ys': 330, 'log_el': 330, 'log_por': 384, 'log_crack': 384} 17.0s
+vertical_gpbo7_score_s0 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_random_uniform_s2 120 rows {'ys': 4, 'log_el': 4, 'log_por': 12, 'log_crack': 12} 2.0s
+vertical_gpbo7_ei_s5 365 rows {'ys': 384, 'log_el': 384, 'log_por': 428, 'log_crack': 428} 23.6s
+vertical_random_uniform_s4 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_random_uniform_s2 240 rows {'ys': 12, 'log_el': 12, 'log_por': 50, 'log_crack': 50} 5.0s
+vertical_gpbo7_score_s0 240 rows {'ys': 20, 'log_el': 20, 'log_por': 70, 'log_crack': 70} 7.6s
+vertical_random_uniform_s4 240 rows {'ys': 14, 'log_el': 14, 'log_por': 54, 'log_crack': 54} 6.1s
+vertical_gpbo7_score_s5 365 rows {'ys': 301, 'log_el': 301, 'log_por': 382, 'log_crack': 382} 17.1s
+vertical_random_uniform_s4 365 rows {'ys': 60, 'log_el': 60, 'log_por': 247, 'log_crack': 247} 6.9s
+vertical_gpbo7_ei_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_random_filtered_s5 120 rows {'ys': 4, 'log_el': 4, 'log_por': 12, 'log_crack': 12} 2.3s
+vertical_random_uniform_s2 365 rows {'ys': 78, 'log_el': 78, 'log_por': 276, 'log_crack': 276} 11.6s
+vertical_random_filtered_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_ei_s7 240 rows {'ys': 21, 'log_el': 21, 'log_por': 42, 'log_crack': 42} 5.2s
+vertical_random_filtered_s5 240 rows {'ys': 17, 'log_el': 17, 'log_por': 38, 'log_crack': 38} 8.1s
+vertical_random_filtered_s7 240 rows {'ys': 9, 'log_el': 9, 'log_por': 40, 'log_crack': 40} 6.2s
+vertical_gpbo7_score_s0 365 rows {'ys': 305, 'log_el': 305, 'log_por': 404, 'log_crack': 404} 19.6s
+vertical_gpbo7_s5 120 rows {'ys': 8, 'log_el': 8, 'log_por': 11, 'log_crack': 11} 2.1s
+vertical_gpbo7_ei_s7 365 rows {'ys': 284, 'log_el': 284, 'log_por': 338, 'log_crack': 338} 10.5s
+vertical_random_filtered_s0 120 rows {'ys': 3, 'log_el': 3, 'log_por': 9, 'log_crack': 9} 1.5s
+vertical_gpbo7_s5 240 rows {'ys': 42, 'log_el': 42, 'log_por': 51, 'log_crack': 51} 5.2s
+vertical_random_filtered_s0 240 rows {'ys': 25, 'log_el': 25, 'log_por': 79, 'log_crack': 79} 8.6s
+vertical_random_filtered_s7 365 rows {'ys': 234, 'log_el': 234, 'log_por': 318, 'log_crack': 318} 17.1s
+vertical_gpbo7_score_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_random_filtered_s5 365 rows {'ys': 258, 'log_el': 258, 'log_por': 338, 'log_crack': 338} 20.6s
+vertical_gpbo7_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_score_s7 240 rows {'ys': 25, 'log_el': 25, 'log_por': 41, 'log_crack': 41} 4.4s
+vertical_gpbo7_s5 365 rows {'ys': 289, 'log_el': 289, 'log_por': 322, 'log_crack': 322} 13.9s
+vertical_random_uniform_s0 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_s7 240 rows {'ys': 19, 'log_el': 19, 'log_por': 44, 'log_crack': 44} 5.4s
+vertical_random_uniform_s0 240 rows {'ys': 9, 'log_el': 9, 'log_por': 48, 'log_crack': 48} 5.2s
+vertical_gpbo7_score_s7 365 rows {'ys': 245, 'log_el': 245, 'log_por': 324, 'log_crack': 324} 10.5s
+vertical_random_uniform_s5 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_random_uniform_s5 240 rows {'ys': 4, 'log_el': 4, 'log_por': 21, 'log_crack': 21} 2.2s
+vertical_random_filtered_s0 365 rows {'ys': 225, 'log_el': 225, 'log_por': 317, 'log_crack': 317} 19.1s
+vertical_random_uniform_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+vertical_gpbo7_s7 365 rows {'ys': 262, 'log_el': 262, 'log_por': 327, 'log_crack': 327} 11.2s
+vertical_random_uniform_s0 365 rows {'ys': 69, 'log_el': 69, 'log_por': 225, 'log_crack': 225} 7.6s
+conventional_random_filtered_s6 120 rows {'ys': 7, 'log_el': 7, 'log_por': 11, 'log_crack': 11} 1.8s
+conventional_bofn7_s3 120 rows {'ys': 8, 'log_el': 8, 'log_por': 17, 'log_crack': 17} 2.3s
+vertical_random_uniform_s7 240 rows {'ys': 6, 'log_el': 6, 'log_por': 28, 'log_crack': 28} 3.5s
+vertical_random_uniform_s5 365 rows {'ys': 40, 'log_el': 40, 'log_por': 188, 'log_crack': 188} 6.7s
+conventional_random_filtered_s1 120 rows {'ys': 3, 'log_el': 3, 'log_por': 12, 'log_crack': 12} 1.4s
+conventional_bofn7_s3 240 rows {'ys': 47, 'log_el': 47, 'log_por': 60, 'log_crack': 60} 3.7s
+conventional_random_filtered_s6 240 rows {'ys': 28, 'log_el': 28, 'log_por': 46, 'log_crack': 46} 6.1s
+conventional_bofn7_s3 365 rows {'ys': 84, 'log_el': 84, 'log_por': 97, 'log_crack': 97} 2.7s
+vertical_random_uniform_s7 365 rows {'ys': 45, 'log_el': 45, 'log_por': 171, 'log_crack': 171} 6.8s
+conventional_random_filtered_s1 240 rows {'ys': 19, 'log_el': 19, 'log_por': 41, 'log_crack': 41} 5.2s
+conventional_gpbo7_score_s3 120 rows {'ys': 7, 'log_el': 7, 'log_por': 13, 'log_crack': 13} 1.9s
+conventional_gpbo7_ei_s4 120 rows {'ys': 9, 'log_el': 9, 'log_por': 17, 'log_crack': 17} 2.6s
+conventional_random_filtered_s6 365 rows {'ys': 54, 'log_el': 54, 'log_por': 85, 'log_crack': 85} 6.4s
+conventional_gpbo7_ei_s4 240 rows {'ys': 42, 'log_el': 42, 'log_por': 57, 'log_crack': 57} 3.0s
+conventional_bofn7_s2 120 rows {'ys': 4, 'log_el': 4, 'log_por': 9, 'log_crack': 9} 1.1s
+conventional_gpbo7_score_s3 240 rows {'ys': 35, 'log_el': 35, 'log_por': 51, 'log_crack': 51} 5.6s
+conventional_gpbo7_ei_s4 365 rows {'ys': 75, 'log_el': 75, 'log_por': 94, 'log_crack': 94} 2.7s
+conventional_random_filtered_s1 365 rows {'ys': 47, 'log_el': 47, 'log_por': 85, 'log_crack': 85} 6.6s
+conventional_random_filtered_s5 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_ei_s2 120 rows {'ys': 4, 'log_el': 4, 'log_por': 8, 'log_crack': 8} 1.0s
+conventional_bofn7_s2 240 rows {'ys': 30, 'log_el': 30, 'log_por': 48, 'log_crack': 48} 4.7s
+conventional_gpbo7_score_s3 365 rows {'ys': 62, 'log_el': 62, 'log_por': 87, 'log_crack': 87} 5.3s
+conventional_random_filtered_s5 240 rows {'ys': 6, 'log_el': 6, 'log_por': 40, 'log_crack': 40} 5.5s
+conventional_bofn7_s2 365 rows {'ys': 62, 'log_el': 62, 'log_por': 86, 'log_crack': 86} 3.6s
+conventional_gpbo7_ei_s2 240 rows {'ys': 16, 'log_el': 16, 'log_por': 43, 'log_crack': 43} 6.2s
+conventional_gpbo7_cal_s3 120 rows {'ys': 6, 'log_el': 6, 'log_por': 14, 'log_crack': 14} 2.2s
+conventional_gpbo7_ei_s3 120 rows {'ys': 7, 'log_el': 7, 'log_por': 15, 'log_crack': 15} 1.9s
+conventional_random_filtered_s5 365 rows {'ys': 23, 'log_el': 23, 'log_por': 78, 'log_crack': 78} 3.0s
+conventional_gpbo7_ei_s2 365 rows {'ys': 41, 'log_el': 41, 'log_por': 84, 'log_crack': 84} 4.5s
+conventional_gpbo7_score_s1 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_bofn7_s4 120 rows {'ys': 10, 'log_el': 10, 'log_por': 21, 'log_crack': 21} 3.1s
+conventional_gpbo7_ei_s3 240 rows {'ys': 28, 'log_el': 28, 'log_por': 51, 'log_crack': 51} 4.0s
+conventional_gpbo7_cal_s3 240 rows {'ys': 26, 'log_el': 26, 'log_por': 48, 'log_crack': 48} 5.2s
+conventional_gpbo7_cal_s3 365 rows {'ys': 53, 'log_el': 53, 'log_por': 86, 'log_crack': 86} 1.8s
+conventional_bofn7_s4 240 rows {'ys': 44, 'log_el': 44, 'log_por': 59, 'log_crack': 59} 3.0s
+conventional_gpbo7_score_s1 240 rows {'ys': 19, 'log_el': 19, 'log_por': 42, 'log_crack': 42} 3.6s
+conventional_gpbo7_ei_s3 365 rows {'ys': 54, 'log_el': 54, 'log_por': 88, 'log_crack': 88} 4.2s
+conventional_random_filtered_s3 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_cal_s4 120 rows {'ys': 10, 'log_el': 10, 'log_por': 16, 'log_crack': 16} 2.3s
+conventional_bofn7_s4 365 rows {'ys': 84, 'log_el': 84, 'log_por': 101, 'log_crack': 101} 2.8s
+conventional_gpbo7_cal_s1 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_score_s1 365 rows {'ys': 41, 'log_el': 41, 'log_por': 77, 'log_crack': 77} 3.7s
+conventional_gpbo7_cal_s4 240 rows {'ys': 43, 'log_el': 43, 'log_por': 53, 'log_crack': 53} 3.5s
+conventional_random_filtered_s0 120 rows {'ys': 3, 'log_el': 3, 'log_por': 11, 'log_crack': 11} 2.2s
+conventional_random_filtered_s3 240 rows {'ys': 15, 'log_el': 15, 'log_por': 41, 'log_crack': 41} 5.0s
+conventional_gpbo7_cal_s4 365 rows {'ys': 75, 'log_el': 75, 'log_por': 89, 'log_crack': 89} 2.8s
+conventional_gpbo7_cal_s1 240 rows {'ys': 23, 'log_el': 23, 'log_por': 39, 'log_crack': 39} 5.7s
+conventional_saasbo7_s2 120 rows {'ys': 4, 'log_el': 4, 'log_por': 8, 'log_crack': 8} 1.0s
+conventional_random_filtered_s3 365 rows {'ys': 46, 'log_el': 46, 'log_por': 78, 'log_crack': 78} 4.7s
+conventional_random_filtered_s0 240 rows {'ys': 14, 'log_el': 14, 'log_por': 39, 'log_crack': 39} 5.8s
+conventional_gpbo7_cal_s1 365 rows {'ys': 50, 'log_el': 50, 'log_por': 80, 'log_crack': 80} 3.6s
+conventional_saasbo7_s3 120 rows {'ys': 5, 'log_el': 5, 'log_por': 13, 'log_crack': 13} 2.0s
+conventional_gpbo7_s5 120 rows {'ys': 6, 'log_el': 6, 'log_por': 10, 'log_crack': 10} 1.4s
+conventional_saasbo7_s2 240 rows {'ys': 18, 'log_el': 18, 'log_por': 36, 'log_crack': 36} 6.2s
+conventional_random_filtered_s0 365 rows {'ys': 35, 'log_el': 35, 'log_por': 75, 'log_crack': 75} 4.8s
+conventional_bofn7_s1 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_saasbo7_s3 240 rows {'ys': 37, 'log_el': 37, 'log_por': 48, 'log_crack': 48} 5.0s
+conventional_gpbo7_s5 240 rows {'ys': 36, 'log_el': 36, 'log_por': 49, 'log_crack': 49} 5.1s
+conventional_saasbo7_s2 365 rows {'ys': 54, 'log_el': 54, 'log_por': 79, 'log_crack': 79} 4.6s
+conventional_saasbo7_s3 365 rows {'ys': 74, 'log_el': 74, 'log_por': 88, 'log_crack': 88} 2.7s
+conventional_gpbo7_s5 365 rows {'ys': 74, 'log_el': 74, 'log_por': 87, 'log_crack': 87} 2.5s
+conventional_gpbo7_s3 120 rows {'ys': 7, 'log_el': 7, 'log_por': 14, 'log_crack': 14} 1.7s
+conventional_gpbo7_cal_s5 120 rows {'ys': 5, 'log_el': 5, 'log_por': 9, 'log_crack': 9} 1.6s
+conventional_gpbo7_s4 120 rows {'ys': 5, 'log_el': 5, 'log_por': 13, 'log_crack': 13} 1.9s
+conventional_bofn7_s1 240 rows {'ys': 23, 'log_el': 23, 'log_por': 44, 'log_crack': 44} 7.5s
+conventional_gpbo7_s4 240 rows {'ys': 38, 'log_el': 38, 'log_por': 51, 'log_crack': 51} 2.5s
+conventional_gpbo7_s3 240 rows {'ys': 33, 'log_el': 33, 'log_por': 44, 'log_crack': 44} 5.1s
+conventional_gpbo7_s4 365 rows {'ys': 75, 'log_el': 75, 'log_por': 89, 'log_crack': 89} 3.3s
+conventional_gpbo7_s3 365 rows {'ys': 64, 'log_el': 64, 'log_por': 81, 'log_crack': 81} 2.5s
+conventional_random_filtered_s2 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_bofn7_s1 365 rows {'ys': 50, 'log_el': 50, 'log_por': 80, 'log_crack': 80} 5.3s
+conventional_gpbo7_cal_s5 240 rows {'ys': 29, 'log_el': 29, 'log_por': 44, 'log_crack': 44} 7.0s
+conventional_random_filtered_s7 120 rows {'ys': 3, 'log_el': 3, 'log_por': 13, 'log_crack': 13} 1.4s
+conventional_random_uniform_s7 120 rows {'ys': 4, 'log_el': 4, 'log_por': 15, 'log_crack': 15} 2.1s
+conventional_gpbo7_cal_s5 365 rows {'ys': 65, 'log_el': 65, 'log_por': 80, 'log_crack': 80} 2.8s
+conventional_random_filtered_s2 240 rows {'ys': 12, 'log_el': 12, 'log_por': 40, 'log_crack': 40} 4.4s
+conventional_random_filtered_s7 240 rows {'ys': 14, 'log_el': 14, 'log_por': 37, 'log_crack': 37} 4.2s
+conventional_gpbo7_score_s5 120 rows {'ys': 6, 'log_el': 6, 'log_por': 10, 'log_crack': 10} 1.9s
+conventional_random_uniform_s7 240 rows {'ys': 10, 'log_el': 10, 'log_por': 33, 'log_crack': 33} 3.7s
+conventional_random_uniform_s7 365 rows {'ys': 21, 'log_el': 21, 'log_por': 56, 'log_crack': 56} 3.4s
+conventional_gpbo7_ei_s1 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_random_filtered_s2 365 rows {'ys': 29, 'log_el': 29, 'log_por': 73, 'log_crack': 73} 5.3s
+conventional_gpbo7_s1 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_random_filtered_s7 365 rows {'ys': 36, 'log_el': 36, 'log_por': 71, 'log_crack': 71} 4.6s
+conventional_saasbo7_s5 120 rows {'ys': 5, 'log_el': 5, 'log_por': 9, 'log_crack': 9} 1.9s
+conventional_gpbo7_score_s5 240 rows {'ys': 34, 'log_el': 34, 'log_por': 43, 'log_crack': 43} 6.5s
+conventional_gpbo7_ei_s1 240 rows {'ys': 19, 'log_el': 19, 'log_por': 41, 'log_crack': 41} 4.0s
+conventional_gpbo7_score_s5 365 rows {'ys': 69, 'log_el': 69, 'log_por': 83, 'log_crack': 83} 2.9s
+conventional_gpbo7_s1 240 rows {'ys': 22, 'log_el': 22, 'log_por': 36, 'log_crack': 36} 5.1s
+conventional_saasbo7_s5 240 rows {'ys': 30, 'log_el': 30, 'log_por': 44, 'log_crack': 44} 5.3s
+conventional_bofn7_s5 120 rows {'ys': 5, 'log_el': 5, 'log_por': 11, 'log_crack': 11} 2.7s
+conventional_gpbo7_ei_s1 365 rows {'ys': 49, 'log_el': 49, 'log_por': 72, 'log_crack': 72} 4.2s
+conventional_gpbo7_s1 365 rows {'ys': 55, 'log_el': 55, 'log_por': 74, 'log_crack': 74} 4.3s
+conventional_gpbo7_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_saasbo7_s5 365 rows {'ys': 67, 'log_el': 67, 'log_por': 83, 'log_crack': 83} 3.1s
+conventional_gpbo7_score_s4 120 rows {'ys': 6, 'log_el': 6, 'log_por': 16, 'log_crack': 16} 2.7s
+conventional_gpbo7_s2 120 rows {'ys': 3, 'log_el': 3, 'log_por': 6, 'log_crack': 6} 0.7s
+conventional_gpbo7_s7 240 rows {'ys': 12, 'log_el': 12, 'log_por': 28, 'log_crack': 28} 3.4s
+conventional_gpbo7_score_s4 240 rows {'ys': 9, 'log_el': 9, 'log_por': 41, 'log_crack': 41} 3.5s
+conventional_bofn7_s5 240 rows {'ys': 39, 'log_el': 39, 'log_por': 51, 'log_crack': 51} 7.1s
+conventional_gpbo7_score_s4 365 rows {'ys': 20, 'log_el': 20, 'log_por': 76, 'log_crack': 76} 2.2s
+conventional_gpbo7_score_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_s7 365 rows {'ys': 37, 'log_el': 37, 'log_por': 65, 'log_crack': 65} 3.7s
+conventional_random_filtered_s4 120 rows {'ys': 3, 'log_el': 3, 'log_por': 9, 'log_crack': 9} 1.2s
+conventional_gpbo7_s2 240 rows {'ys': 19, 'log_el': 19, 'log_por': 39, 'log_crack': 39} 7.2s
+conventional_bofn7_s5 365 rows {'ys': 75, 'log_el': 75, 'log_por': 90, 'log_crack': 90} 3.8s
+conventional_gpbo7_score_s6 240 rows {'ys': 3, 'log_el': 3, 'log_por': 20, 'log_crack': 20} 2.8s
+conventional_gpbo7_cal_s2 120 rows {'ys': 4, 'log_el': 4, 'log_por': 8, 'log_crack': 8} 1.3s
+conventional_gpbo7_s2 365 rows {'ys': 40, 'log_el': 40, 'log_por': 71, 'log_crack': 71} 3.7s
+conventional_random_filtered_s4 240 rows {'ys': 13, 'log_el': 13, 'log_por': 40, 'log_crack': 40} 4.3s
+conventional_bofn7_s0 120 rows {'ys': 3, 'log_el': 3, 'log_por': 6, 'log_crack': 6} 0.8s
+conventional_gpbo7_score_s6 365 rows {'ys': 20, 'log_el': 20, 'log_por': 62, 'log_crack': 62} 3.5s
+conventional_saasbo7_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_bofn7_s0 240 rows {'ys': 33, 'log_el': 33, 'log_por': 42, 'log_crack': 42} 3.3s
+conventional_saasbo7_s7 240 rows {'ys': 8, 'log_el': 8, 'log_por': 30, 'log_crack': 30} 3.5s
+conventional_random_filtered_s4 365 rows {'ys': 38, 'log_el': 38, 'log_por': 71, 'log_crack': 71} 4.7s
+conventional_gpbo7_ei_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_cal_s2 240 rows {'ys': 23, 'log_el': 23, 'log_por': 37, 'log_crack': 37} 8.0s
+conventional_saasbo7_s7 365 rows {'ys': 38, 'log_el': 38, 'log_por': 65, 'log_crack': 65} 2.7s
+conventional_bofn7_s0 365 rows {'ys': 67, 'log_el': 67, 'log_por': 81, 'log_crack': 81} 3.8s
+conventional_saasbo7_s1 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_ei_s7 240 rows {'ys': 7, 'log_el': 7, 'log_por': 28, 'log_crack': 28} 3.4s
+conventional_gpbo7_cal_s2 365 rows {'ys': 52, 'log_el': 52, 'log_por': 72, 'log_crack': 72} 2.8s
+conventional_saasbo7_s4 120 rows {'ys': 6, 'log_el': 6, 'log_por': 13, 'log_crack': 13} 2.4s
+conventional_gpbo7_ei_s5 120 rows {'ys': 5, 'log_el': 5, 'log_por': 8, 'log_crack': 8} 1.4s
+conventional_gpbo7_ei_s7 365 rows {'ys': 28, 'log_el': 28, 'log_por': 64, 'log_crack': 64} 4.3s
+conventional_saasbo7_s1 240 rows {'ys': 24, 'log_el': 24, 'log_por': 37, 'log_crack': 37} 5.3s
+conventional_gpbo7_score_s2 120 rows {'ys': 3, 'log_el': 3, 'log_por': 6, 'log_crack': 6} 0.7s
+conventional_gpbo7_ei_s5 240 rows {'ys': 23, 'log_el': 23, 'log_por': 38, 'log_crack': 38} 3.6s
+conventional_saasbo7_s4 240 rows {'ys': 38, 'log_el': 38, 'log_por': 50, 'log_crack': 50} 6.8s
+conventional_saasbo7_s1 365 rows {'ys': 51, 'log_el': 51, 'log_por': 70, 'log_crack': 70} 3.7s
+conventional_gpbo7_cal_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_ei_s5 365 rows {'ys': 63, 'log_el': 63, 'log_por': 82, 'log_crack': 82} 3.9s
+conventional_bofn7_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_score_s2 240 rows {'ys': 29, 'log_el': 29, 'log_por': 40, 'log_crack': 40} 4.6s
+conventional_gpbo7_cal_s6 240 rows {'ys': 3, 'log_el': 3, 'log_por': 20, 'log_crack': 20} 2.8s
+conventional_saasbo7_s4 365 rows {'ys': 71, 'log_el': 71, 'log_por': 84, 'log_crack': 84} 3.4s
+conventional_bofn7_s7 240 rows {'ys': 11, 'log_el': 11, 'log_por': 28, 'log_crack': 28} 2.7s
+conventional_saasbo7_s0 120 rows {'ys': 3, 'log_el': 3, 'log_por': 5, 'log_crack': 5} 0.8s
+conventional_gpbo7_score_s2 365 rows {'ys': 56, 'log_el': 56, 'log_por': 74, 'log_crack': 74} 3.1s
+conventional_bofn7_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_cal_s6 365 rows {'ys': 21, 'log_el': 21, 'log_por': 58, 'log_crack': 58} 3.0s
+conventional_gpbo7_score_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_bofn7_s6 240 rows {'ys': 3, 'log_el': 3, 'log_por': 20, 'log_crack': 20} 2.7s
+conventional_bofn7_s7 365 rows {'ys': 31, 'log_el': 31, 'log_por': 65, 'log_crack': 65} 3.6s
+conventional_gpbo7_cal_s0 120 rows {'ys': 3, 'log_el': 3, 'log_por': 5, 'log_crack': 5} 0.8s
+conventional_gpbo7_score_s7 240 rows {'ys': 5, 'log_el': 5, 'log_por': 26, 'log_crack': 26} 2.9s
+conventional_saasbo7_s0 240 rows {'ys': 32, 'log_el': 32, 'log_por': 42, 'log_crack': 42} 5.2s
+conventional_bofn7_s6 365 rows {'ys': 19, 'log_el': 19, 'log_por': 61, 'log_crack': 61} 2.2s
+conventional_gpbo7_score_s0 120 rows {'ys': 3, 'log_el': 3, 'log_por': 5, 'log_crack': 5} 0.8s
+conventional_gpbo7_score_s7 365 rows {'ys': 16, 'log_el': 16, 'log_por': 61, 'log_crack': 61} 2.1s
+conventional_gpbo7_s0 120 rows {'ys': 3, 'log_el': 3, 'log_por': 5, 'log_crack': 5} 0.8s
+conventional_gpbo7_score_s0 240 rows {'ys': 20, 'log_el': 20, 'log_por': 36, 'log_crack': 36} 2.6s
+conventional_gpbo7_cal_s0 240 rows {'ys': 24, 'log_el': 24, 'log_por': 42, 'log_crack': 42} 4.8s
+conventional_saasbo7_s0 365 rows {'ys': 64, 'log_el': 64, 'log_por': 79, 'log_crack': 79} 3.9s
+conventional_gpbo7_cal_s7 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_score_s0 365 rows {'ys': 58, 'log_el': 58, 'log_por': 76, 'log_crack': 76} 2.0s
+conventional_gpbo7_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_cal_s0 365 rows {'ys': 55, 'log_el': 55, 'log_por': 74, 'log_crack': 74} 2.0s
+conventional_saasbo7_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_s0 240 rows {'ys': 16, 'log_el': 16, 'log_por': 36, 'log_crack': 36} 4.4s
+conventional_gpbo7_s6 240 rows {'ys': 3, 'log_el': 3, 'log_por': 20, 'log_crack': 20} 2.7s
+conventional_gpbo7_cal_s7 240 rows {'ys': 11, 'log_el': 11, 'log_por': 26, 'log_crack': 26} 4.5s
+conventional_saasbo7_s6 240 rows {'ys': 3, 'log_el': 3, 'log_por': 20, 'log_crack': 20} 2.8s
+conventional_gpbo7_s0 365 rows {'ys': 53, 'log_el': 53, 'log_por': 73, 'log_crack': 73} 2.3s
+conventional_random_uniform_s1 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_s6 365 rows {'ys': 24, 'log_el': 24, 'log_por': 56, 'log_crack': 56} 3.1s
+conventional_saasbo7_s6 365 rows {'ys': 30, 'log_el': 30, 'log_por': 55, 'log_crack': 55} 2.9s
+conventional_gpbo7_ei_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_ei_s0 120 rows {'ys': 3, 'log_el': 3, 'log_por': 5, 'log_crack': 5} 0.8s
+conventional_random_uniform_s1 240 rows {'ys': 6, 'log_el': 6, 'log_por': 25, 'log_crack': 25} 3.3s
+conventional_gpbo7_cal_s7 365 rows {'ys': 28, 'log_el': 28, 'log_por': 56, 'log_crack': 56} 4.3s
+conventional_random_uniform_s6 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_ei_s6 240 rows {'ys': 3, 'log_el': 3, 'log_por': 20, 'log_crack': 20} 2.7s
+conventional_gpbo7_ei_s0 240 rows {'ys': 19, 'log_el': 19, 'log_por': 39, 'log_crack': 39} 3.1s
+conventional_random_uniform_s1 365 rows {'ys': 17, 'log_el': 17, 'log_por': 52, 'log_crack': 52} 3.5s
+conventional_random_uniform_s6 240 rows {'ys': 4, 'log_el': 4, 'log_por': 22, 'log_crack': 22} 4.0s
+conventional_gpbo7_ei_s6 365 rows {'ys': 23, 'log_el': 23, 'log_por': 53, 'log_crack': 53} 2.8s
+conventional_random_uniform_s4 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_gpbo7_ei_s0 365 rows {'ys': 50, 'log_el': 50, 'log_por': 69, 'log_crack': 69} 2.1s
+conventional_random_uniform_s2 120 rows {'ys': 5, 'log_el': 5, 'log_por': 14, 'log_crack': 14} 2.2s
+conventional_random_uniform_s5 120 rows {'ys': 4, 'log_el': 4, 'log_por': 8, 'log_crack': 8} 1.1s
+conventional_random_uniform_s4 240 rows {'ys': 5, 'log_el': 5, 'log_por': 24, 'log_crack': 24} 2.8s
+conventional_random_uniform_s6 365 rows {'ys': 9, 'log_el': 9, 'log_por': 47, 'log_crack': 47} 3.2s
+conventional_random_uniform_s0 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_random_uniform_s5 240 rows {'ys': 9, 'log_el': 9, 'log_por': 23, 'log_crack': 23} 3.0s
+conventional_random_uniform_s4 365 rows {'ys': 14, 'log_el': 14, 'log_por': 45, 'log_crack': 45} 2.4s
+conventional_random_uniform_s3 120 fewer than 3 alloys in a quantity's rows 0.0s
+conventional_random_uniform_s2 240 rows {'ys': 11, 'log_el': 11, 'log_por': 34, 'log_crack': 34} 4.0s
+conventional_random_uniform_s0 240 rows {'ys': 5, 'log_el': 5, 'log_por': 21, 'log_crack': 21} 2.8s
+conventional_random_uniform_s5 365 rows {'ys': 16, 'log_el': 16, 'log_por': 45, 'log_crack': 45} 2.2s
+conventional_random_uniform_s3 240 rows {'ys': 3, 'log_el': 3, 'log_por': 14, 'log_crack': 14} 1.8s
+conventional_random_uniform_s0 365 rows {'ys': 15, 'log_el': 15, 'log_por': 47, 'log_crack': 47} 1.9s
+conventional_random_uniform_s3 365 rows {'ys': 9, 'log_el': 9, 'log_por': 36, 'log_crack': 36} 1.6s
+conventional_random_uniform_s2 365 rows {'ys': 22, 'log_el': 22, 'log_por': 50, 'log_crack': 50} 3.6s
+
+real	13m0.653s
+user	0m0.432s
+sys	0m0.033s

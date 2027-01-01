@@ -1,0 +1,21 @@
+# cut_gpbo7 on the Claude session's runner, 2027-01-01 (simulated): where the two arms part, and why
+# fm1 = fast_map=1 (the MAP cut), fm0 = fast_map=0 (BoTorch's path); automated gpbo7 seed 0 to day 365
+decision 178, day 311.4167 (both), baseline rows 237 (both)
+  pick 0: design identical; value fm1 -13.090689433862503, fm0 -13.090689433862106 (diff -3.96e-13); search value diff 1.92e-11
+  pick 1: design identical; value fm1 -13.513307795279012, fm0 -13.513307795223270 (diff -5.57e-11); search value diff 1.59e-12
+  pick 2: design identical; value fm1 -13.117583337513166, fm0 -13.117583337519422 (diff 6.26e-12); search value diff 8.88e-14
+  hyperparameters of all 4 models bit-identical: True
+decision 179, day 311.4583 (both), baseline rows 238 (both)
+  pick 0: design identical; value fm1 -13.104156347827523, fm0 -13.104156347762103 (diff -6.54e-11); search value diff 3.13e-09
+  pick 1: design DIFFERENT (max |dz| 108); value fm1 -13.197295537332746, fm0 -13.197205125443171 (diff -9.04e-05); search value diff -7.64e-03
+  pick 2: design DIFFERENT (max |dz| 91); value fm1 -13.448423079745984, fm0 -13.640884647476984 (diff 1.92e-01); search value diff 1.93e-01
+  hyperparameters of all 4 models bit-identical: True
+decision 179 inputs (training rows of all 4 models, baseline, pending designs, made classifier's rows): all bit-identical
+decision 180 inputs (training rows of all 4 models, baseline, pending designs, made classifier's rows): differ in Xp
+Reading: 179 aluminum decisions identical (indices 0-178); at decision 179 (the 180th) the inputs and fits are bit-identical and the batch's first
+pick is identical, but the genetic search's path parts (its value for the same first pick already differs by 3e-9)
+and the batch's second and third picks differ; from decision 180 the pending designs differ, so the runs part.
+The same designs' acquisition values agree to about 1e-11 (relative 1e-12) in both arms up to that point.
+The fast arm's memory restart at day 364 was refused by its pin (the checkout's commit moved, docs only, same twin
+tree 7f929f6) and resumed from its day-364 save with P606_REPIN=1, on the record (fm1/...pin.json); it comes after
+the first difference and changes nothing above.

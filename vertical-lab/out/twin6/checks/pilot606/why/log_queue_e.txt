@@ -1,0 +1,8 @@
+vertical_gpbo7_s0 180.125 200 designs 12.5 cpu s
+vertical_gpbo7_s0 240.9167 200 designs 20.5 cpu s
+vertical_gpbo7_s0 280.4167 200 designs 22.1 cpu s
+vertical_gpbo7_s0 320.4583 200 designs 19.7 cpu s
+vertical_gpbo7_s2 220.2083 200 designs 21.6 cpu s
+vertical_gpbo7_s2 300.7083 200 designs 14.3 cpu s
+vertical_gpbo7_s3 290.5 200 designs 25.0 cpu s
+conventional_gpbo7_s0 301.4583 200 designs 13.9 cpu s

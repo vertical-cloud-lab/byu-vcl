@@ -1,0 +1,15 @@
+conventional gpbo7 0 130 /tmp/s0/smoke/conventional_gpbo7_s0
+vertical gpbo7 0 160 /tmp/s0/smoke/vertical_gpbo7_s0 keep=150
+conventional bofn7 0 130 /tmp/s0/smoke/conventional_bofn7_s0
+vertical bofn7 0 160 /tmp/s0/smoke/vertical_bofn7_s0
+conventional random_filtered 0 130 /tmp/s0/smoke/conventional_random_filtered_s0
+vertical random_filtered 0 160 /tmp/s0/smoke/vertical_random_filtered_s0
+conventional gpbo7_cal 0 130 /tmp/s0/smoke/conventional_gpbo7_cal_s0
+vertical gpbo7_cal 0 160 /tmp/s0/smoke/vertical_gpbo7_cal_s0
+conventional saasbo7 0 130 /tmp/s0/smoke/conventional_saasbo7_s0
+conventional gpbo7_ei 0 130 /tmp/s0/smoke/conventional_gpbo7_ei_s0
+vertical gpbo7_ei 0 160 /tmp/s0/smoke/vertical_gpbo7_ei_s0
+conventional gpbo7_score 0 130 /tmp/s0/smoke/conventional_gpbo7_score_s0
+vertical gpbo7_score 0 160 /tmp/s0/smoke/vertical_gpbo7_score_s0
+conventional gpbo7 0 130 /tmp/s0/smoke/inday_conventional_gpbo7_s0 stop_h=2700
+conventional gpbo7 0 130 /tmp/s0/smoke/conventional_gpbo7_pn_s0 noise=pilot

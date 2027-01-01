@@ -1,0 +1,341 @@
+{
+ "year1": {
+  "vertical|random_uniform": {
+   "h": 0.22993068757400345,
+   "lo": 0.1386451633835473,
+   "hi": 0.3260319725082955,
+   "run_hi": 0.41475849989277624,
+   "basis": "*estimated* for the cap: the pilot, 8 runs (not in stage 0), x1.29 (the cap's measured cost in `random_filtered`, this lab; range x1 to x1.49)",
+   "links": 1
+  },
+  "conventional|random_uniform": {
+   "h": 0.2270234723804376,
+   "lo": 0.1309437531906567,
+   "hi": 0.25894054348627965,
+   "run_hi": 0.33015952037168717,
+   "basis": "*estimated* for the cap: the pilot, 8 runs (not in stage 0), x1.49 (the cap's measured cost in `random_filtered`, this lab; range x1 to x1.49)",
+   "links": 1
+  },
+  "vertical|random_filtered": {
+   "h": 0.7100208333333333,
+   "lo": 0.5212078911584366,
+   "hi": 0.8988337755082301,
+   "run_hi": 0.843111111111111,
+   "basis": "stage 0, 4 runs",
+   "links": 1
+  },
+  "conventional|random_filtered": {
+   "h": 0.35690972222222217,
+   "lo": 0.28930991720471916,
+   "hi": 0.4245095272397252,
+   "run_hi": 0.48594444444444446,
+   "basis": "stage 0, 8 runs",
+   "links": 1
+  },
+  "vertical|tiered": {
+   "h": 0.18419444444444444,
+   "lo": 0.09209722222222222,
+   "hi": 0.3683888888888889,
+   "run_hi": 0.18419444444444444,
+   "basis": "stage 0, 1 run",
+   "links": 1
+  },
+  "conventional|tiered": {
+   "h": 0.17369444444444443,
+   "lo": 0.08684722222222221,
+   "hi": 0.34738888888888886,
+   "run_hi": 0.17369444444444443,
+   "basis": "stage 0, 1 run",
+   "links": 1
+  },
+  "vertical|expert": {
+   "h": 0.17419444444444446,
+   "lo": 0.08709722222222223,
+   "hi": 0.3483888888888889,
+   "run_hi": 0.17419444444444446,
+   "basis": "stage 0, 1 run",
+   "links": 1
+  },
+  "conventional|expert": {
+   "h": 0.1616111111111111,
+   "lo": 0.08080555555555555,
+   "hi": 0.3232222222222222,
+   "run_hi": 0.1616111111111111,
+   "basis": "stage 0, 1 run",
+   "links": 1
+  },
+  "vertical|gpbo7": {
+   "h": 1.5410893111214663,
+   "lo": 1.271399681611061,
+   "hi": 2.102685818036014,
+   "run_hi": 1.9883611111111112,
+   "basis": "stage 0, 4 runs, less the cut's fallback (/1.16, one automated `gpbo7` pair; high end not)",
+   "links": 1
+  },
+  "conventional|gpbo7": {
+   "h": 0.34403912395153774,
+   "lo": 0.27979236235673943,
+   "hi": 0.47410366996149367,
+   "run_hi": 0.5583055555555556,
+   "basis": "stage 0, 8 runs, less the cut's fallback (/1.16, one automated `gpbo7` pair; high end not)",
+   "links": 1
+  },
+  "vertical|gpbo7_cal": {
+   "h": 2.5182672296854847,
+   "lo": 1.7825653738828284,
+   "hi": 4.067461356860176,
+   "run_hi": 5.250009459819482,
+   "basis": "the full-year check (`fullyear_s0.md`): seed 0's year 1.82 CPU-h is x0.070 the pilot's seed 0, times the pilot's mean of 35.8; range: seed 0 itself or that ratio on the pilot mean's 90 % interval, the high end x1.25 for a slower CPU",
+   "links": 2
+  },
+  "conventional|gpbo7_cal": {
+   "h": 0.4253472222222222,
+   "lo": 0.34018608275950035,
+   "hi": 0.5105083616849441,
+   "run_hi": 0.6131666666666666,
+   "basis": "stage 0, 8 runs",
+   "links": 1
+  },
+  "vertical|gpbo7_score": {
+   "h": 0.6740841658900278,
+   "lo": 0.5137933066012457,
+   "hi": 0.9688805701234398,
+   "run_hi": 0.9728055555555555,
+   "basis": "stage 0, 4 runs, less the cut's fallback (/1.16, one automated `gpbo7` pair; high end not)",
+   "links": 1
+  },
+  "conventional|gpbo7_score": {
+   "h": 0.21083220824272547,
+   "lo": 0.16454025180827594,
+   "hi": 0.2985739023187403,
+   "run_hi": 0.3605833333333333,
+   "basis": "stage 0, 8 runs, less the cut's fallback (/1.16, one automated `gpbo7` pair; high end not)",
+   "links": 1
+  },
+  "vertical|gpbo7_ei": {
+   "h": 0.8609097222222223,
+   "lo": 0.6717698697531295,
+   "hi": 1.0500495746913152,
+   "run_hi": 1.0119444444444445,
+   "basis": "stage 0, 4 runs",
+   "links": 1
+  },
+  "conventional|gpbo7_ei": {
+   "h": 0.28580208333333335,
+   "lo": 0.23023672086893765,
+   "hi": 0.34136744579772904,
+   "run_hi": 0.3963333333333333,
+   "basis": "stage 0, 8 runs",
+   "links": 1
+  },
+  "vertical|saasbo7": {
+   "h": 6.295668074213712,
+   "lo": 2.8521045982125255,
+   "hi": 16.269845427440703,
+   "run_hi": 21.00003783927793,
+   "basis": "*estimated*: `gpbo7_cal` x2.5 (x1.6 to x4): it fits all four models fully Bayesian, and fits were 35 % of a `gpbo7_cal` decision with the cut (`fullyear_s0.md` section 4); never run here",
+   "links": 5
+  },
+  "conventional|saasbo7": {
+   "h": 0.6796979166666667,
+   "lo": 0.5337310052095037,
+   "hi": 0.8256648281238297,
+   "run_hi": 0.9588611111111112,
+   "basis": "stage 0, 8 runs",
+   "links": 1
+  },
+  "vertical|bofn7": {
+   "h": 16.920418612175464,
+   "lo": 8.889305555555556,
+   "hi": 28.068558112065066,
+   "run_hi": 37.02662845405988,
+   "basis": "the full-year check (`fullyear_s0.md`): seed 0's year 8.89 CPU-h is x0.709 the pilot's seed 0, times the pilot's mean of 23.9; range: seed 0 itself or that ratio on the pilot mean's 90 % interval, the high end x1.25 for a slower CPU",
+   "links": 9
+  },
+  "conventional|bofn7": {
+   "h": 0.5971736111111112,
+   "lo": 0.48654244602050645,
+   "hi": 0.707804776201716,
+   "run_hi": 0.7734722222222222,
+   "basis": "stage 0, 8 runs",
+   "links": 1
+  },
+  "vertical|bofn7_noreuse": {
+   "h": 9.089762490476629,
+   "lo": 4.775394631615778,
+   "hi": 28.068558112065066,
+   "run_hi": 37.02662845405988,
+   "basis": "*estimated*: `bofn7`'s price x0.54, its one run's CPU to day 240 over `bofn7`'s mean there (4 runs); range `bofn7`'s, x0.54 at the low end",
+   "links": 9
+  },
+  "conventional|bofn7_noreuse": {
+   "h": 0.3719166666666667,
+   "lo": 0.18595833333333334,
+   "hi": 0.7438333333333333,
+   "run_hi": 0.3719166666666667,
+   "basis": "stage 0, 1 run",
+   "links": 1
+  },
+  "vertical|pkgfn3_ga": {
+   "h": 16.920418612175464,
+   "lo": 5.997760961295127,
+   "hi": 56.13711622413013,
+   "run_hi": 74.05325690811976,
+   "basis": "*estimated*: `bofn7`'s price; fault 1's check run reached day 240 in 0.40 CPU-h, x0.67 `bofn7`'s, and round 6f put pKGFN at 1.4-1.5x BOFN late in the year; range x0.67 `bofn7`'s low to x2 its high",
+   "links": 17
+  },
+  "conventional|pkgfn3_ga": {
+   "h": 0.6603333333333333,
+   "lo": 0.48654244602050645,
+   "hi": 1.415609552403432,
+   "run_hi": 1.5469444444444445,
+   "basis": "fault 1's check run (1 run, fixed code, 0.66 CPU-h); range `bofn7`'s low to twice its high",
+   "links": 1
+  }
+ },
+ "stages": {
+  "recommended": [
+   {
+    "stage": "2. twin, year 1, both labs (not the authors' pKGFN, priced on its own line)",
+    "runs": 384,
+    "h": 969.8134326950801,
+    "lo": 494.2172411850262,
+    "hi": 2325.5412123658966,
+    "longest_hi": 74.05325690811976,
+    "hosted": 182.19314807041985,
+    "orc": 787.6202846246604
+   },
+   {
+    "stage": "2b. twin, conventional lab's year 1 at 16 more seeds (32 in all; seeds606.py)",
+    "runs": 192,
+    "h": 71.91009465097298,
+    "lo": 52.726977544807305,
+    "hi": 106.74443282659733,
+    "longest_hi": 1.5469444444444445,
+    "hosted": 71.91009465097298,
+    "orc": 0.0
+   },
+   {
+    "stage": "2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31)",
+    "runs": 64,
+    "h": 309.5315712171954,
+    "lo": 172.30416560875642,
+    "hi": 502.6954655119712,
+    "longest_hi": 37.02662845405988,
+    "hosted": 38.80487342238791,
+    "orc": 270.7266977948074
+   }
+  ],
+  "cheaper": [
+   {
+    "stage": "2. twin, year 1, both labs (core methods)",
+    "runs": 224,
+    "h": 457.53065294711035,
+    "lo": 251.83727353800754,
+    "hi": 827.909877431364,
+    "longest_hi": 37.02662845405988,
+    "hosted": 86.07326596488357,
+    "orc": 371.4573869822268
+   },
+   {
+    "stage": "2b. twin, conventional lab's year 1 at 16 more seeds (core methods; 32 in all)",
+    "runs": 112,
+    "h": 40.64239043020049,
+    "lo": 30.20755618815845,
+    "hi": 53.786151297986486,
+    "longest_hi": 0.9588611111111112,
+    "hosted": 40.64239043020049,
+    "orc": 0.0
+   },
+   {
+    "stage": "2c. twin, automated lab's year 1 at 16 more seeds for the four methods in comparisons 1, 3, 5 and 7 (32 in all; changed 2026-12-31)",
+    "runs": 64,
+    "h": 309.5315712171954,
+    "lo": 172.30416560875642,
+    "hi": 502.6954655119712,
+    "longest_hi": 37.02662845405988,
+    "hosted": 38.80487342238791,
+    "orc": 270.7266977948074
+   }
+  ]
+ },
+ "summary": {
+  "Full": {
+   "runs": 640,
+   "h": 1351.2550985632483,
+   "lo": 719.2483843385899,
+   "hi": 2934.981110704465,
+   "longest_hi": 74.05325690811976,
+   "over20": 1058.3469824194678
+  },
+  "Cheaper": {
+   "runs": 400,
+   "h": 807.7046145945062,
+   "lo": 454.3489953349224,
+   "hi": 1384.3914942413217,
+   "longest_hi": 37.02662845405988,
+   "over20": 642.1840847770343
+  }
+ },
+ "wall": {
+  "Full|20|price": {
+   "hours": 106.33187885466737,
+   "dispatches": 17
+  },
+  "Full|20|high": {
+   "hours": 122.2953473184315,
+   "dispatches": 17
+  },
+  "Full|40|price": {
+   "hours": 85.81486801923089,
+   "dispatches": 17
+  },
+  "Full|40|high": {
+   "hours": 87.68249503251987,
+   "dispatches": 17
+  },
+  "Cheaper|20|price": {
+   "hours": 48.34253805637667,
+   "dispatches": 9
+  },
+  "Cheaper|20|high": {
+   "hours": 61.00189618170703,
+   "dispatches": 9
+  },
+  "Cheaper|40|price": {
+   "hours": 41.682197654121225,
+   "dispatches": 9
+  },
+  "Cheaper|40|high": {
+   "hours": 42.567002099882814,
+   "dispatches": 9
+  }
+ },
+ "assumptions": {
+  "jobs_at_once": [
+   20,
+   40
+  ],
+  "link_h": 4.5,
+  "rate": 1.0,
+  "job_setup_h": 0.15,
+  "dispatch_gap_h": 0.25,
+  "max_packs": 256
+ },
+ "used": {
+  "runs_cpu": 193.19519444444447,
+  "core_h": 220.73722222222224,
+  "five_rows": 93.23930555555555,
+  "five_runs": 180,
+  "checks_cpu": 22.805194444444442,
+  "checks_runs": 27,
+  "five_runner_h": 80.21222222222222,
+  "five_jobs": 138,
+  "checks_runner_h": 16.346388888888892,
+  "checks_jobs": 22,
+  "this_session": {
+   "cpu_h": 1.09,
+   "runner_h": 2.11
+  }
+ }
+}

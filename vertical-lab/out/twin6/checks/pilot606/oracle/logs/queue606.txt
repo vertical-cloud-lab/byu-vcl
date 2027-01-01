@@ -1,0 +1,15 @@
+22:10:30 done 0 flaime_al rc=0
+22:12:04 done 0 onr_cu rc=0
+22:17:44 done 2 flaime_al rc=0
+22:19:48 done 1 onr_cu rc=0
+22:24:34 done 2 onr_cu rc=0
+22:24:45 done 3 flaime_al rc=0
+22:30:07 done 4 flaime_al rc=0
+22:31:11 done 3 onr_cu rc=0
+22:35:43 done 4 onr_cu rc=0
+22:35:50 done 5 flaime_al rc=0
+22:42:43 done 6 flaime_al rc=0
+22:48:49 done 5 onr_cu rc=0
+22:50:42 done 6 onr_cu rc=0
+22:51:52 done 7 flaime_al rc=0
+22:54:26 done 7 onr_cu rc=0

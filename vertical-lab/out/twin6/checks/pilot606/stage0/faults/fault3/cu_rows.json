@@ -1,0 +1,495 @@
+{
+ "conventional_bofn7_pn_s0.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 21,
+  "al_ys_at_floor": 14
+ },
+ "conventional_bofn7_pn_s0.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 55,
+  "al_ys_at_floor": 31
+ },
+ "conventional_bofn7_pn_s1.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 26,
+  "al_ys_at_floor": 12
+ },
+ "conventional_bofn7_pn_s1.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 19,
+   "c_b9": 19,
+   "c_k7": 19,
+   "c_tl": 19,
+   "p_ox": 17,
+   "p_sat": 17,
+   "log_por": 37,
+   "log_crack": 37,
+   "ys": 4,
+   "log_el": 4,
+   "log_rate": 4
+  },
+  "al_ys_rows": 54,
+  "al_ys_at_floor": 30
+ },
+ "conventional_bofn7_s0.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 29,
+  "al_ys_at_floor": 0
+ },
+ "conventional_bofn7_s0.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 63,
+  "al_ys_at_floor": 0
+ },
+ "conventional_bofn7_s1.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 28,
+  "al_ys_at_floor": 0
+ },
+ "conventional_bofn7_s1.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 19,
+   "c_b9": 19,
+   "c_k7": 19,
+   "c_tl": 19,
+   "p_ox": 18,
+   "p_sat": 18,
+   "log_por": 37,
+   "log_crack": 37,
+   "ys": 4,
+   "log_el": 4,
+   "log_rate": 4
+  },
+  "al_ys_rows": 66,
+  "al_ys_at_floor": 0
+ },
+ "conventional_bofn7_s2.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 63,
+  "al_ys_at_floor": 0
+ },
+ "conventional_bofn7_s3.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 63,
+  "al_ys_at_floor": 2
+ },
+ "conventional_bofn7_s4.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 70,
+  "al_ys_at_floor": 1
+ },
+ "conventional_bofn7_s5.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 62,
+  "al_ys_at_floor": 1
+ },
+ "conventional_bofn7_s6.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 21,
+   "c_b9": 21,
+   "c_k7": 21,
+   "c_tl": 21,
+   "p_ox": 19,
+   "p_sat": 19,
+   "log_por": 41,
+   "log_crack": 41,
+   "ys": 4,
+   "log_el": 4,
+   "log_rate": 4
+  },
+  "al_ys_rows": 20,
+  "al_ys_at_floor": 0
+ },
+ "conventional_bofn7_s7.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 28,
+  "al_ys_at_floor": 2
+ },
+ "conventional_bofn7_noreuse_s0.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 26,
+  "al_ys_at_floor": 0
+ },
+ "conventional_bofn7_noreuse_s0.d365.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 19,
+   "c_b9": 19,
+   "c_k7": 19,
+   "c_tl": 19,
+   "p_ox": 17,
+   "p_sat": 17,
+   "log_por": 31,
+   "log_crack": 31,
+   "ys": 3,
+   "log_el": 3,
+   "log_rate": 3
+  },
+  "al_ys_rows": 58,
+  "al_ys_at_floor": 0
+ },
+ "vertical_bofn7_noreuse_s0_d240.d120.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": null,
+  "al_ys_at_floor": null
+ },
+ "vertical_bofn7_noreuse_s0_d240.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 50,
+  "al_ys_at_floor": 0
+ },
+ "vertical_bofn7_pn_s0_d240.d120.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": null,
+  "al_ys_at_floor": null
+ },
+ "vertical_bofn7_pn_s0_d240.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 42,
+  "al_ys_at_floor": 16
+ },
+ "vertical_bofn7_pn_s1_d240.d120.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 4,
+  "al_ys_at_floor": 1
+ },
+ "vertical_bofn7_pn_s1_d240.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 13,
+   "c_b9": 13,
+   "c_k7": 13,
+   "c_tl": 13,
+   "p_ox": 18,
+   "p_sat": 18,
+   "log_por": 27,
+   "log_crack": 27,
+   "ys": 3,
+   "log_el": 3,
+   "log_rate": 3
+  },
+  "al_ys_rows": 185,
+  "al_ys_at_floor": 88
+ },
+ "vertical_bofn7_s0_d240.d120.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": null,
+  "al_ys_at_floor": null
+ },
+ "vertical_bofn7_s0_d240.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 42,
+  "al_ys_at_floor": 1
+ },
+ "vertical_bofn7_s1_d240.d120.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 3,
+  "al_ys_at_floor": 0
+ },
+ "vertical_bofn7_s1_d240.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 14,
+   "c_b9": 14,
+   "c_k7": 14,
+   "c_tl": 14,
+   "p_ox": 15,
+   "p_sat": 15,
+   "log_por": 23,
+   "log_crack": 23,
+   "ys": 3,
+   "log_el": 3,
+   "log_rate": 3
+  },
+  "al_ys_rows": 180,
+  "al_ys_at_floor": 2
+ },
+ "vertical_bofn7_s2_d240.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 76,
+  "al_ys_at_floor": 2
+ },
+ "vertical_bofn7_s3_d240.d240.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 130,
+  "al_ys_at_floor": 3
+ },
+ "conventional_bofn7_pn_s2.d315.ckpt.xz": {
+  "cu_rows": {
+   "c_fr": 0,
+   "c_b9": 0,
+   "c_k7": 0,
+   "c_tl": 0,
+   "p_ox": 0,
+   "p_sat": 0,
+   "log_por": 0,
+   "log_crack": 0,
+   "ys": 0,
+   "log_el": 0,
+   "log_rate": 0
+  },
+  "al_ys_rows": 48,
+  "al_ys_at_floor": 26
+ }
+}

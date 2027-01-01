@@ -1,0 +1,23 @@
+{
+ "status": "done",
+ "day": 365,
+ "timing": {
+  "wall_seconds": 2747.0,
+  "cpu_seconds": 2746.7,
+  "loadavg_start": [
+   1.3,
+   0.64,
+   0.25
+  ],
+  "loadavg_end": [
+   2.3,
+   2.25,
+   2.13
+  ],
+  "vcpus": 4
+ },
+ "VmPeak_MB": 1669.9,
+ "VmSize_MB": 1605.9,
+ "VmHWM_MB": 1174.6,
+ "VmRSS_MB": 1111.0
+}

@@ -1,0 +1,6 @@
+{
+ "note": "A second run of the restart test (conventional gpbo7_cal, mem_restart=0.35 of 8 GB): it restarted on day 129 and stopped and saved on day 144 (its hours ran out within 10 minutes of the second restart), and was carried on from that day-144 checkpoint in a fresh process, as the first test's second restart was. The carried-on part wrote its decision logs into this directory, since a planner keeps the log path it was built with. Compared with the first test (step1/memstop/), decision by decision, every array.",
+ "decisions_compared": 24,
+ "differing": [],
+ "bit_identical": true
+}

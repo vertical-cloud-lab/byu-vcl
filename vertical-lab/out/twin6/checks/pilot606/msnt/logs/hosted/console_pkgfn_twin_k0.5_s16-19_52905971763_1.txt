@@ -1,0 +1,4 @@
+05:22:36 done /home/runner/work/_temp/out/pkgfn_twin_k0.5_s16-19/results/k0.5/pkgfn_twin_s16.json cpu 819.7s wall 819.9s
+05:37:56 done /home/runner/work/_temp/out/pkgfn_twin_k0.5_s16-19/results/k0.5/pkgfn_twin_s17.json cpu 917.2s wall 917.5s
+05:49:43 done /home/runner/work/_temp/out/pkgfn_twin_k0.5_s16-19/results/k0.5/pkgfn_twin_s18.json cpu 703.7s wall 703.9s
+06:01:40 done /home/runner/work/_temp/out/pkgfn_twin_k0.5_s16-19/results/k0.5/pkgfn_twin_s19.json cpu 714.4s wall 714.7s

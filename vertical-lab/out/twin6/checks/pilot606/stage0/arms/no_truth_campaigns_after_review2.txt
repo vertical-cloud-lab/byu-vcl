@@ -1,0 +1,23 @@
+..................                                                       [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[tiered]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[expert]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[random_uniform]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[random_filtered]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[pkgfn3_ga]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7_score]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7_ei]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[bofn7]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[bofn7_noreuse]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[gpbo7_cal]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[saasbo7]
+PASSED twin/tests/test_no_truth.py::test_campaign_reads_no_truth[pkgfn_authors]
+PASSED twin/tests/test_no_truth.py::test_detects_the_old_funnel
+PASSED twin/tests/test_no_truth.py::test_detects_the_bound_expert
+PASSED twin/tests/test_no_truth.py::test_detects_an_unsealed_view
+PASSED twin/tests/test_no_truth.py::test_detects_an_unsealed_lazy_map
+PASSED twin/tests/test_no_truth.py::test_proxy_probe
+18 passed, 10 deselected in 1920.84s (0:32:00)
+exit 0

@@ -1,0 +1,3 @@
+00:42:05 start random kappa=1 seed=4 budget=100000 host_cpu='AMD EPYC 7763 64-Core Processor' pid=8535
+00:42:40 random k1 s4: no stored run; final best 0.5278
+00:42:40 done random kappa=1 seed=4: final best 0.5278 spent $96830 cpu 11.6s wall 34.9s

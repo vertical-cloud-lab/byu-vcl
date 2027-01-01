@@ -1,0 +1,25 @@
+# PR 606 stage 0: twin/tests/test_no_truth.py on the old funnel and the old pkgfn3_ga (the engine's proxy, the truth's coefficients), round 8's engine as pilot606 sets it up, 6-day campaigns with the literature-search gate opened.
+# cd vertical-lab && NO_TRUTH_ARMS=tiered_truthproxy,pkgfn3_ga_truthproxy python -m pytest twin/tests/test_no_truth.py -q -rA --tb=line -k test_campaign_reads_no_truth
+# run 2026-12-31 at 00:44-00:50 UTC; both FAIL, as they should. The same checks pass on stage 0's tiered and pkgfn3_ga (no_truth_fast.txt).
+
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+E   AssertionError: tiered_truthproxy flaime_al coefficients: [('proxy', "the truth's own coefficients: Ce 5 (truth 5), Cr 25 (truth 25), Cu 12 (truth 12), Er 10 (truth 10), Fe 20 (truth 20), Li 12 (truth 12), Mg 18 (truth 18), Mn 32 (truth 32), Ni 10 (truth 10), Si 8 (truth 8), Sn 2 (truth 2), Ti 15 (truth 15), Zn 4 (truth 4)")]
+      tiered_truthproxy onr_cu coefficients: [('proxy', "the truth's own coefficients: Al 14 (truth 14), Mn 6 (truth 6)")]
+    assert not [{'arm': 'tiered_truthproxy', 'key': 'flaime_al', 'kind': 'coefficients', 'hits': [('proxy', "the truth's own coeffici...nr_cu', 'kind': 'coefficients', 'hits': [('proxy', "the truth's own coefficients: Al 14 (truth 14), Mn 6 (truth 6)")]}]
+twin/tests/test_no_truth.py:587: AssertionError: tiered_truthproxy flaime_al coefficients: [('proxy', "the truth's own coefficients: Ce 5 (truth 5), Cr 25 (truth 25), Cu 12 (truth 12), Er 10 (truth 10), Fe 20 (truth 20), Li 12 (truth 12), Mg 18 (truth 18), Mn 32 (truth 32), Ni 10 (truth 10), Si 8 (truth 8), Sn 2 (truth 2), Ti 15 (truth 15), Zn 4 (truth 4)")]
+E   AssertionError: pkgfn3_ga_truthproxy onr_cu coefficients: [('proxy', "the truth's own coefficients: Al 14 (truth 14), Mn 6 (truth 6)")]
+      pkgfn3_ga_truthproxy flaime_al coefficients: [('proxy', "the truth's own coefficients: Ce 5 (truth 5), Cr 25 (truth 25), Cu 12 (truth 12), Er 10 (truth 10), Fe 20 (truth 20), Li 12 (truth 12), Mg 18 (truth 18), Mn 32 (truth 32), Ni 10 (truth 10), Si 8 (truth 8), Sn 2 (truth 2), Ti 15 (truth 15), Zn 4 (truth 4)")]
+    assert not [{'arm': 'pkgfn3_ga_truthproxy', 'key': 'onr_cu', 'kind': 'coefficients', 'hits': [('proxy', "the truth's own coeffici...8 (truth 18), Mn 32 (truth 32), Ni 10 (truth 10), Si 8 (truth 8), Sn 2 (truth 2), Ti 15 (truth 15), Zn 4 (truth 4)")]}]
+twin/tests/test_no_truth.py:587: AssertionError: pkgfn3_ga_truthproxy onr_cu coefficients: [('proxy', "the truth's own coefficients: Al 14 (truth 14), Mn 6 (truth 6)")]
+=========================== short test summary info ============================
+FAILED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[tiered_truthproxy] - AssertionError: tiered_truthproxy flaime_al coefficients: [('proxy', "the truth's own coefficients: Ce 5 (truth 5), Cr 25 (truth 25), Cu 12 (truth 12), Er 10 (truth 10), Fe 20 (truth 20), Li 12 (truth 12), Mg 18 (truth 18), Mn 32 (truth 32), Ni 10 (truth 10), Si 8 (truth 8), Sn 2 (truth 2), Ti 15 (truth 15), Zn 4 (truth 4)")]
+  tiered_truthproxy onr_cu coefficients: [('proxy', "the truth's own coefficients: Al 14 (truth 14), Mn 6 (truth 6)")]
+assert not [{'arm': 'tiered_truthproxy', 'key': 'flaime_al', 'kind': 'coefficients', 'hits': [('proxy', "the truth's own coeffici...nr_cu', 'kind': 'coefficients', 'hits': [('proxy', "the truth's own coefficients: Al 14 (truth 14), Mn 6 (truth 6)")]}]
+FAILED ../..twin/tests/test_no_truth.py::test_campaign_reads_no_truth[pkgfn3_ga_truthproxy] - AssertionError: pkgfn3_ga_truthproxy onr_cu coefficients: [('proxy', "the truth's own coefficients: Al 14 (truth 14), Mn 6 (truth 6)")]
+  pkgfn3_ga_truthproxy flaime_al coefficients: [('proxy', "the truth's own coefficients: Ce 5 (truth 5), Cr 25 (truth 25), Cu 12 (truth 12), Er 10 (truth 10), Fe 20 (truth 20), Li 12 (truth 12), Mg 18 (truth 18), Mn 32 (truth 32), Ni 10 (truth 10), Si 8 (truth 8), Sn 2 (truth 2), Ti 15 (truth 15), Zn 4 (truth 4)")]
+assert not [{'arm': 'pkgfn3_ga_truthproxy', 'key': 'onr_cu', 'kind': 'coefficients', 'hits': [('proxy', "the truth's own coeffici...8 (truth 18), Mn 32 (truth 32), Ni 10 (truth 10), Si 8 (truth 8), Sn 2 (truth 2), Ti 15 (truth 15), Zn 4 (truth 4)")]}]
+2 failed, 5 deselected in 320.01s (0:05:20)
+Command exited with non-zero status 1
+CPU 116.14+0.81 s wall 326.77 s maxrss 803208 KB
+

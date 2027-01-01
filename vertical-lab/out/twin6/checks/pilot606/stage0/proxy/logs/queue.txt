@@ -1,0 +1,18 @@
+== 05:41:16 start conventional_tiered_s1_d160
+== 05:41:16 start vertical_tiered_s1_d160
+== 05:41:16 start conventional_pkgfn3_ga_s1_d120
+== 05:47:05 end conventional_pkgfn3_ga_s1_d120 rc=0
+== 05:47:18 end vertical_tiered_s1_d160 rc=0
+== 05:47:47 end conventional_tiered_s1_d160 rc=0
+== 05:53:18 start vertical_tiered_s4_d110
+== 05:53:18 start conventional_pkgfn3_ga_s4_d110
+== 05:53:18 start conventional_tiered_s4_d110
+== 05:53:18 start conventional_tiered_s1_d45_wrong
+== 05:57:14 end conventional_tiered_s1_d45_wrong rc=0
+== 05:57:14 start vertical_tiered_s1_d45_wrong_extreme
+== 06:01:05 end vertical_tiered_s1_d45_wrong_extreme rc=0
+== 06:03:32 end conventional_tiered_s4_d110 rc=0
+== 06:03:55 end vertical_tiered_s4_d110 rc=0
+== 06:04:15 end conventional_pkgfn3_ga_s4_d110 rc=0
+== 06:21:46 start vertical_pkgfn3_ga_s4_d100
+== 06:24:50 end vertical_pkgfn3_ga_s4_d100 rc=0

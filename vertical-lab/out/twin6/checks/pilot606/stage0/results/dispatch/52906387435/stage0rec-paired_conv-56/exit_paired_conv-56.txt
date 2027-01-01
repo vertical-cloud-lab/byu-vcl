@@ -1,0 +1,2 @@
+conventional_gpbo7_score_s7 0
+conventional_gpbo7_score_pn_s7 0

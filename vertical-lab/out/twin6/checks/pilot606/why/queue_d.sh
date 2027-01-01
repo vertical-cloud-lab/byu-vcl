@@ -1,0 +1,10 @@
+#!/bin/bash
+# why606's frozen points, second start: queue d (as queue c)
+cd "$(dirname "$0")/../../../../.."
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+ulimit -v 3500000
+P="taskset -c 2,3 nice -n 15 /tmp/venv606/bin/python"
+W=out/twin6/checks/pilot606/why
+$P $W/why606.py frozen vertical_gpbo7_s2 260,300,340 0,1,2,3 full,score_gp,best_f
+$P $W/why606.py frozen vertical_gpbo7_s3 230,290,350 0,1,2,3 full,score_gp,best_f
+$P $W/why606.py frozen conventional_gpbo7_s1 230 0,1,2,3 full,score_gp,best_f

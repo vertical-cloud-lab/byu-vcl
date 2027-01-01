@@ -1,0 +1,71 @@
+{"day": 0.0, "wall_s": 0.3, "cpu_s": 0.1, "VmPeak_MB": 1033.0, "VmSize_MB": 1033.0, "VmHWM_MB": 525.5, "VmRSS_MB": 525.5, "counts": {}}
+{"day": 1.0, "wall_s": 4.1, "cpu_s": 2.1, "VmPeak_MB": 1138.3, "VmSize_MB": 1138.3, "VmHWM_MB": 572.5, "VmRSS_MB": 572.5, "counts": {}}
+{"day": 2.0, "wall_s": 7.9, "cpu_s": 4.0, "VmPeak_MB": 1175.9, "VmSize_MB": 1175.9, "VmHWM_MB": 610.1, "VmRSS_MB": 610.1, "counts": {}}
+{"day": 3.0, "wall_s": 12.2, "cpu_s": 6.1, "VmPeak_MB": 1211.4, "VmSize_MB": 1211.4, "VmHWM_MB": 645.9, "VmRSS_MB": 645.9, "counts": {}}
+{"day": 4.0, "wall_s": 16.7, "cpu_s": 8.4, "VmPeak_MB": 1212.4, "VmSize_MB": 1212.4, "VmHWM_MB": 646.9, "VmRSS_MB": 646.9, "counts": {}}
+{"day": 5.0, "wall_s": 21.0, "cpu_s": 10.6, "VmPeak_MB": 1212.5, "VmSize_MB": 1212.5, "VmHWM_MB": 646.9, "VmRSS_MB": 646.9, "counts": {}}
+{"day": 6.0, "wall_s": 25.2, "cpu_s": 12.7, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.6, "VmRSS_MB": 655.6, "counts": {}}
+{"day": 7.0, "wall_s": 29.5, "cpu_s": 14.8, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.7, "VmRSS_MB": 655.7, "counts": {}}
+{"day": 8.0, "wall_s": 34.1, "cpu_s": 17.2, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.7, "VmRSS_MB": 655.7, "counts": {}}
+{"day": 9.0, "wall_s": 39.0, "cpu_s": 19.7, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.7, "VmRSS_MB": 655.7, "counts": {}}
+{"day": 10.0, "wall_s": 43.6, "cpu_s": 22.0, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.7, "VmRSS_MB": 655.7, "counts": {}}
+{"day": 11.0, "wall_s": 47.9, "cpu_s": 24.2, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 12.0, "wall_s": 52.3, "cpu_s": 26.4, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 13.0, "wall_s": 56.9, "cpu_s": 28.7, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 14.0, "wall_s": 61.8, "cpu_s": 31.2, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 15.0, "wall_s": 66.3, "cpu_s": 33.4, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 16.0, "wall_s": 70.8, "cpu_s": 35.7, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 17.0, "wall_s": 75.4, "cpu_s": 38.0, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 18.0, "wall_s": 80.2, "cpu_s": 40.4, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 19.0, "wall_s": 85.2, "cpu_s": 43.0, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 20.0, "wall_s": 89.6, "cpu_s": 45.2, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 21.0, "wall_s": 94.0, "cpu_s": 47.4, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 22.0, "wall_s": 98.4, "cpu_s": 49.6, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 23.0, "wall_s": 103.1, "cpu_s": 52.0, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 24.0, "wall_s": 107.7, "cpu_s": 54.3, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 25.0, "wall_s": 112.2, "cpu_s": 56.6, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.8, "VmRSS_MB": 655.8, "counts": {}}
+{"day": 26.0, "wall_s": 116.7, "cpu_s": 58.8, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 27.0, "wall_s": 121.6, "cpu_s": 61.3, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 28.0, "wall_s": 126.4, "cpu_s": 63.7, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 29.0, "wall_s": 131.1, "cpu_s": 66.1, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 30.0, "wall_s": 135.6, "cpu_s": 68.4, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 31.0, "wall_s": 140.0, "cpu_s": 70.6, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 32.0, "wall_s": 144.6, "cpu_s": 72.9, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 33.0, "wall_s": 149.3, "cpu_s": 75.2, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 34.0, "wall_s": 154.3, "cpu_s": 77.8, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 35.0, "wall_s": 158.8, "cpu_s": 80.1, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 36.0, "wall_s": 163.5, "cpu_s": 82.4, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 37.0, "wall_s": 168.4, "cpu_s": 84.8, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 38.0, "wall_s": 173.3, "cpu_s": 87.3, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 39.0, "wall_s": 177.7, "cpu_s": 89.6, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 40.0, "wall_s": 182.2, "cpu_s": 91.8, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 655.9, "VmRSS_MB": 655.9, "counts": {}}
+{"day": 41.0, "wall_s": 186.9, "cpu_s": 94.1, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 656.0, "VmRSS_MB": 656.0, "counts": {}}
+{"day": 42.0, "wall_s": 191.9, "cpu_s": 96.7, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 656.0, "VmRSS_MB": 656.0, "counts": {}}
+{"day": 43.0, "wall_s": 196.6, "cpu_s": 99.1, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 656.0, "VmRSS_MB": 656.0, "counts": {}}
+{"day": 44.0, "wall_s": 201.3, "cpu_s": 101.4, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 656.0, "VmRSS_MB": 656.0, "counts": {}}
+{"day": 45.0, "wall_s": 205.9, "cpu_s": 103.7, "VmPeak_MB": 1221.1, "VmSize_MB": 1221.1, "VmHWM_MB": 656.0, "VmRSS_MB": 656.0, "counts": {}}
+{"day": 46.0, "wall_s": 211.8, "cpu_s": 106.7, "VmPeak_MB": 1243.5, "VmSize_MB": 1241.6, "VmHWM_MB": 674.6, "VmRSS_MB": 674.3, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 47.0, "wall_s": 216.7, "cpu_s": 109.2, "VmPeak_MB": 1243.5, "VmSize_MB": 1242.6, "VmHWM_MB": 676.1, "VmRSS_MB": 676.1, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 48.0, "wall_s": 221.3, "cpu_s": 111.5, "VmPeak_MB": 1243.6, "VmSize_MB": 1243.6, "VmHWM_MB": 677.2, "VmRSS_MB": 677.2, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 49.0, "wall_s": 225.9, "cpu_s": 113.8, "VmPeak_MB": 1244.6, "VmSize_MB": 1244.6, "VmHWM_MB": 677.3, "VmRSS_MB": 677.3, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 50.0, "wall_s": 231.0, "cpu_s": 116.4, "VmPeak_MB": 1244.6, "VmSize_MB": 1244.6, "VmHWM_MB": 677.3, "VmRSS_MB": 677.3, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 51.0, "wall_s": 236.2, "cpu_s": 119.0, "VmPeak_MB": 1244.6, "VmSize_MB": 1244.6, "VmHWM_MB": 677.3, "VmRSS_MB": 677.3, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 52.0, "wall_s": 241.5, "cpu_s": 121.7, "VmPeak_MB": 1245.0, "VmSize_MB": 1245.0, "VmHWM_MB": 677.7, "VmRSS_MB": 677.7, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 53.0, "wall_s": 245.9, "cpu_s": 123.9, "VmPeak_MB": 1245.0, "VmSize_MB": 1245.0, "VmHWM_MB": 677.7, "VmRSS_MB": 677.7, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 54.0, "wall_s": 250.4, "cpu_s": 126.2, "VmPeak_MB": 1245.0, "VmSize_MB": 1245.0, "VmHWM_MB": 677.7, "VmRSS_MB": 677.7, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 55.0, "wall_s": 254.7, "cpu_s": 128.3, "VmPeak_MB": 1245.0, "VmSize_MB": 1245.0, "VmHWM_MB": 677.7, "VmRSS_MB": 677.7, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 56.0, "wall_s": 259.6, "cpu_s": 130.8, "VmPeak_MB": 1245.0, "VmSize_MB": 1245.0, "VmHWM_MB": 677.8, "VmRSS_MB": 677.8, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 57.0, "wall_s": 263.9, "cpu_s": 133.0, "VmPeak_MB": 1245.0, "VmSize_MB": 1245.0, "VmHWM_MB": 677.8, "VmRSS_MB": 677.8, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 58.0, "wall_s": 268.5, "cpu_s": 135.3, "VmPeak_MB": 1245.0, "VmSize_MB": 1245.0, "VmHWM_MB": 677.8, "VmRSS_MB": 677.8, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 59.0, "wall_s": 273.1, "cpu_s": 137.6, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.0, "VmRSS_MB": 679.0, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 60.0, "wall_s": 277.9, "cpu_s": 140.0, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.0, "VmRSS_MB": 679.0, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 61.0, "wall_s": 283.1, "cpu_s": 142.6, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.0, "VmRSS_MB": 679.0, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 62.0, "wall_s": 288.1, "cpu_s": 145.2, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.0, "VmRSS_MB": 679.0, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 63.0, "wall_s": 292.6, "cpu_s": 147.4, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.1, "VmRSS_MB": 679.1, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}, "onr_cu": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 64.0, "wall_s": 297.0, "cpu_s": 149.6, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.1, "VmRSS_MB": 679.1, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}, "onr_cu": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 65.0, "wall_s": 301.5, "cpu_s": 151.9, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.1, "VmRSS_MB": 679.1, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}, "onr_cu": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 66.0, "wall_s": 306.1, "cpu_s": 154.2, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.1, "VmRSS_MB": 679.1, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}, "onr_cu": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 67.0, "wall_s": 311.3, "cpu_s": 156.9, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.1, "VmRSS_MB": 679.1, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}, "onr_cu": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 68.0, "wall_s": 316.2, "cpu_s": 159.3, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.1, "VmRSS_MB": 679.1, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}, "onr_cu": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 69.0, "wall_s": 320.8, "cpu_s": 161.6, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.1, "VmRSS_MB": 679.1, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}, "onr_cu": {"decisions": 0, "picks": 0, "fit": 0}}}
+{"day": 70.0, "wall_s": 325.2, "cpu_s": 163.9, "VmPeak_MB": 1246.2, "VmSize_MB": 1246.2, "VmHWM_MB": 679.2, "VmRSS_MB": 679.2, "counts": {"flaime_al": {"decisions": 0, "picks": 0, "fit": 0}, "onr_cu": {"decisions": 0, "picks": 0, "fit": 0}}}

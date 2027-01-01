@@ -1,0 +1,25 @@
+05:10:35 start tiered kappa=1 seed=3 budget=100000 host_cpu='AMD EPYC 9V74 80-Core Processor' pid=2337
+05:10:36 tiered k1 s3 it  1 full  $   6440 best 0.1167 logNEI -3.96 bound 0/3 0.9s
+05:10:37 tiered k1 s3 it  2 full  $  10640 best 0.1167 logNEI -4.01 bound 1/3 1.0s
+05:10:38 tiered k1 s3 it  3 full  $  14840 best 0.1167 logNEI -3.80 bound 1/3 1.1s
+05:10:39 tiered k1 s3 it  4 full  $  19040 best 0.3922 logNEI -4.24 bound 0/3 1.2s
+05:10:40 tiered k1 s3 it  5 full  $  23240 best 0.3922 logNEI -3.44 bound 0/3 1.4s
+05:10:42 tiered k1 s3 it  6 full  $  27440 best 0.4338 logNEI -4.03 bound 0/3 1.4s
+05:10:43 tiered k1 s3 it  7 full  $  31640 best 0.4338 logNEI -3.78 bound 1/3 1.6s
+05:10:45 tiered k1 s3 it  8 full  $  35840 best 0.4338 logNEI -3.79 bound 0/3 1.7s
+05:10:47 tiered k1 s3 it  9 full  $  40040 best 0.4338 logNEI -4.27 bound 0/3 1.7s
+05:10:49 tiered k1 s3 it 10 full  $  44240 best 0.4615 logNEI -4.67 bound 0/3 1.8s
+05:10:51 tiered k1 s3 it 11 full  $  48440 best 0.4615 logNEI -4.94 bound 0/3 2.0s
+05:10:53 tiered k1 s3 it 12 full  $  52640 best 0.4615 logNEI -5.29 bound 0/3 2.2s
+05:10:55 tiered k1 s3 it 13 full  $  56840 best 0.4712 logNEI -5.40 bound 0/3 2.0s
+05:10:57 tiered k1 s3 it 14 full  $  61040 best 0.4712 logNEI -6.35 bound 0/3 2.6s
+05:10:59 tiered k1 s3 it 15 full  $  65240 best 0.4712 logNEI -6.51 bound 0/3 2.1s
+05:11:02 tiered k1 s3 it 16 reuse $  67940 best 0.4712 logNEI -6.30 bound 0/2 2.6s
+05:11:05 tiered k1 s3 it 17 full  $  72140 best 0.4712 logNEI -7.15 bound 0/3 2.7s
+05:11:08 tiered k1 s3 it 18 full  $  76340 best 0.4712 logNEI -5.54 bound 0/3 3.2s
+05:11:11 tiered k1 s3 it 19 full  $  80540 best 0.4712 logNEI -5.56 bound 0/3 3.2s
+05:11:15 tiered k1 s3 it 20 full  $  84740 best 0.4712 logNEI -6.01 bound 1/3 3.5s
+05:11:18 tiered k1 s3 it 21 full  $  88940 best 0.4712 logNEI -5.98 bound 0/3 3.6s
+05:11:21 tiered k1 s3 it 22 full  $  93140 best 0.4744 logNEI -5.99 bound 0/3 3.2s
+05:11:24 tiered k1 s3 it 23 full  $  97340 best 0.4744 logNEI -5.30 bound 0/3 3.0s
+05:11:24 done tiered kappa=1 seed=3: final best 0.4744 spent $97340 cpu 49.7s wall 49.7s

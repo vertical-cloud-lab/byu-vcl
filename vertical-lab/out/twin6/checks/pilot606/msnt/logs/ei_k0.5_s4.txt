@@ -1,0 +1,25 @@
+05:09:21 start ei kappa=0.5 seed=4 budget=100000 host_cpu='Intel(R) Xeon(R) 6975P-C' pid=2485
+05:09:28 ei_nofloor k0.5 s4 it 1 full $   4210 best -0.0167 0.2s
+05:09:28 ei_nofloor k0.5 s4 it 2 full $   8420 best -0.0167 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 3 full $  12620 best -0.0167 0.2s
+05:09:28 ei_nofloor k0.5 s4 it 4 full $  16830 best -0.0167 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 5 full $  21040 best -0.0167 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 6 full $  25250 best 0.0293 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 7 full $  29460 best 0.0293 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 8 full $  33670 best 0.0293 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 9 full $  37880 best 0.0293 0.4s
+05:09:28 ei_nofloor k0.5 s4 it 10 full $  42090 best 0.0293 0.4s
+05:09:28 ei_nofloor k0.5 s4 it 11 full $  46300 best 0.0293 0.4s
+05:09:28 ei_nofloor k0.5 s4 it 12 full $  50510 best 0.0507 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 13 full $  54720 best 0.0681 0.4s
+05:09:28 ei_nofloor k0.5 s4 it 14 full $  58930 best 0.1421 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 15 full $  63140 best 0.1770 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 16 full $  67350 best 0.1770 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 17 full $  71560 best 0.1770 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 18 full $  75770 best 0.1770 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 19 full $  79980 best 0.1770 0.3s
+05:09:28 ei_nofloor k0.5 s4 it 20 full $  84190 best 0.1770 0.4s
+05:09:28 ei_nofloor k0.5 s4 it 21 full $  88400 best 0.1770 0.4s
+05:09:28 ei_nofloor k0.5 s4 it 22 full $  92610 best 0.1770 0.4s
+05:09:28 ei_nofloor k0.5 s4 it 23 full $  96820 best 0.1925 0.4s
+05:09:28 done ei kappa=0.5 seed=4: final best 0.1925 spent $96820 cpu 7.5s wall 7.5s

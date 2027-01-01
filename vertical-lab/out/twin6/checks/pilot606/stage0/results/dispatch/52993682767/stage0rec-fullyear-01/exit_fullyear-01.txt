@@ -1,0 +1,2 @@
+vertical_gpbo7_cal_s0 skip
+vertical_bofn7_s0 0

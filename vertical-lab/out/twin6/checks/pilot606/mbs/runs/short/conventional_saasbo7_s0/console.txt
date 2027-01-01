@@ -1,0 +1,4 @@
+conventional_saasbo7_s0: fresh; stop at 5.0 h; memory restart at 0.6 of the cap (7812 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 0.05}, 'CU_CENSORED': False, 'confirm': {'on': True, 'days': {'flaime_al': (270, 300)}, 'top_k': 3, 'quant': 0.1}, 'calphad7': 'calphad7-1', 'DEFER_SIMS': True, 'BOFN7_RELEASE': True}
+flaime_al best_new 0.0 tested 2
+onr_cu best_new 0.0 tested 0
+written conventional_saasbo7_s0 cpu_run_s 449.7 hook 0.7 {'VmPeak_MB': 3138.9, 'VmSize_MB': 3074.9, 'VmHWM_MB': 2358.7, 'VmRSS_MB': 2295.0}

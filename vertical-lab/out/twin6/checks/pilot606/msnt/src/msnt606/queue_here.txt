@@ -1,0 +1,23 @@
+# method kappa seeds seconds-one-run-needs-here (wall, with the runner loaded 2-3 times over)
+# Order (set at 01:10 UTC, before either slot reached the queue): first one run of every method at every kappa not
+# yet timed, the required methods and the cheapest first, SAASBO first of all to see early whether it now fits in its
+# memory cap; then more seeds of the cheap methods. A line starts only if `need` seconds remain before the deadline.
+saasbo 1 0 1200
+ax_bo 1 0 300
+ax_bo 0.5 0 300
+ax_bo 0 0 300
+ei 1 0 300
+eifn 1 0 1200
+saasbo 0.5 0 1200
+saasbo 0 0 1200
+ei 0.5 0 300
+ei 0 0 300
+eifn 0.5 0 1200
+eifn 0 0 1200
+bofn_reuse 0.5 0 1800
+bofn_reuse 0 0 1800
+ax_bo 1 1-19 300
+ax_bo 0.5 1-19 300
+ax_bo 0 1-19 300
+tiered 1 1-19 400
+ei 1 1-19 300
