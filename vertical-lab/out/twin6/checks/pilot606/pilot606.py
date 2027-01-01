@@ -100,6 +100,21 @@ os.environ.setdefault("TWIN_ACQOPT_LOG", str(OUT / f"logs_{NAME}"))
 T_JOB = float(os.environ.get("P606_T_JOB") or time.time())     # kept across a memory restart (main)
 MEM_RESTART = float(kv.pop("mem_restart", "0.6"))
 RESTARTS = int(os.environ.get("P606_RESTARTS", "0"))
+# five years (2027-01-01; y5/mem/mem_y5.md): every GPyTorch module is in a reference cycle from the moment it is made
+# (gpytorch.Module.__init__ registers its own bound method as a load_state_dict pre-hook: module ->
+# _load_state_dict_pre_hooks -> _WrappedHook -> bound method -> module). So a model a planner replaces, and every
+# acquisition, cache and sample that holds one, is freed only by Python's cycle collector, which runs on counts of
+# objects, not bytes: from the automated lab's gpbo7_cal day-365 state, 0.60 GB of tensors were such garbage after one
+# day and 0.91 GB after two, and the memory restarts came ever sooner (what step 1 took for torch's own growth).
+# ``gc=1`` (the default): a full collection at the hour's step after any planner decision or refit, and after each
+# day's protocol hooks. It frees only what nothing can reach and draws no random number, so it changes nothing a run
+# computes (checked decision by decision, y5/mem/). ``gc=0``: off, as every run before it
+GC_DEC = kv.pop("gc", "1") == "1"
+# ``mem_stop=F`` (default 0.85): at a day's boundary, a run whose process has needed more than F of its address-space cap
+# (VmPeak) stops and saves, recorded as at the gate with ``gate_why: memory`` in NAME.status.json, rather than raise on a
+# later, larger day. A hosted run stopped so waits for ORC's larger cap (stage2/jobs_s2.py), as the gate's runs do. It
+# follows a memory restart (which comes first, at ``mem_restart``), so it acts only on a fresh process's own need. 0: off
+MEM_STOP = float(kv.pop("mem_stop", "0.85"))
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "acqopt591" / "round8"))
 sys.path.insert(0, ".")
@@ -217,7 +232,7 @@ SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log
                 DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True, noise=NOISE, rule=RULE, legacy=LEGACY, inday=INDAY,
                 keep=list(KEEP), save_every=SAVE_EVERY, rec_days=list(CF.REC_DAYS), models=MODELS_EVERY, screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
                 fast_map=FAST_MAP if FAST else None, prune=PRUNE, fit_max=FIT_MAX, gate_rows=GATE_ROWS,
-                pin=os.environ.get("TWIN_PIN", ""), threads=THREADS, node_cap=NODE_CAP)
+                pin=os.environ.get("TWIN_PIN", ""), threads=THREADS, node_cap=NODE_CAP, gc=GC_DEC, mem_stop=MEM_STOP)
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
     calib606.use_in_arms606()
@@ -268,7 +283,7 @@ def hooks(tw, g):
     day = g / 24.0
     with MEM.open("a") as fh:
         fh.write(json.dumps(dict(day=day, wall_s=round(time.time() - T_JOB, 1), cpu_s=round(time.process_time(), 1),
-                                 **_status(), counts=_counts(tw))) + "\n")
+                                 **_status(), counts=_counts(tw), gc=_GC["n"], gc_s=round(_GC["s"], 1))) + "\n")
     st = CF._rng_state()
     try:
         if MODELS_EVERY and day > 0 and float(day) == int(day) and int(day) % MODELS_EVERY == 0:
@@ -303,6 +318,33 @@ def hooks(tw, g):
 
 _MEM = dict(stop=False, base_kb=None)
 _RUN = dict(stop_at=None, snap=None, kept=set())     # stage 0: the job's deadline, a ``keep`` stop due, the days kept
+_GC = dict(key=None, n=0, s=0.0)                     # GC_DEC: the planners' counters at the last collection, count, CPU s
+
+
+def _dec_key(tw):
+    """The campaigns' planner counters that move when a planner decides or refits (GC_DEC)."""
+    out = []
+    for k, c in sorted(getattr(tw, "campaigns", {}).items()):
+        cn = getattr(getattr(c, "policy", None), "counts", None)
+        if isinstance(cn, dict):
+            out.append(tuple(int(cn.get(x) or 0) for x in ("decisions", "picks", "fit", "cond", "rebuild", "made_fit",
+                                                            "reuse", "old_start")))
+    return tuple(out)
+
+
+def _gc_step(tw, g):
+    """A full collection of cyclic garbage at this hour's step if a planner decided or refitted since the last one, or
+    at a day's boundary (after the protocol's hooks): see GC_DEC. Nothing reachable is touched and no random number is
+    drawn."""
+    key = _dec_key(tw)
+    if key == _GC["key"] and g % 24.0:
+        return
+    _GC["key"] = key
+    import gc
+    t0 = time.process_time()
+    gc.collect()
+    _GC["n"] += 1
+    _GC["s"] += time.process_time() - t0
 
 
 def _max_rows(tw):
@@ -366,6 +408,19 @@ def _vmsize_kb():
     return 0.0
 
 
+def _vmpeak_kb():
+    for line in Path("/proc/self/status").read_text().splitlines():
+        if line.startswith("VmPeak:"):
+            return float(line.split()[1])
+    return 0.0
+
+
+def _mem_peak_high():
+    """At a day's boundary: has this process needed more than ``MEM_STOP`` of its cap (see MEM_STOP)?"""
+    cap = _cap_kb()
+    return bool(cap) and _vmpeak_kb() > MEM_STOP * cap
+
+
 def _mem_high(g):
     """At a day's boundary: is the address space past ``MEM_RESTART`` of the cap, and grown since this process
     started (so that a process whose own start is already that large is not restarted again and again)?"""
@@ -388,6 +443,8 @@ def run_async(self, *aa, **kw):
 
     def stop(g):
         hooks(self, g)
+        if GC_DEC:
+            _gc_step(self, g)                                    # five years: free the cyclic garbage (GC_DEC)
         if orig is not None and KEEP and g > g0 and not g % 24.0 and int(g // 24) in KEEP and \
                 int(g // 24) not in _RUN["kept"] and int(g // 24) < DAYS:
             _RUN["snap"] = int(g // 24)                          # stop here, keep a copy, carry on (main); the
@@ -409,6 +466,10 @@ def run_async(self, *aa, **kw):
         if orig is not None and RESTARTS < 200 and _mem_high(g):
             _MEM.update(stop=True, day=g / 24.0, vmsize_mb=round(_vmsize_kb() / 1024.0, 1),
                         cap_mb=round(_cap_kb() / 1024.0, 1))
+            return True
+        if orig is not None and MEM_STOP and g > g0 and not g % 24.0 and _mem_peak_high():
+            _RUN["gate"], _RUN["gate_why"] = round(g / 24.0, 3), "memory"   # five years: see MEM_STOP
+            _RUN["mem_stop"] = dict(vmpeak_mb=round(_vmpeak_kb() / 1024.0, 1), cap_mb=round(_cap_kb() / 1024.0, 1))
             return True
         return False
 
@@ -434,7 +495,7 @@ def _fast_log(stopped):
     """Stage 0: fast606's counters for this process (fast and BoTorch-path calls, fallbacks, checks, mismatches,
     the largest differences seen), one line a process in NAME.fast.jsonl, so a hosted run shows whether its cut ever
     fell back or disagreed with BoTorch's own path."""
-    if not FAST and not PRUNE and not FIT_MAX:
+    if not FAST and not PRUNE and not FIT_MAX and not GC_DEC:
         return
     try:
         rec = dict(stopped=bool(stopped), t=round(time.time(), 1), **(fast606.STATS if FAST else {}))
@@ -442,6 +503,7 @@ def _fast_log(stopped):
             rec.update({f"prune_{k}": v for k, v in prune606.STATS.items()})
         if FIT_MAX:                                  # and fitcap606's (``fitcap_*``: capped fits, largest model)
             rec.update({f"fitcap_{k}": v for k, v in fitcap606.STATS.items()})
+        rec.update(gc_n=_GC["n"], gc_cpu_s=round(_GC["s"], 2))     # five years: GC_DEC's collections in this process
         with (OUT / f"{NAME}.fast.jsonl").open("a") as fh:
             fh.write(json.dumps(rec, default=float) + "\n")
     except Exception as e:                                       # noqa: BLE001 (a record; never stops the run)
@@ -456,6 +518,8 @@ def _write_status(state, info, wall, cpu):
     p = OUT / f"{NAME}.status.json"
     tmp = p.with_name(p.name + ".tmp")
     extra = dict(gate=_RUN["gate"]) if _RUN.get("gate") is not None and state == "stopped" else {}
+    if extra and _RUN.get("gate_why"):                     # five years: ``memory`` for a MEM_STOP stop
+        extra.update(gate_why=_RUN["gate_why"], mem_stop=_RUN.get("mem_stop"))
     tmp.write_text(json.dumps(dict(status=state, day=info["day"], bytes=info.get("bytes"),
                                    segments=info.get("segments"), job_wall_s=round(wall, 1), job_cpu_s=round(cpu, 1),
                                    **extra, **_status()), indent=1))
@@ -469,7 +533,7 @@ def _write_status(state, info, wall, cpu):
 # gate, with ``fit_max`` 1000 (approx1 passed) or 0. Anything else exits 4 with the differences, before the run moves;
 # ``P606_REPIN=1`` accepts a deliberate change and records it in the pin's ``changes``. A resume with no pin file (a
 # state copied in by a check or ORC's timing test) pins what it runs with. Threads, hours, saves, memory restarts and
-# ``keep`` are how a run is carried, not what it computes, and are recorded, not pinned
+# ``keep`` are how a run is carried, not what it computes, and are recorded, not pinned (so are ``gc`` and ``mem_stop``)
 PIN = OUT / f"{NAME}.pin.json"
 PIN_KEYS = ("a7", "noise", "rule", "legacy", "screen", "fast", "fast_map", "prune", "node_cap", "DEFER_SIMS",
             "BOFN7_RELEASE", "WARM_GENS", "CU_LIQUIDUS_CAP", "REFIT_GROWTH_BY", "CU_CENSORED", "confirm", "rec_days",
@@ -480,7 +544,8 @@ PIN_EXIT = 4
 def _pin_now():
     j = json.loads(json.dumps(SWITCHES, default=str))
     return dict(name=NAME, lab=LAB, policy=POLICY, seed=SEED, days=DAYS, opts=j, code=B6._code(),
-                carried=dict(threads=THREADS, hours=HOURS, save_every=SAVE_EVERY, mem_restart=MEM_RESTART),
+                carried=dict(threads=THREADS, hours=HOURS, save_every=SAVE_EVERY, mem_restart=MEM_RESTART, gc=GC_DEC,
+                             mem_stop=MEM_STOP),
                 t_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
 
 
@@ -608,6 +673,9 @@ def main():
         info = tw
         _write_status("stopped", info, wall, cpu)
         why = f" at the gate ({GATE_ROWS} rows in a model or the lab's own rows)" if _RUN.get("gate") is not None else ""
+        if _RUN.get("gate_why") == "memory":
+            why = (f" at the gate for memory: this process needed {_RUN['mem_stop']['vmpeak_mb']} MB of its "
+                   f"{_RUN['mem_stop']['cap_mb']} MB cap (over {MEM_STOP:g}; it carries on with a larger cap)")
         print(f"{NAME}: stopped at day {info['day']}{why} and saved ({info['bytes']} bytes)", flush=True)
         return 3
     S = tw.__dict__.get("_p606", {})
