@@ -1,0 +1,5 @@
+# 2027-01-01, code of 05ba6e6 (simulated). cd vertical-lab/twin/tests; ulimit -v 8388608; NO_TRUTH_SLOW=1 NO_TRUTH_ARMS=pkgfn3_ga,bofn7 python -m pytest -q -k test_model_decision_reads_no_truth test_no_truth.py
+# the five-year switches installed by the module (fast606 with MAP lists, prune606, fitcap606 at 8 rows, net3.NODE_MAX=0); two processes at a time on the session's 4-core runner
+..                                                                       [100%]
+2 passed, 8 deselected in 95.76s (0:01:35)
+rc=0

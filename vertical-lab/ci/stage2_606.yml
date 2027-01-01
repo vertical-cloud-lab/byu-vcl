@@ -21,16 +21,19 @@
 # with the cap: hyperparameters fitted on at most 1,000 keyed rows, the model conditioned on all of them; y5/README.md),
 # fit_max=0 if it showed harm (they carry on exact: the cap never engaged before the gate, so they are the exact
 # planners from day 0). Each run pins its options and commit at its first start and refuses any other change
-# (pilot606.py, exit 4: the ledger holds it as refused).
+# (pilot606.py, exit 4: the ledger marks it refused and stop rule 1 holds the chain; its save is untouched, and the next
+# dispatch plans it again from there, so a corrected dispatch resumes it).
 #
-# How to run it (stage2/README.md):
+# How to run it (stage2/README.md, which has every input): first the heavy checks (ci/checks606.yml) at the campaign's
+# commit, the one y5/README.md section 8 gives. The first dispatch of a campaign takes that commit as runs="commit=SHA"
+# (this workflow's `branch` input must name a branch); the ledger keeps it for every later dispatch.
 #   1. groups=selftest, release empty, chain=4, tuning="hours=0.02 max_parallel=40 tests=0": about half an hour. Its
 #      two 20-day runs stop after about a minute and are carried on by the chain's next dispatches, which tries the
 #      restores, the ledger and `gh workflow run` before the campaign does. Check the summaries (2 finished at the end)
 #      and the artifacts; the last dispatch plans nothing and starts nothing.
-#   2. groups=wave1,approx1, chain=0, release=y5-606-data, version full, pin off, fast 1: the first wave and the
-#      approximation's check, one dispatch of about 5 hours (the tests job runs with it). Its summary applies the stop
-#      rules.
+#   2. groups=wave1,approx1, chain=0, release=y5-606-data, version full, pin off, fast 1, runs="commit=SHA", once the
+#      heavy checks have been read: the first wave and the approximation's check, one dispatch of about 5 hours (the
+#      tests job runs with it). Its summary applies the stop rules.
 #   3. A person reads the verdict and summary (if a rule holds: fix, runs="fresh=NAME,... commit=SHA" and dispatch
 #      again; or runs=ack=NAME,... in the next dispatch, for the findings read and accepted: the rules the verdict
 #      showed for those runs are kept in the ledger and left out). Then groups empty (every hosted group),
@@ -38,16 +41,18 @@
 #      runs carry on with the rest, and each dispatch starts the next until nothing is left, a dispatch moves nothing
 #      on, or a stop rule holds.
 #   4. When approx1's runs have finished: read it (y5/approx/approx_y5.py), then resume with tuning fit_max=1000 (it
-#      passed) or fit_max=0 (it failed), which releases the runs held at the gate.
+#      passed) or fit_max=0 (it showed harm), which releases the runs held at the gate. Inconclusive or incomplete:
+#      the runs stay held while Sterling decides.
 # Every dispatch of a campaign must name the same version and pin: the ledger refuses another version, run_pack_s2.sh
 # another pin (pin-mismatch; to change it, restart those runs with fresh=). Every job of every dispatch runs one commit:
-# the branch's head when the first dispatch planned, kept in the ledger, so pushes to the branch mid-campaign change
-# nothing (runs=commit=SHA moves the campaign, after a fix). A cancelled dispatch records nothing and starts nothing:
-# resume from the dispatch before it. Don't re-run a dispatch whose `next` job already started the next one (two
+# the first dispatch's runs="commit=SHA", or else the branch's head when it planned, kept in the ledger, so pushes to
+# the branch mid-campaign change nothing (a later runs=commit=SHA moves the campaign, after a fix). A cancelled
+# dispatch records nothing and starts nothing: resume from the dispatch before it. Don't re-run a dispatch whose `next` job already started the next one (two
 # chains would run); dispatch again with resume_run_id instead.
 # Each dispatch:
 #   plan     reads the previous dispatch's ledger (artifact stage2-ledger of resume_run_id; none on a first dispatch),
-#            and plans every selected run not done, failed or refused, the most CPU left first, two a job, at most 256
+#            and plans every selected run not done or failed (a refused run is planned again, from its save, unless
+#            its seed's artifact is missing), the most CPU left first, two a job, at most 256
 #            jobs (the rest wait for the next dispatch). Each run restores from the dispatch holding its newest
 #            directory (the ledger's `where`), so a run a dispatch lost carries on from its last good save.
 #   run      a matrix of packs (stage2/run_pack_s2.sh): restore, skip if done, else run pilot606.py under its
