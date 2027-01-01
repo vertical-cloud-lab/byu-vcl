@@ -76,11 +76,11 @@ Carried, not pinned (like `threads` and `mem_restart`), so runs pinned before it
 
 | From the day-365 state, cap 7.6 GiB, `mem_restart=0` (measured) | Before (`b4b113d`) | `gc=1`, collection only | `gc=1` with `jax.clear_caches()` |
 |---|---|---|---|
-| Decisions to day 378, against the failed check's unbroken arm | (that arm) | **all identical, bit for bit**: aluminum 17 of 17, copper 12 of 12 | JAXPENDING |
-| Tensors Python can reach, day 378 | 3,041 MB | 152 MB (day 377) | JAXTENSORS |
-| Address space at day 378 | 6,038 MB, then out of memory on hosted | 3,472 MB (day 378.5) | JAXVMSIZE |
-| Peak address space to day 378 | past 7,812 MB (hosted), 7,279 MB here | 4,181 MB | JAXVMPEAK |
-| Collections, CPU | | 31, 10.0 s in 12 days (about 1.5 %) | JAXGC |
+| Decisions to day 378, against the failed check's unbroken arm | (that arm) | **all identical, bit for bit**: aluminum 17 of 17, copper 12 of 12 | **all identical, bit for bit**: aluminum 17 of 17 (this run made 19 by day 379), copper 12 of 12 |
+| Tensors Python can reach, day 378 | 3,041 MB | 152 MB (day 377) | 155.3 MB (day 378; heap in use 304.0 MB against 1,487 MB) |
+| Address space at day 378 | 6,038 MB, then out of memory on hosted | 3,472 MB (day 378.5) | 2677.1 MB (day 378) |
+| Peak address space to day 378 | past 7,812 MB (hosted), 7,279 MB here | 4,181 MB | 3382.7 MB |
+| Collections, CPU | | 31, 10.0 s in 12 days (about 1.5 %) | 42, 13.4 s in 14 days (clearing and collecting; a NUTS fit's compiling is in its own time, and the copper refits still chose the same) |
 
 **A stop for memory, `mem_stop=0.85`, on by default.** At a day's boundary, a process that has needed more than 85 %
 of its cap (`VmPeak`) stops and saves, recorded as at the gate with `gate_why: memory` in `NAME.status.json`, instead
@@ -149,7 +149,7 @@ Both run through `memdiag_y5.py`, which records each hour's memory and each day'
 rows, and changes nothing the run computes. Each passes if its run stops and saves (hours, the gate or `mem_stop`),
 and fails if it raises. The summary line gives the last day, the rows, and the peak against the cap.
 
-SAASQUICK
+**Tried here in quick mode** (`checks606.py run saasbo7_day0 OUT --quick`, `hours=0.1`, this runner): the run went through `memdiag_y5.py` under its 14 GiB cap, stopped and saved (exit 3) at day 90.4, before the planner's first model, at 1,254 MB of address space, and the summary line came out as above ([`runs/saasbo7_day0_quick/`](runs/saasbo7_day0_quick/)). A quick `gate_gpbo7_cal` needs the quick state check first and was not run here.
 
 ## Files
 

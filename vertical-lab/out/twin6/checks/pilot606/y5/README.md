@@ -1,7 +1,7 @@
 # PR 606, five years: one campaign to day 1,826 (2027-01-01; simulated)
 
 **Status: reviewed twice; memory past day 365 fixed (no decision changed) and the code locked again at the campaign's
-new commit, CAMPAIGN_SHORT (section 8); ready to start on hosted runners once Sterling has chosen on the MAP cut
+new commit, `2ef5ee4` (section 8); ready to start on hosted runners once Sterling has chosen on the MAP cut
 (section 10 item 9) and read the two memory checks (`gate_gpbo7_cal`, `saasbo7_day0`); ORC package written, not run**
 (2027-01-01, 08:40 UTC). Memory: [`mem/mem_y5.md`](mem/mem_y5.md).
 Sterling, 2027-01-01: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder reworks the benchmark around that. Nothing here has
@@ -20,7 +20,7 @@ table below says what each part is now. A part is called done only once its file
 | 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`, uncapped network nodes); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of the cuts: `cut_gpbo7_score` run here at the campaign's code and passed (260 of 260 aluminum decisions identical); `cut_gpbo7` run here and **failed its rule** (identical decisions): 179 of 256 identical, then the arms part inside one decision's search, with inputs and fits bit-identical (section 3; Sterling's choice, section 10 item 9); `cut_gpbo7_cal` **not yet run** (checks606); `approx1` (the approximation's check) designed and revised after the review (32 pairs, `fit_max=100`, one-sided), not run; costs projected with the lab's own protocol fits, measured only in year 1 and in single fits |
 | 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | committed; the oracles for seeds 8 to 31 computed and committed (`../oracle/oracle606.md`: no run beats its seed's oracle) |
 | 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | the screen cases are in the job list (committed); the authors' pKGFN for ORC: their code copied (`msnt/SOURCES.md`) and its 60 runs packaged (`orc/pkgfn_msnt.sbatch`), **not run** |
-| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review done, 10 findings, each fixed or listed, then a second review of the fixes, 7 findings, each fixed or listed (section 9); the campaign's commit was `b4b113d` and is now CAMPAIGN_SHORT, after the memory fix (section 8) |
+| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review done, 10 findings, each fixed or listed, then a second review of the fixes, 7 findings, each fixed or listed (section 9); the campaign's commit was `b4b113d` and is now `2ef5ee4`, after the memory fix (section 8) |
 
 ## 1. One campaign, with readouts from the same runs
 
@@ -317,15 +317,15 @@ Fixed in advance in [`analysis/analysis_y5.md`](analysis/analysis_y5.md), before
 
 ## 8. Ready to start
 
-**The campaign's commit is `CAMPAIGN_SHA`** (`CAMPAIGN_SHORT`), after the memory fix
+**The campaign's commit is `2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f`** (`2ef5ee4`), after the memory fix
 ([`mem/mem_y5.md`](mem/mem_y5.md)). It replaces `b4b113d`, the commit after both reviews' fixes. Every later commit on
 this branch changes only documents and check records; to check, this prints nothing from the repository's root:
-`git diff --stat CAMPAIGN_SHORT HEAD -- vertical-lab ':!*.md' ':!vertical-lab/out/twin6/checks/pilot606/y5/checks/local' ':!vertical-lab/out/twin6/checks/pilot606/y5/mem/runs'`.
+`git diff --stat 2ef5ee4 HEAD -- vertical-lab ':!*.md' ':!vertical-lab/out/twin6/checks/pilot606/y5/checks/local' ':!vertical-lab/out/twin6/checks/pilot606/y5/mem/runs'`.
 Every job below runs that commit: checks606 takes it as `branch`, and the campaign's first dispatch takes it as
 `runs="commit=..."`, which the ledger keeps for every later dispatch (the stage 2 workflow's `branch` input must name
 a branch).
 
-**What differs from `b4b113d`** (`git diff --stat b4b113d CAMPAIGN_SHORT -- vertical-lab ':!*.md'`): the engine,
+**What differs from `b4b113d`** (`git diff --stat b4b113d 2ef5ee4 -- vertical-lab ':!*.md' ':!*/y5/mem/runs/*' ':!*/y5/checks/local/*'`): the engine,
 `vertical-lab/twin/`, is unchanged, and so is every planner. The files that changed:
 
 | File (under `vertical-lab/`) | Change |
@@ -350,21 +350,21 @@ hourly step now collects. `prof2500`, `prof4500` and `reload_gpbo7_cal`: superse
    `.github/workflows/stage2_606.yml` on `main` (a person's commit: the Claude app can't write there). Both changed
    since `b4b113d` only in `checks606.yml`'s comments and its `checks` input's description.
 2. The two memory checks, at the campaign's commit (about 8 hours end to end, `state` then `gate_gpbo7_cal`):
-   `gh workflow run checks606.yml -f branch=CAMPAIGN_SHA -f checks=gate_gpbo7_cal,saasbo7_day0`. Read
+   `gh workflow run checks606.yml -f branch=2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f -f checks=gate_gpbo7_cal,saasbo7_day0`. Read
    `checks606-summary`: each passes if its run stopped and saved, and its line gives the day reached, the rows and the
    peak against the cap.
 3. Selftest of the campaign's workflow, again at the new commit (it can run alongside step 2):
    `branch=claude/issue-605-20261225-1556`, `groups=selftest`, `chain=4`, `release` empty,
-   `runs="commit=CAMPAIGN_SHA"`, `tuning="hours=0.002 max_parallel=40 tests=0"`. With `gh` (`branch` and `release`
+   `runs="commit=2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f"`, `tuning="hours=0.002 max_parallel=40 tests=0"`. With `gh` (`branch` and `release`
    are the defaults):
-   `gh workflow run stage2_606.yml -f groups=selftest -f chain=4 -f runs="commit=CAMPAIGN_SHA" -f tuning="hours=0.002 max_parallel=40 tests=0"`
+   `gh workflow run stage2_606.yml -f groups=selftest -f chain=4 -f runs="commit=2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f" -f tuning="hours=0.002 max_parallel=40 tests=0"`
 4. First set, once step 2's checks have been read: `branch=claude/issue-605-20261225-1556`, `version=full`,
    `groups=wave1,approx1`, `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`,
-   `runs="commit=CAMPAIGN_SHA"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"` (272 runs in 138 jobs:
+   `runs="commit=2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"` (272 runs in 138 jobs:
    4 of them alone). Before it, Sterling's choice on the MAP cut (section 10 item 9). Keeping the cut, this dispatch
    is as written; going back to BoTorch's path needs a one-line change to the job list and a new campaign commit
    first. Don't use `fast=0` for it. With `gh`:
-   `gh workflow run stage2_606.yml -f version=full -f groups=wave1,approx1 -f chain=0 -f pin=off -f fast=1 -f release=y5-606-data -f runs="commit=CAMPAIGN_SHA" -f tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`
+   `gh workflow run stage2_606.yml -f version=full -f groups=wave1,approx1 -f chain=0 -f pin=off -f fast=1 -f release=y5-606-data -f runs="commit=2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f" -f tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`
 5. Read its verdict, then everything else on hosted: `groups` empty, `resume_run_id` = the first set's dispatch,
    `chain=60`, `runs` empty (the ledger has the commit), `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`.
 6. When `approx1` has finished, read it (`approx/approx_y5.py`) and resume with `fit_max=1000` (passed) or
@@ -372,7 +372,7 @@ hourly step now collects. `prof2500`, `prof4500` and `reload_gpbo7_cal`: superse
 
 **On ORC, with Sterling's approval code** ([`orc/README.md`](orc/README.md) section 2, commands in order):
 
-1. `orc606.sh limits` (read-only), then `setup CAMPAIGN_SHA`.
+1. `orc606.sh limits` (read-only), then `setup 2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f`.
 2. The timing test (under 7,200 core-hours at its high end): float64 kernels on 16 Zen 3 cores at 1, 4, 8 and 16
    threads and on a GPU; each model-based method's day-365 state carried on for 20 simulated days at 1, 4, 8 and 16
    threads; profiles at 1,500, 2,500 and 4,500 rows. `decide` then sets each method's threads by the rule written
@@ -445,7 +445,7 @@ truth-leak tests, in which each of the 9 model arms makes a model decision throu
 MAP lists, prune606, fitcap606 at a cap that engages, uncapped nodes) and reads no truth: 9 passed
 ([`checks/local/notruth_slow/`](checks/local/notruth_slow/)).
 
-**The campaign's commit** was `b4b113d`, the one after both reviews' fixes, and is now CAMPAIGN_SHORT, after the memory
+**The campaign's commit** was `b4b113d`, the one after both reviews' fixes, and is now `2ef5ee4`, after the memory
 fix of 2027-01-01 ([`mem/mem_y5.md`](mem/mem_y5.md)). Section 8 gives it in full, with the dispatch inputs and what
 changed.
 
@@ -483,7 +483,7 @@ changed.
    and fits bit-identical and values agreeing to about 1e-11. Two choices:
    - **Keep the cut** and revise the check's rule to what the campaign can promise. The proposed rule: identical
      fits and values agreeing to 1e-9 on identical inputs, and identical decisions up to the first near-tie. This is
-     revised after seeing the result, so it should be said so in the analysis. The campaign starts at CAMPAIGN_SHORT
+     revised after seeing the result, so it should be said so in the analysis. The campaign starts at `2ef5ee4`
      as is, and `gpbo7`'s planner stays about 4.8 times faster.
    - **Go back to BoTorch's path** for the MAP planners (`gpbo7`, `gpbo7_score`, `gpbo7_ei`). This takes a one-line
      change (`fast_map=0` in the job list's options), the projection's `gpbo7` speedup removed (`NEW_PATH`), and a

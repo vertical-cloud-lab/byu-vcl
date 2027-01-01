@@ -2,7 +2,7 @@
 
 **Nothing here has been dispatched, and the workflow file is not installed.** Two independent reviews have reported
 and their findings are fixed or listed ([`../y5/README.md`](../y5/README.md) section 9). The campaign's commit is
-`CAMPAIGN_SHA` (`CAMPAIGN_SHORT`), after the memory fix of 2027-01-01 ([`../y5/mem/mem_y5.md`](../y5/mem/mem_y5.md):
+`2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f` (`2ef5ee4`), after the memory fix of 2027-01-01 ([`../y5/mem/mem_y5.md`](../y5/mem/mem_y5.md):
 `gc=1`, `mem_stop=0.85`, the first wave's automated `gpbo7_cal` and `saasbo7` alone on a runner with 14 GiB); later
 commits change only documents and check records. The two memory checks (`ci/checks606.yml`) run at that commit first
 (step 2 below). On 2027-01-01 Sterling chose the full version over five
@@ -88,19 +88,19 @@ approx1's while the dispatch says `gate` or `0` is stop rule 9.
 
 1. **Install** `ci/stage2_606.yml` as `.github/workflows/stage2_606.yml`, and `ci/checks606.yml` as
    `.github/workflows/checks606.yml`, on `main`.
-2. **The memory checks** at the campaign's commit, `CAMPAIGN_SHA`: dispatch `checks606.yml` with `branch` set to it
+2. **The memory checks** at the campaign's commit, `2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f`: dispatch `checks606.yml` with `branch` set to it
    and `checks=gate_gpbo7_cal,saasbo7_day0`, and read `checks606-summary` ([`../y5/README.md`](../y5/README.md)
    section 8; the heavy checks of `b4b113d` still hold, as that section says). This step can run alongside step 3;
    step 4 waits for it.
 3. **Selftest.** Inputs: `branch` as given, `groups=selftest`, `chain=4`, `release` empty,
-   `runs="commit=CAMPAIGN_SHA"`, `tuning="hours=0.002 max_parallel=40 tests=0"`, the rest default (at 0.002 it stops
+   `runs="commit=2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f"`, `tuning="hours=0.002 max_parallel=40 tests=0"`, the rest default (at 0.002 it stops
    and resumes several times, as on `b4b113d`). About half an hour. Its two 20-day runs stop after about a minute and are carried on by the chain's next
    dispatches, so the restores, the ledger and
    `gh workflow run` are tried before the campaign needs them. The last summary should show 2 finished runs, and the
    last dispatch should plan nothing and start nothing.
 4. **The first set.** Inputs: `branch` as given, `version=full`, `groups=wave1,approx1`, `resume_run_id` empty,
    `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`,
-   `runs="commit=CAMPAIGN_SHA"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`. 272 runs
+   `runs="commit=2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`. 272 runs
    in 138 jobs (4 alone), one dispatch of about 5 hours, with the tests job. The ledger keeps the commit for every later
    dispatch, so later dispatches leave `runs` empty unless they move it after a fix. First, Sterling's choice on the
    MAP cut ([`../y5/README.md`](../y5/README.md) section 10 item 9): `cut_gpbo7` failed its rule on the Claude

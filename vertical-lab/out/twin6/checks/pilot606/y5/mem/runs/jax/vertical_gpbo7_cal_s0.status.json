@@ -1,0 +1,97 @@
+{
+ "status": "stopped",
+ "day": 379.0,
+ "bytes": 90239416,
+ "segments": [
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 0.0,
+   "cpu_seconds": 535.6,
+   "wall_seconds": 490.2,
+   "to_day": 184.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 184.0,
+   "cpu_seconds": 310.8,
+   "wall_seconds": 276.9,
+   "to_day": 216.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 216.0,
+   "cpu_seconds": 330.3,
+   "wall_seconds": 278.2,
+   "to_day": 235.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 235.0,
+   "cpu_seconds": 489.4,
+   "wall_seconds": 418.7,
+   "to_day": 268.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 268.0,
+   "cpu_seconds": 578.2,
+   "wall_seconds": 497.8,
+   "to_day": 300.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 300.0,
+   "cpu_seconds": 838.0,
+   "wall_seconds": 678.9,
+   "to_day": 323.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 323.0,
+   "cpu_seconds": 526.9,
+   "wall_seconds": 439.2,
+   "to_day": 337.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 337.0,
+   "cpu_seconds": 530.3,
+   "wall_seconds": 423.0,
+   "to_day": 346.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 346.0,
+   "cpu_seconds": 466.4,
+   "wall_seconds": 385.4,
+   "to_day": 358.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 358.0,
+   "cpu_seconds": 365.8,
+   "wall_seconds": 278.6,
+   "to_day": 363.0
+  },
+  {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "from_day": 363.0,
+   "cpu_seconds": 327.2,
+   "wall_seconds": 229.3,
+   "to_day": 365.0
+  },
+  {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "from_day": 365.0,
+   "cpu_seconds": 986.0,
+   "wall_seconds": 831.3,
+   "to_day": 379.0
+  }
+ ],
+ "job_wall_s": 851.8,
+ "job_cpu_s": 1006.5,
+ "VmPeak_MB": 3413.8,
+ "VmSize_MB": 2751.3,
+ "VmHWM_MB": 2263.4,
+ "VmRSS_MB": 2006.7
+}
