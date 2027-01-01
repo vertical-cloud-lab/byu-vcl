@@ -2,7 +2,7 @@
 
 Written by `project_y5.py` from stage 0's hosted runs (measured: year 1 and the CPU a day at its end) and the decision profiles in [`../prof/`](../prof/) (measured at 500, 1,500 and, where done, 2,500 and 4,500 rows). Everything past day 365 is projected; `hi` is the high end (faster pace, more decisions, steeper exponents, year 1's high price). One thread on a hosted core. The conventional lab never has more than about 600 rows, so its projections rest on sizes that were measured.
 
-**Components** (loaded machine, CPU s): MAP pruning by points pruned 443: 1.3, 493: 1.6, 1328: 13.6, 1378: 15.9; a candidate on the cut's path, MAP list: 500: 0.00068 (exponent 2.00); ensemble list: 500: 0.00488; the ensemble list's pruning x6.3 a MAP list's at 500 rows (prune606); MAP refit of the four models 500: 95; NUTS (porosity, 128 + 128) 500: 234, 1500: 3606.
+**Components** (loaded machine, CPU s): MAP pruning by points pruned 443: 1.3, 493: 1.6, 1328: 13.6, 1378: 15.9; a candidate on the cut's path, MAP list: 500: 0.00068 (exponent 2.00); ensemble list: 500: 0.00488; a MAP list's candidates on BoTorch's own path (fast_map=0, every run since 2027-01-01): 14.75x the cut's decision (fits aside) at 430 porosity rows (the campaign's pair, y5/checks/local/cut_gpbo7), growing as the rows to the 1.84 (2.2 at the high end), gpbo7_score x0.25 (0.39); the ensemble list's pruning x6.3 a MAP list's at 500 rows (prune606); MAP refit of the four models 500: 95; NUTS (porosity, 128 + 128) 500: 234, 1500: 3606.
 
 | Lab | Method | Rows at 365 / 730 / 1,096 / 1,826 | CPU-h to 365 / 730 / 1,096 / 1,826 (hi) | CPU s a day at 1,826 | Wall to 1,826, hosted (links) | ORC 16 threads | ORC GPU |
 |---|---|---|---|---|---|---|---|
@@ -10,9 +10,9 @@ Written by `project_y5.py` from stage 0's hosted runs (measured: year 1 and the 
 | vertical | `random_filtered` | 384 / 1,240 / 2,098 / 3,810 | 0.7 / 8.9 / 24.0 / 92.5 (1 / 10 / 28 / 112) | 498 | 107 h (21), hi 128 h | 11 h (hi 17) | 5 h (hi 16) |
 | vertical | `tiered` | 61 / 197 / 333 / 605 | 0.2 / 0.4 / 0.6 / 1.6 (0 / 0 / 1 / 2) | 2 | 2 h (1), hi 3 h | 2 h (hi 2) | 2 h (hi 2) |
 | vertical | `expert` | 137 / 373 / 610 / 1,082 | 0.2 / 0.4 / 1.0 / 4.2 (0 / 0 / 1 / 7) | 2 | 5 h (1), hi 10 h | 4 h (hi 6) | 4 h (hi 6) |
-| vertical | `gpbo7` | 428 / 1,546 / 2,667 / 4,903 | 1.5 / 21.2 / 94.8 / 590.1 (2 / 40 / 223 / 1,658) | 4,055 | 673 h (132), hi 1,882 h | 63 h (hi 233) | 26 h (hi 210) |
+| vertical | `gpbo7` | 428 / 1,546 / 2,667 / 4,903 | 1.5 / 39.3 / 178.2 / 997.7 (2 / 77 / 460 / 3,359) | 6,362 | 1,132 h (222), hi 3,810 h | 106 h (hi 469) | 42 h (hi 422) |
 | vertical | `gpbo7_cal` | 411 / 1,647 / 2,886 / 5,358 | 2.5 / 40.7 / 201.5 / 1,331.7 (5 / 63 / 350 / 2,615) | 9,362 | 1,510 h (296), hi 2,968 h | 141 h (hi 368) | 56 h (hi 332) |
-| vertical | `gpbo7_score` | 404 / 1,402 / 2,403 / 4,399 | 0.7 / 9.8 / 38.0 / 212.9 (1 / 12 / 53 / 341) | 1,395 | 245 h (48), hi 388 h | 23 h (hi 49) | 10 h (hi 44) |
+| vertical | `gpbo7_score` | 404 / 1,402 / 2,403 / 4,399 | 0.7 / 10.4 / 41.6 / 219.0 (1 / 17 / 82 / 544) | 1,358 | 250 h (49), hi 617 h | 24 h (hi 77) | 10 h (hi 70) |
 | vertical | `gpbo7_ei` | 420 / 1,422 / 2,427 / 4,431 | 0.9 / 11.4 / 44.0 / 247.2 (1 / 18 / 88 / 620) | 1,623 | 280 h (55), hi 704 h | 27 h (hi 88) | 11 h (hi 79) |
 | vertical | `saasbo7` | 411 / 1,647 / 2,886 / 5,358 | 6.3 / 85.7 / 402.7 / 2,613.0 (21 / 214 / 1,144 / 8,479) | 18,303 | 2,963 h (581), hi 9,614 h | 277 h (hi 1,196) | 110 h (hi 1,079) |
 | vertical | `bofn7` | 483 / 1,831 / 3,183 / 5,879 | 16.9 / 233.9 / 952.2 / 4,856.0 (37 / 367 / 1,773 / 11,050) | 29,429 | 5,508 h (1080), hi 12,526 h | 518 h (hi 1,567) | 207 h (hi 1,414) |
@@ -22,9 +22,9 @@ Written by `project_y5.py` from stage 0's hosted runs (measured: year 1 and the 
 | conventional | `random_filtered` | 36 / 104 / 172 / 308 | 0.4 / 1.4 / 4.8 / 24.7 (0 / 2 / 7 / 38) | 156 | 31 h (6), hi 46 h | 3 h (hi 6) | 2 h (hi 6) |
 | conventional | `tiered` | 9 / 17 / 25 / 41 | 0.2 / 0.3 / 0.5 / 0.8 (0 / 0 / 0 / 1) | 2 | 1 h (1), hi 1 h | 1 h (hi 1) | 1 h (hi 1) |
 | conventional | `expert` | 89 / 213 / 337 / 585 | 0.2 / 0.3 / 0.6 / 1.5 (0 / 0 / 1 / 2) | 2 | 2 h (1), hi 2 h | 2 h (hi 2) | 2 h (hi 2) |
-| conventional | `gpbo7` | 55 / 145 / 235 / 415 | 0.3 / 0.7 / 1.2 / 2.9 (1 / 1 / 2 / 4) | 10 | 4 h (1), hi 5 h | 1 h (hi 2) | 1 h (hi 2) |
+| conventional | `gpbo7` | 55 / 145 / 235 / 415 | 0.3 / 1.4 / 4.0 / 17.5 (1 / 2 / 6 / 30) | 99 | 20 h (4), hi 36 h | 3 h (hi 5) | 2 h (hi 5) |
 | conventional | `gpbo7_cal` | 56 / 146 / 238 / 420 | 0.4 / 1.1 / 2.8 / 11.5 (1 / 2 / 4 / 21) | 65 | 15 h (3), hi 26 h | 2 h (hi 4) | 2 h (hi 4) |
-| conventional | `gpbo7_score` | 60 / 172 / 285 / 509 | 0.2 / 0.6 / 1.1 / 3.2 (0 / 1 / 1 / 4) | 12 | 4 h (1), hi 5 h | 1 h (hi 2) | 1 h (hi 2) |
+| conventional | `gpbo7_score` | 60 / 172 / 285 / 509 | 0.2 / 0.7 / 1.8 / 6.7 (0 / 1 / 3 / 13) | 33 | 10 h (2), hi 15 h | 2 h (hi 3) | 1 h (hi 2) |
 | conventional | `gpbo7_ei` | 58 / 162 / 266 / 474 | 0.3 / 0.6 / 1.1 / 2.9 (0 / 1 / 1 / 3) | 10 | 4 h (1), hi 4 h | 1 h (hi 1) | 1 h (hi 1) |
 | conventional | `saasbo7` | 56 / 156 / 257 / 458 | 0.7 / 2.6 / 8.3 / 41.5 (1 / 4 / 17 / 102) | 258 | 51 h (10), hi 117 h | 5 h (hi 16) | 3 h (hi 14) |
 | conventional | `bofn7` | 64 / 160 / 257 / 449 | 0.6 / 3.2 / 10.3 / 46.4 (1 / 4 / 17 / 90) | 265 | 56 h (11), hi 107 h | 6 h (hi 14) | 3 h (hi 13) |
@@ -41,9 +41,9 @@ Wall hours of one run from day 0 to each readout: **hosted** (one core, 4.5-hour
 | vertical | `random_filtered` | 1 (1) / 0 (1) / 0 (1) | 10 (15) / 2 (2) / 1 (2) | 31 (36) / 3 (5) / 2 (5) | 107 (128) / 11 (17) / 5 (16) |
 | vertical | `tiered` | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (3) / 2 (2) / 2 (2) |
 | vertical | `expert` | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (0) / 0 (0) | 2 (2) / 1 (1) / 1 (1) | 5 (10) / 4 (6) / 4 (6) |
-| vertical | `gpbo7` | 2 (3) / 1 (2) / 1 (2) | 26 (46) / 3 (8) / 2 (7) | 112 (255) / 11 (33) / 5 (30) | 673 (1,882) / 63 (233) / 26 (210) |
+| vertical | `gpbo7` | 2 (3) / 1 (2) / 1 (2) | 46 (92) / 5 (13) / 3 (12) | 204 (525) / 20 (66) / 9 (60) | 1,132 (3,810) / 106 (469) / 42 (422) |
 | vertical | `gpbo7_cal` | 3 (10) / 2 (5) / 2 (5) | 51 (76) / 6 (14) / 4 (13) | 230 (398) / 23 (53) / 10 (49) | 1,510 (2,968) / 141 (368) / 56 (332) |
-| vertical | `gpbo7_score` | 1 (2) / 0 (1) / 0 (1) | 15 (15) / 2 (3) / 1 (3) | 46 (61) / 5 (9) / 2 (8) | 245 (388) / 23 (49) / 10 (44) |
+| vertical | `gpbo7_score` | 1 (2) / 0 (1) / 0 (1) | 15 (20) / 2 (3) / 1 (3) | 51 (97) / 5 (13) / 2 (11) | 250 (617) / 24 (77) / 10 (70) |
 | vertical | `gpbo7_ei` | 2 (2) / 1 (1) / 1 (1) | 15 (20) / 2 (4) / 1 (3) | 51 (102) / 6 (13) / 3 (12) | 280 (704) / 27 (88) / 11 (79) |
 | vertical | `saasbo7` | 10 (26) / 5 (21) / 5 (21) | 102 (245) / 13 (48) / 8 (45) | 459 (1,300) / 46 (177) / 21 (162) | 2,963 (9,614) / 277 (1,196) / 110 (1,079) |
 | vertical | `bofn7` | 20 (46) / 13 (37) / 13 (37) | 265 (418) / 36 (83) / 22 (78) | 1,081 (2,009) / 111 (278) / 51 (254) | 5,508 (12,526) / 518 (1,567) / 207 (1,414) |
@@ -53,9 +53,9 @@ Wall hours of one run from day 0 to each readout: **hosted** (one core, 4.5-hour
 | conventional | `random_filtered` | 1 (1) / 0 (0) / 0 (0) | 2 (2) / 0 (1) / 0 (1) | 10 (10) / 1 (2) / 1 (2) | 31 (46) / 3 (6) / 2 (6) |
 | conventional | `tiered` | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 1 (1) / 1 (1) |
 | conventional | `expert` | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 2 (2) / 2 (2) |
-| conventional | `gpbo7` | 1 (1) / 0 (1) / 0 (1) | 1 (2) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) | 4 (5) / 1 (2) / 1 (2) |
+| conventional | `gpbo7` | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 0 (1) / 0 (1) | 5 (10) / 1 (2) / 1 (2) | 20 (36) / 3 (5) / 2 (5) |
 | conventional | `gpbo7_cal` | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 0 (1) | 3 (5) / 1 (1) / 1 (1) | 15 (26) / 2 (4) / 2 (4) |
-| conventional | `gpbo7_score` | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 0 (1) | 4 (5) / 1 (2) / 1 (2) |
+| conventional | `gpbo7_score` | 1 (1) / 0 (0) / 0 (0) | 1 (2) / 0 (1) / 0 (1) | 2 (3) / 1 (1) / 1 (1) | 10 (15) / 2 (3) / 1 (2) |
 | conventional | `gpbo7_ei` | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) | 4 (4) / 1 (1) / 1 (1) |
 | conventional | `saasbo7` | 1 (2) / 0 (1) / 0 (1) | 3 (5) / 1 (2) / 1 (2) | 10 (20) / 2 (4) / 1 (3) | 51 (117) / 5 (16) / 3 (14) |
 | conventional | `bofn7` | 1 (1) / 0 (1) / 0 (1) | 4 (5) / 1 (1) / 1 (1) | 15 (20) / 2 (3) / 1 (3) | 56 (107) / 6 (14) / 3 (13) |
@@ -72,9 +72,9 @@ Every method's lab fits each quantity's GP afresh on all its rows on 51 recommen
 | vertical | `random_filtered` | 7.3 (11) | 172.6 (507) | 92.5 (112) | 415.7 (805) |
 | vertical | `tiered` | 0.7 (1) | 0.7 (1) | 1.6 (2) | 1.6 (2) |
 | vertical | `expert` | 3.4 (6) | 4.1 (8) | 4.2 (7) | 5.0 (9) |
-| vertical | `gpbo7` | 7.8 (13) | 361.3 (1,595) | 590.1 (1,658) | 1,089.3 (3,549) |
+| vertical | `gpbo7` | 7.8 (13) | 361.3 (1,595) | 997.7 (3,359) | 1,375.9 (4,979) |
 | vertical | `gpbo7_cal` | 8.0 (12) | 465.8 (1,409) | 1,331.7 (2,615) | 1,964.3 (4,230) |
-| vertical | `gpbo7_score` | 7.6 (12) | 262.6 (756) | 212.9 (341) | 541.9 (1,164) |
+| vertical | `gpbo7_score` | 7.6 (12) | 262.6 (756) | 219.0 (544) | 496.0 (1,305) |
 | vertical | `gpbo7_ei` | 7.6 (13) | 269.1 (1,660) | 247.2 (620) | 595.5 (2,448) |
 | vertical | `saasbo7` | 8.0 (12) | 465.8 (1,409) | 2,613.0 (8,479) | 3,553.9 (10,855) |
 | vertical | `bofn7` | 8.3 (13) | 617.7 (1,908) | 4,856.0 (11,050) | 7,064.3 (14,846) |
@@ -84,9 +84,9 @@ Every method's lab fits each quantity's GP afresh on all its rows on 51 recommen
 | conventional | `random_filtered` | 0.1 (0) | 0.1 (0) | 24.7 (38) | 24.7 (38) |
 | conventional | `tiered` | 0.0 (0) | 0.0 (0) | 0.8 (1) | 0.8 (1) |
 | conventional | `expert` | 0.7 (1) | 0.7 (1) | 1.5 (2) | 1.5 (2) |
-| conventional | `gpbo7` | 0.2 (0) | 0.2 (0) | 2.9 (4) | 2.9 (4) |
+| conventional | `gpbo7` | 0.2 (0) | 0.2 (0) | 17.5 (30) | 17.5 (30) |
 | conventional | `gpbo7_cal` | 0.2 (1) | 0.2 (1) | 11.5 (21) | 11.5 (21) |
-| conventional | `gpbo7_score` | 0.4 (1) | 0.4 (1) | 3.2 (4) | 3.2 (4) |
+| conventional | `gpbo7_score` | 0.4 (1) | 0.4 (1) | 6.7 (13) | 6.7 (13) |
 | conventional | `gpbo7_ei` | 0.3 (1) | 0.3 (1) | 2.9 (3) | 2.9 (3) |
 | conventional | `saasbo7` | 0.3 (1) | 0.3 (1) | 41.5 (102) | 41.5 (102) |
 | conventional | `bofn7` | 0.3 (1) | 0.3 (1) | 46.4 (90) | 46.4 (90) |

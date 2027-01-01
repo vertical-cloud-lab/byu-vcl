@@ -1,0 +1,5 @@
+2027-01-01, Claude session runner (AMD EPYC 9V74, one thread), simulated. From vertical-lab/:
+ulimit -v 14680064; MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 python -P out/twin6/checks/pilot606/y5/prof/prof5y.py \
+  <checks606-state>/vertical_gpbo7_cal_s0.d365.ckpt.xz 900 out.json parts=acq kind=gpbo7 fast=0 ncand=256 nbot=256
+kind=gpbo7: the day-365 gpbo7_cal state with its porosity model refitted MAP (the four-MAP list of gpbo7), grown to 900
+porosity rows (797 strength and elongation); one pick's acquisition; 256 candidates in one call on BoTorch's own path.

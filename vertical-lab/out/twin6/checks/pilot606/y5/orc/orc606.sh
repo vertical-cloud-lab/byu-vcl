@@ -7,7 +7,8 @@
 #   bash orc606.sh setup COMMIT                   # worktree at COMMIT, the twin's env, the authors' pKGFN env
 #   bash orc606.sh timing [1|2]                   # the timing test: 1 = kernels and day-365 states, 2 = segments, profiles
 #   bash orc606.sh decide [CORES]                 # threads a method from the timing test (writes Y5/threads.json)
-#   bash orc606.sh submit [FIT_MAX] [NAMES]       # the campaign's runs: FIT_MAX gate (default), 1000 or 0
+#   bash orc606.sh submit [FIT_MAX] [NAMES]       # the campaign's runs: FIT_MAX gate (default), 1000 or 0 (FIT_EXACT=
+#                                                 # saasbo7 keeps saasbo7 exact beside 1000, if approx1 says so)
 #   bash orc606.sh submit-pkgfn [EFFORT] [SEEDS] [KAPPAS]     # the authors' pKGFN at the MS&T level (reduced, 0-19, 0,0.5,1)
 #   bash orc606.sh status                         # runs, links, held at the gate, queue, quota
 #   bash orc606.sh pack                           # tarball of everything the runs made, home paths and user scrubbed
@@ -16,14 +17,26 @@
 #
 # Settings (environment): Y5 (default ~/vcl_hpc/y5/<first 7 of COMMIT>), QOS (normal), CONSTRAINT (zen3), GPUS
 # (l40s:1 and a100:1 for the kernels), LINK_H (70: a link's hours; --time is LINK_H + 2), TWIN_PIN (off, as the
-# hosted runs), SELF_RESUBMIT (1). ORC's limits as last recorded here (2026-12-25): QOS normal 7 days, partition m12 3
-# days; `limits` reads them again and `submit` refuses a LINK_H that doesn't fit.
+# hosted runs), SELF_RESUBMIT (1), BIGMEM_GB (128), BIGMEM_PARTITION and BIGMEM_CONSTRAINT (unset: the runs and tasks
+# that need BIGMEM_GB of memory or more, saasbo7's 260G, gpbo7_cal's 132G and the prune comparison's PRUNECMP_MEM, 300G,
+# go where the others go; set them if `limits` shows the default nodes smaller), PRUNECMP_MEM (300G). ORC's limits as
+# last recorded here (2026-12-25): QOS normal 7 days, partition m12 3 days; `limits` reads them again and `submit`
+# refuses a LINK_H that doesn't fit.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cmd="${1:-}"; shift || true
 LINK_H="${LINK_H:-70}"
 QOS="${QOS-normal}"
 CONSTRAINT="${CONSTRAINT-zen3}"
+BIGMEM_GB="${BIGMEM_GB:-128}"
+bigmem_args() {   # bigmem_args SLURM_MEM: the partition and constraint for a job needing that much memory
+    local g="${1%G}"
+    if [ "${g%%.*}" -ge "$BIGMEM_GB" ] 2>/dev/null; then
+        echo "${BIGMEM_PARTITION:+--partition=$BIGMEM_PARTITION} --constraint=${BIGMEM_CONSTRAINT-$CONSTRAINT}"
+    else
+        echo "${CONSTRAINT:+--constraint=$CONSTRAINT}"
+    fi
+}
 y5_dir() {
     if [ -n "${Y5:-}" ]; then echo "$Y5"; return; fi
     local c; c="$(ls -1dt ~/vcl_hpc/y5/*/ 2>/dev/null | head -n 1 || true)"
@@ -93,6 +106,8 @@ timing)
         [ -z "$missing" ] || { echo "day-365 states missing for: $missing (submit phase 1 again for them; they resume)"; exit 1; }
         echo "segments: $(sub "$(idx '^segment ')" 24:00:00 16 56G ${QOS:+--qos=$QOS} ${CONSTRAINT:+--constraint=$CONSTRAINT})"
         echo "profiles: $(sub "$(idx '^prof ')" 24:00:00 16 36G ${QOS:+--qos=$QOS} ${CONSTRAINT:+--constraint=$CONSTRAINT})"
+        pm="${PRUNECMP_MEM:-300G}"
+        echo "prune606 against BoTorch's dense pruning: $(sub "$(idx '^prunecmp ')" 48:00:00 16 "$pm" ${QOS:+--qos=$QOS} $(bigmem_args "$pm"))"
     fi
     ;;
 decide)
@@ -144,13 +159,15 @@ for k in ("spec", "threads", "mem_kb", "slurm_mem", "cpus"):
         mkdir -p "$D"
         SB_TIME="$((${LINK_H%.*} + 2)):00:00"
         NAME="$name" SPEC="$R_SPEC" THREADS="$R_THREADS" MEM_KB="$R_MEM_KB" Y5="$Y5" LINK_H="$LINK_H" \
-        SB_TIME="$SB_TIME" SB_CPUS="$R_CPUS" SB_MEM="$R_SLURM_MEM" SB_QOS="$QOS" SB_CONSTRAINT="$CONSTRAINT" \
+        BM="$(bigmem_args "$R_SLURM_MEM")"
+        SB_TIME="$SB_TIME" SB_CPUS="$R_CPUS" SB_MEM="$R_SLURM_MEM" SB_QOS="$QOS" SB_PLACE="$BM" \
         SELF_RESUBMIT="${SELF_RESUBMIT:-1}" TWIN_PIN="${TWIN_PIN:-off}" \
             sbatch --job-name=y5-606 --comment="$name" --time="$SB_TIME" --cpus-per-task="$R_CPUS" --mem="$R_SLURM_MEM" \
-            ${QOS:+--qos=$QOS} ${CONSTRAINT:+--constraint=$CONSTRAINT} --output="$Y5/logs/%x_%j.out" --export=ALL \
+            ${QOS:+--qos=$QOS} $BM --output="$Y5/logs/%x_%j.out" --export=ALL \
             "$HERE/run606.sbatch" > /dev/null && n=$((n + 1))
-    done < <($PY out/twin6/checks/pilot606/y5/orc/orc606.py runs --fit-max "$FIT_MAX" ${ONLY:+--only "$ONLY"} $th --runs-dir "$Y5/runs")
-    echo "submitted $n link(s) (fit_max=$FIT_MAX)"
+    done < <($PY out/twin6/checks/pilot606/y5/orc/orc606.py runs --fit-max "$FIT_MAX" ${FIT_EXACT:+--exact "$FIT_EXACT"} \
+                 ${ONLY:+--only "$ONLY"} $th --runs-dir "$Y5/runs")
+    echo "submitted $n link(s) (fit_max=$FIT_MAX${FIT_EXACT:+, exact: $FIT_EXACT})"
     ;;
 submit-pkgfn)
     Y5="$(y5_dir)"; EFFORT="${1:-reduced}"; SEEDS="${2:-0-19}"; KAPPAS="${3:-0,0.5,1}"

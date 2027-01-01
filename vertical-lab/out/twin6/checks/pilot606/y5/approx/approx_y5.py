@@ -26,8 +26,15 @@ utility) and B at days 240 and 300 are reported beside it, not tested. Overall: 
 dispatch's ``fit_max`` becomes ``1000``, with the model-level audit of y5/README.md section 4 at each readout); ``harm``
 if any planner shows harm (``0``: every gated run carries on exact); otherwise ``inconclusive`` or ``incomplete``, which
 Sterling decides (more pairs, the model-level check), not an automatic fall-back to exact fits. Exit 0, 1, 2 and 3
-respectively. With 32 pairs a harmless cap passes all three planners 99 % of the time at a paired spread of 0.025,
+respectively (the three planners' verdict; ``saasbo7``'s is below). With 32 pairs a harmless cap passes all three planners 99 % of the time at a paired spread of 0.025,
 94 % at 0.03, 50 % at 0.045 and 19 % at 0.06 (simulated; equivalence, as first drafted: 98, 88, 20 and 1 %).
+
+**SAASBO** (added 2027-01-01, before any run; Sterling: ``fit_max=1000`` would also reach ``saasbo7``'s four NUTS
+fits, so test it): 32 more pairs, seeds 0-31, under the same rule and margin. Its outcome decides ``saasbo7`` alone
+and is left out of the overall verdict, which stays the three planners' (``OVERALL``): if ``saasbo7`` does not pass
+(harm or inconclusive), it runs with ``fit_max=0`` whatever the others' verdict (the dispatch's ``tuning`` gains
+``exact=saasbo7`` beside ``fit_max=1000``; stage2/jobs_s2.py ``FIT_EXACT``, y5/orc ``FIT_EXACT``); incomplete: rerun
+and read again. If the overall verdict is harm, every run, ``saasbo7``'s included, carries on exact anyway.
 
 **Why +-0.02.** Proposed before any run (Sterling to confirm): two thirds of the paired spread of B between any two
 automated methods in year 1 (0.029; y5/analysis/analysis_y5.md section 5), so an approximation that passes moves B by
@@ -45,7 +52,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PILOT = HERE.parents[1]
 MARGIN_B = 0.02
-PLAN = {"gpbo7": range(32), "gpbo7_cal": range(32), "bofn7": range(32)}   # 32 pairs each (y5/README.md section 4)
+PLAN = {"gpbo7": range(32), "gpbo7_cal": range(32), "bofn7": range(32),   # 32 pairs each (y5/README.md section 4)
+        "saasbo7": range(32)}                                             # added 2027-01-01 (module docstring)
+OVERALL = ("gpbo7", "gpbo7_cal", "bofn7")          # the campaign's fit_max; saasbo7's outcome decides saasbo7 alone
 CAPS = (100, 0)                                    # fit_max=100 against exact (review finding 2)
 NAME = re.compile(r"^vertical_(?P<pol>[a-z0-9_]+?)_s(?P<seed>\d+)_d365_fm(?P<m>\d+)$")
 T90 = {0.90: 1.645, 0.95: 1.96}
@@ -139,6 +148,22 @@ ACTION = {"pass": "passed: resume with tuning fit_max=1000 (the model-level audi
                           "fall-back to exact fits",
           "incomplete": "incomplete: a run is missing or failed; rerun it and read again"}
 EXIT = {"pass": 0, "harm": 1, "inconclusive": 2, "incomplete": 3}
+SAAS_ACTION = {"pass": "saasbo7 passed: it follows the campaign's fit_max",
+               "harm": "saasbo7 did not pass (harm): it runs with fit_max=0 (tuning exact=saasbo7 beside fit_max=1000)",
+               "inconclusive": "saasbo7 did not pass (inconclusive): it runs with fit_max=0 (tuning exact=saasbo7 beside "
+                               "fit_max=1000)",
+               "incomplete": "saasbo7 incomplete: rerun its missing runs and read again"}
+
+
+def overall_of(res):
+    """The campaign's verdict: the three planners' (``OVERALL``), not saasbo7's."""
+    return overall(res[p]["outcome"] for p in OVERALL if p in res)
+
+
+def exact_list(res):
+    """The methods to keep exact beside ``fit_max=1000``: saasbo7 unless it passed (module docstring)."""
+    r = res.get("saasbo7")
+    return ["saasbo7"] if r and r["outcome"] in ("harm", "inconclusive") else []
 
 
 def verdict(runs):
@@ -155,7 +180,8 @@ def verdict(runs):
         rr = [a["R365"] - b["R365"] for _, a, b in pairs if a["R365"] is not None and b["R365"] is not None]
         r_t = tost(rr, MARGIN_B)
         passed = bool(t and t["noninferior"] and not missing)
-        ok &= passed
+        if pol in OVERALL:                          # saasbo7's outcome decides saasbo7 alone
+            ok &= passed
         res[pol] = dict(pairs=len(pairs), missing=missing, B365=t, R365=r_t, passed=passed, outcome=outcome(t, missing),
                         B240=[round(a["B240"] - b["B240"], 4) for _, a, b in pairs
                               if a["B240"] is not None and b["B240"] is not None],
@@ -167,10 +193,13 @@ def verdict(runs):
 
 
 def report(ok, res):
-    o = overall(r["outcome"] for r in res.values())
+    o = overall_of(res)
     L = ["# approx1: the approximation's check (simulated)", "",
          f"**Verdict: {ACTION[o]}** (B at day 365, capped minus exact: pass if the one-sided 95 % lower bound is "
-         f"above -{MARGIN_B}, harm if the upper bound is below it)", "",
+         f"above -{MARGIN_B}, harm if the upper bound is below it; `gpbo7`, `gpbo7_cal` and `bofn7`)", ""]
+    if "saasbo7" in res:
+        L += [f"**SAASBO: {SAAS_ACTION[res['saasbo7']['outcome']]}.**", ""]
+    L += [
          "| Planner | Pairs | Missing | B at 365: mean [90 % interval] | R at 365: mean [90 % interval] | Outcome |",
          "|---|---|---|---|---|---|"]
     for pol, r in res.items():
@@ -194,12 +223,19 @@ def selftest():
                                          B240=base - 0.1, B300=base - 0.05, cpu_h=1.0)
     ok, res = verdict(runs)
     assert ok, res
+    assert overall_of(res) == "pass" and exact_list(res) == []
+    for s in PLAN["saasbo7"]:                                   # saasbo7 harmed alone: only saasbo7 goes exact
+        runs[("saasbo7", s, CAPS[0])]["B365"] -= 0.05
+    _, r4 = verdict(runs)
+    assert r4["saasbo7"]["outcome"] == "harm" and overall_of(r4) == "pass" and exact_list(r4) == ["saasbo7"]
+    for s in PLAN["saasbo7"]:
+        runs[("saasbo7", s, CAPS[0])]["B365"] += 0.05
     for s in PLAN["bofn7"]:
         runs[("bofn7", s, CAPS[0])]["B365"] -= 0.05            # a real shift: must fail
     ok2, _ = verdict(runs)
     assert not ok2
     _, res2 = verdict(runs)
-    assert res2["bofn7"]["outcome"] == "harm" and overall(r["outcome"] for r in res2.values()) == "harm"
+    assert res2["bofn7"]["outcome"] == "harm" and overall_of(res2) == "harm"
     del runs[("gpbo7", 3, 0)]
     _, res3 = verdict(runs)
     assert res3["gpbo7"]["missing"] == [3] and not res3["gpbo7"]["passed"] and res3["gpbo7"]["outcome"] == "incomplete"
@@ -223,9 +259,9 @@ def main(argv):
     runs = load(argv)
     ok, res = verdict(runs)
     out.mkdir(parents=True, exist_ok=True)
-    o = overall(r["outcome"] for r in res.values())
+    o = overall_of(res)
     (out / "approx_y5.json").write_text(json.dumps(dict(passed=ok, outcome=o, action=ACTION[o], margin_B=MARGIN_B,
-                                                        planners=res), indent=1))
+                                                        exact=exact_list(res), planners=res), indent=1))
     (out / "approx_y5.md").write_text(report(ok, res))
     print(report(ok, res))
     return EXIT[o]

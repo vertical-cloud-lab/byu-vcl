@@ -1,0 +1,7 @@
+2027-01-01, Claude session runner (AMD EPYC 9V74, one thread), simulated. From vertical-lab/:
+ulimit -v 14680064; MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 python -P out/twin6/checks/pilot606/y5/prof/prof5y.py \
+  <saasbo7_day0>/vertical_saasbo7_s0.ckpt.xz 700 out.json parts=acq lean=1 lean_check=1 ncand=8
+(the "kind" field in out.json is prof5y's default label; kind changes the models only for gpbo7, and "kinds" shows the
+save's four SAAS models). The save grown to 700 porosity rows; both prunings checked against BoTorch's dense
+prune_inferior_points: checked 2, differ 0, at 670 and 620 points. The comparison timing606.sbatch prunecmp runs at
+2,500 and 4,500 rows on ORC.

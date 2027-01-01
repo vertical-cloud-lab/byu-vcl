@@ -84,7 +84,7 @@ if [ "$rc" = 4 ]; then
 fi
 if [ "$rc" = 3 ] && [ "$gate" != True ] && [ "${SELF_RESUBMIT:-1}" = 1 ] && command -v sbatch > /dev/null; then
     sbatch --job-name="$SLURM_JOB_NAME" --comment="$NAME" --time="$SB_TIME" --cpus-per-task="$SB_CPUS" --mem="$SB_MEM" \
-        ${SB_QOS:+--qos="$SB_QOS"} ${SB_CONSTRAINT:+--constraint="$SB_CONSTRAINT"} --output="$Y5/logs/%x_%j.out" \
+        ${SB_QOS:+--qos="$SB_QOS"} ${SB_PLACE:-${SB_CONSTRAINT:+--constraint="$SB_CONSTRAINT"}} --output="$Y5/logs/%x_%j.out" \
         --export=ALL "$Y5/tree/vertical-lab/out/twin6/checks/pilot606/y5/orc/run606.sbatch" \
         && echo "$NAME: next link submitted" || echo "$NAME: could not resubmit; orc606.sh submit will"
 fi

@@ -1,0 +1,120 @@
+{
+ "state": "vertical_saasbo7_s0.ckpt.xz",
+ "N": 700,
+ "kind": "gpbo7_cal",
+ "pin": {
+  "pin": "off",
+  "late": false
+ },
+ "parts": [
+  "acq"
+ ],
+ "threads": 1,
+ "cpu": "AMD EPYC 9V74 80-Core Processor",
+ "clock": "cpu",
+ "load_s": 8.68,
+ "cond_s": {
+  "ys": 0.71,
+  "log_el": 0.74,
+  "log_por": 1.7,
+  "log_crack": 1.76
+ },
+ "rows": {
+  "ys": 620,
+  "log_el": 620,
+  "log_por": 700,
+  "log_crack": 700
+ },
+ "kinds": {
+  "ys": "SaasFullyBayesianSingleTaskGP",
+  "log_el": "SaasFullyBayesianSingleTaskGP",
+  "log_por": "SaasFullyBayesianSingleTaskGP",
+  "log_crack": "SaasFullyBayesianSingleTaskGP"
+ },
+ "gc": true,
+ "mem": {
+  "grown": {
+   "VmPeak": 3946.1,
+   "VmSize": 3766.7,
+   "VmHWM": 2013.9,
+   "VmRSS": 1729.4
+  },
+  "acq_built": {
+   "VmPeak": 6686.4,
+   "VmSize": 4127.4,
+   "VmHWM": 4651.1,
+   "VmRSS": 2092.2
+  },
+  "acq_botorch": {
+   "VmPeak": 6686.4,
+   "VmSize": 4568.1,
+   "VmHWM": 3195.1,
+   "VmRSS": 2534.1
+  },
+  "acq_fast": {
+   "VmPeak": 6845.4,
+   "VmSize": 4354.2,
+   "VmHWM": 4811.2,
+   "VmRSS": 2320.2
+  }
+ },
+ "acq_build_s": 59.7,
+ "prunes": [
+  {
+   "n_in": 670,
+   "n_out": 155,
+   "s": 16.129
+  },
+  {
+   "n_in": 620,
+   "n_out": 158,
+   "s": 14.214
+  },
+  {
+   "n_in": 670,
+   "n_out": 155,
+   "s": 16.465
+  },
+  {
+   "n_in": 620,
+   "n_out": 158,
+   "s": 14.648
+  }
+ ],
+ "prune606": {
+  "lean": 2,
+  "botorch": 0,
+  "all_infeasible": 0,
+  "symeig": 0,
+  "checked": 2,
+  "differ": 0,
+  "max_n": 670,
+  "lean_cpu_s": 28.534641993,
+  "check_cpu_s": 30.343387937000003,
+  "check_failed": 0,
+  "check_skipped_mem": 0
+ },
+ "n_base_kept": 160,
+ "n_pend": 2,
+ "chunk": 8,
+ "acq_botorch_per_cand_s": 1.05313,
+ "acq_botorch_n": 8,
+ "fast_engaged": true,
+ "fast_chunk": 64,
+ "acq_fast_per_cand_s": 0.07242,
+ "fast_stats": {
+  "fast": 1,
+  "slow": 1,
+  "fallback": 0,
+  "checked": 1,
+  "mismatch": 0,
+  "max_abs_obj": 0.0,
+  "max_rel_obj": 0.0,
+  "max_abs_samples": 1.4379343156178948e-06,
+  "map_dup": 0,
+  "map_nodup": 0,
+  "slow_cpu_s": 1.8454648499999848
+ },
+ "acq_fast_vs_botorch_max_abs": 4.1019632135430584e-11,
+ "total_cpu_s": 147.0
+}

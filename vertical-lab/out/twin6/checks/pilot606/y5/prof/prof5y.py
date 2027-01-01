@@ -17,7 +17,8 @@ Parts (each timed in process CPU seconds, one thread):
 * ``nuts``: the fully Bayesian porosity model's NUTS (``calib606.FitFB``: 128 warmup, 128 samples) at N rows, or at large
   N its potential's gradient alone (one leapfrog step), with the step count taken from a fit at small N;
 * ``acq``: building one pick's ``bo7.Acq`` (both prunings timed apart) and scoring candidates on BoTorch's path, then
-  on fast606's rows (when it applies), per candidate;
+  on fast606's rows (when it applies), per candidate (``ncand=K`` candidates, ``nbot=K`` of them on BoTorch's path:
+  by default all below 2,000 rows and 16 above; ``fast=0`` skips fast606's);
 * ``kind``: ``gpbo7_cal`` (the run's own models: porosity fully Bayesian) or ``gpbo7`` (the porosity model a MAP
   ``SingleTaskGP`` fitted by ``bo7.Fit`` on the run's real porosity rows, then grown like the others).
 * ``gc=1`` (default; 2027-01-01, y5/mem/mem_y5.md): a full collection of cyclic garbage after the models are grown and
@@ -309,8 +310,10 @@ if "acq" in PARTS:
     print("acq built", R["acq_build_s"], T, acq.n_base_kept, flush=True)
     U = rng.uniform(0.0, 1.0, (NCAND, dom.d))
     X = torch.as_tensor(U, dtype=torch.double)
-    # BoTorch's path, a few candidates (``Acq.chunk`` at a time, as the planner scores them)
-    nb = min(NCAND, 16 if N >= 2000 else NCAND)
+    # BoTorch's path, a few candidates (``Acq.chunk`` at a time, as the planner scores them); ``nbot=K`` (2027-01-01,
+    # ORC's timing test): K of them at any size, e.g. 256, one full call of a MAP list on BoTorch's own path
+    # (fast_map=0), so that a real call's memory is measured
+    nb = min(NCAND, int(kv["nbot"])) if "nbot" in kv else min(NCAND, 16 if N >= 2000 else NCAND)
     c0 = cpu()
     with torch.no_grad():
         vs = []

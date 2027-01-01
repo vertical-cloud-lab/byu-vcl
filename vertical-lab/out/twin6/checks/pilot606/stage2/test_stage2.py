@@ -21,12 +21,12 @@ def test_the_job_list_is_the_five_year_campaign():
     full = [j for j in S2.all_jobs("full") if j["group"] != "selftest"]
     cheap = [j for j in S2.all_jobs("cheaper") if j["group"] != "selftest"]
     names = [j["name"] for j in full]
-    assert len(names) == len(set(names)) == 1216
+    assert len(names) == len(set(names)) == 1280
     n = {}
     for j in full:
         n[j["group"]] = n.get(j["group"], 0) + 1
     assert n == {"wave1": 80, "conv": 360, "conv_screen": 112, "auto": 120, "auto_screen": 84, "orc": 268,
-                 "approx1": 192}
+                 "approx1": 256}
     assert sum(j["group"] == "wave1" for j in cheap) == 2 * (7 * 2 + 4 * 2 * 2)      # labs x (methods + screen cases) x seeds
     # every method, both labs, 32 seeds to day 1,826; the screen cases 16 seeds; approx1's runs are one year
     by = {}
@@ -48,6 +48,10 @@ def test_the_job_list_is_the_five_year_campaign():
     assert j["opts"]["keep"] == S2.KEEP5 == "120,240,365,730,1096" and j["opts"]["models"] == "30"
     assert j["mem_kb"] == S2.FB_KB and j["opts"]["prune"] == "1" and j["opts"]["fit_max"] == "0"   # 0 until approx1
     assert "keep" not in S2.by_name("vertical_bofn7_s2")["opts"]
+    # 2027-01-01: no MAP cut. Every run, hosted and ORC, every horizon, has fast_map=0 (the MAP lists on BoTorch's own
+    # path); fast606's cut serves only the lists with a fully Bayesian model
+    assert all(j["opts"]["fast_map"] == "0" and j["opts"]["fast"] == "1" for j in S2.all_jobs("full"))
+    assert all(o["opts"]["fast_map"] == "0" for o in S2.orc_jobs("full"))
 
 
 def test_the_gate_and_the_approximations_check(monkeypatch):
@@ -67,8 +71,24 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
     for j in a:
         pairs.setdefault((j["policy"], j["seed"]), set()).add(j["opts"]["fit_max"])
         assert j["lab"] == "vertical" and "gate_rows" not in j["opts"] and j["opts"]["prune"] == "1"
-    assert len(pairs) == 96 and all(v == {"100", "0"} for v in pairs.values())
-    assert {p for p, _ in pairs} == {"gpbo7", "gpbo7_cal", "bofn7"}
+    assert len(pairs) == 128 and all(v == {"100", "0"} for v in pairs.values())
+    assert {p for p, _ in pairs} == {"gpbo7", "gpbo7_cal", "bofn7", "saasbo7"}
+    # saasbo7's approx1 runs have a job and 14 GiB each (saasbo7_day0 needed 8.0 GB at 481 rows)
+    assert all(j["solo"] and j["mem_kb"] == S2.SOLO_KB for j in a if j["policy"] == "saasbo7")
+    # exact=saasbo7 (S2_FIT_EXACT): a method kept exact beside fit_max=1000, hosted and ORC, priced exact
+    monkeypatch.setattr(S2, "FIT_MODE", "1000")
+    monkeypatch.setattr(S2, "FIT_EXACT", ("saasbo7",))
+    assert S2.by_name("vertical_saasbo7_s0")["opts"]["fit_max"] == "0"
+    assert S2.by_name("conventional_saasbo7_s3")["opts"]["fit_max"] == "0"
+    assert S2.by_name("vertical_gpbo7_s0")["opts"]["fit_max"] == "1000"
+    O = {o["name"]: o for o in S2.orc_jobs("full")}
+    assert O["vertical_saasbo7_s2"]["opts"]["fit_max"] == "0" and O["vertical_gpbo7_s2"]["opts"]["fit_max"] == "1000"
+    p5 = S2.PRICE5[("vertical", "saasbo7")]
+    assert S2.price("vertical", "saasbo7")[1] == (p5.get("cpu_h_hi_exact") or p5["cpu_h_hi"])["1826"]
+    assert S2.price_hi_at("vertical", "saasbo7", 1826) == pytest.approx((p5.get("cpu_h_hi_exact")
+                                                                         or p5["cpu_h_hi"])["1826"])
+    monkeypatch.setattr(S2, "FIT_EXACT", ())
+    monkeypatch.setattr(S2, "FIT_MODE", "gate")
     # rule 9: capped fits in a campaign run before the check passed stop the chain; approx1's own don't
     ok = dict(lab="vertical", policy="gpbo7", state="stopped", day=420.0, cpu_h=0.1, peak_mb=10.0, cap_mb=3417.0,
               restarts=0, decisions={"flaime_al": {"decisions": 280, "day": 420.0}}, warnings={},
@@ -119,17 +139,25 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
 
 def test_packs_two_a_job_most_cpu_first_and_at_most_256():
     J = S2.select("full")
-    assert len(J) == 948 and not any(j["where"] == "orc" for j in J)
+    assert len(J) == 1012 and not any(j["where"] == "orc" for j in J)
     P = S2.packs(J)
     assert len(P) == S2.MAX_PACKS
     names = [m for p in P for m in p["members"].split()]
     solo = {j["name"] for j in J if j["solo"]}
-    # 2027-01-01 (y5/mem/mem_y5.md): the first wave's automated gpbo7_cal and saasbo7 have a job and 14 GiB each
-    assert solo == {f"vertical_{p}_s{s}" for p in ("gpbo7_cal", "saasbo7") for s in (0, 1)}
-    assert all(S2.by_name(n)["mem_kb"] == S2.SOLO_KB == 14 * 1048576 for n in solo)
-    assert S2.by_name("conventional_saasbo7_s0")["mem_kb"] == S2.FB_KB
-    assert {p["m1"] for p in P if not p["m2"]} == solo and all(p["members"] == p["m1"] for p in P if p["m1"] in solo)
-    assert len(names) == len(set(names)) == 2 * S2.MAX_PACKS - len(solo)
+    # 2027-01-01 (y5/mem/mem_y5.md): a job and 14 GiB each for the first wave's automated gpbo7_cal, gpbo7 (its screen
+    # cases too) and gpbo7_score (900 rows on BoTorch's own path needs 4.3 GB of the 5.7 GiB a packed run has), and for
+    # every hosted saasbo7 run of a year or more (saasbo7_day0 needed 8.0 GB at 481 rows)
+    first = {f"vertical_{p}_s{s}" for p in ("gpbo7_cal", "saasbo7", "gpbo7", "gpbo7_score") for s in (0, 1)}
+    first |= {f"vertical_gpbo7_{c}_s{s}" for c in ("right", "wrong") for s in (0, 1)}
+    saas = {j["name"] for j in J if j["policy"] == "saasbo7"}
+    assert len(saas) == 32 + 2 + 2 * 32 and solo == first | saas
+    assert all(S2.by_name(n)["mem_kb"] == S2.SOLO_KB == 14 * 1048576 for n in solo if "_fm" not in n)
+    assert S2.by_name("conventional_saasbo7_s0")["mem_kb"] == S2.SOLO_KB
+    assert S2.by_name("conventional_gpbo7_s0")["mem_kb"] == S2.MAP_KB and not S2.by_name("conventional_gpbo7_s0")["solo"]
+    alone = {p["m1"] for p in P if not p["m2"]}
+    assert alone <= solo and all(p["members"] == p["m1"] for p in P if p["m1"] in solo)
+    # at most 256 jobs a dispatch: the SOLO runs past the cap wait for the next one, like the others
+    assert len(names) == len(set(names)) == 2 * (S2.MAX_PACKS - len(alone)) + len(alone)
     assert P[0]["cpu_h"] >= P[-1]["cpu_h"] and all(p["sources"] == "" for p in P)
 
 
@@ -184,8 +212,8 @@ def test_the_ledger_counts_every_outcome_and_a_lost_run_as_missing(tmp_path):
     assert R["vertical_gpbo7_cal_s1"]["state"] == "refused"
     text, n = S2.summary(L, "full")
     assert n["done"] == 1 and n["stopped"] == 1 and n["failed"] == 1 and n["missing"] == 1
-    assert n["refused"] == 1 and n["restore-error"] == 1 and n["none"] == 948 - 6
-    assert "Missing (planned, nothing came back) | 1" in text and "Not started | 942" in text
+    assert n["refused"] == 1 and n["restore-error"] == 1 and n["none"] == 1012 - 6
+    assert "Missing (planned, nothing came back) | 1" in text and "Not started | 1006" in text
     # the next dispatch: the stopped, missing and unrestored runs carry on (from their last good save), and so does the
     # refused one (a pin refused it; its save is untouched: a corrected dispatch resumes it, a wrong one is refused
     # again); the done and failed ones wait (done for good, the failed for a person)
@@ -428,3 +456,40 @@ def test_rule_7_prices_the_lab_protocol_and_the_dispatch_branch(monkeypatch):
     exact = S2.price_hi_at("vertical", "random_uniform", 1826)
     assert exact == p5["cpu_h_hi_exact"]["1826"] and exact > 5 * capped
     assert S2.price("vertical", "gpbo7")[1] == S2.PRICE5[("vertical", "gpbo7")]["cpu_h_hi_exact"]["1826"]
+
+
+def test_blank_groups_fall_back_to_the_last_dispatch_or_are_refused(tmp_path):
+    """2027-01-01: the self-test resumed with groups blank planned the whole campaign (runs 53117259754 to 53129453063,
+    532 runs in tiny slices). Blank now means the groups the last dispatch named, kept in its ledger; a first dispatch
+    or a ledger without them is refused. ``all`` names every hosted group."""
+    assert S2.parse_groups("all") == S2.DEFAULT and S2.parse_groups("wave1, approx1") == ("wave1", "approx1")
+    assert S2.parse_groups("selftest,all")[0] == "selftest" and "orc" not in S2.parse_groups("all")
+    with pytest.raises(SystemExit):
+        S2.parse_groups("wave2")
+    with pytest.raises(SystemExit):
+        S2.groups_for((), None)                              # a first dispatch must name its groups
+    assert S2.groups_for((), None, planning=False) == ()     # the table of everything, for reading
+    L = S2.ledger(None, _records(tmp_path, "p001"), "1", [], "full", groups=("selftest",))
+    assert L["groups"] == ["selftest"] and S2.groups_for((), L) == ("selftest",)
+    lp = tmp_path / "L.json"
+    lp.write_text(json.dumps(L))
+    assert S2.groups_for(("wave1",), L) == ("wave1",)        # named groups are used as named
+    with pytest.raises(SystemExit):
+        S2.groups_for((), {"version": "full", "runs": {}})   # a ledger written before the rule keeps none
+    # a later dispatch with other groups: kept, and the change recorded; a blank one keeps the last
+    d2 = tmp_path / "second"
+    d2.mkdir()
+    L2 = S2.ledger(L, _records(d2, "p001"), "2", [], "full", groups=("wave1", "approx1"))
+    assert L2["groups"] == ["wave1", "approx1"] and L2["groups_history"] == [["2", ["wave1", "approx1"]]]
+    d3 = tmp_path / "third"
+    d3.mkdir()
+    L3 = S2.ledger(L2, _records(d3, "p001"), "3", [], "full")
+    assert S2.groups_for((), L3) == ("wave1", "approx1")
+    # through the command line, as the workflow calls it: names with a blank --groups on a self-test's ledger
+    import subprocess
+    out = subprocess.run([sys.executable, str(HERE / "jobs_s2.py"), "names", "--ledger", str(lp)],
+                         capture_output=True, text=True, check=True).stdout
+    assert all(n.startswith(("vertical_", "conventional_")) for n in json.loads(out))
+    assert {S2.by_name(n)["group"] for n in json.loads(out)} == {"selftest"}
+    r = subprocess.run([sys.executable, str(HERE / "jobs_s2.py"), "names"], capture_output=True, text=True)
+    assert r.returncode != 0 and "groups is blank" in r.stderr

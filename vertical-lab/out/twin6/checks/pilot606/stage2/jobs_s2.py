@@ -39,12 +39,18 @@ core (y5/README.md). Seeds 0 and 1 of every method, both labs, are the first wav
 **Groups.** ``wave1``: seeds 0 and 1 of every method in both labs, and of the screen cases; ``conv``: the conventional
 lab's seeds 2-31; ``conv_screen``: its screen cases' seeds 2-15; ``auto``: the automated lab's hosted methods, seeds
 2-31; ``auto_screen``: their screen cases' seeds 2-15; ``approx1``: the check of the approximation ``fit_max``
-(below), one year, automated lab; ``orc``: ORC's runs (never dispatched here; ``jobs_s2.py orc``); ``selftest``
-(only when named): two 20-day runs, to try the machinery. Empty groups: every hosted group (all but ``orc`` and
-``selftest``).
+(below), one year, automated lab, 32 pairs each of ``gpbo7``, ``gpbo7_cal``, ``bofn7`` and (since 2027-01-01)
+``saasbo7``; ``orc``: ORC's runs (never dispatched here; ``jobs_s2.py orc``); ``selftest``
+(only when named): two 20-day runs, to try the machinery. ``all``: every hosted group (all but ``orc`` and
+``selftest``). **Blank groups** (2027-01-01, ``groups_for``): on a resume, the groups the campaign's last dispatch
+named, which the ledger keeps (``groups``); a ledger without them, written before this rule, is refused, and so is a
+first dispatch with blank groups. Until then blank meant every hosted group, so a self-test resumed with blank groups
+planned the whole campaign (runs 53117259754 to 53129453063: 532 runs in tiny slices, none past day 31, none used).
 
-**Options every five-year run gets.** ``fast`` from the dispatch (``S2_FAST``, 1 by default: fast606's cut, for MAP
-lists too since five years); ``prune=1`` (prune606, exact); ``node_cap=0`` (``pkgfn3_ga``'s network nodes keep every
+**Options every five-year run gets.** ``fast`` from the dispatch (``S2_FAST``, 1 by default: fast606's cut for the
+lists with a fully Bayesian model, as stage 0 adopted it); ``fast_map=0`` in every run of the job list, hosted and ORC
+(2027-01-01: standard BO and the other MAP planners on BoTorch's own path, no MAP cut; Sterling wants no shortcuts and
+has put no limit on budget; the cut stays in ``twin/opt/fast606.py`` but no run uses it); ``prune=1`` (prune606, exact); ``node_cap=0`` (``pkgfn3_ga``'s network nodes keep every
 row, as every other planner's models do: at round 3's 300-row cap a node stops learning for good, review finding 3);
 ``fit_max``: ``0`` while the dispatch says ``gate``,
 then the dispatch's choice (fitcap606's ``1000``, the labeled approximation, or ``0``); ``models=30``;
@@ -57,7 +63,9 @@ recommendation and repeat fits use), has 900 rows (the planners' models about da
 ``random_uniform``; the conventional lab never: about 650 rows at most by day 1,826; refits at 10 % growth, 5 % for
 porosity, keep every fit before it under 1,000 rows), and waits there (not planned again). Once ``approx1`` has been
 read: ``1000`` if it passed (they carry on with the cap, every fit in the process: planners' and protocol's alike),
-``0`` if it showed harm (they carry on exact, which they have been from day 0). Until 2027-01-01 only the automated
+``0`` if it showed harm (they carry on exact, which they have been from day 0). ``exact=saasbo7`` in the dispatch's
+``tuning`` (``S2_FIT_EXACT``, 2027-01-01) keeps ``saasbo7`` exact beside ``1000``, if its own 32 pairs in approx1 do
+not pass. Until 2027-01-01 only the automated
 model-based runs were gated, with ``fit_max=1000``: fitcap606 caps every fit in a process, so the protocol's fits in
 ungated runs (their lab's protocol fits pass 1,000 rows in years 2-5, whatever the planner) would have been capped before
 approx1 was read (the review of 2027-01-01, finding 1).
@@ -65,8 +73,11 @@ approx1 was read (the review of 2027-01-01, finding 1).
 **Packs.** Two runs a job, one per physical core of a hosted runner (4 vCPUs on 2 cores, 16 GB), as in stage 0: the
 runs with the most CPU left first, two of the same lab and method together where they can be. At most 256 packs a
 dispatch (GitHub's limit on a matrix); the rest wait for the next dispatch. ``SOLO`` runs (2027-01-01, y5/mem/mem_y5.md)
-have a job to themselves and a 14 GiB cap (``SOLO_KB``): the first wave's automated ``gpbo7_cal`` and ``saasbo7``,
-whose decisions between day 365 and the gate need more than half a runner.
+have a job to themselves and a 14 GiB cap (``SOLO_KB``): the first wave's automated ``gpbo7_cal``, whose decisions
+between day 365 and the gate need more than half a runner, its automated ``gpbo7`` and ``gpbo7_score``, whose
+candidates on BoTorch's own path (``fast_map=0``) need 4.3 GB at 900 rows, and every hosted ``saasbo7`` run, in both labs, five-year
+and ``approx1`` alike (``SOLO_POL``; Sterling, 2027-01-01: SAASBO gets as much memory as it needs): automated
+``saasbo7`` seed 0 reached 8.0 GB of address space at 395 rows on day 339 (checks606 ``saasbo7_day0``).
 
 **Memory** (pilot606's ``gc`` and ``mem_stop``, both on in every run). A run that has needed more than 85 % of its cap
 stops and saves at a day's boundary, at the gate with ``gate_why: memory``, rather than raise on a later, larger day. It
@@ -122,9 +133,15 @@ GATE_ROWS = 900                                      # the gate: a run stops whe
 MAP_KB, FB_KB = 6000000, 8000000                     # a run's address-space cap (two runs share a 16 GB runner)
 BIG_KB = ("gpbo7_cal", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
 SLOTS = 2
-# five years (2027-01-01, y5/mem/mem_y5.md): runs with a hosted job to themselves and SOLO_KB, the first wave's automated
-# gpbo7_cal and saasbo7 (their decisions at 900 rows need more than FB_KB; the gate is hosted's last day for them)
-SOLO = (("vertical", "gpbo7_cal"), ("vertical", "saasbo7"))
+# five years (2027-01-01, y5/mem/mem_y5.md): runs with a hosted job to themselves and SOLO_KB: the first wave's automated
+# gpbo7_cal (its decisions at 900 rows need more than FB_KB; the gate is hosted's last day for it), and every hosted
+# run of the methods in SOLO_POL, whatever the lab or horizon (saasbo7: 8.0 GB at 395 rows, checks606 saasbo7_day0,
+# and a hosted runner has 16 GB; a run that still needs more stops at 85 % of the cap and carries on at ORC)
+# and the first wave's automated gpbo7 and gpbo7_score, on BoTorch's own path since fast_map=0: one pick's 256
+# candidates at 900 rows peaked at 4.34 GB of address space in a fresh process (y5/mem/runs/map900_botorch), 74 % of
+# MAP_KB before the rest of a run's process, against mem_stop's 85 % (gpbo7_ei's qLogEI is unchanged: no baseline)
+SOLO = (("vertical", "gpbo7_cal"), ("vertical", "saasbo7"), ("vertical", "gpbo7"), ("vertical", "gpbo7_score"))
+SOLO_POL = ("saasbo7",)
 SOLO_KB = 14 * 1048576
 MAX_PACKS = 256
 MODELS_EVERY = 30
@@ -139,6 +156,17 @@ FIT_MODE = os.environ.get("S2_FIT_MAX", "gate")
 if FIT_MODE not in ("gate", "1000", "0"):
     raise SystemExit(f"S2_FIT_MAX={FIT_MODE}: gate, 1000 or 0")
 FITCAP_OK = FIT_MODE == "1000"
+# methods kept exact beside fit_max=1000 (the dispatch's ``tuning`` exact=..., S2_FIT_EXACT; 2027-01-01): approx1 tests
+# saasbo7 on its own, and if it does not pass it runs with fit_max=0 whatever the others' verdict (y5/approx/approx_y5.py)
+FIT_EXACT = tuple(x for x in os.environ.get("S2_FIT_EXACT", "").split(",") if x)
+if any(x not in ("gpbo7", "gpbo7_cal", "gpbo7_score", "gpbo7_ei", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga",
+                 "random_filtered", "random_uniform", "tiered", "expert") for x in FIT_EXACT):
+    raise SystemExit(f"S2_FIT_EXACT={','.join(FIT_EXACT)}: methods of the twin")
+
+
+def fit_max_of(pol):
+    """A five-year run's fit_max: 1000 once approx1 passed (the dispatch's fit_max), unless its method is kept exact."""
+    return FIT_MAX if FIT_MODE == "1000" and pol not in FIT_EXACT else 0
 
 # year 1's prices (plan/costs_s0.json, written by plan/reprice_s0.py): a run's year-1 CPU-h, mean and high end
 _COSTS = json.loads((PILOT / "plan" / "costs_s0.json").read_text())["year1"]
@@ -168,12 +196,12 @@ def arms(version):
     return TWIN12 if version == "full" else CORE7
 
 
-def _branch(p5, key):
+def _branch(p5, key, pol=None):
     """costs_y5.json's prices for the dispatch's branch: every fit exact once approx1 has sent the runs to
     ``fit_max=0`` (``cpu_h_exact``: the planner's fits and the lab's own protocol fits on all rows, review finding 4),
-    else every fit on at most 1,000 rows (``cpu_h``; while the gate holds the runs stop at 900 rows, where the two
-    agree)."""
-    return p5.get(key + "_exact") or p5[key] if FIT_MODE == "0" else p5[key]
+    or for a method kept exact (``FIT_EXACT``), else every fit on at most 1,000 rows (``cpu_h``; while the gate holds
+    the runs stop at 900 rows, where the two agree)."""
+    return p5.get(key + "_exact") or p5[key] if FIT_MODE == "0" or pol in FIT_EXACT else p5[key]
 
 
 def price(lab, pol, days=DAYS):
@@ -181,7 +209,7 @@ def price(lab, pol, days=DAYS):
     p5 = PRICE5.get((lab, pol))
     if p5 and days > YEAR1:
         d = str(min(READOUTS, key=lambda r: abs(r - days)))
-        return _branch(p5, "cpu_h")[d], _branch(p5, "cpu_h_hi")[d]
+        return _branch(p5, "cpu_h", pol)[d], _branch(p5, "cpu_h_hi", pol)[d]
     h, hi = PRICE.get((lab, pol), (0.05, 0.1))
     return h, hi
 
@@ -195,11 +223,14 @@ def gated(lab, pol):
 
 def _job(group, lab, pol, seed, days=DAYS, extra=None, screen=None, where="hosted"):
     name = f"{lab}_{pol}" + (f"_{screen}" if screen else "") + f"_s{seed}" + (f"_d{days}" if days != DAYS else "")
-    opts = {"name": name, "fast": "1" if FAST else "0", "models": str(MODELS_EVERY if days >= 60 else 10)}
+    # fast_map=0 (2027-01-01): every run, every horizon, hosted and ORC: the MAP lists (gpbo7, gpbo7_score) on
+    # BoTorch's own path; fast606's cut serves only the lists with a fully Bayesian model (gpbo7_cal, saasbo7)
+    opts = {"name": name, "fast": "1" if FAST else "0", "fast_map": "0",
+            "models": str(MODELS_EVERY if days >= 60 else 10)}
     if days == DAYS:
         # node_cap=0: net3's network nodes (pkgfn3_ga) keep every row, as every other planner's models do (review
         # finding 3: at the old 300-row cap a node stops learning for good, about day 300 in the automated lab)
-        opts.update(prune="1", fit_max=str(FIT_MAX) if FIT_MODE == "1000" else "0", node_cap="0")
+        opts.update(prune="1", fit_max=str(fit_max_of(pol)), node_cap="0")
         if seed <= 1:
             opts["keep"] = KEEP5
         if gated(lab, pol):
@@ -213,7 +244,7 @@ def _job(group, lab, pol, seed, days=DAYS, extra=None, screen=None, where="hoste
         h, hi = PRICE.get((lab, pol), (0.05, 0.1))
     else:
         h, hi = 0.02, 0.05
-    solo = days == DAYS and where == "hosted" and (lab, pol) in SOLO
+    solo = where == "hosted" and ((days == DAYS and (lab, pol) in SOLO) or (pol in SOLO_POL and days >= YEAR1))
     return dict(name=name, group=group, lab=lab, policy=pol, seed=int(seed), days=int(days), opts=opts,
                 mem_kb=SOLO_KB if solo else (FB_KB if pol in BIG_KB else MAP_KB), solo=solo, cpu_h=h, cpu_h_hi=hi,
                 screen=screen, where=where)
@@ -255,7 +286,9 @@ def all_jobs(version="full"):
     # against the same year exact, 32 pairs for each planner: as first drafted (fit_max=150; 16, 16 and 4 pairs, all
     # three to pass) the check passed a harmless cap 3-7 % of the time at a paired sd of 0.025-0.029; now 94 % at 0.03
     # (one-sided non-inferiority, y5/approx/approx_y5.py)
-    for pol, seeds in (("gpbo7", range(32)), ("gpbo7_cal", range(32)), ("bofn7", range(32))):
+    # saasbo7 added 2027-01-01 (Sterling: fit_max=1000 would also reach its four NUTS fits): 32 pairs under the same
+    # rule; if it does not pass, saasbo7 runs with fit_max=0 whatever the others' verdict (y5/approx/approx_y5.py)
+    for pol, seeds in (("gpbo7", range(32)), ("gpbo7_cal", range(32)), ("bofn7", range(32)), ("saasbo7", range(32))):
         for s in seeds:
             for m in (FIT_MAX_CHECK, 0):
                 j = _job("approx1", "vertical", pol, s, days=YEAR1, extra={"fit_max": str(m), "prune": "1"})
@@ -505,7 +538,7 @@ def _older_source(r, bad):
     return None
 
 
-def ledger(old, rec_dir, run_id, planned, version, fresh=(), commit=None, ack=()):
+def ledger(old, rec_dir, run_id, planned, version, fresh=(), commit=None, ack=(), groups=()):
     """The new ledger: the old one, with every run this dispatch planned updated from the records that came back.
     A planned run with no record at all is ``missing`` (GitHub lost its job or runner) and keeps its last good source.
     ``commit``: the code the campaign runs (the first dispatch's, kept; a change is recorded). ``ack``: runs whose
@@ -516,6 +549,10 @@ def ledger(old, rec_dir, run_id, planned, version, fresh=(), commit=None, ack=()
         raise SystemExit(f"ledger version {L['version']} is not {version}")
     L["version"] = version
     L["dispatches"] = list(L.get("dispatches") or []) + [str(run_id)]
+    if groups:                                           # what a blank resume falls back to (groups_for)
+        if L.get("groups") and list(L["groups"]) != list(groups):
+            L.setdefault("groups_history", []).append([str(run_id), list(groups)])
+        L["groups"] = list(groups)
     if commit:
         if L.get("commit") not in (None, commit):
             L.setdefault("commits", []).append([str(run_id), commit])
@@ -718,7 +755,7 @@ def price_hi_at(lab, pol, day, horizon=DAYS):
     p5 = PRICE5.get((lab, pol))
     if not p5:
         return hi1 * day / YEAR1
-    pts = [(YEAR1, hi1)] + [(r, _branch(p5, "cpu_h_hi")[str(r)]) for r in READOUTS if r > YEAR1]
+    pts = [(YEAR1, hi1)] + [(r, _branch(p5, "cpu_h_hi", pol)[str(r)]) for r in READOUTS if r > YEAR1]
     for (d0, v0), (d1, v1) in zip(pts, pts[1:]):
         if day <= d1:
             return v0 + (v1 - v0) * (day - d0) / (d1 - d0)
@@ -769,8 +806,11 @@ def progress(old, new):
 
 
 # ORC's resources a run, by planner (y5/cost/costs_y5.json has the basis): address space at about 4,800 aluminum rows,
-# and threads (BLAS and JAX) for the n^3 work, which threads well at these sizes
-ORC_MEM_GB = {"gpbo7": 12, "gpbo7_score": 8, "gpbo7_ei": 12, "gpbo7_cal": 24, "saasbo7": 48, "bofn7": 16,
+# and threads (BLAS and JAX) for the n^3 work, which threads well at these sizes. Memory raised 2027-01-01
+# (y5/mem/mem_y5.md; Sterling: SAASBO gets as much RAM as it needs): saasbo7 256 GB, gpbo7_cal 128 GB, the MAP lists on
+# BoTorch's own path (fast_map=0) 64 GB; the timing test's profiles and prune comparison measure them at 2,500 and
+# 4,500 rows before any run depends on them, and $Y5/mem.json raises a cap without a commit (y5/orc/orc606.py)
+ORC_MEM_GB = {"gpbo7": 64, "gpbo7_score": 64, "gpbo7_ei": 32, "gpbo7_cal": 128, "saasbo7": 256, "bofn7": 16,
               "bofn7_noreuse": 16, "pkgfn3_ga": 16}
 ORC_CPUS = {"gpbo7": 8, "gpbo7_score": 8, "gpbo7_ei": 8, "gpbo7_cal": 16, "saasbo7": 16, "bofn7": 16,
             "bofn7_noreuse": 16, "pkgfn3_ga": 16}
@@ -788,8 +828,8 @@ def orc_jobs(version="full"):
                         screen=j["screen"], opts=dict(j["opts"]), mem_gb=ORC_MEM_GB.get(j["policy"], 8),
                         cpus=ORC_CPUS.get(j["policy"], 4), gpu=False, est_cpu_h=round(j["cpu_h"], 1),
                         est_cpu_h_hi=round(j["cpu_h_hi"], 1),
-                        est_cpu_h_by_day={d: round(v, 1) for d, v in ((_branch(p5, "cpu_h") if p5 else None)
-                                                                      or {}).items()}))
+                        est_cpu_h_by_day={d: round(v, 1) for d, v in ((_branch(p5, "cpu_h", j["policy"]) if p5
+                                                                       else None) or {}).items()}))
     return out
 
 
@@ -803,16 +843,50 @@ def _args(argv):
     return kv, pos
 
 
+def parse_groups(text):
+    """Named groups, comma-separated; ``all`` is every hosted group (``DEFAULT``)."""
+    out = []
+    for g in (x.strip() for x in (text or "").split(",")):
+        if not g:
+            continue
+        if g == "all":
+            out += [x for x in DEFAULT if x not in out]
+        elif g not in GROUPS:
+            raise SystemExit(f"unknown group {g}: {GROUPS} or all")
+        elif g not in out:
+            out.append(g)
+    return tuple(out)
+
+
+def groups_for(groups, L, planning=True):
+    """The groups a command works on (2027-01-01). Named: as named. Blank: the groups the campaign's last dispatch named,
+    kept in its ledger (``L["groups"]``); refused when the ledger has none (written before this rule) and, for the
+    planning commands, when there is no ledger (a first dispatch must name its groups, ``all`` for every hosted one).
+    Blank used to mean every hosted group, so a self-test resumed with blank groups planned the whole campaign."""
+    if groups:
+        return groups
+    if L is not None:
+        kept = tuple(L.get("groups") or ())
+        if kept:
+            return kept
+        raise SystemExit("groups is blank and the previous dispatch's ledger keeps no groups (written before "
+                         "2027-01-01): name the groups (all for every hosted group)")
+    if planning:
+        raise SystemExit("groups is blank on a first dispatch: name the groups (all for every hosted group)")
+    return ()
+
+
 def main(argv):
     cmd = argv[0] if argv else ""
     kv, pos = _args(argv[1:])
     version = kv.get("version") or "full"
-    groups = tuple(g for g in (kv.get("groups") or "").split(",") if g)
-    for g in groups:
-        if g not in GROUPS:
-            raise SystemExit(f"unknown group {g}: {GROUPS}")
+    groups = parse_groups(kv.get("groups"))
     only = tuple(x for x in (kv.get("only") or "").split(",") if x)
     L = _load_ledger(kv.get("ledger"))
+    if cmd in ("packs", "names"):
+        groups = groups_for(groups, L)
+    elif cmd == "table":
+        groups = groups_for(groups, L, planning=False)
     fresh = fresh_names(tuple(x for x in (kv.get("fresh") or "").split(",") if x), L)
     if cmd == "packs":
         print(json.dumps(packs(select(version, groups, only, L, fresh), L, fresh)))
@@ -857,14 +931,18 @@ def main(argv):
     elif cmd == "ledger":
         old = _load_ledger(pos[0])
         planned = json.loads(Path(pos[3]).read_text())
+        # the groups this dispatch planned, kept for the next one (groups_for): --groups, else the workflow's
+        # RUN_GROUPS (the ledger step's environment), else the previous ledger's; the plan step refused a blank one
+        # that had none
+        g = groups or parse_groups(os.environ.get("RUN_GROUPS", "")) or tuple((old or {}).get("groups") or ())
         new = ledger(old, pos[1], pos[2], planned, version, fresh_names(
             tuple(x for x in (kv.get("fresh") or "").split(",") if x), old), commit=kv.get("commit") or None,
-            ack=tuple(x for x in (kv.get("ack") or "").split(",") if x))
+            ack=tuple(x for x in (kv.get("ack") or "").split(",") if x), groups=g)
         Path(pos[4]).write_text(json.dumps(new, indent=1, default=str))
         print("ledger", pos[4], len(new["runs"]), "runs")
     elif cmd == "summary":
         L2 = json.loads(Path(pos[0]).read_text())
-        text, _ = summary(L2, kv.get("version"), groups)
+        text, _ = summary(L2, kv.get("version"), groups or tuple(L2.get("groups") or ()))
         print(text)
     elif cmd == "verdict":
         L2 = json.loads(Path(pos[0]).read_text())

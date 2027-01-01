@@ -1,0 +1,74 @@
+{
+ "state": "vertical_gpbo7_cal_s0.d365.ckpt.xz",
+ "N": 900,
+ "kind": "gpbo7",
+ "pin": {
+  "pin": "off",
+  "late": false
+ },
+ "parts": [
+  "acq"
+ ],
+ "threads": 1,
+ "cpu": "AMD EPYC 9V74 80-Core Processor",
+ "clock": "cpu",
+ "load_s": 2.87,
+ "cond_s": {
+  "ys": 0.31,
+  "log_el": 0.35,
+  "log_por": 0.6,
+  "log_crack": 0.75
+ },
+ "rows": {
+  "ys": 797,
+  "log_el": 797,
+  "log_por": 900,
+  "log_crack": 900
+ },
+ "kinds": {
+  "ys": "SingleTaskGP",
+  "log_el": "SingleTaskGP",
+  "log_por": "SingleTaskGP",
+  "log_crack": "SingleTaskGP"
+ },
+ "gc": true,
+ "mem": {
+  "grown": {
+   "VmPeak": 2813.4,
+   "VmSize": 2652.3,
+   "VmHWM": 1222.7,
+   "VmRSS": 1062.2
+  },
+  "acq_built": {
+   "VmPeak": 3014.8,
+   "VmSize": 2780.0,
+   "VmHWM": 1425.7,
+   "VmRSS": 1192.0
+  },
+  "acq_botorch": {
+   "VmPeak": 4336.6,
+   "VmSize": 3809.2,
+   "VmHWM": 2748.2,
+   "VmRSS": 2221.1
+  }
+ },
+ "acq_build_s": 2.4,
+ "prunes": [
+  {
+   "n_in": 847,
+   "n_out": 146,
+   "s": 1.284
+  },
+  {
+   "n_in": 797,
+   "n_out": 146,
+   "s": 1.067
+  }
+ ],
+ "n_base_kept": 149,
+ "n_pend": 3,
+ "chunk": 256,
+ "acq_botorch_per_cand_s": 0.03063,
+ "acq_botorch_n": 256,
+ "total_cpu_s": 22.3
+}

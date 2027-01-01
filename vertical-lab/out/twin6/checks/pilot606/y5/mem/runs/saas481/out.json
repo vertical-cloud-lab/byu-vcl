@@ -1,0 +1,110 @@
+{
+ "state": "vertical_saasbo7_s0.ckpt.xz",
+ "N": 481,
+ "kind": "gpbo7_cal",
+ "pin": {
+  "pin": "off",
+  "late": false
+ },
+ "parts": [
+  "acq"
+ ],
+ "threads": 1,
+ "cpu": "AMD EPYC 9V74 80-Core Processor",
+ "clock": "cpu",
+ "load_s": 7.24,
+ "cond_s": {
+  "ys": 0.36,
+  "log_el": 0.37,
+  "log_por": 0.6,
+  "log_crack": 0.6
+ },
+ "rows": {
+  "ys": 426,
+  "log_el": 426,
+  "log_por": 481,
+  "log_crack": 481
+ },
+ "kinds": {
+  "ys": "SaasFullyBayesianSingleTaskGP",
+  "log_el": "SaasFullyBayesianSingleTaskGP",
+  "log_por": "SaasFullyBayesianSingleTaskGP",
+  "log_crack": "SaasFullyBayesianSingleTaskGP"
+ },
+ "gc": true,
+ "mem": {
+  "grown": {
+   "VmPeak": 3606.1,
+   "VmSize": 3599.6,
+   "VmHWM": 2014.8,
+   "VmRSS": 1561.1
+  },
+  "acq_built": {
+   "VmPeak": 5668.9,
+   "VmSize": 3980.1,
+   "VmHWM": 3632.6,
+   "VmRSS": 1944.1
+  },
+  "acq_botorch": {
+   "VmPeak": 5668.9,
+   "VmSize": 4187.2,
+   "VmHWM": 2596.7,
+   "VmRSS": 2152.2
+  },
+  "acq_fast": {
+   "VmPeak": 5668.9,
+   "VmSize": 4008.7,
+   "VmHWM": 2642.7,
+   "VmRSS": 1973.8
+  }
+ },
+ "acq_build_s": 21.19,
+ "prunes": [
+  {
+   "n_in": 476,
+   "n_out": 169,
+   "s": 6.073
+  },
+  {
+   "n_in": 426,
+   "n_out": 168,
+   "s": 4.865
+  }
+ ],
+ "prune606": {
+  "lean": 2,
+  "botorch": 0,
+  "all_infeasible": 0,
+  "symeig": 0,
+  "checked": 2,
+  "differ": 0,
+  "max_n": 476,
+  "lean_cpu_s": 9.945942003,
+  "check_cpu_s": 10.938336131000003,
+  "check_failed": 0,
+  "check_skipped_mem": 0
+ },
+ "n_base_kept": 170,
+ "n_pend": 2,
+ "chunk": 8,
+ "acq_botorch_per_cand_s": 0.48556,
+ "acq_botorch_n": 64,
+ "fast_engaged": true,
+ "fast_chunk": 64,
+ "acq_fast_per_cand_s": 0.00457,
+ "fast_stats": {
+  "fast": 1,
+  "slow": 1,
+  "fallback": 0,
+  "checked": 1,
+  "mismatch": 0,
+  "max_abs_obj": 0.0,
+  "max_rel_obj": 0.0,
+  "max_abs_samples": 1.797472705789005e-05,
+  "map_dup": 0,
+  "map_nodup": 0,
+  "slow_cpu_s": 0.5397600279999892
+ },
+ "acq_fast_vs_botorch_max_abs": 7.334932661251514e-11,
+ "total_cpu_s": 74.0
+}

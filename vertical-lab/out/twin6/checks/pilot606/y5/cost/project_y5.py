@@ -29,6 +29,15 @@ CPU at 550-2,000 rows exact and 550-4,000 with ``fit_max=1000`` is measured in `
 (``protofit_y5.py``), and a protocol day is stage 0's scaled by that law. ``BASE`` (the lab's own CPU a day at the end
 of year 1) already holds the protocol at year 1's sizes, which is taken out of it first.
 
+**No MAP cut** (2027-01-01: every run has ``fast_map=0``). The MAP lists (``gpbo7``, ``gpbo7_score``) score their
+candidates on BoTorch's own path, whose cost a candidate grows as about the rows squared: ``BT_MAP`` below, calibrated on
+the campaign's own pair (y5/checks/local/cut_gpbo7: automated ``gpbo7`` seed 0 to day 365 with and without the cut,
+41.3 s against 2.8 s of planner time a decision at 400-460 porosity rows, exponent 2.1 over 250-460 rows) and checked
+at 900 rows (y5/mem/runs/map900_botorch: 0.0306 s a candidate, 6,000 candidates 184 s, where the pair's law gives
+43 x 2^2.1 = 184 s). Above 900 rows the exponent is the profiles' (lean_map_500 to lean_map_1500, 1.84) at the low end
+and 2.2 at the high end; ORC's timing test measures it at 2,500 and 4,500 rows before the runs depend on it. The fully
+Bayesian lists keep stage 0's cut (``fast=1``: exact to floating point, y5/README.md section 3).
+
 **Two branches.** ``cpu_h``/``cpu_h_hi`` with every fit on at most ``FIT_MAX`` = 1,000 rows (the labeled approximation,
 if approx1 passes), and ``cpu_h_exact``/``cpu_h_hi_exact`` with every fit on all rows (if approx1 finds harm); the
 protocol's share of each is ``proto_h``. stage2/jobs_s2.py prices runs (stop rule 7) by the branch the dispatch is on.
@@ -142,6 +151,10 @@ def components(P):
         cm.append((4500, a45["acq_fast_per_cand_s"]))
     C["cand_map"] = cm
     C["cand_fb"] = cf
+    # the MAP lists' candidates on BoTorch's own path (fast_map=0, 2027-01-01): at BT_MAP["n0"] porosity rows a
+    # decision's planner time (fits aside) is BT_MAP["ratio"] times the cut's, measured in the campaign's own pair; the
+    # candidates carry the difference (the prunings and the search are the same code in both arms)
+    C["bt_map"] = dict(BT_MAP)
     C["cand_exp"] = (math.log(cm[-1][1] / cm[0][1]) / math.log(cm[-1][0] / cm[0][0])) if len(cm) > 1 else 2.0
     def fit4(d):
         """The four models' MAP refits (strength and elongation alike, the crack model's fixed-noise fit, porosity)."""
@@ -168,11 +181,19 @@ def components(P):
 POR_X = 1.13          # porosity rows a test (the largest model: 463 porosity rows at 410 tests, gpbo7_cal seed 0)
 LOAD = (1.5, 1.9)     # the profiles' loaded machine against a hosted core (hi, lo): stage 0's hosted gpbo7_cal ran a
 #                       decision at about 450 rows in 53 s against about 100 s by the profiles here
-NEW_PATH = {"gpbo7": (0.7, 0.5), "gpbo7_score": (1.0, 1.0), "gpbo7_ei": (1.0, 1.0), "gpbo7_cal": (0.9, 0.75),
+NEW_PATH = {"gpbo7": (1.0, 1.0), "gpbo7_score": (1.0, 1.0), "gpbo7_ei": (1.0, 1.0), "gpbo7_cal": (0.9, 0.75),
             "saasbo7": (0.9, 0.75)}
-#   the planner's CPU at the anchor on the five-year path against stage 0's (hi, lo): the MAP cut halved gpbo7's planner
-#   time a decision over days 0-300 in the full-year pair (y5/checks/); prune606 halves the ensemble lists' pruning
-#   (lean_cal_500); the qLogEI planners have neither
+#   the planner's CPU at the anchor on the five-year path against stage 0's (hi, lo): prune606 halves the ensemble
+#   lists' pruning (lean_cal_500); the MAP lists run BoTorch's own path as stage 0 did (fast_map=0, 2027-01-01: before,
+#   gpbo7 had (0.7, 0.5) for the MAP cut); the qLogEI planners have neither
+# the MAP lists on BoTorch's own path (fast_map=0): at n0 porosity rows, a decision's planner time (fits aside) against
+# the cut's, in the campaign's own pair (y5/checks/local/cut_gpbo7, decisions at 400-460 porosity rows: 41.3 s against
+# 2.8 s); the candidates' exponent in the rows (lo, hi: the profiles' 1.84 from 500 to 1,500 rows, the pair's 2.1 over
+# 250-460 rows, which reproduces the 900-row measurement, plus 0.1); gpbo7_score's single model against gpbo7's four
+# (lo, hi: a quarter; the year-1 planner ratio on BoTorch's path in y5/checks/local/cut_gpbo7_score, 1,220 s against
+# 3,128 s)
+BT_MAP = dict(pols=("gpbo7", "gpbo7_score"), n0=430.0, ratio=41.3 / 2.8, exp=(1.84, 2.2),
+              score_x=(0.25, 0.39))
 # the lab's own protocol (see the module): stage 0's recommendation day (aluminum and copper, hosted core) at about 502
 # aluminum rows, the median of 20 in the automated lab's rec.json at 450-650 rows; a repeat day against it (one rule, not
 # two: stage 0's repeats at 486-506 rows cost 15-48 s); the protocol's CPU a day inside BASE (days 300-365, stage 0's
@@ -256,6 +277,16 @@ def decision(pol, N, pace_t, dec_day, C, hi):
     cm = C["cand_map"]
     ce = C["cand_exp"] + (0.2 if hi else 0.0)
     pc = cm[0][1] * (N / cm[0][0]) ** ce
+    bt = C.get("bt_map") or BT_MAP
+    if pol in bt["pols"]:
+        # BoTorch's own path (fast_map=0): the candidates' cost at n0 from the pair's ratio, then the exponent
+        n0 = bt["n0"]
+        pm0 = _fit_pts(C["prune_map"], 0.99 * n0)[0]
+        cut0 = prunes * pm0 + CANDS * cm[0][1] * (n0 / cm[0][0]) ** C["cand_exp"] + 2.9
+        pc0 = max(bt["ratio"] * cut0 - prunes * pm0 - 2.9, CANDS * 1e-6) / CANDS
+        pc = pc0 * (N / n0) ** bt["exp"][1 if hi else 0]
+        if pol == "gpbo7_score":
+            pc *= bt["score_x"][1 if hi else 0]
     if fb:
         pc *= C["cand_fb"][0][1] / cm[0][1]                # the ensemble cut against the MAP cut at 500 rows
         if pol == "saasbo7":
@@ -402,7 +433,12 @@ def md(R, C, S0):
          "**Components** (loaded machine, CPU s): MAP pruning by points pruned "
          + ", ".join(f"{n:.0f}: {s:.1f}" for n, s in C["prune_map"]) + f"; a candidate on the cut's path, MAP list: "
          + ", ".join(f"{n}: {s:.5f}" for n, s in C["cand_map"]) + f" (exponent {C['cand_exp']:.2f}); ensemble list: "
-         + ", ".join(f"{n}: {s:.5f}" for n, s in C["cand_fb"]) + f"; the ensemble list's pruning x{C['fb_prune_x']:.1f} "
+         + ", ".join(f"{n}: {s:.5f}" for n, s in C["cand_fb"]) + "; a MAP list's candidates on BoTorch's own path "
+         f"(fast_map=0, every run since 2027-01-01): {C['bt_map']['ratio']:.2f}x the cut's decision (fits aside) at "
+         f"{C['bt_map']['n0']:.0f} porosity rows (the campaign's pair, y5/checks/local/cut_gpbo7), growing as the rows "
+         f"to the {C['bt_map']['exp'][0]:.2f} ({C['bt_map']['exp'][1]:.1f} at the high end), gpbo7_score "
+         f"x{C['bt_map']['score_x'][0]:.2f} ({C['bt_map']['score_x'][1]:.2f}); the ensemble list's pruning "
+         f"x{C['fb_prune_x']:.1f} "
          "a MAP list's at 500 rows (prune606); MAP refit of the four models "
          + ", ".join(f"{n}: {s:.0f}" for n, s in C["fit_map_pts"]) + "; NUTS (porosity, 128 + 128) "
          + ", ".join(f"{n}: {s:.0f}" for n, s in C["nuts_pts"]) + ".", "",

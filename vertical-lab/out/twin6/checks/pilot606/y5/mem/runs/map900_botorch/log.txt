@@ -1,0 +1,7 @@
+mem grown {'VmPeak': 2813.4, 'VmSize': 2652.3, 'VmHWM': 1222.7, 'VmRSS': 1062.2}
+grown {'ys': 797, 'log_el': 797, 'log_por': 900, 'log_crack': 900} {'ys': 0.31, 'log_el': 0.35, 'log_por': 0.6, 'log_crack': 0.75}
+mem acq_built {'VmPeak': 3014.8, 'VmSize': 2780.0, 'VmHWM': 1425.7, 'VmRSS': 1192.0}
+acq built 2.4 [{'n_in': 847, 'n_out': 146, 's': 1.284}, {'n_in': 797, 'n_out': 146, 's': 1.067}] 149
+mem acq_botorch {'VmPeak': 4336.6, 'VmSize': 3809.2, 'VmHWM': 2748.2, 'VmRSS': 2221.1}
+botorch path per candidate 0.03063
+done 22.3

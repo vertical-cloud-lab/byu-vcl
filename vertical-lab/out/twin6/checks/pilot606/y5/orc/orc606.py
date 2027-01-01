@@ -1,8 +1,8 @@
 """PR 606, five years: the ORC package's helper (standard library and the job list only). Run from vertical-lab.
 Everything the runs simulate is simulated.
 
-    python orc606.py runs [--fit-max gate|1000|0] [--only NAME,...] [--threads threads.json] [--runs-dir DIR]
-                          [--mem mem.json]                          # mem.json: {"mem_gb": {"gpbo7_cal": 32, ...}}
+    python orc606.py runs [--fit-max gate|1000|0] [--exact saasbo7] [--only NAME,...] [--threads threads.json]
+                          [--runs-dir DIR] [--mem mem.json]         # mem.json: {"mem_gb": {"gpbo7_cal": 160, ...}}
     python orc606.py timing-tasks                                   # the timing test's TASKS_FILE lines
     python orc606.py decide TIMING_DIR [--cores C] [--out threads.json]   # threads a method, from the timing test
     python orc606.py status RUNS_DIR [--fit-max ...]                # markdown: each run's state, day, links, CPU model
@@ -23,7 +23,12 @@ cores at once, using each method's measured speedup S(T) on its real decisions (
 choices within 10% of that end, the one with the fewest core-hours; the same T for every run and link of a method.
 Until then ``THREADS_DEFAULT``.
 
-**Memory** (``MEM_GB``, the address-space cap a run, Slurm's memory 4 GB more): ``--mem mem.json`` (``$Y5/mem.json``,
+**Exact methods** (``--exact``, 2027-01-01): methods kept at ``fit_max=0`` beside ``--fit-max 1000``, as the hosted
+dispatch's ``exact=`` (stage2/jobs_s2.py ``FIT_EXACT``): ``saasbo7`` if its own 32 pairs in approx1 do not pass.
+
+**Memory** (``MEM_GB``, the address-space cap a run, Slurm's memory 4 GB more; raised 2027-01-01 to 256 GB for
+``saasbo7``, 128 GB for ``gpbo7_cal`` and 64 GB for the MAP lists on BoTorch's own path, y5/mem/mem_y5.md; runs whose
+Slurm memory reaches ``BIGMEM_GB`` go to ``BIGMEM_PARTITION``/``BIGMEM_CONSTRAINT`` if set, orc606.sh): ``--mem mem.json`` (``$Y5/mem.json``,
 read by ``orc606.sh submit`` when present) raises a method's cap without a new commit, as ``threads.json`` sets its
 threads: from the timing test's ``prof`` tasks, which record each stage's memory at 1,500, 2,500 and 4,500 rows
 (y5/prof/prof5y.py), or for a run held after stopping for memory at its cap (pilot606 ``mem_stop``; y5/mem/mem_y5.md).
@@ -43,7 +48,9 @@ sys.path.insert(0, str(PILOT / "stage2"))
 MODEL_BASED = ("gpbo7", "gpbo7_cal", "gpbo7_score", "gpbo7_ei", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
 THREADS_DEFAULT = {"gpbo7": 8, "gpbo7_score": 8, "gpbo7_ei": 8, "gpbo7_cal": 16, "saasbo7": 16, "bofn7": 16,
                    "bofn7_noreuse": 16, "pkgfn3_ga": 16}
-MEM_GB = {"gpbo7": 12, "gpbo7_score": 8, "gpbo7_ei": 12, "gpbo7_cal": 24, "saasbo7": 48, "bofn7": 16,
+# 2027-01-01 (Sterling: SAASBO gets as much RAM as it needs; y5/mem/mem_y5.md): saasbo7 256 GB, gpbo7_cal 128 GB, the MAP
+# lists on BoTorch's own path (fast_map=0) 64 GB, gpbo7_ei (qLogEI, no baseline) 32 GB; as stage2/jobs_s2.py ORC_MEM_GB
+MEM_GB = {"gpbo7": 64, "gpbo7_score": 64, "gpbo7_ei": 32, "gpbo7_cal": 128, "saasbo7": 256, "bofn7": 16,
           "bofn7_noreuse": 16, "pkgfn3_ga": 16}
 LINK_H = 70.0           # pilot606's hours a link; Slurm's --time is LINK_H + 2 h (README.md section 3)
 MAX_FAILS = 3
@@ -60,8 +67,9 @@ def _kv(argv):
     return out
 
 
-def runs(fit_max="gate", only=None, threads=None, runs_dir=None, mem=None):
+def runs(fit_max="gate", only=None, threads=None, runs_dir=None, mem=None, exact=""):
     os.environ["S2_FIT_MAX"] = fit_max
+    os.environ["S2_FIT_EXACT"] = exact or ""
     import jobs_s2                                         # noqa: E402  (reads S2_FIT_MAX at import)
     th = dict(THREADS_DEFAULT)
     if threads:
@@ -107,6 +115,10 @@ def timing_tasks():
     L += [f"state {p}" for p in MODEL_BASED]
     L += [f"segment {p} {t}" for p in MODEL_BASED for t in (1, 4, 8, 16)]
     L += [f"prof {k} {n} {t}" for k in ("gpbo7", "gpbo7_cal") for n in (1500, 2500, 4500) for t in (1, 16)]
+    # 2027-01-01: prune606 against BoTorch's dense pruning at full size, every pruning of one pick checked, for the fully
+    # Bayesian planners on their own day-365 states grown to N rows, with memory for the dense version (README.md
+    # section 5; if any pruning keeps other points, the fully Bayesian planners run prune=0, BoTorch's own)
+    L += [f"prunecmp {k} {n}" for k in ("gpbo7_cal", "saasbo7") for n in (2500, 4500)]
     return L
 
 
@@ -203,7 +215,8 @@ def main(argv):
     cmd, kv = argv[0], _kv(argv[1:])
     if cmd == "runs":
         only = set(kv["only"].split(",")) if kv.get("only") else None
-        for r in runs(kv.get("fit-max", "gate"), only, kv.get("threads"), kv.get("runs-dir"), kv.get("mem")):
+        for r in runs(kv.get("fit-max", "gate"), only, kv.get("threads"), kv.get("runs-dir"), kv.get("mem"),
+                      kv.get("exact", "")):
             print(json.dumps(r))
     elif cmd == "timing-tasks":
         print("\n".join(timing_tasks()))

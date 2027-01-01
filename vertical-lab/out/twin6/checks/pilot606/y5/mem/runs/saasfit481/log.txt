@@ -1,0 +1,2 @@
+log_por {'rows': 467, 'cpu_s': 410.6, 'wall_s': 228.7, 'before': {'VmPeak': 3603.6, 'VmSize': 2897.0, 'VmHWM': 1242.1, 'VmRSS': 1242.1}, 'after': {'VmPeak': 4450.2, 'VmSize': 4450.2, 'VmHWM': 2083.7, 'VmRSS': 2083.7}, 'rss_peak_sampled': 2080.4, 'hwm': 2083.7, 'vmpeak': 4450.2}
+ys {'rows': 415, 'cpu_s': 274.6, 'wall_s': 161.4, 'before': {'VmPeak': 4450.2, 'VmSize': 4450.2, 'VmHWM': 2083.7, 'VmRSS': 2083.7}, 'after': {'VmPeak': 4766.4, 'VmSize': 4707.5, 'VmHWM': 2407.2, 'VmRSS': 2407.2}, 'rss_peak_sampled': 2407.2, 'hwm': 2407.2, 'vmpeak': 4766.4}

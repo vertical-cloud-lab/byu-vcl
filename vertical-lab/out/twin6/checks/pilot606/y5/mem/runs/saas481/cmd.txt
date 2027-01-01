@@ -1,0 +1,5 @@
+2027-01-01, Claude session runner (AMD EPYC 9V74, one thread), simulated. From vertical-lab/:
+ulimit -v 14680064; MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 python -P out/twin6/checks/pilot606/y5/prof/prof5y.py \
+  <checks606 run 53114042513 saasbo7_day0>/vertical_saasbo7_s0.ckpt.xz 481 out.json parts=acq lean=1
+The saasbo7_day0 check's own save (day 371, 481 porosity rows), its four SAAS models as saved; one pick's acquisition
+with prune606; 8 candidates on BoTorch's path (chunk 8) and 64 on the cut, compared.
