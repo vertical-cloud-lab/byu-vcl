@@ -140,7 +140,9 @@ submit-pkgfn)
     i=0
     while read -r k s; do
         kt="$(python3 -c "print(f'k{float(\"$k\"):g}')")"
-        [ -f "$Y5/pkgfn/results/$EFFORT/$kt/pkgfn_ref_s$s.json" ] || todo+=("$i")
+        nf="$(cat "$Y5/pkgfn/logs/${kt}_s${s}_${EFFORT}.fails" 2>/dev/null | wc -l)"
+        if [ "$nf" -ge "${MAX_FAILS:-3}" ]; then echo "k=$k s=$s: $nf failures; not resubmitted"
+        elif [ ! -f "$Y5/pkgfn/results/$EFFORT/$kt/pkgfn_ref_s$s.json" ]; then todo+=("$i"); fi
         i=$((i + 1))
     done < "$F"
     [ "${#todo[@]}" -gt 0 ] || { echo "every run has a result"; exit 0; }

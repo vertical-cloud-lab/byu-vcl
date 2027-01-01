@@ -16,8 +16,9 @@ threads, address-space cap, and Slurm memory. The gate (``--fit-max``, as the ho
 
 **Threads** (``decide``): each method's threads come from the timing test, by the rule written before it runs
 (README.md section 5): the thread count T in {1, 4, 8, 16} that makes the whole ORC campaign end soonest with C
-cores at once, using each method's measured speedup S(T) on its real decisions (the ``segment`` tasks), the same T
-for every run and link of a method. Until then ``THREADS_DEFAULT``.
+cores at once, using each method's measured speedup S(T) on its real decisions (the ``segment`` tasks), and among the
+choices within 10% of that end, the one with the fewest core-hours; the same T for every run and link of a method.
+Until then ``THREADS_DEFAULT``.
 """
 from __future__ import annotations
 
@@ -118,7 +119,6 @@ def decide(tdir, cores=1024, out=None):
                 S[p][t] = round(base["wall_s_day"] / r["wall_s_day"], 2)
     missing = [p for p in MODEL_BASED if p not in S or len(S[p]) < 4]
     R = OC.runs(horizon=1826)
-    best, best_days = None, None
     import itertools
     choices = {p: (sorted(S[p]) if p in S else [THREADS_DEFAULT[p]]) for p in MODEL_BASED}
     # one T for the gpbo7 family's four MAP-model planners, one for gpbo7_cal and saasbo7, one for the networks (27
@@ -127,13 +127,17 @@ def decide(tdir, cores=1024, out=None):
               "net": ("bofn7", "bofn7_noreuse", "pkgfn3_ga")}
     opts = {g: sorted(set.intersection(*[set(choices[p]) for p in ps])) or [16] for g, ps in groups.items()}
     timing = {"speedup": {p: {str(t): v for t, v in S[p].items()} for p in S}}
+    cands = []
     for combo in itertools.product(*[opts[g] for g in groups]):
         th = {p: combo[i] for i, (g, ps) in enumerate(groups.items()) for p in ps}
         c = OC.calendar(R, th, cores, "mean", timing)
-        if best_days is None or c["hours"] < best_days:
-            best, best_days = th, c["hours"]
-    res = dict(threads=best, calendar_days=round(best_days / 24.0, 1), cores=cores, speedup=S, missing=missing,
-               rule="README.md section 5: minimize the ORC campaign's calendar time at C cores, measured speedups")
+        cands.append((c["hours"], c["core_h"], th))
+    # the rule: the soonest end; among choices within 10% of it, the fewest core-hours (written before the test runs)
+    soonest = min(h for h, _, _ in cands)
+    best_days, core_h, best = min((x for x in cands if x[0] <= 1.1 * soonest), key=lambda x: (x[1], x[0]))
+    res = dict(threads=best, calendar_days=round(best_days / 24.0, 1), core_h=core_h, cores=cores, speedup=S,
+               missing=missing, rule="README.md section 5: the soonest end of ORC's campaign at C cores from the "
+               "measured speedups; among choices within 10% of it, the fewest core-hours")
     if out:
         Path(out).write_text(json.dumps(res, indent=1))
     return res

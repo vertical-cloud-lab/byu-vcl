@@ -12,7 +12,7 @@ model-based runs (seeds 0 and 1 of the eight planners, and of screened ``gpbo7``
 gate (900 rows in a model, about day 430-520) and carry on on ORC from there to day 1,826.
 
 **Threads.** A run's planner algebra on T threads runs S(T) times faster than on one, S(T) = 1 / ((1 - p) + p / T)
-(Amdahl), with p set by S(16). Until ORC's timing test (``timing606.py``) measures S(T) per method, S(16) is the
+(Amdahl), with p set by S(16). Until ORC's timing test (``timing606.sbatch``, read by ``orc606.py decide``) measures S(T) per method, S(16) is the
 draft's assumption: 10 (mean) and 7 (high end). A run's wall hours are its CPU-hours / S(T); its core-hours are
 T times that. The simulation itself (the engine) is a single thread and its share is small in the automated lab.
 

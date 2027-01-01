@@ -1,0 +1,26 @@
+diff --git a/partial_kgfn/acquisition/partial_kgfn.py b/partial_kgfn/acquisition/partial_kgfn.py
+index 700f894..9dad90c 100644
+--- a/partial_kgfn/acquisition/partial_kgfn.py
++++ b/partial_kgfn/acquisition/partial_kgfn.py
+@@ -202,7 +202,7 @@ class PartialKnowledgeGradientFN(MCAcquisitionFunction):
+         )  # n_SAA x num_fantasies x b x n_grid x n_nodes, where n_grid is a number of discretized X_fantasies candidates
+         values = values.mean(dim=0)
+         if self.objective is not None:
+-            values = self.objective(values)
++            values = self.objective(values, X=self.X_fantasies_candidates)
+         else:
+             values = values[..., -1]  # values now has shape num_fantasies x b x n_grid
+         values, max_points = torch.max(
+diff --git a/partial_kgfn/acquisition/tsfn.py b/partial_kgfn/acquisition/tsfn.py
+index a45e606..6ff0ef9 100644
+--- a/partial_kgfn/acquisition/tsfn.py
++++ b/partial_kgfn/acquisition/tsfn.py
+@@ -74,7 +74,7 @@ class ThompsonSamplingFN(AcquisitionFunction):
+                         self.GP_samples[k].posterior(X_node_k).mean
+                     )
+                     nodes_samples_available[k] = True
+-        output = self.objective(nodes_samples)
++        output = self.objective(nodes_samples, X=X)
+         if output.ndim != 1:
+             output = output.squeeze(-1)
+         return output

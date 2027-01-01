@@ -30,6 +30,9 @@ Only code was copied: no results, checkpoints, logs or figures. The files were t
 | `library-reference/bofn_reuse.py` | `b9c08a0` | `41a622e4bdc8528e71a1db18e514adf90f8fb69c` | **yes**: a `reuse=True` argument on `choose()` and `run()` (7 lines, each marked `msnt606`). With `reuse=False` the reprint option is never offered, the loop runs while a new alloy ($4,210) still fits, and the result is labeled `eifn_lib`. With the default, the code does exactly what PR 656's does |
 | `library-reference/network.py` | `b9c08a0` | `066d1c584f3ed8f71a2f9b8cc938581441b05cbe` | no |
 | `library-reference/random_stored.py` | `b9c08a0` | `57f096581dbd85322a58429a2edf9cf5a82e7c28` | no (it looks for the stored runs to compare against; they are not copied, so it records "no stored run") |
+| `library-reference/pkgfn_authors.py` | `b9c08a0` | `77ea3da8e54cd566bbc25af0f06e1a1d9bb9965d` | no (copied 2027-01-01 for the ORC package, `y5/orc/pkgfn_msnt.sbatch`; not run here) |
+| `library-reference/upstream.patch` | `b9c08a0` | `a9f6195009b47198c48cb6fa26cb419f0356d45f` | no (PR 656's two-line patch to the authors' code, so their objective receives the design `X`; applied by `y5/orc/orc606.sh setup` to `frazier-lab/partial_kgfn` at `501924b9568f834920e9e5502135107d3be85a02`) |
+| `library-reference/requirements/pkgfn-requirements.txt` | `b9c08a0` | `265fe0d0de419f88df34c8f2851059ddcf7d8174` | no (the Python 3.9 environment's pins: BoTorch 0.8.4, GPyTorch 1.10, NumPy 1.23.5, SciPy 1.10.1, torch 2.0.1+cpu) |
 
 The exact `bofn_reuse.py` change (`diff` against PR 656's file):
 
@@ -65,11 +68,13 @@ The exact `bofn_reuse.py` change (`diff` against PR 656's file):
 | Researcher-led (`researcher`) | new, `src/msnt606/planners_new.py` | rules from byu-vcl `twin/opt/expert6.py` (round 6g), without time, inside what the screen passes. A first version, replaced after its results were seen, is described in msnt606.md |
 | SAASBO (`saasbo`) | new, `src/msnt606/planners_new.py` | BoTorch's `SaasFullyBayesianSingleTaskGP`, NUTS, `qLogNoisyExpectedImprovement`, `optimize_acqf` |
 
-Not copied and not run: the authors' pKGFN (`library-reference/pkgfn_authors.py` and `upstream.patch`, with
-`frazier-lab/partial_kgfn` at `501924b9568f834920e9e5502135107d3be85a02`). It needs its own Python 3.9 environment
-(BoTorch 0.8.4) and, by PR 656's measurement, about 326 CPU-s a step with its search cut to 2 restarts from 16 raw
-samples, so 14-44 CPU-hours a run and about 850-2,700 CPU-hours for the 60 runs; at the authors' own search at least
-310 CPU-hours a run.
+The authors' pKGFN (`library-reference/pkgfn_authors.py` and `upstream.patch`, with `frazier-lab/partial_kgfn` at
+`501924b9568f834920e9e5502135107d3be85a02`) was copied on 2027-01-01 but is **not run here**: it goes to ORC
+(`y5/orc/README.md`, `orc606.sh submit-pkgfn`). It needs its own Python 3.9 environment (BoTorch 0.8.4) and, by PR
+656's measurement, about 326 CPU-s a step with its search cut to 2 restarts from 16 raw samples
+(`PKGFN_EFFORT=reduced`), so 14-44 CPU-hours a run and about 850-2,700 CPU-hours for the 60 runs (3 kappas x seeds
+0-19, $100k each); at the authors' own search (`PKGFN_EFFORT=authors`, the code's default) at least 310 CPU-hours
+a run. The script saves `latest.pt` after every step and resumes from it, so it runs in links like the twin's runs.
 
 ## New code (not copied)
 

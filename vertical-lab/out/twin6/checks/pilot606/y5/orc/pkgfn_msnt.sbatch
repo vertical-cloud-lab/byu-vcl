@@ -9,7 +9,8 @@
 # maximizers) or `authors` (70 from 700 for every search). The adapter saves its whole state after every step
 # (ckpt/.../latest.pt, and the node GPs every 5 steps) and resumes from it, so a task that Slurm ends loses at most
 # one step. The task runs the adapter under `timeout` for LINK_H hours; if the result is still missing it resubmits
-# itself (SELF_RESUBMIT=1), and `orc606.sh submit-pkgfn` sends again any run with no result that isn't queued.
+# itself (SELF_RESUBMIT=1) unless it has failed MAX_FAILS (3) times other than by that timeout, and `orc606.sh
+# submit-pkgfn` sends again any run with no result that isn't queued and hasn't failed 3 times.
 
 #SBATCH --job-name=y5-pkgfn
 #SBATCH --time=72:00:00
@@ -43,7 +44,12 @@ timeout --signal=TERM --kill-after=300 "$(python -c "print(int(float('$LINK_H') 
     >> "$Y5/pkgfn/logs/${KT}_s${S}_${EFFORT}.log" 2>&1
 rc=$?
 echo "exit $rc; result: $([ -f "$RES" ] && echo yes || echo no)"
-if [ ! -f "$RES" ] && [ "${SELF_RESUBMIT:-1}" = 1 ] && command -v sbatch > /dev/null; then
+# a failure (not the link's own timeout, 124) is counted; after MAX_FAILS (3) the run waits for a person
+FAILS="$Y5/pkgfn/logs/${KT}_s${S}_${EFFORT}.fails"
+if [ ! -f "$RES" ] && [ "$rc" != 124 ]; then echo "$SLURM_JOB_ID $rc" >> "$FAILS"; fi
+nf="$(cat "$FAILS" 2>/dev/null | wc -l)"
+if [ "$nf" -ge "${MAX_FAILS:-3}" ]; then echo "k=$K s=$S: $nf failures; not resubmitted (read its log)"; fi
+if [ ! -f "$RES" ] && [ "$nf" -lt "${MAX_FAILS:-3}" ] && [ "${SELF_RESUBMIT:-1}" = 1 ] && command -v sbatch > /dev/null; then
     sbatch --job-name="$SLURM_JOB_NAME" --array="$SLURM_ARRAY_TASK_ID" --time="$SB_TIME" --cpus-per-task=1 \
         --mem="$SB_MEM" ${SB_QOS:+--qos="$SB_QOS"} ${SB_CONSTRAINT:+--constraint="$SB_CONSTRAINT"} \
         --output="$Y5/logs/%x_%A_%a.out" --export=ALL "$Y5/tree/vertical-lab/out/twin6/checks/pilot606/y5/orc/pkgfn_msnt.sbatch" \
