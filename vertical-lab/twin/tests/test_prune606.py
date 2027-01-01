@@ -100,6 +100,23 @@ def test_install_serves_bo7_acq_only(monkeypatch):
         finally:
             prune606._STATE["inside"] -= 1
         assert prune606.STATS["lean"] == 1 and prune606.STATS["checked"] == 1 and prune606.STATS["differ"] == 0
+        # past the first checks, every CHECK_EVERY-th prune is checked too (the review of 2027-01-01, finding 9)
+        monkeypatch.setattr(prune606, "CHECK_FIRST", 0)
+        monkeypatch.setattr(prune606, "CHECK_EVERY", 3)
+        prune606._STATE["inside"] += 1
+        try:
+            for _ in range(4):                            # prunes 2-5 of the process: the 3rd is checked
+                BU.prune_inferior_points(model=model, X=X, objective=obj, constraints=cons, marginalize_dim=MCMC_DIM)
+        finally:
+            prune606._STATE["inside"] -= 1
+        assert prune606.STATS["lean"] == 5 and prune606.STATS["checked"] == 2 and prune606.STATS["differ"] == 0
+        monkeypatch.setattr(prune606, "CHECK_LATE_MAX_N", 2)
+        prune606._STATE["inside"] += 1
+        try:
+            BU.prune_inferior_points(model=model, X=X, objective=obj, constraints=cons, marginalize_dim=MCMC_DIM)
+        finally:
+            prune606._STATE["inside"] -= 1
+        assert prune606.STATS["lean"] == 6 and prune606.STATS["checked"] == 2   # the 6th: too many points
     finally:
         prune606.uninstall()
 

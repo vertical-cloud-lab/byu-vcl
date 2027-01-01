@@ -90,6 +90,15 @@ def engine():
         calib606.use_in_arms606()
     except Exception:                                        # noqa: BLE001
         pass
+    # five years (PR 606; the review of 2027-01-01, finding 10): the five-year runs' switches as well, so that the
+    # scan covers their code: fast606's cut (MAP lists too), prune606, fitcap606 (at a cap small enough to engage in a
+    # short campaign, NO_TRUTH_FIT_MAX, 8 rows by default) and net3's uncapped nodes
+    from twin.opt import fast606, fitcap606, net3, prune606
+    fast606.MAP_LISTS = True
+    fast606.install()
+    prune606.install()
+    fitcap606.install(int(os.environ.get("NO_TRUTH_FIT_MAX", "8")))
+    net3.NODE_MAX = 0
 
 
 # ================================================================================================== 1. the scan

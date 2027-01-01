@@ -442,7 +442,10 @@ jobs:
           import json, sys
           L = json.load(open(sys.argv[1]))
           for n, r in sorted(L["runs"].items()):
-              if r.get("where") == sys.argv[2] and r["state"] in ("done", "failed"):
+              # finished and failed runs, and runs held at the gate (their saves would otherwise live only in 90-day
+              # artifacts while approx1 is read: the review of 2027-01-01, finding 10)
+              held = r["state"] == "stopped" and (r.get("checks") or {}).get("gate") is not None
+              if r.get("where") == sys.argv[2] and (r["state"] in ("done", "failed") or held):
                   print(n)
           EOF
           echo "runs to publish: $(wc -l < "$RUNNER_TEMP/ledger/publish.txt"); runs left: $left" >> "$GITHUB_STEP_SUMMARY"
@@ -466,7 +469,7 @@ jobs:
         with:
           name: stage2-ledger
           path: ${{ runner.temp }}/ledger
-      - name: Add this dispatch's finished and failed runs to the release (no code from the branch runs here)
+      - name: Add this dispatch's finished, failed and gate-held runs to the release (no code from the branch runs here)
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.release }}
@@ -477,7 +480,7 @@ jobs:
           if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$SHA" \
               --title "PR 606 five-year campaign data (simulated)" \
-              --notes "Finished and failed runs of PR 606's five-year campaign (formerly stage 2), added by each dispatch of stage2_606.yml (one tar file or more a dispatch, each run's whole directory), with each dispatch's ledger. Everything is simulated."
+              --notes "Finished and failed runs of PR 606's five-year campaign (formerly stage 2), and runs held at the gate, added by each dispatch of stage2_606.yml (one tar file or more a dispatch, each run's whole directory), with each dispatch's ledger. Everything is simulated."
           fi
           cp ledger/ledger.json "stage2_${GITHUB_RUN_ID}_ledger.json"
           cp ledger/summary.md "stage2_${GITHUB_RUN_ID}_summary.md"

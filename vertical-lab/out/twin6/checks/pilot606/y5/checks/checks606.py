@@ -174,8 +174,10 @@ def checks(quick=False):
     return C
 
 
+# ``oracle`` ran on the Claude session's runner on 2027-01-01 (y5/checks/local/oracle, committed with
+# oracle/search/s8-s31), so it runs only when named
 DEFAULT = ("cut_gpbo7", "cut_gpbo7_score", "cut_gpbo7_cal", "horizon_conv_gpbo7_s1", "horizon_auto_bofn7_s0",
-           "horizon_auto_tiered_s2", "state", "prof2500", "prof4500", "reload_gpbo7_cal", "oracle")
+           "horizon_auto_tiered_s2", "state", "prof2500", "prof4500", "reload_gpbo7_cal")
 
 
 def select(arg):

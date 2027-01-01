@@ -31,8 +31,8 @@ copies:
 So the points kept are BoTorch's, unless two points tie to round-off in some sample. A prune whose every point is
 infeasible in every sample (BoTorch then re-samples with a smoothed feasibility) is handed to BoTorch's own function
 with torch's random state put back, so it runs as it would have. The first ``CHECK_FIRST`` prunes of a process with
-at most ``CHECK_MAX_N`` points are also run BoTorch's way and the kept points compared (``STATS``); a difference sends
-every later prune BoTorch's way.
+at most ``CHECK_MAX_N`` points are also run BoTorch's way and the kept points compared (``STATS``), and so is every
+``CHECK_EVERY``-th prune at up to ``CHECK_LATE_MAX_N`` points; a difference sends every later prune BoTorch's way.
 
 A list of MAP models alone (``gpbo7``, ``gpbo7_score``) has no copies to save and the same memory either way, so it is
 left on BoTorch's function (``ENSEMBLE_ONLY``).
@@ -48,6 +48,13 @@ import time
 ENSEMBLE_ONLY = True      # serve only lists with a fully Bayesian model: a list of MAP models costs BoTorch no copies
 CHECK_FIRST = 2           # prunes a process checks against BoTorch's own function (when small enough)
 CHECK_MAX_N = 800         # points at most, for a check
+# five years (the review of 2027-01-01, finding 9): the first checks stop once a process's prunes pass 800 points,
+# about the end of year 1, so every CHECK_EVERY-th prune of a process is also checked, at up to CHECK_LATE_MAX_N points
+# (about day 470-580 in the automated lab; BoTorch's own dense matrix ran out of memory at 1,378 points for
+# gpbo7_cal's list, so not larger). Past that the model-level audit of y5/README.md section 4 takes over. A check
+# puts torch's random state back, so it changes nothing unless the kept points differ
+CHECK_EVERY = 50
+CHECK_LATE_MAX_N = 1000
 SLICE_BYTES = 256 << 20   # samples per slice: at most this many bytes of samples at a time
 STATS = dict(lean=0, botorch=0, all_infeasible=0, symeig=0, checked=0, differ=0, max_n=0, lean_cpu_s=0.0,
              check_cpu_s=0.0)
@@ -249,7 +256,8 @@ def _wrapped(orig):
             return orig(model=model, X=X, **kw)
         torch = _t()
         STATS["max_n"] = max(STATS["max_n"], int(X.shape[-2]))
-        check = STATS["checked"] < CHECK_FIRST and X.shape[-2] <= CHECK_MAX_N
+        check = (STATS["checked"] < CHECK_FIRST and X.shape[-2] <= CHECK_MAX_N) or \
+            bool(CHECK_EVERY and (STATS["lean"] + 1) % CHECK_EVERY == 0 and X.shape[-2] <= CHECK_LATE_MAX_N)
         rng0 = torch.get_rng_state()
         c0 = time.process_time()
         try:

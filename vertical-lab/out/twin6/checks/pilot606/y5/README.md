@@ -1,7 +1,7 @@
 # PR 606, five years: one campaign to day 1,826 (2027-01-01; simulated)
 
-**Status: draft, not ready to start** (corrected 2027-01-01 at 02:45 UTC). Sterling, 2027-01-01: "Go beyond a year
-(ideally closer to 3-5) and don't restrict budget." This folder reworks the benchmark around that. Nothing here has
+**Status: reviewed, ready to start on hosted runners; ORC package written, not run** (2027-01-01, 04:10 UTC).
+Sterling, 2027-01-01: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder reworks the benchmark around that. Nothing here has
 been dispatched, and no ORC job has run. Everything is simulated: a digital twin of two alloy-discovery labs, not a
 real lab. Measured numbers are marked as measured. Everything else is projected.
 
@@ -13,11 +13,11 @@ table below says what each part is now. A part is called done only once its file
 
 | Part | Where | State now |
 |---|---|---|
-| 1. One campaign to day 1,826 | [`../stage2/`](../stage2/) (job list, workflow, ledger), this file section 1 | job list and workflow committed; horizon check 1 of 4 committed (automated `gpbo7` s0, identical); the other 3 are jobs of [`../../../../../ci/checks606.yml`](../../../../../ci/checks606.yml), not yet run |
-| 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of both cuts **not yet run** (checks606 `cut_gpbo7`, `cut_gpbo7_cal`; the earlier session's `gpbo7` result was reported in its comment but never committed); `approx1` (the approximation's check) designed, not run; costs projected, not measured past year 1 |
-| 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | committed; the oracles for seeds 8 to 31, needed before any scoring, **not yet computed** (checks606 `oracle`) |
-| 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | the screen cases are in the job list (committed); the authors' pKGFN for ORC: their code copied (`msnt/SOURCES.md`) and its 60 runs packaged (`orc/pkgfn_msnt.sbatch`, committed 2027-01-01), **not run** |
-| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed 2027-01-01 (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review **in progress** (section 9) |
+| 1. One campaign to day 1,826 | [`../stage2/`](../stage2/) (job list, workflow, ledger), this file section 1 | job list and workflow committed; each run pinned to its options and commit; horizon check 1 of 4 committed (automated `gpbo7` s0, identical); the other 3 are jobs of [`../../../../../ci/checks606.yml`](../../../../../ci/checks606.yml), not yet run |
+| 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`, uncapped network nodes); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of the cuts **not yet run** (checks606 `cut_gpbo7`, `cut_gpbo7_score`, `cut_gpbo7_cal`); `approx1` (the approximation's check) designed and revised after the review (32 pairs, `fit_max=100`, one-sided), not run; costs projected with the lab's own protocol fits, measured only in year 1 and in single fits |
+| 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | committed; the oracles for seeds 8 to 31 computed and committed (`../oracle/oracle606.md`: no run beats its seed's oracle) |
+| 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | the screen cases are in the job list (committed); the authors' pKGFN for ORC: their code copied (`msnt/SOURCES.md`) and its 60 runs packaged (`orc/pkgfn_msnt.sbatch`), **not run** |
+| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review done, 10 findings, each fixed or listed (section 9) |
 
 ## 1. One campaign, with readouts from the same runs
 
@@ -92,11 +92,12 @@ Two exact speed cuts, each on by default in every run that can use it, and each 
 
 - **The candidate cut on MAP models** (`twin/opt/fast606.py`, `MAP_LISTS`). Stage 0's cut computed qLogNEI's value
   from cached posterior pieces for lists with a fully Bayesian model. It now does the same for lists of MAP models
-  (`gpbo7` and its variants, `random_filtered`'s models): the baseline's joint posterior and its Cholesky factor are
+  (`gpbo7` and its variants; `random_filtered` builds no acquisition, so it isn't served): the baseline's joint
+  posterior and its Cholesky factor are
   computed once a pick, and each candidate adds only its own rows. At 500 rows: 0.00068 s a candidate against 0.0532
   s on BoTorch's path (79 times less); largest relative difference in the log acquisition value 1.6e-12; the same
-  ranking of 64 candidates. It checks itself against BoTorch's path on the first decisions of every run and falls
-  back to it for good if they ever differ.
+  ranking of 64 candidates. It checks 2 candidates against BoTorch's path at every decision and falls back to it for
+  good if they ever differ.
 - **Leaner pruning for fully Bayesian models** (`twin/opt/prune606.py`). BoTorch's `prune_inferior_points` draws a
   joint sample of every model's posterior over the baseline. For lists with a fully Bayesian model it now draws the
   same samples block by block, keyed the same way. At 500 rows it keeps the same points in 2.1 times less CPU
@@ -319,16 +320,43 @@ days). Everything ORC produces is kept.
 
 ## 9. Reviewed
 
-Not yet. The first session's review did not report before its runner was lost. The review of this rework (equal
-treatment of methods, leaks of the truth, both speed cuts, `fit_max`, the gate, stopping and resuming) is being
-redone; its findings and what was done about each will be listed here.
+An independent review of this rework ran on 2027-01-01. It covered equal treatment of the methods, leaks of the
+truth, both speed cuts, `fit_max`, the gate, and stopping and resuming. It read the code and ran small probes, with
+no campaign runs. It returned 10 findings. Each is listed below with what was done. Commits are on this PR's branch;
+everything is simulated.
+
+| # | Finding | Severity | What was done | State |
+|---|---|---|---|---|
+| 1 | The gate missed the lab's own protocol fits, which fitcap606 also caps, and left some runs ungated. `random_uniform`'s planner fits nothing, yet its lab has 1,000 rows of a quantity by about day 630. | blocker | The gate counts the lab's rows by quantity as well as the planners' models. Every five-year run is gated and exact (`fit_max=0`) while the dispatch says `gate`. Checked: automated `random_uniform` stopped at the gate at day 122 with `gate_rows=5`. | fixed, `42f661f` |
+| 2 | approx1 could not settle ±0.02 (as drafted, a harmless cap passed 3-7 % of the time), and a cap of 150 is milder by share than 1,000 at year 5. | should-fix | 32 pairs for each planner; `fit_max=100`, the same share of rows at day 365 as year 5; one-sided non-inferiority; three outcomes. A harmless cap now passes 94 % of the time at sd 0.03. The model-level audit at 1,500-4,500 rows is specified, not yet written (section 4). | fixed, `507942a`, `d4eaeb1`; audit open |
+| 3 | `pkgfn3_ga`'s nodes keep at most 300 rows, and past the cap a node never rebuilds its model. From about day 300 it stopped learning, for four years. | should-fix | `net3.NODE_MAX`, set by `pilot606.py node_cap`. Five-year runs get `node_cap=0`: every node keeps every row, as the other planners' models do, with `fit_max` capping its fits. Test: `test_node_cap606.py`. The projection already priced it as growing. | fixed, `bf56c07` |
+| 4 | The cost projection left out the lab's protocol fits, which grow as n³, so stop rule 7 would have halted the methods without a model. | should-fix | One protocol fit measured at 550-2,000 rows exact and 550-4,000 capped ([`cost/protofit_y5.jsonl`](cost/protofit_y5.jsonl)). The projection adds the protocol on its days and has two branches: capped, and exact (`cpu_h_exact`). Rule 7 prices by the dispatch's branch. Automated `random_uniform`: 8.2 CPU-h capped (1.1 before), 173 exact. ORC: 916,790 core-hours (913,209 before), 1,384,555 exact. | fixed, `70e8dbc` |
+| 5 | fast606 fell back to BoTorch's path on every call for `gpbo7_score`, whose one-model list has a 2-D factor. | should-fix | Reshaped. A new test agrees with BoTorch to 1e-10 with no fallback, and checks606 gains `cut_gpbo7_score`. | fixed, `42f661f` |
+| 6 | fitcap606's subset was drawn by position from a seed keyed on its size, so a row's membership changed whenever a row was added. | should-fix | The subset is now the M rows with the smallest hash of their own inputs. It is blind to the targets, stable as rows are added, and nested in M. New test. | fixed, `bf56c07` |
+| 7 | Save and reload are proven exact only for MAP models, early in the year. A fully Bayesian model's reload changes last bits, so checks whose arms reload on different days differ for that reason alone. | should-fix | The paired checks no longer reload in one arm only (no hourly save, no memory restart where both arms can't match). `reload_gpbo7_cal` measures a reload's effect from a day-365 state. Reload checks for `bofn7` and `saasbo7` need the first set's kept day-365 states. | fixed in part, `42f661f` |
+| 8 | A run's options and commit weren't pinned. A later dispatch with `fast=0` or `commit=SHA` would silently switch runs under way. | should-fix | `NAME.pin.json` at a run's first start. A resume that would change it exits 4, except the gate's release. The ledger holds the run as refused, and ORC's `submit` skips it. Checked on real links ([`checks/local/pin/`](checks/local/pin/)). | fixed, `70e8dbc` |
+| 9 | The self-checks go dark after year 1: prune606 checked only a process's first 2 prunes at 800 points or fewer. | nit | prune606 also checks every 50th prune at up to 1,000 points. BoTorch's own dense matrix runs out of memory at 1,378, so not larger. fast606 already checks 2 candidates at every decision, at any size. Past 1,000 rows the model-level audit takes over. | fixed, this commit |
+| 10 | Nits: comments on refit growth; the MAP cut said to serve `random_filtered`; `test_no_truth.py` without the five-year switches; gate holds only in 90-day artifacts; `random_filtered`'s fits charged no think time; NUTS in float32 untested at 4,500 rows. | nit | Comments corrected (10 % growth, porosity 5 %; section 3). `test_no_truth.py` now installs fast606, prune606, fitcap606 and uncapped nodes. Gate-held runs go to the release as well. Not fixed: `random_filtered`'s think time, which predates this PR and is the same in every comparison it is in; NUTS float32 at 4,500 rows, which only the exact branch reaches, on ORC, and which the audit and the timing test's states will show. | fixed in part, this commit |
+
+**Found sound:**
+- fitcap606 conditions on all rows, and every fit path reaches it at call time: `bo7.Fit`, `saasbo7`'s NUTS,
+  noisefix606, calib606, `bofn7`'s nodes and the vendored pKGFN.
+- Think time is charged on all rows at the exact law.
+- The numerics are exact: fast computations are off and the Cholesky limit is 4,096.
+- No truth leaks in fitcap606, fast606, prune606 or the gate's row counts.
+- Restores never silently start from day 0.
+- prune606 matches BoTorch's seeding.
+
+**The campaign's commit** is the one after these fixes. Section 8 and the PR thread give it, with the dispatch inputs.
 
 ## 10. For Sterling to decide
 
-1. **The approximation past 1,000 rows.** Recommended: `fit_max=1000` if `approx1` passes (now 32 pairs for each
-   planner, section 4), with the model-level audit at 1,500-4,500 rows (to be written) run on real saved states at each
-   readout, the methods re-run exactly from their last passing state if it fails. If `approx1` shows harm, exact fits on ORC, with
-   the network planners compared at year 3. If it is inconclusive, add pairs (seeds 32-47) rather than fall back.
+1. **The approximation past 1,000 rows.** Recommended: `fit_max=1000` if `approx1` passes (32 pairs for each planner
+   at `fit_max=100`, one-sided, section 4), with the model-level audit at 1,500-4,500 rows (to be written) on real
+   saved states at each readout; if it fails, the methods are re-run exactly from their last passing state. If
+   `approx1` shows harm: exact fits on ORC, 1,384,555 core-hours at 16 threads, 57 days at 1,024 cores, with the
+   network planners compared at year 3. The methods without a model then move to ORC too, since their lab's protocol
+   fits grow to 170-500 CPU-h a run. If it is inconclusive, add pairs (seeds 32-47) rather than fall back.
 2. **The network planners' reach.** Recommended: aim for year 5, with a closing date set now, and compare at the
    latest year every run reached by then.
 3. **GPUs on ORC.** Recommended: run the timing test's kernels on an L40S (and an A100 if ORC has one), and propose
@@ -340,7 +368,13 @@ redone; its findings and what was done about each will be listed here.
 5. **The authors' pKGFN's search effort.** Recommended: `reduced` for all 60 runs first (PR 656's setting, directly
    comparable, 850-2,700 core-hours), then the authors' own effort for all 60 (at least 18,600 core-hours, 2% of the
    twin's ORC campaign) ([`orc/README.md`](orc/README.md) section 6).
-6. The analysis plan's own items (caps' valve, T95 margins, `expert` once it runs out of moves, the closing date):
+6. **approx1's margin and rule.** 0.02 on B at day 365, one-sided: two thirds of the paired spread between two
+   automated methods in year 1 (0.029). Recommended: confirm both before the first set's approx1 is read, since
+   they were set before any run.
+7. **Moving the commit under runs already going.** Each run now refuses it (`NAME.pin.json`) unless `P606_REPIN=1`.
+   Recommended: never repin. After a fix, restart the affected runs from day 0 (`fresh=`), so every run's rows come
+   from one commit.
+8. The analysis plan's own items (caps' valve, T95 margins, `expert` once it runs out of moves, the closing date):
    [`analysis/analysis_y5.md`](analysis/analysis_y5.md) section 9, each with a recommendation.
 
 ## Files

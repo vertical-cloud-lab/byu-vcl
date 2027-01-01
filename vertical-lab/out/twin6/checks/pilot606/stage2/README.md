@@ -160,10 +160,12 @@ Every dispatch of a campaign must name the same version and pin. The ledger refu
 
 ## What is kept, and how big it is
 
-Each run's directory is uploaded as artifact `stage2-NAME` after each job, and kept 90 days. When a run finishes (or
-fails), the `publish` job adds its whole directory to the release named by `release` (for example `stage2-606-data`),
-in tar files under 2 GB, together with each dispatch's ledger and summary. A release does not expire, so it outlasts
-the artifacts. `publish` is the only job with write access (`contents: write`) and it runs no code from the branch.
+Each run's directory is uploaded as artifact `stage2-NAME` after each job, and kept 90 days. When a run finishes,
+fails or is held at the gate, the `publish` job adds its whole directory to the release named by `release` (for
+example `y5-606-data`), in tar files under 2 GB, together with each dispatch's ledger and summary. A release does not
+expire, so it outlasts the artifacts. A held run's save is in the release too, so a hold longer than 90 days (approx1
+read late) loses nothing. The ledger then finds the artifact gone and holds the run for a person, who restores it
+from the release by hand (the review of 2027-01-01, finding 10). `publish` is the only job with write access (`contents: write`) and it runs no code from the branch.
 The same goes for `next`, the only job that can dispatch (`actions: write`).
 
 A run's directory holds:

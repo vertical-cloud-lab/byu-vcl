@@ -23,11 +23,12 @@
 #                           others still run                                                     ~5 each, after state
 #   reload_gpbo7_cal        that state carried on to day 380 unbroken, and with one save and reload at day 372;
 #                           informational: the first decision that differs, if any              ~3, after state
-#   oracle                  the oracles for seeds 8-31, aluminum and copper (48 searches, budget big, three at
-#                           a time)                                                              ~1.5
+#   oracle                  only when named: the oracles for seeds 8-31, aluminum and copper (48 searches, budget
+#                           big, three at a time). Done on 2027-01-01 on the Claude session's runner and committed
+#                           (y5/checks/local/oracle, oracle/search)                              ~1.5
 #   selftest                only when named: a horizon check at hour 480 and nothing else, in minutes
-# Every run uses the five-year campaign's own options (stage2/jobs_s2.py spec: fast=1, prune=1, fit_max=0 and
-# gate_rows=900 while the campaign waits for approx1, models=30), one thread, the campaign's address-space caps
+# Every run uses the five-year campaign's own options (stage2/jobs_s2.py spec: fast=1, prune=1, node_cap=0, fit_max=0
+# and gate_rows=900 while the campaign waits for approx1, models=30), one thread, the campaign's address-space caps
 # (6 GB, 8 GB for the fully Bayesian and network planners), pin off as the campaign runs. The paired checks (cuts,
 # horizons) have no hourly save (save_every=0: it reloads at wall-clock moments that differ between arms), and the
 # fully Bayesian and network arms no memory restart either (the review of 2027-01-01, finding 7). Nothing in a check is
@@ -50,7 +51,7 @@ on:
         required: true
         default: claude/issue-605-20261225-1556
       checks:
-        description: "Checks, comma-separated (empty: all but selftest): cut_gpbo7, cut_gpbo7_score, cut_gpbo7_cal, horizon_conv_gpbo7_s1, horizon_auto_bofn7_s0, horizon_auto_tiered_s2, state, prof2500, prof4500, reload_gpbo7_cal, oracle, selftest"
+        description: "Checks, comma-separated (empty: all but oracle and selftest): cut_gpbo7, cut_gpbo7_score, cut_gpbo7_cal, horizon_conv_gpbo7_s1, horizon_auto_bofn7_s0, horizon_auto_tiered_s2, state, prof2500, prof4500, reload_gpbo7_cal, oracle, selftest"
         required: false
         default: ""
       pin:
