@@ -1,18 +1,34 @@
-# bash fake_submit.sh /tmp/venv606/bin/python, 2027-01-01 05:42 UTC, at commit c318d81d (code of b4b113d); simulated, nothing reached ORC
 finished vertical_pkgfn3_ga_s2 | queued vertical_pkgfn3_ga_s3 | at the gate vertical_pkgfn3_ga_s4 | refused vertical_pkgfn3_ga_s5 | 3 failed links vertical_pkgfn3_ga_s6
 === submit gate
 link: 70 h of running, --time 72:00:00 (partition m12's limit reads: 3-00:00:00)
 no threads.json yet: default threads (run timing and decide first)
+held: 64 fully Bayesian runs until the prune comparison has a verdict (prune in threads.json: None; run the timing test's prunecmp tasks, then orc606.sh decide)
 vertical_pkgfn3_ga_s5: refused by its pin (options or commit not its own); held until T/y5/runs/vertical_pkgfn3_ga_s5/.refused is removed
 vertical_pkgfn3_ga_s6: 3 failed links; not resubmitted (read its console logs)
-submitted 263 link(s) (fit_max=gate)
-tails skipped (gate checkpoint not imported): 20
-sent: 263 distinct runs (twice: the tails line reruns submit); gate run sent: 0; refused run sent: 0
+submitted 203 link(s) (fit_max=gate)
+tails skipped (gate checkpoint not imported): 16
+sent: 203 distinct runs (twice: the tails line reruns submit); gate run sent: 0; refused run sent: 0
 === submit 1000
 link: 70 h of running, --time 72:00:00 (partition m12's limit reads: 3-00:00:00)
 no threads.json yet: default threads (run timing and decide first)
+held: 64 fully Bayesian runs until the prune comparison has a verdict (prune in threads.json: None; run the timing test's prunecmp tasks, then orc606.sh decide)
 vertical_pkgfn3_ga_s5: refused by its pin (options or commit not its own); held until T/y5/runs/vertical_pkgfn3_ga_s5/.refused is removed
 vertical_pkgfn3_ga_s6: 3 failed links; not resubmitted (read its console logs)
-submitted 264 link(s) (fit_max=1000)
-tails skipped (gate checkpoint not imported): 20
-sent: 264 distinct runs (twice: the tails line reruns submit); gate run sent: 2; refused run sent: 0
+submitted 204 link(s) (fit_max=1000)
+tails skipped (gate checkpoint not imported): 16
+sent: 204 distinct runs (twice: the tails line reruns submit); gate run sent: 2; refused run sent: 0
+=== submit gate, prune verdict 1, BIGMEM_PARTITION=bigmem
+link: 70 h of running, --time 72:00:00 (partition m12's limit reads: 3-00:00:00)
+vertical_pkgfn3_ga_s5: refused by its pin (options or commit not its own); held until T/y5/runs/vertical_pkgfn3_ga_s5/.refused is removed
+vertical_pkgfn3_ga_s6: 3 failed links; not resubmitted (read its console logs)
+submitted 263 link(s) (fit_max=gate)
+sent: 263 distinct runs, saasbo7 30, gpbo7_cal 30
+vertical_saasbo7_s2 | MEM_KB 268435456 | SB_PLACE --partition=bigmem --constraint=zen3 | --job-name=y5-606 --comment=vertical_saasbo7_s2 --time=72:00:00 --cpus-per-task=16 --mem=260G --qos=normal --partition=bigmem --constraint=zen3  --export=ALL /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/y5/orc/run606.sbatch
+spec: vertical saasbo7 2 1826 name=vertical_saasbo7_s2 fast=1 fast_map=0 models=30 prune=1
+vertical_gpbo7_cal_s2 | MEM_KB 134217728 | SB_PLACE --partition=bigmem --constraint=zen3 | --job-name=y5-606 --comment=vertical_gpbo7_cal_s2 --time=72:00:00 --cpus-per-task=16 --mem=132G --qos=normal --partition=bigmem --constraint=zen3  --export=ALL /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/y5/orc/run606.sbatch
+spec: vertical gpbo7_cal 2 1826 name=vertical_gpbo7_cal_s2 fast=1 fast_map=0 models=30 prune=1
+vertical_gpbo7_s2 | MEM_KB 67108864 | SB_PLACE --constraint=zen3 | --job-name=y5-606 --comment=vertical_gpbo7_s2 --time=72:00:00 --cpus-per-task=8 --mem=68G --qos=normal --constraint=zen3  --export=ALL /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/y5/orc/run606.sbatch
+spec: vertical gpbo7 2 1826 name=vertical_gpbo7_s2 fast=1 fast_map=0 models=30 prune=1
+vertical_bofn7_s2 | MEM_KB 16777216 | SB_PLACE --constraint=zen3 | --job-name=y5-606 --comment=vertical_bofn7_s2 --time=72:00:00 --cpus-per-task=16 --mem=20G --qos=normal --constraint=zen3  --export=ALL /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/y5/orc/run606.sbatch
+spec: vertical bofn7 2 1826 name=vertical_bofn7_s2 fast=1 fast_map=0 models=30 prune=1
+prune verdict 0: saasbo7 and gpbo7_cal specs with prune=0: 60 of 60; other specs with prune=0: 0

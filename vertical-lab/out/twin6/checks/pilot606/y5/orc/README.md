@@ -4,6 +4,11 @@
 approval, because ORC jobs need his approval code, so this session ran none of them. All the twin's runs are
 simulated, and every figure below is a projection until ORC's timing test measures it.
 
+**Later on 2027-01-01 (Sterling's answer; campaign commit `66f60eb`).** Every run has `fast_map=0` (the MAP planners on
+BoTorch's own path). The memory caps are raised (section 1). The timing test adds the prune comparison at full size
+and `decide` its verdict (section 5, rule 2). approx1's reading may keep `saasbo7` exact (`FIT_EXACT=saasbo7` with
+`submit 1000`).
+
 What has been tested, on a GitHub runner:
 - `bash -n` passes on every script;
 - `orc606.sh submit`, run against a fake Slurm, sent 264 of the 288 runs and skipped the right 24: one finished, one
@@ -11,6 +16,13 @@ What has been tested, on a GitHub runner:
   Run again at the campaign's code with a run refused by its pin added
   ([`../checks/local/orc_fake/`](../checks/local/orc_fake/), script and output): `submit gate` sent 263 and skipped the
   right 25; `submit 1000` released the run held at the gate and still held the refused one;
+- at `66f60eb`, against the same fake Slurm, with what reaches `sbatch` now logged
+  ([`../checks/local/orc_fake/`](../checks/local/orc_fake/)). Without a prune verdict, `submit gate` sent 203 and
+  held the 64 fully Bayesian runs besides the right 21. With the verdict `1` and `BIGMEM_PARTITION` set, it sent 263:
+  `saasbo7` with 260G and `gpbo7_cal` with 132G on the big-memory partition, `gpbo7` with 68G and 8 threads, each with
+  its spec and cap. With the verdict `0`, all 60 fully Bayesian specs had `prune=0` and no other did. This test found
+  a fault in the first version of the big-memory change, which had broken the environment prefix that carries each
+  run's spec to `sbatch`. It was fixed before the commit;
 - `orc606.py runs`, `timing-tasks`, `pkgfn-tasks` and `decide` work (`decide` on synthetic segments recovered the
   speedups exactly, even with the one-thread segment stopped early);
 - `kernels606.py cpu` runs at 1 and 2 threads (30-59 GFLOP/s on one thread of an EPYC 9V45);
@@ -34,7 +46,7 @@ What has been tested, on a GitHub runner:
 | screened `gpbo7` (right and wrong screen), seeds 2-15 | 28 | day 0 | as above |
 | the first wave's tail: the same 8 planners and the screened `gpbo7`, seeds 0-1 | 20 | their gate checkpoint | they run on hosted runners to the gate (900 rows in a model, about day 470), then carry on here |
 | the authors' pKGFN at the MS&T level (3 kappas × seeds 0-19) | 60 | start | a Python 3.9 environment, and 14-44 CPU-hours a run |
-| the timing test | 54 tasks | | decides the threads for each method, and whether a GPU would pay |
+| the timing test | 58 tasks | | decides the threads for each method, and whether a GPU would pay |
 
 Everything else runs on GitHub's hosted runners ([`../../stage2/README.md`](../../stage2/README.md)): the
 conventional lab, the automated lab's random, tiered and expert planners, and seeds 0-1 up to the gate.
@@ -42,21 +54,24 @@ conventional lab, the automated lab's random, tiered and expert planners, and se
 The ORC runs have the same names, options and seeds as the hosted ones (`stage2/jobs_s2.py`), so a seed's runs pair
 across methods. The only per-run choices made here are:
 - the thread count: one per method, the same for every run and link of that method;
-- the memory cap (`orc606.py MEM_GB`: 8-48 GB).
+- the memory cap (`orc606.py MEM_GB`, raised 2027-01-01: `saasbo7` 256 GB, `gpbo7_cal` 128 GB, the MAP lists 64 GB
+  on BoTorch's own path, `gpbo7_ei` 32 GB, the network planners 16 GB; [`../mem/mem_y5.md`](../mem/mem_y5.md)). Runs
+  needing `BIGMEM_GB` (128) or more go to `BIGMEM_PARTITION`/`BIGMEM_CONSTRAINT` when those are set. Check with
+  `limits` that the default nodes take 260G, and set them if not. `$Y5/mem.json` raises a cap with no new commit.
 
 ## 2. Steps, in order (each one submitted only with Sterling's approval)
 
 ```bash
-ORC=~/vcl_hpc/y5/b4b113d/tree/vertical-lab/out/twin6/checks/pilot606/y5/orc/orc606.sh   # after setup
+ORC=~/vcl_hpc/y5/66f60eb/tree/vertical-lab/out/twin6/checks/pilot606/y5/orc/orc606.sh   # after setup
 bash orc606.sh limits                 # read-only: QOS and partition limits, per-user caps, quota (section 3)
-bash orc606.sh setup b4b113d67585b5ee442b91f389791d5ee65641d3   # the campaign's commit (y5/README.md section 8); login node; about 30 min
+bash orc606.sh setup 66f60ebbd20d3b9f607271be5ca2d01557c28a7a   # the campaign's commit (y5/README.md section 8); login node; about 30 min
 bash $ORC timing 1                    # kernels (CPU, then L40S and A100 if ORC has them) and 8 day-365 states
-bash $ORC timing 2                    # once every state exists: 32 segments and 12 profiles
-bash $ORC decide 1024                 # threads for each method -> threads.json (section 5)
+bash $ORC timing 2                    # once every state exists: 32 segments, 12 profiles, 4 prune comparisons (300G)
+bash $ORC decide 1024                 # threads for each method and the prune verdict -> threads.json (section 5)
 bash $ORC submit gate                 # the 268 runs from day 0, longest first; they stop at the gate (900 rows)
 bash orc606.sh import <RUN_ID> <names>   # runner side: the hosted first wave's gate checkpoints -> ORC (held there)
 # ... once approx1 has been read and Sterling has chosen fit_max (y5/README.md section 4):
-bash $ORC submit 1000                 # or 0: all 288 runs carry on past the gate to day 1,826
+bash $ORC submit 1000                 # or 0: all 288 runs carry on past the gate to day 1,826 (FIT_EXACT=saasbo7 if approx1 says so)
 bash $ORC submit-pkgfn reduced        # the authors' pKGFN, 60 runs (section 6)
 bash $ORC status                      # at any time; `orc606.sh fetch` on a runner brings everything back
 ```
@@ -66,7 +81,8 @@ bash $ORC status                      # at any time; `orc606.sh fetch` on a runn
 - queued or running,
 - held at the gate (while `fit_max` is `gate`),
 - refused by its pin (`.refused` in its directory),
-- or failed 3 times, whatever the reason.
+- or failed 3 times, whatever the reason;
+- or fully Bayesian (`gpbo7_cal`, `saasbo7`) while the prune comparison has no verdict (section 5, rule 2).
 
 **Each run is pinned** (the review of 2027-01-01, finding 8). At its first start a run records its options and commit
 in `NAME.pin.json`. A link whose options or commit differ exits 4 before the run moves. The one exception is the gate's
@@ -112,30 +128,32 @@ Year 5 for every method (288 runs):
 
 | Method | Runs | Core-hours at 16 threads, mean (high) | at 1 thread | Longest run, wall hours at 16 threads (high) | GPU-hours if ported (high) |
 |---|---|---|---|---|---|
-| `gpbo7` | 64 | 60,354 (242,377) | 37,721 | 59 (237) | no port planned |
-| `gpbo7_score` | 32 | 10,888 (24,949) | 6,805 | 21 (49) | no port planned |
+| `gpbo7` | 64 | 102,042 (491,073) | 63,776 | 100 (480) | no port planned |
+| `gpbo7_score` | 32 | 11,201 (39,801) | 7,000 | 22 (78) | no port planned |
 | `gpbo7_ei` | 32 | 12,642 (45,285) | 7,901 | 25 (88) | no port planned |
 | `gpbo7_cal` | 32 | 68,140 (191,169) | 42,587 | 133 (374) | no port planned |
 | `saasbo7` | 32 | 133,693 (619,862) | 83,558 | 261 (1,211) | no port planned |
 | `bofn7` | 32 | 248,372 (807,590) | 155,233 | 486 (1,578) | 6,209 (44,165) |
 | `bofn7_noreuse` | 32 | 134,329 (437,722) | 83,955 | 263 (856) | 3,358 (23,938) |
 | `pkgfn3_ga` | 32 | 248,372 (1,614,188) | 155,233 | 486 (3,155) | 6,209 (88,276) |
-| **All** | 288 | **916,790 (3,983,142)** | **572,993** | | |
+| **All** | 288 | **958,791 (4,246,690)** | **599,243** | | |
 
 **The ~880,000 estimate on the PR (written by Claude Code for Sterling) checks out.** Year 5 for the 8 model-based methods, 30 seeds each, at 16 threads, from
-`costs_y5.md`'s ORC column: 1,848 h × 16 cores × 30 seeds = **886,992 core-hours** (3,598,944 at the high end).
-- `orc_cost.py`'s own model gives 831,984 for the same runs, because it leaves out the engine and each link's
+`costs_y5.md`'s ORC column: 1,891 h × 16 cores × 30 seeds = **907,680 core-hours** (3,725,904 at the high end), with
+the MAP planners on BoTorch's own path since 2027-01-01 (886,992 with the MAP cut).
+- `orc_cost.py`'s own model gives 851,856 for the same runs, because it leaves out the engine and each link's
   restore and save.
-- The whole ORC share is larger, 916,790, because it adds the 28 screened runs and the 20 first-wave tails.
+- The whole ORC share is larger, 958,791 (916,790 with the MAP cut), because it adds the 28 screened runs and the 20
+  first-wave tails.
 
 **If approx1 finds harm** and every fit is exact, the planner's and the lab's protocol's alike, the same 288 runs need
-**1,384,555 core-hours** at 16 threads (5,653,201 at the high end): 57 days at 1,024 cores (233 at the high end). The
+**1,411,507 core-hours** at 16 threads (5,872,551 at the high end): 58 days at 1,024 cores (239 at the high end). The
 methods without a model then grow as well. The automated lab's `random_filtered` needs 416 CPU-h (805), past a hosted
 chain's sensible length, and `random_uniform` up to 173 (508): an upper bound, priced at `random_filtered`'s rows.
 `orc_cost.md` has the table.
 
-**Smaller campaigns.** Taking the network planners only to year 3 brings the total to **408,999** core-hours
-(1,581,380 at the high end). Taking every method only to year 3 brings it to **167,902** (609,248).
+**Smaller campaigns.** Taking the network planners only to year 3 brings the total to **451,000** core-hours
+(1,844,928 at the high end). Taking every method only to year 3 brings it to **176,574** (645,879).
 
 **Many runs on few threads, or few runs on many?** Threads cost core-hours: at S(16) = 10, a 16-thread run holds 16
 cores but goes only 10 times faster, so each core does 62% of a single-thread core's work. But the longest runs set
@@ -144,10 +162,10 @@ brackets; runs start longest first; queue waits left out):
 
 | Threads a run | C = 512 | C = 1,024 | C = 2,048 | C = 4,096 | Core-hours |
 |---|---|---|---|---|---|
-| 16 each | 75 d (324 d) | 38 d (163 d) | 20 d (132 d) | 20 d (132 d) | 916,790 |
-| 8 each | 60 d (228 d) | 32 d (184 d) | 32 d (184 d) | 32 d (184 d) | 733,432 |
-| 4 each | 57 d (289 d) | 57 d (289 d) | 57 d (289 d) | 57 d (289 d) | 641,753 |
-| 16 for the networks and SAASBO, 4 for the rest | 73 d (317 d) | 42 d (166 d) | 22 d (132 d) | 20 d (132 d) | 871,183 |
+| 16 each | 78 d (346 d) | 40 d (174 d) | 20 d (132 d) | 20 d (132 d) | 958,791 |
+| 8 each | 63 d (244 d) | 32 d (184 d) | 32 d (184 d) | 32 d (184 d) | 767,033 |
+| 4 each | 57 d (289 d) | 57 d (289 d) | 57 d (289 d) | 57 d (289 d) | 671,153 |
+| 16 for the networks and SAASBO, 4 for the rest | 77 d (326 d) | 42 d (167 d) | 22 d (132 d) | 20 d (132 d) | 900,583 |
 
 - **Realistic C:** about 1,024 cores at once, which is 6% of `m12`, is the planning figure, and 512 the cautious one.
   `limits` shows any per-user cap.
@@ -184,9 +202,21 @@ would be worth proposing.
 - `segment POLICY T`: each day-365 state carried on for 20 simulated days at T = 1, 4, 8 and 16 threads, on the same
   node type, always holding 16 cores so that no neighbor shares the cores. This times each method's real decisions
   (300-600 rows at day 365).
-- `prof KIND N T`: prof5y's acquisition parts for `gpbo7` and `gpbo7_cal`, at 1,500, 2,500 and 4,500 rows, on 1
-  and 16 threads, timed by wall clock. These show how the speedup grows as models reach year 5's sizes, which the
-  segments can't reach.
+- `prof KIND N T`: prof5y's acquisition parts for `gpbo7` (256 candidates on BoTorch's own path, as the campaign
+  runs it) and `gpbo7_cal`, at 1,500, 2,500 and 4,500 rows, on 1 and 16 threads, timed by wall clock. These show how
+  the speedup grows as models reach year 5's sizes, which the segments can't reach, and record each stage's memory.
+- `prunecmp KIND N` (2027-01-01): `gpbo7_cal` and `saasbo7`, each grown from its day-365 state to 2,500 and 4,500 rows,
+  one pick's acquisition with prune606 and every pruning also done by BoTorch's dense `prune_inferior_points`
+  (`lean_check=1`), under `PRUNECMP_MEM` (300G) less 8 GB, 16 cores, up to 48 h.
+
+**Rule 2, pruning at full size** (`orc606.py decide`, written before the test runs). The verdict is `1` if all four
+`prunecmp` records checked every pruning and none kept other points, and `0` if any pruning differs. Under `0`, every
+fully Bayesian run here uses BoTorch's pruning (`prune=0`). The verdict is `undecided` if a record is missing or a check
+failed or was skipped. `decide` writes it to `threads.json` (`prune`, with the records' counts), and `submit` holds the
+fully Bayesian runs until it is `1` or `0`. A person may write either after reading the records. `prune` is pinned, so
+under `0` the first wave's four fully Bayesian tails are refused at the gate and held. Restart them from day 0, or
+carry them on with `P606_REPIN=1`, recorded in their pins. prune606 matched BoTorch's pruning to about 1,400 rows, so
+their runs to the gate are the same either way to floating point.
 
 **Rule 1, threads** (`orc606.py decide`). For each method, S(T) = wall seconds per simulated day at one thread ÷ at T
 threads, over the same simulated days for every T.

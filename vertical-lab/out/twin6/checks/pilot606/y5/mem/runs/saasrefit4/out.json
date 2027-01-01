@@ -1,0 +1,77 @@
+{
+ "state": "vertical_saasbo7_s0.ckpt.xz",
+ "pin": {
+  "pin": "avx512",
+  "late": false
+ },
+ "before": {
+  "VmPeak": 2643.6,
+  "VmSize": 1873.0,
+  "VmHWM": 2013.2,
+  "VmRSS": 1242.7
+ },
+ "fits": {
+  "ys": {
+   "rows": 415,
+   "cpu_s": 279.9,
+   "wall_s": 151.9,
+   "after": {
+    "VmPeak": 2716.1,
+    "VmSize": 2608.9,
+    "VmHWM": 2013.2,
+    "VmRSS": 1885.5
+   },
+   "rss_peak_so_far": 1882.5
+  },
+  "log_el": {
+   "rows": 415,
+   "cpu_s": 291.5,
+   "wall_s": 182.7,
+   "after": {
+    "VmPeak": 2778.0,
+    "VmSize": 2670.4,
+    "VmHWM": 2013.2,
+    "VmRSS": 1947.4
+   },
+   "rss_peak_so_far": 1947.4
+  },
+  "log_por": {
+   "rows": 467,
+   "cpu_s": 412.9,
+   "wall_s": 229.2,
+   "after": {
+    "VmPeak": 2998.9,
+    "VmSize": 2966.2,
+    "VmHWM": 2177.7,
+    "VmRSS": 2177.7
+   },
+   "rss_peak_so_far": 2177.7
+  },
+  "log_crack": {
+   "rows": 467,
+   "cpu_s": 403.6,
+   "wall_s": 240.4,
+   "after": {
+    "VmPeak": 2998.9,
+    "VmSize": 2990.1,
+    "VmHWM": 2244.7,
+    "VmRSS": 2214.9
+   },
+   "rss_peak_so_far": 2235.4
+  }
+ },
+ "step_cpu_s": 1387.9,
+ "rss_peak_step": 2235.4,
+ "after_step": {
+  "VmPeak": 2998.9,
+  "VmSize": 2990.1,
+  "VmHWM": 2244.7,
+  "VmRSS": 2214.9
+ },
+ "after_collect": {
+  "VmPeak": 2998.9,
+  "VmSize": 2566.8,
+  "VmHWM": 2244.7,
+  "VmRSS": 1857.3
+ }
+}

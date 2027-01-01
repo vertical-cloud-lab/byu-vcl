@@ -1,5 +1,74 @@
 # Memory between day 365 and the gate (PR 606, five years, 2027-01-01; simulated)
 
+**Status, later on 2027-01-01 (Sterling's answer; campaign commit `66f60eb`): SAASBO and standard BO run in full.
+Corrected here: SAASBO's memory, whose 900-row projection was too low. Every hosted `saasbo7` run now has a job and
+14 GiB, and ORC's caps are `saasbo7` 256 GB, `gpbo7_cal` 128 GB and 64 GB for the MAP lists on BoTorch's own path
+(`fast_map=0`, no MAP cut), which also need 14 GiB alone at 900 rows. The jump `saasbo7_day0` showed at day 339 is
+located but its cause is not established (section below). Nothing was dispatched.** The earlier status, the
+memory fix, follows.
+
+## Later the same day: SAASBO's jump, BoTorch's path, and the new caps (2027-01-01)
+
+**The checks at `2ef5ee4`** (checks606 run 53114042513, hosted EPYC 7763). `gate_gpbo7_cal` reached the gate at day
+521 with 918 rows, peaking at 6.8 GB of address space of its 14 GiB. `saasbo7_day0` stopped and saved at day 371,
+when its 5 hours ran out, with 481 porosity rows, after peaking at 8.0 GB. This file had projected 6.5 to 8 GB for
+`saasbo7` at 900 rows, so that projection was too low, and so was the year-5 one.
+
+**The jump, located** (the run's own `memdiag.jsonl`; measured). Of the run's 8,910 hourly records, one stands out:
+the hour ending at day 339.458. Its resident peak was 7,259 MB and its address space 7,962 MB, about 4 GB above the
+process's 3.3 GB. It used 1,306 CPU seconds, where no other hour used more than 856. Every other hour stayed within
+about 1 GB of the process's size, the highest reaching 4.8 GB resident (day 367). The porosity model had 372 rows
+then, the strength model 322, with 18 to 36 designs pending.
+
+**What it is likely to be.** The hour's CPU matches a decision that refits all four aluminum SAAS models by NUTS and then builds
+its acquisition, with the collection (`gc=1`) only at the decision's end. From the run's day-371 save, the same four
+refits back to back took 1,388 CPU s here ([`saas_refit4.py`](saas_refit4.py),
+[`runs/saasrefit4/`](runs/saasrefit4/)).
+
+**What it is not, measured on this session's runner** (AMD EPYC 9V74, one thread; jax 0.9.2, numpyro 0.22.0, BoTorch
+0.18.1, GPyTorch 1.15.2, the versions the hosted check installed from `out/twin6/requirements.txt`):
+
+| Candidate | Measured | Peak (address space; resident) |
+|---|---|---|
+| the four refits of a step, back to back, no collection between (the campaign's order) | 415 to 467 rows, 1,388 CPU s | 3.0 GB; 2.2 GB (1.0 GB above the save's 1.2 GB) ([`runs/saasrefit4/`](runs/saasrefit4/)) |
+| one refit at a time ([`saas_fit_mem.py`](saas_fit_mem.py)) | 467 rows (porosity), 415 (strength) | +0.85 and +0.32 GB; 2.1 and 2.4 GB ([`runs/saasfit481/`](runs/saasfit481/)) |
+| one pick's acquisition, prune606 included | 481 rows (the save as it is) | 5.7 GB; 3.6 GB ([`runs/saas481/`](runs/saas481/)) |
+| the same grown to 700 rows, with every pruning also checked against BoTorch's dense pruning | 700 rows | 6.8 GB; 4.8 GB ([`runs/saas700_prunecmp/`](runs/saas700_prunecmp/)) |
+| fast606's fallback to BoTorch's path | none in the run (`fallback` 0); its one `mismatch` was in a check, and the run's checks on BoTorch's path took 215 CPU s in all | |
+| prune606 falling back to BoTorch's pruning | none (`prune_botorch` 0); its 40 dense checks took 56 CPU s in all, at most 431 points | |
+
+None of these alone, nor the four refits and an acquisition together (about 3.7 GB resident), reaches 7.3 GB. So the
+cause is **not established**. The caps below therefore assume the jump can come back, and grow with the rows.
+
+**`saasbo7`, corrected.** At 900 rows: the process about 4.5 to 5.5 GB (3.3 to 3.9 GB over days 339 to 369, at 395
+to 481 rows), plus an acquisition's 3 to 3.5 GB (2.1 GB at 481 rows, 2.7 GB at 700). That makes 7.5 to 9 GB, or 11.5
+to 13 GB or more if a 4 GB jump recurs at that size: up to 85 to 90 % of 14 GiB. So `mem_stop` may stop a first-wave
+`saasbo7` run before the gate. It then carries on at ORC's 256 GB. The conventional lab's `saasbo7` (about 460 rows
+by day 1,826, at most about 650) and approx1's `saasbo7` runs (one year, under 500 rows) are at `saasbo7_day0`'s size:
+about 8 GB, 55 % of 14 GiB. At 4,500 rows on ORC: four (16, n, n) caches are 10.4 GB, up to two or three more such
+copies live while the acquisition is built, and the build's own transient is 11 GB at n^0.7, so 40 to 60 GB. If the
+jump grows as the rows, add about 40 GB. 256 GB holds that four times over. If it grows as the rows squared it would
+not fit, and `mem_stop` stops the run at 85 % to wait for `$Y5/mem.json`. ORC's timing test measures a `saasbo7`
+pick with the dense pruning at 2,500 and 4,500 rows (`prunecmp`, 300 GB) before any run depends on it.
+
+**The MAP lists on BoTorch's own path** (`fast_map=0` in every run since 2027-01-01). One `gpbo7` pick at 900 rows, 256
+candidates in one call ([`runs/map900_botorch/`](runs/map900_botorch/)): 4.3 GB of address space at its peak, 2.7 GB resident, in a fresh
+process: 74 % of a packed run's 5.72 GiB, past the 60 % restart and close to the 85 % stop. So the first wave's
+automated `gpbo7`, its 4 screen cases and `gpbo7_score` get a job and 14 GiB each. The conventional lab's MAP runs
+stay packed: `cut_gpbo7`'s `fast_map=0` arm peaked at 3.5 GB at about 455 rows, and that lab has at most about 650.
+`gpbo7_ei` was never served by the cut. At 4,500 rows on ORC the MAP lists are projected at 10 to 20 GB, against a 64 GB cap.
+
+| Where | `saasbo7` | `gpbo7_cal` | `gpbo7`, `gpbo7_score` | others |
+|---|---|---|---|---|
+| hosted | 14 GiB, a job each (every run of a year or more) | 14 GiB alone (first wave, automated), else 7.6 GiB | 14 GiB alone (first wave, automated), else 5.72 GiB packed | as before |
+| ORC (`orc606.py MEM_GB`) | **256 GB** (was 48) | **128 GB** (was 24) | **64 GB** (was 16) | `gpbo7_ei` 32, network planners 16 |
+
+Runs of `BIGMEM_GB` (128) or more go to `BIGMEM_PARTITION`/`BIGMEM_CONSTRAINT` if those are set, for when ORC's default
+nodes are smaller (`orc606.sh limits` shows them). SAASBO's samples, seeds, rows and horizon are unchanged. It has 32
+seeds in both labs to day 1,826, the same as `gpbo7`.
+
+## The first memory fix (2027-01-01, commit `2ef5ee4`)
+
 **Status: cause found and fixed in `pilot606.py` (`gc=1`, on by default), with no decision changed; a stop for memory
 (`mem_stop=0.85`) added as a safety valve; the first wave's automated `gpbo7_cal` and `saasbo7` get a hosted job each
 with a 14 GiB cap; two checks added to `checks606.yml` for Sterling to dispatch (`gate_gpbo7_cal`, `saasbo7_day0`).
@@ -114,6 +183,9 @@ algebra.
 
 If one of them needs more, `mem_stop` stops it at 85 % and it carries on at ORC.
 
+**Superseded later the same day** for `saasbo7` (9 to 13 GB at 900 rows) and for `gpbo7` and `gpbo7_score` on
+BoTorch's own path (a pick 4.3 GB): see the section at the top.
+
 ## ORC's caps at year 5 (about 4,500 porosity rows), `fit_max=1000` and `0`
 
 `fit_max` changes only the rows a hyperparameter fit sees (`twin/opt/fitcap606.py`): the model is conditioned on every
@@ -128,7 +200,8 @@ measured yet.
 | `saasbo7` | 48 GB | 35 to 45 GB: four (16, n, n) models, each with its cache and, in the pruning, its covariance and factor (2 to 2.6 GB apiece) | **tight** (73 to 94 %): 64 GB recommended |
 | MAP methods, network methods | 8 to 16 GB | a `gpbo7` pick at 2,500 rows finished under 14 GiB on hosted (hosted `prof2500`, `acq_map`), and at 4,500 rows too (`prof4500`) | likely enough |
 
-Not changed in the code: the caps come from `orc606.py MEM_GB`, and `$Y5/mem.json` can now raise any method's cap
+**Superseded later the same day:** the caps are now 256 GB (`saasbo7`), 128 GB (`gpbo7_cal`) and 64 GB (MAP lists), in the
+code; see the section at the top. As first written: the caps come from `orc606.py MEM_GB`, and `$Y5/mem.json` can now raise any method's cap
 without a new commit. The ORC timing test already runs `prof5y.py` at 1,500, 2,500 and 4,500 rows for `gpbo7` and
 `gpbo7_cal` (`orc606.py timing-tasks`), and `prof5y.py` now records each stage's memory with the collection, so the
 4,500-row peak is measured on ORC before any run depends on it. `saasbo7` has no profile there; `saasbo7_day0`

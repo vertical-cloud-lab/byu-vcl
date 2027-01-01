@@ -1,11 +1,12 @@
-# PR 606's five-year campaign (formerly stage 2): reviewed, ready to start after one choice, not started (2027-01-01; simulated)
+# PR 606's five-year campaign (formerly stage 2): reviewed, ready to start, not started (2027-01-01; simulated)
 
 **Nothing here has been dispatched, and the workflow file is not installed.** Two independent reviews have reported
 and their findings are fixed or listed ([`../y5/README.md`](../y5/README.md) section 9). The campaign's commit is
-`2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f` (`2ef5ee4`), after the memory fix of 2027-01-01 ([`../y5/mem/mem_y5.md`](../y5/mem/mem_y5.md):
-`gc=1`, `mem_stop=0.85`, the first wave's automated `gpbo7_cal` and `saasbo7` alone on a runner with 14 GiB); later
-commits change only documents and check records. The two memory checks (`ci/checks606.yml`) run at that commit first
-(step 2 below). On 2027-01-01 Sterling chose the full version over five
+`66f60ebbd20d3b9f607271be5ca2d01557c28a7a` (`66f60eb`), after Sterling's answer of 2027-01-01. Standard BO and SAASBO both run in full. There is no MAP cut: every
+run has `fast_map=0`. Every hosted `saasbo7` run and the first wave's automated `gpbo7_cal`, `gpbo7` and `gpbo7_score`
+run alone on a runner with 14 GiB. approx1 tests `saasbo7` too ([`../y5/mem/mem_y5.md`](../y5/mem/mem_y5.md),
+[`../y5/README.md`](../y5/README.md) section 8). Later commits change only documents and check records. The memory
+checks of `2ef5ee4` passed and still hold. On 2027-01-01 Sterling chose the full version over five
 years: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder now runs
 that campaign on GitHub-hosted runners, and [`../y5/`](../y5/) holds the rest: profiles, speedups, the projection of
 CPU and wall time, the measures, the approximation's check and the ORC package. Everything here is simulated.
@@ -48,12 +49,14 @@ their late decisions take minutes to hours on one core ([`../y5/cost/costs_y5.md
 | `conv_screen` | 112 | the conventional lab's screen cases, seeds 2 to 15 | hosted |
 | `auto` | 120 | the automated lab's `random_uniform`, `random_filtered`, `tiered`, `expert`, seeds 2 to 31 | hosted |
 | `auto_screen` | 84 | the automated lab's screen cases of `tiered`, `expert`, `random_uniform`, seeds 2 to 15 | hosted |
-| `approx1` | 192 | the approximation's check: one automated year, `fit_max=100` against `fit_max=0`, paired (below) | hosted |
+| `approx1` | 256 | the approximation's check: one automated year, `fit_max=100` against `fit_max=0`, paired, for `gpbo7`, `gpbo7_cal`, `bofn7` and `saasbo7` (below) | hosted |
 | `orc` | 268 / 118 | the automated lab's model-based planners, seeds 2 to 31, and its `gpbo7` screen cases, seeds 2 to 15 | ORC only |
 | `selftest` | 2 | only when named: two 20-day runs, to try the machinery | hosted |
 
-**What every five-year run gets.** `fast` from the dispatch (1 by default: fast606's cut, for MAP lists too since
-five years); `prune=1` (prune606, exact); `node_cap=0` (`pkgfn3_ga`'s network nodes keep every row, as every other
+**What every five-year run gets.** `fast` from the dispatch (1 by default: fast606's cut for the lists with a fully
+Bayesian model) and `fast_map=0` (since 2027-01-01: the MAP lists, `gpbo7` and `gpbo7_score`, on BoTorch's own path;
+every run of every horizon, hosted and ORC); `prune=1` (prune606, exact; on ORC, BoTorch's pruning instead if the
+timing test's full-size comparison finds a difference); `node_cap=0` (`pkgfn3_ga`'s network nodes keep every row, as every other
 planner's models do); `fit_max=0` and `gate_rows=900` while the dispatch's `fit_max` is `gate`, then `fit_max=1000`
 (fitcap606: the labeled approximation, inert while no model has more than 1,000 rows, which the conventional lab never
 reaches) or `0`, as approx1 decides; `models=30`; `save_every=1`; and for seeds 0 and 1, `keep=120,240,365,730,1096`
@@ -67,11 +70,13 @@ network planners, two runs a runner. It saves itself every hour and stops and sa
 conditioned on all of them ([`../../../../../twin/opt/fitcap606.py`](../../../../../twin/opt/fitcap606.py)). It is an
 approximation and is labeled one. Before any run depends on it, `approx1` checks it over year 1 on paired seeds, with
 the cap scaled down to 100 rows, so that by day 365 each fit sees the share of the rows that 1,000 leaves at year 5:
-`gpbo7`, `gpbo7_cal` and `bofn7`, seeds 0 to 31 each (192 runs; first drafted at 150 rows with 16, 16 and 4 pairs, too
-few to pass even a harmless cap: `../y5/README.md` section 4), each with `fit_max=100` and with `fit_max=0`. On B at day
-365, capped minus exact, it passes if the one-sided 95 % lower bound is above -0.02 for each of the three
-(non-inferiority), shows harm if an upper bound is below -0.02, and is otherwise inconclusive, which Sterling decides
-([`../y5/approx/approx_y5.py`](../y5/approx/approx_y5.py)).
+`gpbo7`, `gpbo7_cal`, `bofn7` and `saasbo7`, seeds 0 to 31 each (256 runs; first drafted at 150 rows with 16, 16 and
+4 pairs, too few to pass even a harmless cap: `../y5/README.md` section 4), each with `fit_max=100` and with
+`fit_max=0`. On B at day 365, capped minus exact, it passes if the one-sided 95 % lower bound is above -0.02 for each of
+`gpbo7`, `gpbo7_cal` and `bofn7` (non-inferiority), shows harm if an upper bound is below -0.02, and is otherwise
+inconclusive, which Sterling decides ([`../y5/approx/approx_y5.py`](../y5/approx/approx_y5.py)). `saasbo7` is read
+on its own: if its pairs don't pass, it carries on with `fit_max=0` (`exact=saasbo7` in `tuning` beside
+`fit_max=1000`), whatever the others' verdict.
 
 Until it has been read, the dispatch's `fit_max` is `gate` (the default). Every five-year run, whatever its method and
 lab, is then exact (`fit_max=0`) and stops and saves at the first day's boundary at which one of its planners' models,
@@ -86,40 +91,40 @@ approx1's while the dispatch says `gate` or `0` is stop rule 9.
 
 ## How to run it
 
-1. **Install** `ci/stage2_606.yml` as `.github/workflows/stage2_606.yml`, and `ci/checks606.yml` as
-   `.github/workflows/checks606.yml`, on `main`.
-2. **The memory checks** at the campaign's commit, `2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f`: dispatch `checks606.yml` with `branch` set to it
-   and `checks=gate_gpbo7_cal,saasbo7_day0`, and read `checks606-summary` ([`../y5/README.md`](../y5/README.md)
-   section 8; the heavy checks of `b4b113d` still hold, as that section says). This step can run alongside step 3;
-   step 4 waits for it.
+1. **Install** `ci/stage2_606.yml` as `.github/workflows/stage2_606.yml` on `main`: it changed in `66f60eb` (the
+   `exact=` option, and the notes on groups). `ci/checks606.yml` is unchanged since `2ef5ee4`.
+2. **The memory checks** of `2ef5ee4` passed (run 53114042513) and hold at `66f60eb`: the engine and `pilot606.py` are
+   unchanged ([`../y5/README.md`](../y5/README.md) section 8). Nothing to run.
 3. **Selftest.** Inputs: `branch` as given, `groups=selftest`, `chain=4`, `release` empty,
-   `runs="commit=2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f"`, `tuning="hours=0.002 max_parallel=40 tests=0"`, the rest default (at 0.002 it stops
+   `runs="commit=66f60ebbd20d3b9f607271be5ca2d01557c28a7a"`, `tuning="hours=0.002 max_parallel=40 tests=0"`, the rest default (at 0.002 it stops
    and resumes several times, as on `b4b113d`). About half an hour. Its two 20-day runs stop after about a minute and are carried on by the chain's next
    dispatches, so the restores, the ledger and
    `gh workflow run` are tried before the campaign needs them. The last summary should show 2 finished runs, and the
    last dispatch should plan nothing and start nothing.
 4. **The first set.** Inputs: `branch` as given, `version=full`, `groups=wave1,approx1`, `resume_run_id` empty,
    `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`,
-   `runs="commit=2ef5ee42c17b2b4183158b79bb2134eb02bc0e2f"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`. 272 runs
-   in 138 jobs (4 alone), one dispatch of about 5 hours, with the tests job. The ledger keeps the commit for every later
-   dispatch, so later dispatches leave `runs` empty unless they move it after a fix. First, Sterling's choice on the
-   MAP cut ([`../y5/README.md`](../y5/README.md) section 10 item 9): `cut_gpbo7` failed its rule on the Claude
-   session's runner. `fast=0` is not the fallback for it, since it also turns off stage 0's cut for the fully
-   Bayesian planners.
+   `runs="commit=66f60ebbd20d3b9f607271be5ca2d01557c28a7a"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`. 336 runs
+   in 207 jobs (78 alone with 14 GiB), one dispatch of about 5 hours, with the tests job. It starts fresh: no
+   `resume_run_id`, and not the saves of runs 53117259754 to 53129453063. The ledger keeps the commit and the groups
+   for every later dispatch, so later dispatches leave `runs` empty unless they move it after a fix. With `gh`:
+   `gh workflow run stage2_606.yml -f version=full -f groups=wave1,approx1 -f chain=0 -f pin=off -f fast=1 -f release=y5-606-data -f runs="commit=66f60ebbd20d3b9f607271be5ca2d01557c28a7a" -f tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`
 5. **Read the verdict** (the dispatch summary, and `verdict.md` in its `stage2-ledger` artifact). If a stop rule
    holds, fix the fault, then dispatch the same groups again with `runs="fresh=NAME,... commit=SHA"` (or
    `fresh=failed`): the affected runs restart from day 0 on the fixed commit. A finding read and accepted is
    acknowledged with `runs=ack=NAME,...` instead.
-6. **Everything else on hosted runners.** Inputs: `groups` empty (every hosted group), `resume_run_id` = the first
+6. **Everything else on hosted runners.** Inputs: `groups=all` (every hosted group; from then on a blank `groups`
+   carries on the last dispatch's, which the ledger keeps; a blank one with no groups kept is refused, and so is a
+   blank first dispatch), `resume_run_id` = the first
    set's dispatch, `chain=60`, the same `version`, `pin`, `fast` and `release`,
    `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`. Each dispatch starts the next until nothing is left, a
    dispatch moves nothing on, or a stop rule holds. A chain of 60 runs about two weeks; a person restarts it with
    `resume_run_id` when it ends with runs left.
-7. **Read approx1** when its 192 runs have finished (within the first few dispatches; `bofn7`'s year 1 takes about
+7. **Read approx1** when its 256 runs have finished (within the first few dispatches; `bofn7`'s year 1 takes about
    5 links):
    `python out/twin6/checks/pilot606/y5/approx/approx_y5.py collected_*.json` on the `stage2rec-*` artifacts of the
    dispatches that finished them. Then resume as in step 6 with `fit_max=1000` (passed) or `fit_max=0` (harm) in
-   `tuning`, which releases the runs held at the gate. If it is inconclusive or incomplete, the runs stay held while
+   `tuning`, which releases the runs held at the gate; with `fit_max=1000`, add `exact=saasbo7` if the reading lists
+   `saasbo7` under `exact` (its own pairs did not pass). If it is inconclusive or incomplete, the runs stay held while
    Sterling decides (more pairs, seeds 32-47, is the recommendation).
 8. **ORC** ([`../y5/orc/`](../y5/orc/)), with Sterling's approval code: the timing test first, then the `orc` group
    (`python $S2/jobs_s2.py orc` lists its runs and arguments, under the same `S2_FIT_MAX`).
@@ -209,7 +214,7 @@ snapshots (61 of them) with the rows, and a kept state is 7 to 15 MB in year 1 (
 | conventional lab, seeds 0-1 (40, with the kept states) | 60 to 120 MB | 2.5 to 5 GB |
 | automated lab, hosted methods, seeds 2+ (204) | 8 MB (`random_filtered` 40 to 130 MB with its models) | 3 to 8 GB |
 | automated lab, seeds 0-1 (40, with the kept states) | 150 to 500 MB | 6 to 20 GB |
-| `approx1` (192 one-year runs) | 25 to 40 MB | 5 to 8 GB |
+| `approx1` (256 one-year runs) | 25 to 40 MB | 7 to 11 GB |
 | **Hosted total** | | **about 20 to 50 GB** |
 | ORC (268, not kept here; [`../y5/orc/`](../y5/orc/)) | 0.2 to 0.5 GB (decision logs and model snapshots at up to 5,000 rows) | 50 to 130 GB |
 
@@ -218,7 +223,7 @@ The artifacts last 90 days; the release keeps finished runs for good, in tar fil
 ## The first set, and the stop rules
 
 **What it is.** The first dispatch (step 4): the first wave (seeds 0 and 1 of every method in both labs and of the
-screen cases, 80 runs) and the approximation's check (192 one-year runs). Its first link takes every conventional run
+screen cases, 80 runs) and the approximation's check (256 one-year runs). Its first link takes every conventional run
 and every automated run without a model well into its first year or past it, and every automated model-based run to
 between day 250 and day 365, past where stage 0's faults showed up. These runs are part of the campaign, not extra:
 the stopped ones carry on in the main chain.

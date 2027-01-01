@@ -1,0 +1,6 @@
+2027-01-01, Claude session runner (AMD EPYC 9V74, one thread), simulated. From vertical-lab/:
+ulimit -v 14680064; MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 python -P out/twin6/checks/pilot606/y5/mem/saas_refit4.py \
+  <saasbo7_day0>/vertical_saasbo7_s0.ckpt.xz out.json
+The four aluminum SAAS NUTS refits of one planner step from the day-371 save (strength and elongation 415 rows,
+porosity and cracking 467), back to back, each new fit replacing the old in the policy's list, no collection between
+them; then one collection and jax.clear_caches, as gc=1 does after the step.
