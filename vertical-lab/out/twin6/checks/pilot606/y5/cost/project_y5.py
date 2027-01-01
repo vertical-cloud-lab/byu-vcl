@@ -316,6 +316,8 @@ def project(S0, C, costs1):
                 ANCHOR[(lab, pol)] = dict(cpu_day=st.mean(x["cpu_day"] for x in v),
                                           n=st.mean(x["n365"] for x in v) - 15 * st.mean(x["pace"] for x in v),
                                           runs=len(v))
+    # stage 0 ran no random_uniform: its rows are random_filtered's, an upper bound (the second review of 2027-01-01:
+    # a random_uniform check had 16 of the lab's rows at day 190), so its protocol fits are overpriced, not under
     proxy = {"saasbo7": "gpbo7_cal", "bofn7_noreuse": "bofn7", "pkgfn3_ga": "bofn7", "random_uniform": "random_filtered"}
     for lab in LABS:
         for pol in TWIN12:

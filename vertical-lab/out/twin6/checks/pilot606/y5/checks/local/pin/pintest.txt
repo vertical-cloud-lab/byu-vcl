@@ -13,4 +13,4 @@ rc=4
 === 5 the same as leg 3: allowed
 vertical_random_uniform_s0: resuming from /tmp/pintest/out/vertical_random_uniform_s0.ckpt.xz; stop at 1.0 h; memory restart at 0.6 of the cap (5859 MB; restarts so far 0); switches {'a7': 'edge,lots,targets,ids,keyed,routes', 'WARM_GENS': 25, 'CU_LIQUIDUS_CAP': True, 'REFIT_GROWTH_BY': {'log_por': 
 rc=3
-{"opts": {"fast": true, "fit_max": 1000, "gate_rows": 0, "node_cap": 0}, "code": {"commit": "2e9ccc0904d4", "twin_tree": "606f404687c3", "twin_dirty": "False"}, "changes": [{"t_utc": "2027-01-01T03:53:35Z", "what": "released from the gate", "diff": [], "fit_max": 1000, "gate_rows": 0, "commit": "2e9
+{"opts": {"fast": true, "fit_max": 1000, "gate_rows": 0, "node_cap": 0}, "code": {"commit": "6d5d2f71acd8", "twin_tree": "e973b7b85d59", "twin_dirty": "True"}, "changes": [{"t_utc": "2027-01-01T04:53:59Z", "what": "released from the gate", "diff": [], "fit_max": 1000, "gate_rows": 0, "commit": "6d5d

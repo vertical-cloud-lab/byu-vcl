@@ -247,8 +247,10 @@ L40S's double precision is likely too slow for it to).
   longest are `saasbo7`, `bofn7` and `pkgfn3_ga`, about 50 to 60 hours each (up to about 200 at the high end), a
   dozen links of a chain.
 - **Automated lab, no model of its own** (`random_uniform`, `tiered`, `expert`): day 1,826 on hosted in 2 to 10
-  hours (up to 15), a few links, most of it the lab's own protocol fits on up to 4,300 rows. `random_filtered`: about
-  110 hours on hosted, so it stays there too. With every fit exact they would need 170-500 CPU-h and go to ORC.
+  hours (up to 15), a few links, most of it the lab's own protocol fits. `random_uniform` is priced at
+  `random_filtered`'s pace of rows (stage 0 has no `random_uniform` runs), an upper bound: its lab had only 16 rows at
+  day 190 in a check. `random_filtered`: about 110 hours on hosted, so it stays there too. With every fit exact,
+  `random_filtered` would need about 420 CPU-h (800 at the high end) and go to ORC, and `random_uniform` up to 170.
 - **Automated lab, model-based: year 5 on ORC.** `gpbo7`, `gpbo7_ei` and `gpbo7_score`: 1 to 3 days on a 16-thread
   node (up to 10 at the high end). `gpbo7_cal`: about 6 days (up to 15). `saasbo7`: about 12 days (up to 50).
 - **The network planners (`bofn7`, `bofn7_noreuse`, `pkgfn3_ga`) aim for year 5, with year 3 as the least.** Year 3
@@ -332,13 +334,13 @@ everything is simulated.
 | 1 | The gate missed the lab's own protocol fits, which fitcap606 also caps, and left some runs ungated. `random_uniform`'s planner fits nothing, yet its lab has 1,000 rows of a quantity by about day 630. | blocker | The gate counts the lab's rows by quantity as well as the planners' models. Every five-year run is gated and exact (`fit_max=0`) while the dispatch says `gate`. Checked: automated `random_uniform` stopped at the gate at day 122 with `gate_rows=5`. | fixed, `42f661f` |
 | 2 | approx1 could not settle ±0.02 (as drafted, a harmless cap passed 3-7 % of the time), and a cap of 150 is milder by share than 1,000 at year 5. | should-fix | 32 pairs for each planner; `fit_max=100`, the same share of rows at day 365 as year 5; one-sided non-inferiority; three outcomes. A harmless cap now passes 94 % of the time at sd 0.03. The model-level audit at 1,500-4,500 rows is specified, not yet written (section 4). | fixed, `507942a`, `d4eaeb1`; audit open |
 | 3 | `pkgfn3_ga`'s nodes keep at most 300 rows, and past the cap a node never rebuilds its model. From about day 300 it stopped learning, for four years. | should-fix | `net3.NODE_MAX`, set by `pilot606.py node_cap`. Five-year runs get `node_cap=0`: every node keeps every row, as the other planners' models do, with `fit_max` capping its fits. Test: `test_node_cap606.py`. The projection already priced it as growing. | fixed, `bf56c07` |
-| 4 | The cost projection left out the lab's protocol fits, which grow as n³, so stop rule 7 would have halted the methods without a model. | should-fix | One protocol fit measured at 550-2,000 rows exact and 550-4,000 capped ([`cost/protofit_y5.jsonl`](cost/protofit_y5.jsonl)). The projection adds the protocol on its days and has two branches: capped, and exact (`cpu_h_exact`). Rule 7 prices by the dispatch's branch. Automated `random_uniform`: 8.2 CPU-h capped (1.1 before), 173 exact. ORC: 916,790 core-hours (913,209 before), 1,384,555 exact. | fixed, `70e8dbc` |
+| 4 | The cost projection left out the lab's protocol fits, which grow as n³, so stop rule 7 would have halted the methods without a model. | should-fix | One protocol fit measured at 550-2,000 rows exact and 550-4,000 capped ([`cost/protofit_y5.jsonl`](cost/protofit_y5.jsonl)). The projection adds the protocol on its days and has two branches: capped, and exact (`cpu_h_exact`). Rule 7 prices by the dispatch's branch. Automated `random_uniform`: 8.2 CPU-h capped (1.1 before), 173 exact, both upper bounds (priced at `random_filtered`'s rows). ORC: 916,790 core-hours (913,209 before), 1,384,555 exact. | fixed, `70e8dbc` |
 | 5 | fast606 fell back to BoTorch's path on every call for `gpbo7_score`, whose one-model list has a 2-D factor. | should-fix | Reshaped. A new test agrees with BoTorch to 1e-10 with no fallback, and checks606 gains `cut_gpbo7_score`. | fixed, `42f661f` |
 | 6 | fitcap606's subset was drawn by position from a seed keyed on its size, so a row's membership changed whenever a row was added. | should-fix | The subset is now the M rows with the smallest hash of their own inputs. It is blind to the targets, stable as rows are added, and nested in M. New test. | fixed, `bf56c07` |
 | 7 | Save and reload are proven exact only for MAP models, early in the year. A fully Bayesian model's reload changes last bits, so checks whose arms reload on different days differ for that reason alone. | should-fix | The paired checks no longer reload in one arm only (no hourly save, no memory restart where both arms can't match). `reload_gpbo7_cal` measures a reload's effect from a day-365 state. Reload checks for `bofn7` and `saasbo7` need the first set's kept day-365 states. | fixed in part, `42f661f` |
 | 8 | A run's options and commit weren't pinned. A later dispatch with `fast=0` or `commit=SHA` would silently switch runs under way. | should-fix | `NAME.pin.json` at a run's first start. A resume that would change it exits 4, except the gate's release. The ledger holds the run as refused, and ORC's `submit` skips it. Checked on real links ([`checks/local/pin/`](checks/local/pin/)). | fixed, `70e8dbc` |
-| 9 | The self-checks go dark after year 1: prune606 checked only a process's first 2 prunes at 800 points or fewer. | nit | prune606 also checks every 50th prune at up to 1,000 points. BoTorch's own dense matrix runs out of memory at 1,378, so not larger. fast606 already checks 2 candidates at every decision, at any size. Past 1,000 rows the model-level audit takes over. | fixed, this commit |
-| 10 | Nits: comments on refit growth; the MAP cut said to serve `random_filtered`; `test_no_truth.py` without the five-year switches; gate holds only in 90-day artifacts; `random_filtered`'s fits charged no think time; NUTS in float32 untested at 4,500 rows. | nit | Comments corrected (10 % growth, porosity 5 %; section 3). `test_no_truth.py` now installs fast606, prune606, fitcap606 and uncapped nodes. Gate-held runs go to the release as well. Not fixed: `random_filtered`'s think time, which predates this PR and is the same in every comparison it is in; NUTS float32 at 4,500 rows, which only the exact branch reaches, on ORC, and which the audit and the timing test's states will show. | fixed in part, this commit |
+| 9 | The self-checks go dark after year 1: prune606 checked only a process's first 2 prunes at 800 points or fewer. | nit | prune606 also checks every 50th prune at up to 1,000 points. BoTorch's own dense matrix runs out of memory at 1,378, so not larger. fast606 already checks 2 candidates at every decision, at any size. Past 1,000 rows the model-level audit takes over. The second review found these checks could themselves run out of memory; they now skip or fail without ending a run (below). | fixed, `366497e` |
+| 10 | Nits: comments on refit growth; the MAP cut said to serve `random_filtered`; `test_no_truth.py` without the five-year switches; gate holds only in 90-day artifacts; `random_filtered`'s fits charged no think time; NUTS in float32 untested at 4,500 rows. | nit | Comments corrected (10 % growth, porosity 5 %; section 3). `test_no_truth.py` now installs fast606, prune606, fitcap606 and uncapped nodes. Gate-held runs go to the release as well. Not fixed: `random_filtered`'s think time, which predates this PR and is the same in every comparison it is in; NUTS float32 at 4,500 rows, which only the exact branch reaches, on ORC, and which the audit and the timing test's states will show. | fixed in part, `366497e` |
 
 **Found sound:**
 - fitcap606 conditions on all rows, and every fit path reaches it at call time: `bo7.Fit`, `saasbo7`'s NUTS,
@@ -349,6 +351,29 @@ everything is simulated.
 - Restores never silently start from day 0.
 - prune606 matches BoTorch's seeding.
 
+### A second review, of the fixes (2027-01-01)
+
+A second independent review read the fixes above (commits `bf56c07` to `6d5d2f7`) and probed them, again with no
+campaign runs. It returned 7 findings.
+
+| # | Finding | Severity | What was done | State |
+|---|---|---|---|---|
+| 1 | prune606's periodic check (finding 9) builds BoTorch's dense matrix: measured 2.3 GB at 600 points, 3.8 at 900, 4.3 at 1,000. Under a 6 GB cap it raised and would have ended the run. Hosted runs are capped at 8 GB, and stage 0's `gpbo7_cal` peaked at 6.3. | blocker | A check that raises is counted (`check_failed`) and the run carries on with prune606's own result and the random state it would have had. A periodic check runs only if the address-space cap (`ulimit -v`, on hosted runners and on ORC) leaves 1.3 × 4.3 GB × (n/1,000)² free; otherwise it is skipped and counted (`check_skipped_mem`). New test: a check that raises never ends a run. | fixed |
+| 2 | A run refused by its pin could never be resumed on hosted runners: the planner never planned refused runs again, so fixing the cause didn't help. | should-fix | A refused run is planned again, from its save, by the next dispatch; only a missing seed artifact still holds it. A refusal still holds the chain for a person to read (stop rule 1). Test extended. | fixed |
+| 3 | The gate's count of the lab's rows called the campaign's `view()`, which sets its clock. | nit | The clock is saved and restored. The gate stops where it did (automated `random_uniform` at day 122 with `gate_rows=5`). | fixed |
+| 4 | The pin refused a resume from a dirty tree even when the run had started dirty, and treated a resume with no git as a commit change. It allows the release to any cap, not just 1,000 or 0. | nit | A dirty tree is refused only if the run started clean; a commit that can't be read is recorded, not checked. The release is left as is: the dispatch offers only `1000` and `0`. | fixed in part |
+| 5 | `random_uniform` is priced at `random_filtered`'s pace of rows (stage 0 ran no `random_uniform`): a check had 16 of the lab's rows at day 190. | nit | Stated as an upper bound here (section 5), in the ORC README and in `project_y5.py`. The prices are unchanged. | documented |
+| 6 | `test_no_truth.py` left the five-year switches installed for later tests in the same process. | nit | A module fixture uninstalls them. | fixed |
+| 7 | A stale comment; a released run killed in its first hour is published again; ORC's per-day price list ignored the branch. | nit | Comment replaced. The per-day list follows the branch (`gpbo7` at day 1,826: 590 CPU-h capped, 1,089 exact). The second publication replaces the first with the same save, so it is left. | fixed in part |
+
+Found sound by the second review: the dispatch's branch in rule 7, the 1,218 jobs and approx1's names, `approx_y5.py`,
+the projection (recomputed with no mismatch), prune606's random state, the pin across restarts and copies, the gate
+(no run stops before day 365), the release filter, and the tests.
+
+Checked after these fixes: prune606 14 passed; stage2 12; `test_no_truth.py` with the five-year switches, with
+fitcap606, node_cap606, fast606 and prune606, 47 passed and 7 slow arms skipped as by default; `approx_y5.py
+selftest` ok; the pin's legs on real links as before ([`checks/local/pin/`](checks/local/pin/)).
+
 **The campaign's commit** is the one after these fixes. Section 8 and the PR thread give it, with the dispatch inputs.
 
 ## 10. For Sterling to decide
@@ -357,8 +382,9 @@ everything is simulated.
    at `fit_max=100`, one-sided, section 4), with the model-level audit at 1,500-4,500 rows (to be written) on real
    saved states at each readout; if it fails, the methods are re-run exactly from their last passing state. If
    `approx1` shows harm: exact fits on ORC, 1,384,555 core-hours at 16 threads, 57 days at 1,024 cores, with the
-   network planners compared at year 3. The methods without a model then move to ORC too, since their lab's protocol
-   fits grow to 170-500 CPU-h a run. If it is inconclusive, add pairs (seeds 32-47) rather than fall back.
+   network planners compared at year 3. `random_filtered` then moves to ORC too, since its lab's protocol fits grow
+   to about 420 CPU-h a run (800 at the high end). If it is inconclusive, add pairs (seeds 32-47) rather than fall
+   back.
 2. **The network planners' reach.** Recommended: aim for year 5, with a closing date set now, and compare at the
    latest year every run reached by then.
 3. **GPUs on ORC.** Recommended: run the timing test's kernels on an L40S (and an A100 if ORC has one), and propose

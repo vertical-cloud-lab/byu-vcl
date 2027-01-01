@@ -67,6 +67,20 @@ DAYS = int(os.environ.get("NO_TRUTH_DAYS", "6"))          # a short campaign: th
 
 
 # ================================================================================================== the engine
+@pytest.fixture(scope="module", autouse=True)
+def _five_year_switches_off_after():
+    """``engine`` installs the five-year switches for the process; put them back after this module, so that other
+    test files in the same session run as they expect (the second review of 2027-01-01)."""
+    yield
+    from twin.opt import fast606, fitcap606, net3, prune606
+    for m in (fast606, prune606, fitcap606):
+        try:
+            m.uninstall()
+        except Exception:                                    # noqa: BLE001 (not installed)
+            pass
+    net3.NODE_MAX = 300
+
+
 def engine():
     """Round 8's engine as ``pilot606.py`` sets it up (its switches), with stage 0's arms and the pilot's screen."""
     from twin.opt import arms606, arms_s0, bo7, bofn7, calphad7, gpbo_ga

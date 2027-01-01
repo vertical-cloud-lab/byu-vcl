@@ -59,7 +59,7 @@ porosity, keep every fit before it under 1,000 rows), and waits there (not plann
 read: ``1000`` if it passed (they carry on with the cap, every fit in the process: planners' and protocol's alike),
 ``0`` if it showed harm (they carry on exact, which they have been from day 0). Until 2027-01-01 only the automated
 model-based runs were gated, with ``fit_max=1000``: fitcap606 caps every fit in a process, so the protocol's fits in
-ungated runs (``random_uniform`` passes 1,000 rows of a quantity at about day 630) would have been capped before
+ungated runs (their lab's protocol fits pass 1,000 rows in years 2-5, whatever the planner) would have been capped before
 approx1 was read (the review of 2027-01-01, finding 1).
 
 **Packs.** Two runs a job, one per physical core of a hosted runner (4 vCPUs on 2 cores, 16 GB), as in stage 0: the
@@ -281,8 +281,13 @@ def plannable(j, L, fresh=()):
         return False
     if r.get("lost"):                                # every save it had is gone: day 0 only by a person's fresh=
         return False
-    if at_gate(j, r):                                # waits at day 500 until the dispatch reads approx1
+    if at_gate(j, r):                                # waits at the gate until the dispatch reads approx1
         return False
+    if r["state"] == "refused" and r.get("why") != "seed-missing":
+        # refused by a pin (NAME.pin.json, exit 4; or run_pack_s2.sh's TWIN_PIN): its save is untouched, so the next
+        # dispatch tries again from it. A corrected dispatch resumes it; a wrong one is refused again, cheaply, and stop
+        # rule 1 holds the chain (the second review of 2027-01-01)
+        return True
     return r["state"] in PLANNABLE
 
 
@@ -506,7 +511,8 @@ def ledger(old, rec_dir, run_id, planned, version, fresh=(), commit=None, ack=()
             r["missing"] = r.get("missing", 0) + 1
         elif rc in ("pin-mismatch", "seed-missing", "4"):
             # 4: pilot606.py refused to resume, the link's options or commit not the run's own (NAME.pin.json, the
-            # review of 2027-01-01, finding 8); its save is untouched, so the run stays where it was, held for a person
+            # review of 2027-01-01, finding 8); its save is untouched, so the run stays where it was (stop rule 1), and
+            # the next dispatch tries again from that save (``plannable``)
             r["state"] = "refused"
             r["why"] = "options or commit changed (NAME.pin.json)" if rc == "4" else rc
         elif rc == "restore-error":
@@ -743,7 +749,8 @@ def orc_jobs(version="full"):
                         screen=j["screen"], opts=dict(j["opts"]), mem_gb=ORC_MEM_GB.get(j["policy"], 8),
                         cpus=ORC_CPUS.get(j["policy"], 4), gpu=False, est_cpu_h=round(j["cpu_h"], 1),
                         est_cpu_h_hi=round(j["cpu_h_hi"], 1),
-                        est_cpu_h_by_day={d: round(v, 1) for d, v in (p5.get("cpu_h") or {}).items()}))
+                        est_cpu_h_by_day={d: round(v, 1) for d, v in ((_branch(p5, "cpu_h") if p5 else None)
+                                                                      or {}).items()}))
     return out
 
 

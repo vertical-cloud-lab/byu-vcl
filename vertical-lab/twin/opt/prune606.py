@@ -55,9 +55,15 @@ CHECK_MAX_N = 800         # points at most, for a check
 # puts torch's random state back, so it changes nothing unless the kept points differ
 CHECK_EVERY = 50
 CHECK_LATE_MAX_N = 1000
+# a check's BoTorch prune holds about 4.3 GB at 1,000 points for gpbo7_cal's list (the second review of 2027-01-01,
+# measured: 2.3 GB at 600, 3.8 at 900), so a late check runs only when the address space left under the process's cap
+# holds CHECK_MEM_X times that (scaled as n squared); and a check that fails (out of memory, or anything else) is
+# counted (``check_failed``) and the lean result kept, with torch's random state put back: a check never ends a run
+CHECK_GB_AT_1000 = 4.3
+CHECK_MEM_X = 1.3
 SLICE_BYTES = 256 << 20   # samples per slice: at most this many bytes of samples at a time
 STATS = dict(lean=0, botorch=0, all_infeasible=0, symeig=0, checked=0, differ=0, max_n=0, lean_cpu_s=0.0,
-             check_cpu_s=0.0)
+             check_cpu_s=0.0, check_failed=0, check_skipped_mem=0)
 _ORIG = {}
 _STATE = dict(inside=0, off=False)
 
@@ -65,6 +71,25 @@ _STATE = dict(inside=0, off=False)
 def _t():
     import torch
     return torch
+
+
+def _headroom(n):
+    """True if the address space left under this process's cap (RLIMIT_AS, ``ulimit -v``) holds a check at ``n``
+    points with room to spare (see ``CHECK_GB_AT_1000``); True with no cap; False if it can't tell."""
+    import resource
+    try:
+        soft = resource.getrlimit(resource.RLIMIT_AS)[0]
+        if soft == resource.RLIM_INFINITY or soft < 0:
+            return True
+        vm = 0
+        with open("/proc/self/status") as fh:
+            for line in fh:
+                if line.startswith("VmSize:"):
+                    vm = int(line.split()[1]) * 1024
+        need = CHECK_MEM_X * CHECK_GB_AT_1000 * 1e9 * (n / 1000.0) ** 2
+        return soft - vm > need
+    except Exception:                                   # noqa: BLE001
+        return False
 
 
 def _applicable(model, X, kw):
@@ -256,8 +281,11 @@ def _wrapped(orig):
             return orig(model=model, X=X, **kw)
         torch = _t()
         STATS["max_n"] = max(STATS["max_n"], int(X.shape[-2]))
-        check = (STATS["checked"] < CHECK_FIRST and X.shape[-2] <= CHECK_MAX_N) or \
-            bool(CHECK_EVERY and (STATS["lean"] + 1) % CHECK_EVERY == 0 and X.shape[-2] <= CHECK_LATE_MAX_N)
+        late = bool(CHECK_EVERY and (STATS["lean"] + 1) % CHECK_EVERY == 0 and X.shape[-2] <= CHECK_LATE_MAX_N)
+        if late and not _headroom(int(X.shape[-2])):
+            STATS["check_skipped_mem"] += 1
+            late = False
+        check = (STATS["checked"] < CHECK_FIRST and X.shape[-2] <= CHECK_MAX_N) or late
         rng0 = torch.get_rng_state()
         c0 = time.process_time()
         try:
@@ -276,7 +304,13 @@ def _wrapped(orig):
             rng1 = torch.get_rng_state()
             torch.set_rng_state(rng0)
             c0 = time.process_time()
-            ref = orig(model=model, X=X, **kw)
+            try:
+                ref = orig(model=model, X=X, **kw)
+            except Exception:                           # noqa: BLE001 (out of memory or other: the lean result stands)
+                STATS["check_failed"] += 1
+                STATS["check_cpu_s"] += time.process_time() - c0
+                torch.set_rng_state(rng1)
+                return out
             STATS["check_cpu_s"] += time.process_time() - c0
             torch.set_rng_state(rng1)
             STATS["checked"] += 1

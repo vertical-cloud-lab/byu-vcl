@@ -121,6 +121,50 @@ def test_install_serves_bo7_acq_only(monkeypatch):
         prune606.uninstall()
 
 
+def test_a_check_never_ends_a_run(monkeypatch):
+    """The second review of 2027-01-01: a check's own BoTorch prune can run out of memory. It is counted, the lean
+    result stands and torch's random state is put back; a late check runs only with memory headroom."""
+    import resource
+    import torch
+    import botorch.acquisition.logei as LE
+    import botorch.acquisition.utils as BU
+    from botorch.posteriors.fully_bayesian import MCMC_DIM
+    from twin.opt import bo7
+
+    def boom(*a, **kw):
+        raise RuntimeError("DefaultCPUAllocator: can't allocate memory")
+    monkeypatch.setattr(BU, "prune_inferior_points", boom)
+    monkeypatch.setattr(LE, "prune_inferior_points", LE.prune_inferior_points)
+    monkeypatch.setattr(bo7.Acq, "__init__", bo7.Acq.__init__)
+    prune606.install()
+    try:
+        for k in prune606.STATS:
+            prune606.STATS[k] = 0
+        model, X = _lists(5, True)
+        obj, cons = _obj_cons(True, True)
+        prune606._STATE["inside"] += 1
+        try:
+            torch.manual_seed(3)
+            out = BU.prune_inferior_points(model=model, X=X, objective=obj, constraints=cons, marginalize_dim=MCMC_DIM)
+            after = torch.rand(1)
+            torch.manual_seed(3)
+            ref = prune606.prune_lean(model, X, objective=obj, constraints=cons, num_samples=2048,
+                                      marginalize_dim=MCMC_DIM)
+            assert torch.equal(out, ref) and torch.equal(after, torch.rand(1))
+        finally:
+            prune606._STATE["inside"] -= 1
+        assert prune606.STATS["check_failed"] == 1 and prune606.STATS["checked"] == 0 and not prune606._STATE["off"]
+    finally:
+        prune606.uninstall()
+        prune606._STATE["off"] = False
+    vm = [int(x.split()[1]) * 1024 for x in open("/proc/self/status") if x.startswith("VmSize:")][0]
+    lim = vm + 10 ** 9                                    # 1 GB left: too little for 1,000 points, enough for 100
+    monkeypatch.setattr(resource, "getrlimit", lambda r: (lim, lim))
+    assert not prune606._headroom(1000) and prune606._headroom(100)
+    monkeypatch.setattr(resource, "getrlimit", lambda r: (resource.RLIM_INFINITY, resource.RLIM_INFINITY))
+    assert prune606._headroom(1000)
+
+
 @pytest.mark.parametrize("fb", [False, True])
 @pytest.mark.parametrize("slice_bytes", [256 << 20, 20_000])
 def test_same_samples_as_botorch(fb, slice_bytes, monkeypatch):

@@ -127,8 +127,9 @@ Year 5 for every method (288 runs):
 
 **If approx1 finds harm** and every fit is exact, the planner's and the lab's protocol's alike, the same 288 runs need
 **1,384,555 core-hours** at 16 threads (5,653,201 at the high end): 57 days at 1,024 cores (233 at the high end). The
-methods without a model then grow as well. The automated lab's `random_uniform` needs 173 CPU-h (508) and
-`random_filtered` 416 (805), which is past a hosted chain's sensible length. `orc_cost.md` has the table.
+methods without a model then grow as well. The automated lab's `random_filtered` needs 416 CPU-h (805), past a hosted
+chain's sensible length, and `random_uniform` up to 173 (508): an upper bound, priced at `random_filtered`'s rows.
+`orc_cost.md` has the table.
 
 **Smaller campaigns.** Taking the network planners only to year 3 brings the total to **408,999** core-hours
 (1,581,380 at the high end). Taking every method only to year 3 brings it to **167,902** (609,248).

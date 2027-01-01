@@ -84,7 +84,7 @@ STOP_H = float(kv.pop("stop_h", "nan"))                # tests only: stop (and s
 # ``fit_max`` before the approximation's check has been read; with G = 900, at most about 5 new rows a day and
 # refits at 10 % growth, 5 % for porosity, every fit before the stop has under 1,000 rows). Counting the lab's rows
 # too (the review of 2027-01-01, finding 1): fitcap606 caps every fit in the process, the protocol's included, and a
-# run whose planner fits nothing (``random_uniform``) still has 1,000 rows of a quantity by about day 630. 0 (the
+# run whose planner fits nothing still fits its lab's protocol models, on rows that may pass 1,000 in years 2-5. 0 (the
 # default): off
 GATE_ROWS = int(kv.pop("gate_rows", "0"))
 # stage 2 (2026-12-31): ``models=K`` saves the planners' fitted models every K simulated days and at the run's end
@@ -328,7 +328,12 @@ def _lab_rows(tw, g):
     from twin.opt import acqopt as AO
     n = 0
     for c in getattr(tw, "campaigns", {}).values():
-        v = c.view(g)
+        now = getattr(c, "now_h", None)
+        try:
+            v = c.view(g)                                  # sets the campaign's clock: put back below (second review)
+        finally:
+            if now is not None:
+                c.now_h = now
         try:
             D, _ = CF.rows_with_designs(c.key, v, AO.Domain(SP.SPACES[c.key]))
             n = max([n] + [len(D.q[q][1]) for q in D.q])
@@ -498,7 +503,9 @@ def _pin_diff(old, new):
     for k in ("commit", "twin_tree"):
         if co.get(k) and cn.get(k) and co[k] != cn[k]:
             bad.append(f"{k}: {co[k][:12]} -> {cn[k][:12]}")
-    if cn.get("twin_dirty"):
+    # a run started on a clean twin/ may not resume on a changed one (a run started on a changed tree, only ever a
+    # local one, is recorded as such and not refused: nothing pins what it ran)
+    if cn.get("twin_dirty") and co.get("twin_dirty") is False:
         bad.append("twin/ differs from its commit")
     return bad
 
@@ -525,6 +532,8 @@ def _pin(resumed):
                        commit=new["code"].get("commit")))
     if old.get("carried") != new["carried"]:
         ch.append(dict(t_utc=new["t_utc"], what="carried differently", carried=new["carried"]))
+    if (old.get("code") or {}).get("commit") and not new["code"].get("commit"):
+        ch.append(dict(t_utc=new["t_utc"], what="commit unknown at this resume (no git?): not checked"))
     if bad or ch != list(old.get("changes") or []):
         keep = dict(old) if not bad else dict(new)
         keep["opts"] = dict(old.get("opts") or {}, fit_max=n.get("fit_max"), gate_rows=n.get("gate_rows")) \

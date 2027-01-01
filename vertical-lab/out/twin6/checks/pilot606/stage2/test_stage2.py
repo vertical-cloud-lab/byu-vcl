@@ -123,8 +123,9 @@ def _records(tmp, pack, status=None, exits=None, checks=None):
 
 def test_a_link_refused_by_its_pin_holds_the_run_where_it_was(tmp_path):
     """pilot606.py exits 4 when a link's options or commit are not the run's own (NAME.pin.json; the review of
-    2027-01-01, finding 8): the run is refused and held for a person, and its last save stays its source."""
-    name = "vertical_gpbo7_s3"
+    2027-01-01, finding 8): the run is refused (stop rule 1), its last save stays its source, and the next dispatch
+    tries again from that save (the second review: a corrected dispatch must be able to resume it)."""
+    name = "conventional_gpbo7_s3"                       # a hosted run (the automated model-based seeds 2-31 are ORC's)
     L = S2.ledger(None, _records(tmp_path, "p001", status={name: {"status": "stopped", "day": 120.0}},
                                  exits={name: "3"}, checks={name: {"state": "stopped", "day": 120.0, "cpu_h": 2.0}}),
                   "111", [name], "full")
@@ -135,7 +136,10 @@ def test_a_link_refused_by_its_pin_holds_the_run_where_it_was(tmp_path):
     r = L2["runs"][name]
     assert r["state"] == "refused" and r["where"] == "111" and r["day"] == 120.0
     assert "pin" in r["why"]
-    assert name not in {j["name"] for j in S2.select("full", ledger=L2)}
+    assert "1 refused" in {b[0] for b in S2.verdict(L2)}
+    assert name in {j["name"] for j in S2.select("full", ledger=L2)}
+    J = S2.select("full", only=[name], ledger=L2)
+    assert f"{name}=111" in " ".join(p["sources"] for p in S2.packs(J, L2))
 
 
 def test_the_ledger_counts_every_outcome_and_a_lost_run_as_missing(tmp_path):
@@ -161,11 +165,12 @@ def test_the_ledger_counts_every_outcome_and_a_lost_run_as_missing(tmp_path):
     assert n["done"] == 1 and n["stopped"] == 1 and n["failed"] == 1 and n["missing"] == 1
     assert n["refused"] == 1 and n["restore-error"] == 1 and n["none"] == 948 - 6
     assert "Missing (planned, nothing came back) | 1" in text and "Not started | 942" in text
-    # the next dispatch: the stopped, missing and unrestored runs carry on (from their last good save); the done,
-    # failed and refused ones wait (done for good, the other two for a person)
+    # the next dispatch: the stopped, missing and unrestored runs carry on (from their last good save), and so does the
+    # refused one (a pin refused it; its save is untouched: a corrected dispatch resumes it, a wrong one is refused
+    # again); the done and failed ones wait (done for good, the failed for a person)
     nxt = {j["name"] for j in S2.select("full", ledger=L)}
-    assert {"vertical_bofn7_s0", "conventional_gpbo7_s1", "vertical_gpbo7_cal_s0"} <= nxt
-    assert not {"conventional_gpbo7_s0", "conventional_bofn7_s0", "vertical_gpbo7_cal_s1"} & nxt
+    assert {"vertical_bofn7_s0", "conventional_gpbo7_s1", "vertical_gpbo7_cal_s0", "vertical_gpbo7_cal_s1"} <= nxt
+    assert not {"conventional_gpbo7_s0", "conventional_bofn7_s0"} & nxt
     P = S2.packs(S2.select("full", ledger=L), L)
     src = " ".join(p["sources"] for p in P)
     assert "vertical_bofn7_s0=111" in src and "conventional_gpbo7_s1=" not in src
