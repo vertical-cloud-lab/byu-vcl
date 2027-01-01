@@ -1,17 +1,23 @@
 # PR 606, five years: one campaign to day 1,826 (2027-01-01; simulated)
 
-**Status: ready, not started.** Sterling, 2027-01-01: "Go beyond a year (ideally closer to 3-5) and don't restrict
-budget." This folder reworks the benchmark around that. Nothing here has been dispatched, and no ORC job has run.
-Everything is simulated: a digital twin of two alloy-discovery labs, not a real lab. Measured numbers are marked as
-measured. Everything else is projected.
+**Status: draft, not ready to start** (corrected 2027-01-01 at 02:45 UTC). Sterling, 2027-01-01: "Go beyond a year
+(ideally closer to 3-5) and don't restrict budget." This folder reworks the benchmark around that. Nothing here has
+been dispatched, and no ORC job has run. Everything is simulated: a digital twin of two alloy-discovery labs, not a
+real lab. Measured numbers are marked as measured. Everything else is projected.
 
-| Part | Where | State |
+**A correction.** The first version of this file (commit `a85668f`) called the rework ready and marked parts 2, 4 and
+5 done. It was written while the session's checks were still running, and that session lost its runner at 02:32 UTC
+before they finished: `orc/` and `checks/` were never committed, two of section 1's horizon checks had only been
+queued, the full-year checks of the speed cuts had not reported, and the independent review had not reported. The
+table below says what each part is now. A part is called done only once its files are committed.
+
+| Part | Where | State now |
 |---|---|---|
-| 1. One campaign to day 1,826 | [`../stage2/`](../stage2/) (job list, workflow, ledger), this file section 1 | done |
-| 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | done; checks listed below |
-| 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | done |
-| 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | done |
-| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/`](orc/) | done |
+| 1. One campaign to day 1,826 | [`../stage2/`](../stage2/) (job list, workflow, ledger), this file section 1 | job list and workflow committed; horizon check 1 of 4 committed (automated `gpbo7` s0, identical); the other 3 are jobs of [`../../../../../ci/checks606.yml`](../../../../../ci/checks606.yml), not yet run |
+| 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of both cuts **not yet run** (checks606 `cut_gpbo7`, `cut_gpbo7_cal`; the earlier session's `gpbo7` result was reported in its comment but never committed); `approx1` (the approximation's check) designed, not run; costs projected, not measured past year 1 |
+| 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | committed; the oracles for seeds 8 to 31, needed before any scoring, **not yet computed** (checks606 `oracle`) |
+| 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | the screen cases are in the job list (committed); the authors' pKGFN package for ORC **not written** when this was first drafted (in progress) |
+| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/`](orc/) | hosted workflow and dispatch inputs committed, **not reviewed**; ORC package **not written** when this was first drafted (in progress); independent review **not reported** (in progress) |
 
 ## 1. One campaign, with readouts from the same runs
 
@@ -38,9 +44,9 @@ seed with both horizons and comparing the whole saved state (`horizon/horizon_y5
 | Run | Compared at | Result |
 |---|---|---|
 | automated `gpbo7`, seed 0 | hour 3,600 (day 150): every test, lot, decision and random state | identical |
-| conventional `gpbo7`, seed 1 | hour 8,700 (day 362) | running |
-| automated `bofn7`, seed 0 | hour 3,600 | queued |
-| automated `tiered`, seed 2 | hour 3,600 | queued |
+| conventional `gpbo7`, seed 1 | hour 8,700 (day 362) | not run yet (checks606 `horizon_conv_gpbo7_s1`) |
+| automated `bofn7`, seed 0 | hour 3,600 | not run yet (checks606 `horizon_auto_bofn7_s0`) |
+| automated `tiered`, seed 2 | hour 3,600 | not run yet (checks606 `horizon_auto_tiered_s2`); the same check at hour 480 (day 20) ran on this session's runner as checks606's self-test: identical ([`checks/local/selftest/`](checks/local/selftest/)) |
 
 Two things do depend on the horizon, by design: a run stops at its horizon, and a readout's caps for misses are set
 per readout ([`analysis/analysis_y5.md`](analysis/analysis_y5.md) section 4). Neither touches a run before day 365.
@@ -54,11 +60,11 @@ times slower than a hosted core.
 
 | Piece of a decision | 500 rows | 1,500 rows | 4,500 rows | How it grows |
 |---|---|---|---|---|
-| Pruning the baseline, MAP models (2 a pick, 3 picks a decision) | 1.3-1.6 s each | 13-17 s each | running | about n² to n³ |
-| One candidate's acquisition value, BoTorch's path (in chunks of 8) | 0.088 s | 0.52-0.66 s | running | about n² |
-| The same on the speed cut's path, MAP models (`fast606`) | 0.00068 s | | running | about n² |
+| Pruning the baseline, MAP models (2 a pick, 3 picks a decision) | 1.3-1.6 s each | 13-17 s each | not run yet (checks606 `prof4500`) | about n² to n³ |
+| One candidate's acquisition value, BoTorch's path (in chunks of 8) | 0.088 s | 0.52-0.66 s | not run yet | about n² |
+| The same on the speed cut's path, MAP models (`fast606`) | 0.00068 s | | not run yet | about n² |
 | The same, the calibrated porosity model's 16 draws (`fast606`) | 0.0049 s | | | about n² |
-| MAP refit of the four models (at 10 % more rows) | 95 s | | queued | about n³ |
+| MAP refit of the four models (at 10 % more rows) | 95 s | | not run yet | about n³ |
 | NUTS refit of the calibrated porosity model (at 5 % more rows) | 234 s | 3,606 s | (not run) | about n^2.5 |
 
 A decision scores about 6,000 candidates (stage 0: 5,977 to 6,161; `bofn7` 10,061), so:
@@ -99,8 +105,8 @@ Two exact speed cuts, each on by default in every run that can use it, and each 
 
 | Pair | Decisions compared | Identical | Planner CPU, cut against none |
 |---|---|---|---|
-| automated `gpbo7`, seed 0, `fast_map=1` against `0` | running | | |
-| automated `gpbo7_cal`, seed 0, `prune=1` against `0` | running | | |
+| automated `gpbo7`, seed 0, `fast_map=1` against `0` | not run yet (checks606 `cut_gpbo7`) | | |
+| automated `gpbo7_cal`, seed 0, `prune=1` against `0` | not run yet (checks606 `cut_gpbo7_cal`) | | |
 
 - **Tried or weighed, and not used.** Larger candidate chunks: already 256 on the MAP path. Pruning MAP lists the
   lean way: BoTorch already samples a list of MAP models block by block. More threads and GPUs: they change no
@@ -233,7 +239,9 @@ produces is kept.
 
 ## 9. Reviewed
 
-An independent review of the rework (equal treatment of methods, leaks of the truth, the speed cuts and the resuming) is running. Its findings and what was done about each will be listed here.
+Not yet. The first session's review did not report before its runner was lost. The review of this rework (equal
+treatment of methods, leaks of the truth, both speed cuts, `fit_max`, the gate, stopping and resuming) is being
+redone; its findings and what was done about each will be listed here.
 
 ## 10. For Sterling to decide
 
