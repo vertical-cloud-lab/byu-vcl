@@ -86,30 +86,66 @@ def _run_spec(tag, lab, pol, seed, days, extra, name, quick=False):
 def checks(quick=False):
     """Every check: its runs (pilot606.py, at once), then its comparison or its processes (in turn)."""
     D = 40 if quick else 365
+    D_CAL = 40 if quick else 240
+    # the paired checks reload nowhere but where both arms must (the review of 2027-01-01, finding 7): no hourly save
+    # (it reloads, at wall-clock moments that differ between arms, and a fully Bayesian model's reload can change last
+    # bits: README.md "A restart keeps the run's rules..."); memory restarts off where a run fits its cap without them
+    # (gpbo7_cal to day 240, bofn7 to day 150). The MAP arms keep theirs (automated gpbo7 needs up to 30 a year): a
+    # MAP model's reload is exact, and the two arms restart on different days, so a pass shows that too
+    NOSAVE = {"save_every": "0"}
+    NORESTART = {"save_every": "0", "mem_restart": "0"}
     C = {}
     C["cut_gpbo7"] = dict(
-        what="automated gpbo7 s0, a year: fast_map=1 against 0 (decision by decision)", hours=3.0,
-        runs=[_run_spec("fm1", "vertical", "gpbo7", 0, D, {"fast_map": "1"}, "vertical_gpbo7_s0_fm1"),
-              _run_spec("fm0", "vertical", "gpbo7", 0, D, {"fast_map": "0"}, "vertical_gpbo7_s0_fm0")],
+        what="automated gpbo7 s0, a year: fast_map=1 against 0 (decision by decision; no hourly save)", hours=3.0,
+        runs=[_run_spec("fm1", "vertical", "gpbo7", 0, D, {"fast_map": "1", **NOSAVE}, "vertical_gpbo7_s0_fm1"),
+              _run_spec("fm0", "vertical", "gpbo7", 0, D, {"fast_map": "0", **NOSAVE}, "vertical_gpbo7_s0_fm0")],
+        compare="cut")
+    C["cut_gpbo7_score"] = dict(
+        what="automated gpbo7_score s0, a year: fast_map=1 against 0 (the one-model list, review finding 5; no hourly "
+             "save)", hours=1.5,
+        runs=[_run_spec("fm1", "vertical", "gpbo7_score", 0, D, {"fast_map": "1", **NOSAVE},
+                        "vertical_gpbo7_score_s0_fm1"),
+              _run_spec("fm0", "vertical", "gpbo7_score", 0, D, {"fast_map": "0", **NOSAVE},
+                        "vertical_gpbo7_score_s0_fm0")],
         compare="cut")
     C["cut_gpbo7_cal"] = dict(
-        what="automated gpbo7_cal s0, a year: prune=1 against 0 (decision by decision)", hours=3.5,
-        runs=[_run_spec("pr1", "vertical", "gpbo7_cal", 0, D, {"prune": "1"}, "vertical_gpbo7_cal_s0_pr1"),
-              _run_spec("pr0", "vertical", "gpbo7_cal", 0, D, {"prune": "0"}, "vertical_gpbo7_cal_s0_pr0")],
+        what=f"automated gpbo7_cal s0 to day {D_CAL}: prune=1 against 0 (decision by decision; no hourly save, no "
+             f"memory restart, so neither arm reloads; to day 240, not 365, so that both finish in one hosted job "
+             f"unbroken)", hours=4.0,
+        runs=[_run_spec("pr1", "vertical", "gpbo7_cal", 0, D_CAL, {"prune": "1", **NORESTART},
+                        "vertical_gpbo7_cal_s0_pr1"),
+              _run_spec("pr0", "vertical", "gpbo7_cal", 0, D_CAL, {"prune": "0", **NORESTART},
+                        "vertical_gpbo7_cal_s0_pr0")],
         compare="cut")
     for key, lab, pol, seed, h in (("horizon_conv_gpbo7_s1", "conventional", "gpbo7", 1, 8700),
                                    ("horizon_auto_bofn7_s0", "vertical", "bofn7", 0, 3600),
                                    ("horizon_auto_tiered_s2", "vertical", "tiered", 2, 3600)):
         hh = 480 if quick else h
+        ex = dict(NORESTART if pol == "bofn7" else NOSAVE, stop_h=str(hh))
         C[key] = dict(
             what=f"{'automated' if lab == 'vertical' else 'conventional'} {pol} s{seed}: DAYS=365 against 1826, "
-                 f"stopped at hour {hh:,}", hours=1.5 if pol != "tiered" else 0.5,
-            runs=[_run_spec(f"h{d}", lab, pol, seed, d, {"stop_h": str(hh)}, f"{lab}_{pol}_s{seed}")
-                  for d in (365, 1826)],
+                 f"stopped at hour {hh:,} (no hourly save{', no memory restart' if pol == 'bofn7' else ''})",
+            hours=1.5 if pol != "tiered" else 0.5,
+            runs=[_run_spec(f"h{d}", lab, pol, seed, d, ex, f"{lab}_{pol}_s{seed}") for d in (365, 1826)],
             compare="horizon")
+    # a reload's effect on a fully Bayesian run at day 365 (finding 7): the state check's day-365 state carried on 15
+    # days unbroken, and the same with one save and reload at day 372 (``keep``). Informational: it reports the first
+    # decision that differs, if any; a difference makes the run a valid run of its arm, not a bit-identical one
+    C["reload_gpbo7_cal"] = dict(
+        what=f"automated gpbo7_cal s0 from its day-{D} state to day {D + 15}: unbroken against one reload at day "
+             f"{D + 7} (informational)", hours=3.0, needs_state=True, informational=True, want_rc=3,
+        runs=[_run_spec("unbroken", "vertical", "gpbo7_cal", 0, 1826, {**NORESTART, "stop_h": str((D + 15) * 24)},
+                        "vertical_gpbo7_cal_s0"),
+              _run_spec("reload", "vertical", "gpbo7_cal", 0, 1826,
+                        {**NORESTART, "stop_h": str((D + 15) * 24), "keep": str(D + 7)}, "vertical_gpbo7_cal_s0")],
+        compare="cut")
+    # a DAYS=1826 run kept at day 365 and stopped there, so that its state carries on at the campaign's horizon
+    # (reload_gpbo7_cal; a checkpoint can't move to another horizon) and is a realistic state for the profiles
     C["state"] = dict(
-        what="automated gpbo7_cal s0 to day 365, keeping its day-365 state for the profiles", hours=2.5,
-        runs=[_run_spec("state", "vertical", "gpbo7_cal", 0, D, {"keep": str(D)}, "vertical_gpbo7_cal_s0")],
+        what="automated gpbo7_cal s0 to day 365 (DAYS=1826), keeping its day-365 state for the profiles and the reload "
+             "check", hours=2.5, want_rc=3,
+        runs=[_run_spec("state", "vertical", "gpbo7_cal", 0, 1826, {"keep": str(D), "stop_h": str(D * 24)},
+                        "vertical_gpbo7_cal_s0")],
         compare=None)
     for n in (2500, 4500):
         lim = (25 if quick else (80 if n == 2500 else 110)) * 60
@@ -127,7 +163,8 @@ def checks(quick=False):
     seeds = range(8, 10) if quick else range(8, 32)
     C["oracle"] = dict(
         what=f"oracles for seeds {seeds.start}-{seeds.stop - 1}, aluminum and copper, budget big", hours=1.5,
-        oracle=[(s, k) for s in seeds for k in ("flaime_al", "onr_cu")], parallel=3)
+        oracle=[(s, k) for s in seeds for k in ("flaime_al", "onr_cu")],
+        parallel=int(os.environ.get("CHECKS606_PAR", "3")))   # 3 on a hosted runner; 2 on a session's own runner
     C["selftest"] = dict(
         what="the machinery in minutes: a horizon check (automated tiered s2, DAYS=365 against 1826, hour 480)",
         hours=0.3, selftest=True,
@@ -137,8 +174,8 @@ def checks(quick=False):
     return C
 
 
-DEFAULT = ("cut_gpbo7", "cut_gpbo7_cal", "horizon_conv_gpbo7_s1", "horizon_auto_bofn7_s0", "horizon_auto_tiered_s2",
-           "state", "prof2500", "prof4500", "oracle")
+DEFAULT = ("cut_gpbo7", "cut_gpbo7_score", "cut_gpbo7_cal", "horizon_conv_gpbo7_s1", "horizon_auto_bofn7_s0",
+           "horizon_auto_tiered_s2", "state", "prof2500", "prof4500", "reload_gpbo7_cal", "oracle")
 
 
 def select(arg):
@@ -217,8 +254,9 @@ def _mem_peak(d, name):
     return dict(peak=pk, last_day=(last or {}).get("day"), last_cpu_s=(last or {}).get("cpu_s"))
 
 
-def run_runs(spec, out: Path, quick):
-    """The check's pilot606.py runs, all at once (one per physical core), each in its own directory."""
+def run_runs(spec, out: Path, quick, state=None):
+    """The check's pilot606.py runs, all at once (one per physical core), each in its own directory (a check that
+    ``needs_state`` starts every run from that state: it is copied in as the run's checkpoint)."""
     recs = {}
     limit = int((0.4 if quick else 5.4) * 3600)
     with CF.ThreadPoolExecutor(max_workers=len(spec["runs"])) as ex:
@@ -226,6 +264,9 @@ def run_runs(spec, out: Path, quick):
         for r in spec["runs"]:
             d = out / r["tag"]
             d.mkdir(parents=True, exist_ok=True)
+            if spec.get("needs_state"):
+                import shutil
+                shutil.copyfile(state, d / f"{r['opts']['name']}.ckpt.xz")
             fut[ex.submit(_proc, _pilot_cmd(r, d), out / f"console_{r['tag']}.log", r["mem_kb"], limit)] = r
         for f in CF.as_completed(fut):
             r = fut[f]
@@ -281,10 +322,14 @@ def run_check(name, out: Path, state=None, quick=False):
                nproc=os.cpu_count(), env=env, quick=quick, commit=_commit())
     (out / "result.json").write_text(json.dumps(res, indent=1))
     ok = True
-    if "runs" in spec:
-        res["runs"] = run_runs(spec, out, quick)
+    if "runs" in spec and spec.get("needs_state") and (not state or not Path(state).exists()):
+        res["runs"] = {}
+        res["error"] = f"no state at {state}"
+        ok = False
+    elif "runs" in spec:
+        res["runs"] = run_runs(spec, out, quick, state)
         # a run that stops at stop_h exits 3 (stopped and saved); a finished run exits 0
-        want = 3 if spec.get("compare") == "horizon" else 0
+        want = spec.get("want_rc", 3 if spec.get("compare") == "horizon" else 0)
         ok = all(r["rc"] == want and not r["timed_out"] for r in res["runs"].values())
         if spec.get("compare"):
             res["compare"] = compare(spec, out, res["runs"])
@@ -294,7 +339,8 @@ def run_check(name, out: Path, state=None, quick=False):
             else:
                 res["verdict"] = dict(ok=bool(r and r.get("identical")),
                                       differences=(r or {}).get("differences", [])[:20])
-            ok = ok and res["verdict"]["ok"]
+            if not spec.get("informational"):
+                ok = ok and res["verdict"]["ok"]
     if "procs" in spec:
         if not state or not Path(state).exists():
             res["procs"] = {}

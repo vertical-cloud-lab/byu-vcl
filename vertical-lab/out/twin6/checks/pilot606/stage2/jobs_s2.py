@@ -44,16 +44,21 @@ lab's seeds 2-31; ``conv_screen``: its screen cases' seeds 2-15; ``auto``: the a
 ``selftest``).
 
 **Options every five-year run gets.** ``fast`` from the dispatch (``S2_FAST``, 1 by default: fast606's cut, for MAP
-lists too since five years); ``prune=1`` (prune606, exact); ``fit_max=1000`` (fitcap606: the labeled approximation,
-inert while no model has more than 1,000 rows, which the conventional lab never reaches); ``models=30``;
+lists too since five years); ``prune=1`` (prune606, exact); ``fit_max``: ``0`` while the dispatch says ``gate``,
+then the dispatch's choice (fitcap606's ``1000``, the labeled approximation, or ``0``); ``models=30``;
 ``keep=120,240,365,730,1096`` for seeds 0 and 1 (resumable states for checks on saved states; the finished day 1,826
 is kept as the run's end); ``save_every=1``. **The gate** (the dispatch's ``fit_max``, ``S2_FIT_MAX``): while it
-is ``gate``, every automated run whose planner fits models gets ``gate_rows=900``: it stops and saves at the first
-day's boundary at which one of its planners' models has 900 rows (about day 430 to 520: the largest model has about
-460 to 600 rows at day 365 and gains about 3 to 4.3 a day; refits at 10 % growth keep every fit before it under 1,000
-rows), and waits there (not planned again). Once ``approx1`` has been read: ``1000`` if it passed (they carry on with
-the cap), ``0`` if not (they carry on with ``fit_max=0``: the cap never engaged before the hold, so they are the exact
-planners from day 0).
+is ``gate``, every five-year run gets ``fit_max=0`` and ``gate_rows=900``: it stops and saves at the first day's
+boundary at which one of its planners' models, or a quantity of the lab's own rows (what the protocol's
+recommendation and repeat fits use), has 900 rows (the planners' models about day 430 to 520: the largest has about
+460 to 600 rows at day 365 and gains about 3 to 4.3 a day; the lab's rows about day 585 in the automated lab's
+``random_uniform``; the conventional lab never: about 650 rows at most by day 1,826; refits at 10 % growth, 5 % for
+porosity, keep every fit before it under 1,000 rows), and waits there (not planned again). Once ``approx1`` has been
+read: ``1000`` if it passed (they carry on with the cap, every fit in the process: planners' and protocol's alike),
+``0`` if it showed harm (they carry on exact, which they have been from day 0). Until 2027-01-01 only the automated
+model-based runs were gated, with ``fit_max=1000``: fitcap606 caps every fit in a process, so the protocol's fits in
+ungated runs (``random_uniform`` passes 1,000 rows of a quantity at about day 630) would have been capped before
+approx1 was read (the review of 2027-01-01, finding 1).
 
 **Packs.** Two runs a job, one per physical core of a hosted runner (4 vCPUs on 2 cores, 16 GB), as in stage 0: the
 runs with the most CPU left first, two of the same lab and method together where they can be. At most 256 packs a
@@ -87,7 +92,7 @@ MAIN4 = ("gpbo7", "bofn7", "expert", "random_filtered")
 MODEL_BASED = ("gpbo7", "gpbo7_cal", "gpbo7_score", "gpbo7_ei", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
 # the automated lab's methods that stay on hosted runners for five years; every other automated one goes to ORC
 AUTO_HOSTED = ("random_uniform", "random_filtered", "tiered", "expert")
-# the methods whose models can pass fit_max's rows: gated at day 500 until the approximation's check has passed
+# the methods whose planners fit models (every five-year run is gated since 2027-01-01: the protocol's fits too)
 FITS = MODEL_BASED + ("random_filtered",)
 SCREEN_ARMS = ("tiered", "expert", "gpbo7", "random_uniform")
 SCREENS = ("right", "wrong")
@@ -112,9 +117,9 @@ MODELS_EVERY = 30
 GROUPS = ("wave1", "conv", "conv_screen", "auto", "auto_screen", "approx1", "orc", "selftest")
 DEFAULT = ("wave1", "conv", "conv_screen", "auto", "auto_screen", "approx1")
 FAST = os.environ.get("S2_FAST", "1") != "0"
-# the gate (y5/README.md), the dispatch's ``fit_max`` (S2_FIT_MAX): ``gate`` until approx1 has been read (the gated
-# runs stop and save at day 500 and wait there); then ``1000`` (approx1 passed: they carry on with the cap) or ``0``
-# (it failed: they carry on exact, and since the cap never engaged before day 500 they are the exact planners from
+# the gate (y5/README.md), the dispatch's ``fit_max`` (S2_FIT_MAX): ``gate`` until approx1 has been read (every
+# five-year run has fit_max=0 and stops and saves at 900 rows in a planner's model or the lab's own rows, and waits);
+# then ``1000`` (approx1 passed: they carry on with the cap) or ``0`` (harm: they carry on exact, as they were from
 # day 0). One value for every run of a campaign from then on
 FIT_MODE = os.environ.get("S2_FIT_MAX", "gate")
 if FIT_MODE not in ("gate", "1000", "0"):
@@ -160,16 +165,17 @@ def price(lab, pol, days=DAYS):
 
 
 def gated(lab, pol):
-    """A five-year run that stops and saves at the gate while the dispatch says ``gate``: the automated lab's planners
-    that fit models (the conventional lab's models never reach 900 rows: about 650 at most by day 1,826)."""
-    return FIT_MODE == "gate" and lab == "vertical" and pol in FITS
+    """A five-year run that stops and saves at the gate while the dispatch says ``gate``: every one since 2027-01-01
+    (finding 1 of the review: the protocol's fits on the lab's own rows are capped too, whatever the planner; the
+    conventional lab never reaches 900 rows, about 650 at most by day 1,826, so its runs never stop there)."""
+    return FIT_MODE == "gate"
 
 
 def _job(group, lab, pol, seed, days=DAYS, extra=None, screen=None, where="hosted"):
     name = f"{lab}_{pol}" + (f"_{screen}" if screen else "") + f"_s{seed}" + (f"_d{days}" if days != DAYS else "")
     opts = {"name": name, "fast": "1" if FAST else "0", "models": str(MODELS_EVERY if days >= 60 else 10)}
     if days == DAYS:
-        opts.update(prune="1", fit_max="0" if FIT_MODE == "0" else str(FIT_MAX))
+        opts.update(prune="1", fit_max=str(FIT_MAX) if FIT_MODE == "1000" else "0")
         if seed <= 1:
             opts["keep"] = KEEP5
         if gated(lab, pol):

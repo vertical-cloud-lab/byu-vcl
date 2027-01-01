@@ -169,11 +169,15 @@ def _fast_samples(self, X):
     models = self.model.models
     Xb = self.X_baseline
     n, q, nb = Xb.shape[-2], X.shape[-2], X.shape[0]
-    L = self._baseline_L                                        # (D, m, n, n); a list of MAP models: (m, n, n)
+    L = self._baseline_L                  # (D, m, n, n); a list of MAP models: (m, n, n); a list of one MAP model: (n, n)
     ens = L.dim() == 4
     if not ens:
         # five years (2027-01-01): a list of MAP models (``gpbo7``, ``gpbo7_score``) has no draw dimension; it is
-        # handled as one draw, and the samples lose that dimension again at the end, as BoTorch's are shaped
+        # handled as one draw, and the samples lose that dimension again at the end, as BoTorch's are shaped. A list
+        # of one MAP model (``gpbo7_score``) has no model dimension either: BoTorch squeezes it, so it is put back
+        # (the review of 2027-01-01, finding 5: without it every call fell back to BoTorch's path, 8 candidates a chunk)
+        if L.dim() == 2 and len(models) == 1:
+            L = L.unsqueeze(0)
         L = L.unsqueeze(0)
     mc = L.shape[0]
     if st["map_same"] is None:

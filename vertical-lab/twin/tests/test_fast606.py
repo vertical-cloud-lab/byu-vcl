@@ -177,3 +177,34 @@ def test_install_gives_the_cut_to_ensembles_only(monkeypatch, map_lists):
                               noise=1e-3 + 1e-2 * torch.rand(draws, generator=g, dtype=torch.double)))
     b = bo7.Acq("onr_cu", dict(maps, **{k0: fb.eval()}), *args, mc=4)
     assert b.acqf._fast606 is True and b.chunk == fast606.CHUNK
+
+
+def test_rows_agree_with_botorch_on_a_one_model_list(rows):
+    """The review of 2027-01-01 (finding 5): ``gpbo7_score``'s list holds one MAP model, whose ``baseline_L`` BoTorch
+    gives as (n, n), with neither a draw nor a model dimension. The cut must take it (no fallback to BoTorch's path
+    at 8 candidates a chunk) and agree with BoTorch's own path to round-off."""
+    from botorch.acquisition.logei import qLogNoisyExpectedImprovement
+    from botorch.acquisition.objective import GenericMCObjective
+    from botorch.models import ModelListGP, SingleTaskGP
+    from botorch.sampling.normal import SobolQMCNormalSampler
+    g = torch.Generator().manual_seed(7)
+    X = torch.rand(24, 3, generator=g, dtype=torch.double)
+    y = X.sin().sum(-1, keepdim=True) + 0.05 * torch.randn(24, 1, generator=g, dtype=torch.double)
+    model = ModelListGP(SingleTaskGP(X, y)).eval()
+
+    def acq():
+        return qLogNoisyExpectedImprovement(
+            model=model, X_baseline=X[:12], sampler=SobolQMCNormalSampler(torch.Size([64]), seed=0),
+            objective=GenericMCObjective(lambda Z, X=None: Z[..., 0]), prune_baseline=False, cache_root=True)
+    Xc = torch.rand(10, 1, 3, generator=torch.Generator().manual_seed(8), dtype=torch.double)
+    with torch.no_grad():
+        v0 = acq()(Xc)
+        a = acq()
+        assert a._baseline_L.dim() == 2
+        a._fast606 = True
+        v1 = a(Xc)
+        v2 = a(Xc[3:4])
+    assert fast606.STATS["fast"] == 2 and fast606.STATS["mismatch"] == 0 and fast606.STATS["fallback"] == 0
+    assert v1.shape == v0.shape
+    assert torch.allclose(v1, v0, rtol=1e-10, atol=1e-10)
+    assert torch.allclose(v2, v0[3:4], rtol=1e-10, atol=1e-10)

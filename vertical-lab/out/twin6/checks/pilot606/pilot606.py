@@ -79,9 +79,13 @@ KEEP = tuple(int(x) for x in kv.pop("keep", "").split(",") if x.strip())
 SAVE_EVERY = float(kv.pop("save_every", "1.0"))
 STOP_H = float(kv.pop("stop_h", "nan"))                # tests only: stop (and save) at the first step at this hour
 # five years (2027-01-01): ``gate_rows=G`` stops and saves the run at the first day's boundary at which a model its
-# planners hold has G rows or more, and records ``gate`` in NAME.status.json (the gate of y5/README.md: no fit passes
-# ``fit_max`` before the approximation's check has been read; with G = 900 and refits at 10 % growth, every fit before
-# the stop has under 1,000 rows). 0 (the default): off
+# planners hold, or a quantity of the lab's own rows (what the protocol's recommendation and repeat fits use,
+# confirm606), has G rows or more, and records ``gate`` in NAME.status.json (the gate of y5/README.md: no fit passes
+# ``fit_max`` before the approximation's check has been read; with G = 900, at most about 5 new rows a day and
+# refits at 10 % growth, 5 % for porosity, every fit before the stop has under 1,000 rows). Counting the lab's rows
+# too (the review of 2027-01-01, finding 1): fitcap606 caps every fit in the process, the protocol's included, and a
+# run whose planner fits nothing (``random_uniform``) still has 1,000 rows of a quantity by about day 630. 0 (the
+# default): off
 GATE_ROWS = int(kv.pop("gate_rows", "0"))
 # stage 2 (2026-12-31): ``models=K`` saves the planners' fitted models every K simulated days and at the run's end
 # (``NAME.models.dDDD.pt.xz``: each model's class, state_dict and training data, found by walking the planner; see
@@ -307,6 +311,35 @@ def _max_rows(tw):
     return n
 
 
+def _lab_rows(tw, g):
+    """The most rows of any quantity in the lab's own data at hour ``g`` (each campaign's view), as the protocol's fits
+    (confirm606's recommendation and repeat models) use them: ``confirm606.rows_with_designs``. If that fails, it
+    warns once and counts nothing (the runs are exact, ``fit_max=0``, until approx1 is read, so a missed count holds a
+    run later, never caps a fit). Checked: automated ``random_uniform`` s0 has 4 rows at day 120 and 16 at day 190."""
+    from twin import spaces as SP
+    from twin.opt import acqopt as AO
+    n = 0
+    for c in getattr(tw, "campaigns", {}).values():
+        v = c.view(g)
+        try:
+            D, _ = CF.rows_with_designs(c.key, v, AO.Domain(SP.SPACES[c.key]))
+            n = max([n] + [len(D.q[q][1]) for q in D.q])
+        except Exception as e:                                   # noqa: BLE001 (a count; never stops the run)
+            if not _RUN.get("lab_rows_warned"):
+                print(f"{NAME}: the lab's rows by quantity not counted ({e!r}); the gate counts the planners' models "
+                      f"only", flush=True)
+                _RUN["lab_rows_warned"] = True
+    return n
+
+
+def _gate_rows(tw, g):
+    st = CF._rng_state()
+    try:
+        return max(_max_rows(tw), _lab_rows(tw, g))
+    finally:
+        CF._set_rng_state(st)
+
+
 def _cap_kb():
     import resource
     soft = resource.getrlimit(resource.RLIMIT_AS)[0]
@@ -357,7 +390,7 @@ def run_async(self, *aa, **kw):
             return True                                          # inside a simulated day: saved at this hour's step
         if orig is not None and g > g0 and g >= STOP_H:          # tests: a stop at a given hour (NaN: never)
             return True
-        if orig is not None and GATE_ROWS and g > g0 and not g % 24.0 and _max_rows(self) >= GATE_ROWS:
+        if orig is not None and GATE_ROWS and g > g0 and not g % 24.0 and _gate_rows(self, g) >= GATE_ROWS:
             _RUN["gate"] = round(g / 24.0, 3)                    # five years: the gate (see GATE_ROWS)
             return True
         if orig is not None and RESTARTS < 200 and _mem_high(g):
@@ -470,7 +503,7 @@ def main():
     if out is None:                                             # stopped and saved
         info = tw
         _write_status("stopped", info, wall, cpu)
-        why = f" at the gate ({GATE_ROWS} rows in a model)" if _RUN.get("gate") is not None else ""
+        why = f" at the gate ({GATE_ROWS} rows in a model or the lab's own rows)" if _RUN.get("gate") is not None else ""
         print(f"{NAME}: stopped at day {info['day']}{why} and saved ({info['bytes']} bytes)", flush=True)
         return 3
     S = tw.__dict__.get("_p606", {})

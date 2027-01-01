@@ -46,16 +46,17 @@ def test_the_job_list_is_the_five_year_campaign():
         assert (j["group"] == "orc") == orc == (j["where"] == "orc"), j["name"]
     j = S2.by_name("vertical_bofn7_s0")
     assert j["opts"]["keep"] == S2.KEEP5 == "120,240,365,730,1096" and j["opts"]["models"] == "30"
-    assert j["mem_kb"] == S2.FB_KB and j["opts"]["prune"] == "1" and j["opts"]["fit_max"] == "1000"
+    assert j["mem_kb"] == S2.FB_KB and j["opts"]["prune"] == "1" and j["opts"]["fit_max"] == "0"   # 0 until approx1
     assert "keep" not in S2.by_name("vertical_bofn7_s2")["opts"]
 
 
 def test_the_gate_and_the_approximations_check(monkeypatch):
-    # until approx1 has passed, the automated runs whose planner fits models stop and save at day 500
-    for name, gated in (("vertical_gpbo7_s0", True), ("vertical_random_filtered_s5", True),
-                        ("vertical_gpbo7_right_s3", True), ("vertical_tiered_s0", False),
-                        ("vertical_random_uniform_s9", False), ("conventional_saasbo7_s0", False)):
-        assert (S2.by_name(name)["opts"].get("gate_rows") == str(S2.GATE_ROWS)) == gated, name
+    # until approx1 has been read, every five-year run is exact (fit_max=0) and stops and saves at 900 rows in a model
+    # or in the lab's own rows (the review of 2027-01-01, finding 1: the protocol's fits are capped too)
+    for name in ("vertical_gpbo7_s0", "vertical_random_filtered_s5", "vertical_gpbo7_right_s3", "vertical_tiered_s0",
+                 "vertical_random_uniform_s9", "conventional_saasbo7_s0", "vertical_pkgfn3_ga_s1"):
+        o = S2.by_name(name)["opts"]
+        assert o.get("gate_rows") == str(S2.GATE_ROWS) and o["fit_max"] == "0", name
     assert S2.GATE_ROWS == 900 and "stop_h" not in S2.by_name("vertical_gpbo7_s0")["opts"]
     monkeypatch.setattr(S2, "FIT_MODE", "1000")
     assert "gate_rows" not in S2.by_name("vertical_gpbo7_s0")["opts"]
@@ -98,7 +99,7 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
         S2.select("full", groups=("orc",))
     O = S2.orc_jobs("full")
     assert len(O) == 268 and all(o["opts"].get("gate_rows") == str(S2.GATE_ROWS) for o in O)
-    assert all(o["opts"]["fit_max"] == "1000" and o["opts"]["prune"] == "1" for o in O)
+    assert all(o["opts"]["fit_max"] == "0" and o["opts"]["prune"] == "1" for o in O)
 
 
 def test_packs_two_a_job_most_cpu_first_and_at_most_256():
