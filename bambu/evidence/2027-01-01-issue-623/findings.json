@@ -1587,5 +1587,22 @@
     }
    }
   }
+ ],
+ "account_presets": [
+  {
+   "name": "Bambu TPU 85A @BBL H2D - Audrey's Custom Presets",
+   "type": "filament",
+   "version": "2.4.0.10",
+   "update_time_as_returned": "2026-09-09 05:22:50",
+   "update_time_note": "Bambu's iot-service times read 8 h ahead of UTC (a task that started 2026-10-14T16:17:53Z has a profile created '2026-10-15 00:17:49'), so this is likely 2026-09-08 21:22 UTC (15:22 MDT).",
+   "inherits": "Bambu TPU 85A @BBL H2D",
+   "nozzle_temperature_initial_layer": "235,225",
+   "nozzle_temperature": "240,225",
+   "nozzle_temperature_range": [
+    "235",
+    "240"
+   ],
+   "note": "Only these settings differ from Bambu's 'Bambu TPU 85A @BBL H2D'. The two values are its Standard and High Flow nozzle entries (the October projects show Standard 235/240, High Flow 225/225); TPU High Flow is inherited, 235/235."
+  }
  ]
 }
