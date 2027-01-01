@@ -10,7 +10,7 @@
 #   segment POLICY T                 that state carried on for 20 simulated days (to hour 9,240) on T threads: wall
 #                                    seconds a simulated day and a decision, the speedup over T=1
 #   prof KIND N T                    prof5y.py on gpbo7_cal's day-365 state grown to N rows, KIND gpbo7 or
-#                                    gpbo7_cal, parts acq (and fit), on T threads, timed in wall seconds
+#                                    gpbo7_cal, parts fit (MAP refits) and acq, on T threads, timed in wall seconds
 # Results go to Y5/timing/; `orc606.sh decide` reads them.
 
 #SBATCH --job-name=y5-timing
@@ -75,7 +75,7 @@ case "$MODE" in
         mkdir -p "$T/prof"
         extra=""; [ "$A1" = gpbo7_cal ] && extra="lean=1 lean_check=0"
         ( ulimit -v $((30 * 1048576)); exec python $P/y5/prof/prof5y.py "$S" "$A2" "$T/prof/${A1}_${A2}_t$A3.json" \
-              parts=acq kind="$A1" threads="$A3" clock=wall $extra ) > "$T/prof/${A1}_${A2}_t$A3.log" 2>&1
+              parts=fit,acq kind="$A1" threads="$A3" clock=wall $extra ) > "$T/prof/${A1}_${A2}_t$A3.log" 2>&1
         echo "exit $?" ;;
     *) echo "unknown mode $MODE"; exit 2 ;;
 esac
