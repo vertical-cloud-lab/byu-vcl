@@ -1,0 +1,282 @@
+# PR 606, five years: the heavy checks, one per GitHub-hosted job (2027-01-01). They were too heavy to run next to a
+# Claude session on its own 4-core runner (the session of 2027-01-01 lost its runner at 02:32 UTC). No Claude, no
+# secrets, no ORC. Everything it runs is simulated. Started by hand only (workflow_dispatch).
+#
+# To install: copy this file to .github/workflows/checks606.yml (the Claude app can't write there).
+#
+# The checks (vertical-lab/out/twin6/checks/pilot606/y5/checks/checks606.py; `checks606.py table` lists them):
+#   cut_gpbo7               automated gpbo7 seed 0, a year, fast_map=1 against fast_map=0, both at once on one
+#                           runner (same CPU model), compared decision by decision              ~3 runner-hours
+#   cut_gpbo7_score         automated gpbo7_score seed 0, a year, the same (its one-model list)   ~1.5
+#   cut_gpbo7_cal           automated gpbo7_cal seed 0 to day 240, prune=1 against prune=0, the same, with no
+#                           memory restart, so that neither arm reloads                          ~4
+#   horizon_conv_gpbo7_s1   conventional gpbo7 seed 1: DAYS=365 against DAYS=1826, both stopped at hour 8,700 and
+#                           compared state for state (y5/horizon/horizon_y5.py)                  ~1.5
+#   horizon_auto_bofn7_s0   automated bofn7 seed 0, the same at hour 3,600                        ~1.5
+#   horizon_auto_tiered_s2  automated tiered seed 2, the same at hour 3,600                       ~0.5
+#   state                   automated gpbo7_cal seed 0 to day 365 (DAYS=1826), keeping its day-365 state for the
+#                           profiles and the reload check (runs whenever one is selected)        ~2.5
+#   prof2500, prof4500      y5/prof/prof5y.py on that state grown to 2,500 and 4,500 porosity rows: the MAP refits,
+#                           the calibrated porosity model's NUTS gradient, one pick's acquisition (calibrated and
+#                           MAP), each part in its own process under a 14 GB address-space cap and a time limit
+#                           (80 and 110 minutes), so a part that runs out of memory or time is recorded and the
+#                           others still run                                                     ~5 each, after state
+#   reload_gpbo7_cal        that state carried on to day 380 unbroken, and with one save and reload at day 372;
+#                           informational: the first decision that differs, if any              ~3, after state
+#   oracle                  only when named: the oracles for seeds 8-31, aluminum and copper (48 searches, budget
+#                           big, three at a time). Done on 2027-01-01 on the Claude session's runner and committed
+#                           (y5/checks/local/oracle, oracle/search)                              ~1.5
+#   selftest                only when named: a horizon check at hour 480 and nothing else, in minutes
+# Every run uses the five-year campaign's own options (stage2/jobs_s2.py spec: fast=1, prune=1, node_cap=0, fit_max=0
+# and gate_rows=900 while the campaign waits for approx1, models=30), one thread, the campaign's address-space caps
+# (6 GB, 8 GB for the fully Bayesian and network planners), pin off as the campaign runs. The paired checks (cuts,
+# horizons) have no hourly save (save_every=0: it reloads at wall-clock moments that differ between arms), and the
+# fully Bayesian and network arms no memory restart either (the review of 2027-01-01, finding 7). Nothing in a check is
+# carried between dispatches: a check that fails is run again by dispatching it alone (input `checks`).
+#
+# What each job keeps: its whole directory (console logs, each run's row, trace, recommendations, memory log,
+# status, decision logs, kept states, the comparison, result.json), uploaded as checks606-CHECK even when the check
+# fails or runs out of time, kept 90 days. A last job writes the summary and uploads checks606-summary.
+#
+# How to run it: dispatch with checks=selftest first (about 10 minutes), then with checks empty (all of them). Use
+# the exact commit as `branch`, so every job runs the same code.
+
+name: twin checks606
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Commit or branch to run (its vertical-lab/twin is the engine); an exact commit is best"
+        required: true
+        default: claude/issue-605-20261225-1556
+      checks:
+        description: "Checks, comma-separated (empty: all but oracle and selftest): cut_gpbo7, cut_gpbo7_score, cut_gpbo7_cal, horizon_conv_gpbo7_s1, horizon_auto_bofn7_s0, horizon_auto_tiered_s2, state, prof2500, prof4500, reload_gpbo7_cal, oracle, selftest"
+        required: false
+        default: ""
+      pin:
+        description: "Floating-point kernels: off (as the campaign runs) or portable"
+        required: false
+        type: choice
+        options: ["off", "portable"]
+        default: "off"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: twin-checks606-${{ inputs.branch }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.14.4"
+  TWIN_PIN: ${{ inputs.pin }}
+  PYTHONHASHSEED: "0"
+  PIP_TIMEOUT: "600"
+  PIP_RETRIES: "2"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  MALLOC_ARENA_MAX: "2"
+  C606: out/twin6/checks/pilot606/y5/checks/checks606.py
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      plain: ${{ steps.plan.outputs.plain }}
+      prof: ${{ steps.plan.outputs.prof }}
+      state: ${{ steps.plan.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own (as in the deployed pilot606.yml and stage0_606.yml)
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The checks
+        id: plan
+        working-directory: vertical-lab
+        env:
+          RUN_CHECKS: ${{ inputs.checks }}
+        run: |
+          # jobs_s2.py (imported for the campaign's options) reads its price tables only: no torch needed here
+          out=$(python "$C606" list --checks "$RUN_CHECKS")
+          echo "plain=$(python -c 'import json,sys; print(json.dumps(json.loads(sys.argv[1])["plain"]))' "$out")" >> "$GITHUB_OUTPUT"
+          echo "prof=$(python -c 'import json,sys; print(json.dumps(json.loads(sys.argv[1])["prof"]))' "$out")" >> "$GITHUB_OUTPUT"
+          echo "state=$(python -c 'import json,sys; print(str(json.loads(sys.argv[1])["state"]).lower())' "$out")" >> "$GITHUB_OUTPUT"
+          python "$C606" table --checks "$RUN_CHECKS" >> "$GITHUB_STEP_SUMMARY"
+
+  check:
+    needs: plan
+    if: needs.plan.outputs.plain != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.plain) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The pinned environment
+        working-directory: vertical-lab
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          python -m pip install -r out/twin6/requirements.txt
+          nproc; free -g; grep -m1 "model name" /proc/cpuinfo
+      - name: Run ${{ matrix.check }}
+        id: run
+        timeout-minutes: 340
+        working-directory: vertical-lab
+        run: |
+          set +e
+          python "$C606" run "${{ matrix.check }}" "$RUNNER_TEMP/out/${{ matrix.check }}"
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          python "$C606" summary "$RUNNER_TEMP/out" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload everything the check made
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks606-${{ matrix.check }}
+          path: ${{ runner.temp }}/out/${{ matrix.check }}/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+          overwrite: true
+      - name: Fail if the check failed
+        if: steps.run.outputs.rc != '0'
+        run: |
+          echo "checks606.py exited ${{ steps.run.outputs.rc }}"
+          exit 1
+
+  state:
+    needs: plan
+    if: needs.plan.outputs.state == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The pinned environment
+        working-directory: vertical-lab
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          python -m pip install -r out/twin6/requirements.txt
+          nproc; free -g; grep -m1 "model name" /proc/cpuinfo
+      - name: Run state (automated gpbo7_cal seed 0 to day 365)
+        id: run
+        timeout-minutes: 340
+        working-directory: vertical-lab
+        run: |
+          set +e
+          python "$C606" run state "$RUNNER_TEMP/out/state"
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          ls -la "$RUNNER_TEMP/out/state/state/" || true
+          python "$C606" summary "$RUNNER_TEMP/out" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload everything the state run made (the profiles download it from this dispatch)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks606-state
+          path: ${{ runner.temp }}/out/state/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+          overwrite: true
+      - name: Fail if the state run failed
+        if: steps.run.outputs.rc != '0'
+        run: exit 1
+
+  prof:
+    needs: [plan, state]
+    if: needs.plan.outputs.prof != '[]' && needs.state.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.prof) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Python 3.14.4, the image's own
+        run: python -c 'import os, sys; v = "%d.%d.%d" % sys.version_info[:3]; print(sys.executable, v); sys.exit(v != os.environ["PYTHON_VERSION"])'
+      - name: The pinned environment
+        working-directory: vertical-lab
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+          python -m pip install -r out/twin6/requirements.txt
+          nproc; free -g; grep -m1 "model name" /proc/cpuinfo
+      # an artifact of this same dispatch: download-artifact reads it with the run's own token, so the workflow needs
+      # no `actions: read`
+      - uses: actions/download-artifact@v4
+        with:
+          name: checks606-state
+          path: ${{ runner.temp }}/state
+      - name: Run ${{ matrix.check }}
+        id: run
+        timeout-minutes: 340
+        working-directory: vertical-lab
+        run: |
+          set +e
+          st=$(ls "$RUNNER_TEMP"/state/state/*.d365.ckpt.xz | head -n 1)
+          echo "state: $st"
+          python "$C606" run "${{ matrix.check }}" "$RUNNER_TEMP/out/${{ matrix.check }}" --state "$st"
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          python "$C606" summary "$RUNNER_TEMP/out" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload everything the profile made
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks606-${{ matrix.check }}
+          path: ${{ runner.temp }}/out/${{ matrix.check }}/
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+          overwrite: true
+      - name: Fail if a part failed
+        if: steps.run.outputs.rc != '0'
+        run: exit 1
+
+  summary:
+    needs: [plan, check, state, prof]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: checks606-*
+          path: ${{ runner.temp }}/all
+      - name: One table of every check's result
+        working-directory: vertical-lab
+        run: |
+          mkdir -p "$RUNNER_TEMP/summary"
+          for d in "$RUNNER_TEMP"/all/checks606-*; do
+            [ -f "$d/result.json" ] || continue
+            n=$(basename "$d"); mkdir -p "$RUNNER_TEMP/summary/${n#checks606-}"
+            cp "$d/result.json" "$RUNNER_TEMP/summary/${n#checks606-}/"
+          done
+          python "$C606" summary "$RUNNER_TEMP/summary" | tee "$RUNNER_TEMP/summary/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checks606-summary
+          path: ${{ runner.temp }}/summary/
+          retention-days: 90
+          overwrite: true
