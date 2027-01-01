@@ -44,6 +44,8 @@ KIND = kv.get("kind", "gpbo7_cal")
 NCAND = int(kv.get("ncand", "64"))
 NUTS_FULL_MAX = int(kv.get("nuts_full_max", "1600"))
 FAST = kv.get("fast", "1") == "1"
+PPROF = kv.get("pprof", "0") == "1"
+LEAN = kv.get("lean", "0") == "1"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 pin = CS.setup(str(OUT.parent / "acqlog"))
 import numpy as np                                              # noqa: E402
@@ -223,13 +225,28 @@ if "acq" in PARTS:
 
     def prune(*aa, **kw):
         c0 = cpu()
-        out = _prune(*aa, **kw)
+        if PPROF and not T:                              # ``pprof=1``: where the first pruning's time goes
+            import cProfile
+            import io
+            import pstats
+            pr = cProfile.Profile()
+            out = pr.runcall(_prune, *aa, **kw)
+            buf = io.StringIO()
+            pstats.Stats(pr, stream=buf).sort_stats("tottime").print_stats(30)
+            Path(OUT).with_suffix(".prune_prof.txt").write_text(buf.getvalue())
+        else:
+            out = _prune(*aa, **kw)
         T.append(dict(n_in=int(kw.get("X", aa[1] if len(aa) > 1 else None).shape[-2]), n_out=int(out.shape[-2]),
                       s=round(cpu() - c0, 3)))
         return out
 
     BU.prune_inferior_points = prune
     LE.prune_inferior_points = prune
+    if LEAN:                                             # ``lean=1``: prune606 over the timed pruning, every prune
+        from twin.opt import prune606                    # checked against BoTorch's own (``lean_check=1``)
+        prune606.install()
+        if kv.get("lean_check", "1") == "1":
+            prune606.CHECK_FIRST, prune606.CHECK_MAX_N = 10 ** 6, 10 ** 9
     Xb = data["ys"][0].numpy()
     idx = rng.integers(0, len(Xb), 50)
     Xp = np.clip(Xb[idx] + rng.normal(0.0, 0.03, (50, Xb.shape[1])), 0.0, 1.0)
@@ -238,6 +255,8 @@ if "acq" in PARTS:
     acq = bo7.Acq("flaime_al", models, Xb, Xp, pol.made_m, cost, dom, seed=11, mc=pol.MC, scatter=True)
     R["acq_build_s"] = round(cpu() - c0, 2)
     R["prunes"] = T
+    if LEAN:
+        R["prune606"] = dict(prune606.STATS)
     R["n_base_kept"] = acq.n_base_kept
     R["n_pend"] = acq.n_pend
     R["chunk"] = acq.chunk

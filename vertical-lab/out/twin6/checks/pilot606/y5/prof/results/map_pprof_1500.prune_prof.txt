@@ -1,0 +1,38 @@
+         19539 function calls (18850 primitive calls) in 25.669 seconds
+
+   Ordered by: internal time
+   List reduced from 477 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    9.071    9.071    9.071    9.071 {built-in method torch.matmul}
+       16    5.668    0.354    5.668    0.354 {method 'matmul' of 'torch._C.TensorBase' objects}
+        4    5.140    1.285   10.615    2.654 /home/runner/.local/lib/python3.14/site-packages/gpytorch/models/exact_prediction_strategies.py:414(exact_predictive_covar)
+        6    2.549    0.425    2.549    0.425 {built-in method torch._C._linalg.linalg_cholesky_ex}
+       22    0.476    0.022    0.476    0.022 {method 'contiguous' of 'torch._C.TensorBase' objects}
+        1    0.397    0.397    0.726    0.726 /home/runner/.local/lib/python3.14/site-packages/botorch/sampling/qmc.py:59(draw)
+       12    0.347    0.029    0.347    0.029 {built-in method torch.randn}
+        1    0.215    0.215   11.167   11.167 /home/runner/.local/lib/python3.14/site-packages/gpytorch/distributions/multivariate_normal.py:254(rsample)
+        1    0.163    0.163    0.163    0.163 {built-in method torch.erfinv}
+        1    0.157    0.157    0.157    0.157 {built-in method torch._sobol_engine_scramble_}
+       32    0.130    0.004    0.130    0.004 {built-in method torch.cat}
+       17    0.110    0.006    0.110    0.006 {method 'pow' of 'torch._C.TensorBase' objects}
+        2    0.094    0.047    0.476    0.238 /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/noisefix606.py:277(__call__)
+        1    0.091    0.091    0.091    0.091 {built-in method torch._sobol_engine_draw}
+        3    0.089    0.030    0.089    0.030 {method 'clone' of 'torch._C.TensorBase' objects}
+        8    0.086    0.011    0.125    0.016 {built-in method builtins.sum}
+       12    0.079    0.007    0.079    0.007 {method 'exp_' of 'torch._C.TensorBase' objects}
+        3    0.073    0.024    0.098    0.033 /home/runner/work/byu-vcl/byu-vcl/vertical-lab/twin/opt/bo7.py:603(_desir_t)
+        1    0.070    0.070   25.669   25.669 /home/runner/.local/lib/python3.14/site-packages/botorch/acquisition/utils.py:347(prune_inferior_points)
+        8    0.069    0.009    0.069    0.009 {method 'reshape' of 'torch._C.TensorBase' objects}
+        4    0.043    0.011    0.043    0.011 {built-in method torch.add}
+        4    0.039    0.010    0.039    0.010 {built-in method torch.diag_embed}
+        1    0.036    0.036    0.036    0.036 {method 'tril' of 'torch._C.TensorBase' objects}
+        3    0.035    0.012    0.035    0.012 {built-in method torch.randint}
+      7/5    0.035    0.005   10.440    2.088 {built-in method apply}
+        4    0.030    0.007    0.030    0.007 {built-in method torch.cholesky_solve}
+        1    0.029    0.029    0.029    0.029 {built-in method torch.exp}
+        1    0.026    0.026    0.026    0.026 {method 'clamp_min' of 'torch._C.TensorBase' objects}
+        3    0.026    0.009    0.026    0.009 {method 'clamp' of 'torch._C.TensorBase' objects}
+        1    0.023    0.023    0.500    0.500 /home/runner/.local/lib/python3.14/site-packages/botorch/utils/objective.py:101(compute_feasibility_indicator)
+
+
