@@ -14,5 +14,6 @@ vertical-cloud-lab/partial_kgfn             | vcl    | vcl        | Vertical Clo
 vertical-cloud-lab/streamingLambda          | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
 vertical-cloud-lab/CubOS                    | vcl    | vcl        | Vertical Cloud Lab, Brigham Young University
 sparks-baird/matsci-opt-benchmarks          | vcl    |            | Baird, Sterling G.
+AccelerationConsortium/indophenine-bo       | vcl    |            | Baird, Sterling G.
 borysgroup/aurora-cloud-infra               | aurora | aurora-pcl | AURORA PCL, University of Utah
 borysgroup/streamingLambda                  | aurora | aurora-pcl | AURORA PCL, University of Utah
