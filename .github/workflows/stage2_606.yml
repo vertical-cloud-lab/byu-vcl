@@ -7,12 +7,19 @@
 # To install: copy this file to .github/workflows/stage2_606.yml (the Claude app can't write there).
 #
 # The runs: vertical-lab/out/twin6/checks/pilot606/stage2/jobs_s2.py (`jobs_s2.py table` prints them and their CPU at
-# the five-year prices, y5/cost/costs_y5.json). Version `full`: 1,216 five-year and one-year runs, of which 948 run
+# the five-year prices, y5/cost/costs_y5.json). Version `full`: 1,280 five-year and one-year runs, of which 1,012 run
 # here and 268 on ORC (y5/orc/; never dispatched here). Groups: wave1 (seeds 0 and 1 of every method in both labs and
 # of the screen cases: 80 runs), conv (the conventional lab's seeds 2-31: 360), conv_screen (its screen cases' seeds
 # 2-15: 112), auto (the automated lab's random searches, tiered and expert, seeds 2-31: 120), auto_screen (their
-# screen cases' seeds 2-15: 84), approx1 (the approximation's check: 192 one-year runs of the automated lab, fit_max=100
-# against none, paired), selftest (only when named: two 20-day runs to try the machinery).
+# screen cases' seeds 2-15: 84), approx1 (the approximation's check: 256 one-year runs of the automated lab, fit_max=100
+# against none, paired: gpbo7, gpbo7_cal, bofn7 and saasbo7, 32 pairs each), selftest (only when named: two 20-day runs
+# to try the machinery). `all` names every group but selftest. Every run has fast_map=0 (2027-01-01: the MAP planners
+# on BoTorch's own path); every hosted saasbo7 run, and the first wave's automated gpbo7_cal, gpbo7 and gpbo7_score,
+# have a job to themselves (14 GiB).
+#
+# Blank groups (2027-01-01): a resume with groups blank carries on the groups the campaign's last dispatch named (the
+# ledger keeps them); a first dispatch with groups blank, or a resume of a ledger written before this rule, is refused
+# at the plan step. (Blank used to mean every hosted group: a self-test resumed with groups blank ran the campaign.)
 #
 # The gate (tuning fit_max): until approx1 has been read, the dispatch says fit_max=gate (the default), and every
 # five-year run is exact (fit_max=0) and stops and saves at the first day's boundary at which a model of its planners,
@@ -20,7 +27,8 @@
 # any fit has 1,000 rows, and waits there (not planned again). After approx1: fit_max=1000 if it passed (they carry on
 # with the cap: hyperparameters fitted on at most 1,000 keyed rows, the model conditioned on all of them; y5/README.md),
 # fit_max=0 if it showed harm (they carry on exact: the cap never engaged before the gate, so they are the exact
-# planners from day 0). Each run pins its options and commit at its first start and refuses any other change
+# planners from day 0). saasbo7 is read on its own 32 pairs: if they don't pass, tuning adds exact=saasbo7 beside
+# fit_max=1000 and saasbo7 carries on exact (y5/approx/approx_y5.py). Each run pins its options and commit at its first start and refuses any other change
 # (pilot606.py, exit 4: the ledger marks it refused and stop rule 1 holds the chain; its save is untouched, and the next
 # dispatch plans it again from there, so a corrected dispatch resumes it).
 #
@@ -36,12 +44,13 @@
 #      tests job runs with it). Its summary applies the stop rules.
 #   3. A person reads the verdict and summary (if a rule holds: fix, runs="fresh=NAME,... commit=SHA" and dispatch
 #      again; or runs=ack=NAME,... in the next dispatch, for the findings read and accepted: the rules the verdict
-#      showed for those runs are kept in the ledger and left out). Then groups empty (every hosted group),
+#      showed for those runs are kept in the ledger and left out). Then groups=all (every hosted group),
 #      resume_run_id = that dispatch, chain=60, the same version, pin and release: finished runs are skipped, stopped
 #      runs carry on with the rest, and each dispatch starts the next until nothing is left, a dispatch moves nothing
 #      on, or a stop rule holds.
 #   4. When approx1's runs have finished: read it (y5/approx/approx_y5.py), then resume with tuning fit_max=1000 (it
-#      passed) or fit_max=0 (it showed harm), which releases the runs held at the gate. Inconclusive or incomplete:
+#      passed) or fit_max=0 (it showed harm), which releases the runs held at the gate; with fit_max=1000, add
+#      exact=saasbo7 if saasbo7's own pairs did not pass (the reading's `exact` list). Inconclusive or incomplete:
 #      the runs stay held while Sterling decides.
 # Every dispatch of a campaign must name the same version and pin: the ledger refuses another version, run_pack_s2.sh
 # another pin (pin-mismatch; to change it, restart those runs with fresh=). Every job of every dispatch runs one commit:
@@ -95,7 +104,7 @@ on:
         options: ["full", "cheaper"]
         default: "full"
       groups:
-        description: "Groups, comma-separated (empty: every hosted group): wave1, conv, conv_screen, auto, auto_screen, approx1, selftest"
+        description: "Groups, comma-separated: wave1, conv, conv_screen, auto, auto_screen, approx1, selftest, or all (every hosted group). Blank: on a resume, the previous dispatch's groups; on a first dispatch, refused"
         required: false
         default: ""
       resume_run_id:
@@ -113,7 +122,7 @@ on:
         options: ["off", "portable"]
         default: "off"
       fast:
-        description: "fast606's cut for the model lists, fully Bayesian and MAP (1, recommended; picks kept to round-off) or BoTorch's own path (0)"
+        description: "fast606's cut for the lists with a fully Bayesian model (1, recommended; picks kept to round-off) or BoTorch's own path (0). The MAP lists are on BoTorch's own path either way (fast_map=0 in every run)"
         required: false
         type: choice
         options: ["1", "0"]
@@ -127,7 +136,7 @@ on:
         required: false
         default: ""
       tuning:
-        description: "Space-separated: hours (of running a job before a run is saved; at most 4.5), max_parallel (jobs at once), tests (1: the tests job on a first dispatch), fit_max (gate until approx1 is read; then 1000 if it passed, 0 if not)"
+        description: "Space-separated: hours (of running a job before a run is saved; at most 4.5), max_parallel (jobs at once), tests (1: the tests job on a first dispatch), fit_max (gate until approx1 is read; then 1000 if it passed, 0 if not), exact (methods kept at fit_max=0 beside 1000: saasbo7 if its own approx1 pairs did not pass)"
         required: false
         default: "hours=4.5 max_parallel=40 tests=1 fit_max=gate"
 
@@ -168,6 +177,7 @@ jobs:
       max_parallel: ${{ steps.opts.outputs.max_parallel }}
       tests: ${{ steps.opts.outputs.tests }}
       fit_max: ${{ steps.opts.outputs.fit_max }}
+      exact: ${{ steps.opts.outputs.exact }}
     steps:
       - name: The options (inputs runs and tuning)
         id: opts
@@ -176,17 +186,19 @@ jobs:
           TUNING: ${{ inputs.tuning }}
           CHAIN: ${{ inputs.chain }}
         run: |
-          only=""; fresh=""; ack=""; commit=""; hours=4.5; maxp=40; tests=1; fitmax=gate
+          only=""; fresh=""; ack=""; commit=""; hours=4.5; maxp=40; tests=1; fitmax=gate; exact=""
           for kv in $RUNS $TUNING; do
             case "$kv" in
               only=*) only=${kv#only=};; fresh=*) fresh=${kv#fresh=};; ack=*) ack=${kv#ack=};;
               commit=*) commit=${kv#commit=};;
               hours=*) hours=${kv#hours=};; max_parallel=*) maxp=${kv#max_parallel=};; tests=*) tests=${kv#tests=};;
-              fit_max=*) fitmax=${kv#fit_max=};;
+              fit_max=*) fitmax=${kv#fit_max=};; exact=*) exact=${kv#exact=};;
               *) echo "unknown option $kv"; exit 1;;
             esac
           done
           [[ "$fitmax" =~ ^(gate|1000|0)$ ]] || { echo "fit_max: gate, 1000 or 0"; exit 1; }
+          [[ "$exact" =~ ^[a-z0-9_,]*$ ]] || { echo "exact: method names, comma-separated"; exit 1; }
+          [[ -z "$exact" || "$fitmax" = 1000 ]] || { echo "exact= goes with fit_max=1000 only"; exit 1; }
           for x in "$only" "$fresh" "$ack"; do
             [[ "$x" =~ ^[A-Za-z0-9_,]*$ ]] || { echo "bad run list: $x"; exit 1; }
           done
@@ -198,7 +210,7 @@ jobs:
             { echo "hours must be above 0 and at most 4.5, max_parallel 1 to 256"; exit 1; }
           [[ "$CHAIN" =~ ^(0|[1-9][0-9]?)$ ]] && [ "$CHAIN" -le 60 ] || { echo "chain: a whole number, 0 to 60"; exit 1; }
           { echo "only=$only"; echo "fresh=$fresh"; echo "ack=$ack"; echo "commit=$commit"; echo "hours=$hours"
-            echo "max_parallel=$maxp"; echo "tests=$tests"; echo "fit_max=$fitmax"; } >> "$GITHUB_OUTPUT"
+            echo "max_parallel=$maxp"; echo "tests=$tests"; echo "fit_max=$fitmax"; echo "exact=$exact"; } >> "$GITHUB_OUTPUT"
       - name: The previous dispatch's ledger
         if: inputs.resume_run_id != ''
         env:
@@ -239,6 +251,7 @@ jobs:
           ONLY: ${{ steps.opts.outputs.only }}
           FRESH: ${{ steps.opts.outputs.fresh }}
           S2_FIT_MAX: ${{ steps.opts.outputs.fit_max }}
+          S2_FIT_EXACT: ${{ steps.opts.outputs.exact }}
         run: |
           args=(--version "$VERSION")
           [ -n "$RUN_GROUPS" ] && args+=(--groups "$RUN_GROUPS")
@@ -293,6 +306,7 @@ jobs:
           MEMBERS: ${{ matrix.members }}
           SOURCES: ${{ matrix.sources }}
           S2_FIT_MAX: ${{ needs.plan.outputs.fit_max }}
+          S2_FIT_EXACT: ${{ needs.plan.outputs.exact }}
         run: |
           set +e
           bash $S2/run_pack_s2.sh "$ROOT" "$HOURS" $MEMBERS
@@ -419,6 +433,7 @@ jobs:
           ONLY: ${{ needs.plan.outputs.only }}
           SHA: ${{ needs.plan.outputs.sha }}
           S2_FIT_MAX: ${{ needs.plan.outputs.fit_max }}
+          S2_FIT_EXACT: ${{ needs.plan.outputs.exact }}
           TESTS: ${{ needs.tests.result == 'failure' && 'failed' || (needs.tests.result == 'success' && 'ok' || 'none') }}
         run: |
           mkdir -p "$RUNNER_TEMP/ledger"
@@ -555,6 +570,7 @@ jobs:
           HOURS: ${{ needs.plan.outputs.hours }}
           MAXP: ${{ needs.plan.outputs.max_parallel }}
           FITMAX: ${{ needs.plan.outputs.fit_max }}
+          EXACT: ${{ needs.plan.outputs.exact }}
           PIN: ${{ inputs.pin }}
           FAST: ${{ inputs.fast }}
           RELEASE: ${{ inputs.release }}
@@ -567,5 +583,5 @@ jobs:
           gh workflow run stage2_606.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
             -f branch="$BRANCH" -f version="$VERSION" -f groups="$RUN_GROUPS" -f resume_run_id="$GITHUB_RUN_ID" \
             -f chain="$n" -f pin="$PIN" -f fast="$FAST" -f release="$RELEASE" -f runs="$runs" \
-            -f tuning="hours=$HOURS max_parallel=$MAXP tests=0 fit_max=$FITMAX"
+            -f tuning="hours=$HOURS max_parallel=$MAXP tests=0 fit_max=$FITMAX${EXACT:+ exact=$EXACT}"
           echo "started the next dispatch: resume_run_id=$GITHUB_RUN_ID, chain=$n" >> "$GITHUB_STEP_SUMMARY"
