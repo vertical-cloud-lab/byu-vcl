@@ -97,6 +97,15 @@ def s16_of(pol, which, timing):
     return S16[which]
 
 
+def sp(pol, t, which, timing):
+    """S(t) for ``pol``: measured by the timing test (``timing["speedup"][pol][str(t)]``) where it was, else Amdahl's
+    law through the assumed S(16)."""
+    m = ((timing or {}).get("speedup") or {}).get(pol) or {}
+    if str(t) in m:
+        return float(m[str(t)])
+    return speedup(t, s16_of(pol, which, timing))
+
+
 def by_method(R, timing=None):
     T = {}
     for r in R:
@@ -108,10 +117,9 @@ def by_method(R, timing=None):
         m["longest_hi"] = max(m["longest_hi"], r["cpu_hi"])
     for pol, m in T.items():
         for which, key in (("mean", "cpu"), ("hi", "cpu_hi")):
-            s = s16_of(pol, which, timing)
-            m[f"core_h_{which}"] = {t: round(m[key] * t / speedup(t, s)) for t in THREADS}
-            m[f"wall_longest_{which}"] = {t: round(m["longest" if which == "mean" else "longest_hi"] / speedup(t, s), 1)
-                                          for t in THREADS}
+            m[f"core_h_{which}"] = {t: round(m[key] * t / sp(pol, t, which, timing)) for t in THREADS}
+            m[f"wall_longest_{which}"] = {t: round(m["longest" if which == "mean" else "longest_hi"]
+                                                   / sp(pol, t, which, timing), 1) for t in THREADS}
             m[f"gpu_h_if_ported_{which}"] = round(m[key] / GPU_X[which]) if pol in NETWORK else None
     return T
 
@@ -121,8 +129,7 @@ def calendar(R, threads, cores, which="mean", timing=None):
     jobs = []
     for r in R:
         t = threads[r["pol"]]
-        s = s16_of(r["pol"], which, timing)
-        w = (r["cpu"] if which == "mean" else r["cpu_hi"]) / speedup(t, s)
+        w = (r["cpu"] if which == "mean" else r["cpu_hi"]) / sp(r["pol"], t, which, timing)
         jobs.append((w, t))
     jobs.sort(reverse=True)
     free, now, ev, i, done = cores, 0.0, [], 0, 0

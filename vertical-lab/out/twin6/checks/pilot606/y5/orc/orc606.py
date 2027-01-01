@@ -1,0 +1,186 @@
+"""PR 606, five years: the ORC package's helper (standard library and the job list only). Run from vertical-lab.
+Everything the runs simulate is simulated.
+
+    python orc606.py runs [--fit-max gate|1000|0] [--only NAME,...] [--threads threads.json]   # JSON lines, one a run
+    python orc606.py timing-tasks                                   # the timing test's TASKS_FILE lines
+    python orc606.py decide TIMING_DIR [--cores C] [--out threads.json]   # threads a method, from the timing test
+    python orc606.py status RUNS_DIR [--fit-max ...]                # markdown: each run's state, day, links, CPU model
+    python orc606.py pkgfn-tasks [--seeds 0-19] [--kappas 0,0.5,1]  # the authors' pKGFN TASKS_FILE lines
+
+**The runs** (``runs``): ``stage2/jobs_s2.py orc`` (the automated lab's eight model-based planners, seeds 2-31, and
+screened ``gpbo7`` seeds 2-15, from day 0) and the first wave's tail (seeds 0 and 1 of the same, which reach the gate
+on hosted runners and carry on here from their gate checkpoint, imported by ``orc606.sh import``). Each with its spec
+(``LAB POLICY SEED 1826 OPTS``, the same names and options as a hosted run, so a seed's runs pair across methods),
+threads, address-space cap, and Slurm memory. The gate (``--fit-max``, as the hosted dispatch's ``fit_max``):
+``gate`` until approx1 has been read, then ``1000`` or ``0`` for every run.
+
+**Threads** (``decide``): each method's threads come from the timing test, by the rule written before it runs
+(README.md section 5): the thread count T in {1, 4, 8, 16} that makes the whole ORC campaign end soonest with C
+cores at once, using each method's measured speedup S(T) on its real decisions (the ``segment`` tasks), the same T
+for every run and link of a method. Until then ``THREADS_DEFAULT``.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PILOT = HERE.parents[1]
+sys.path.insert(0, str(PILOT / "stage2"))
+
+MODEL_BASED = ("gpbo7", "gpbo7_cal", "gpbo7_score", "gpbo7_ei", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
+THREADS_DEFAULT = {"gpbo7": 8, "gpbo7_score": 8, "gpbo7_ei": 8, "gpbo7_cal": 16, "saasbo7": 16, "bofn7": 16,
+                   "bofn7_noreuse": 16, "pkgfn3_ga": 16}
+MEM_GB = {"gpbo7": 12, "gpbo7_score": 8, "gpbo7_ei": 12, "gpbo7_cal": 24, "saasbo7": 48, "bofn7": 16,
+          "bofn7_noreuse": 16, "pkgfn3_ga": 16}
+LINK_H = 70.0           # pilot606's hours a link; Slurm's --time is LINK_H + 2 h (README.md section 3)
+MAX_FAILS = 3
+
+
+def _kv(argv):
+    out, i = {}, 0
+    while i < len(argv):
+        if argv[i].startswith("--"):
+            out[argv[i][2:]] = argv[i + 1] if i + 1 < len(argv) else ""
+            i += 2
+        else:
+            i += 1
+    return out
+
+
+def runs(fit_max="gate", only=None, threads=None):
+    os.environ["S2_FIT_MAX"] = fit_max
+    import jobs_s2                                         # noqa: E402  (reads S2_FIT_MAX at import)
+    th = dict(THREADS_DEFAULT)
+    if threads:
+        th.update(json.loads(Path(threads).read_text())["threads"])
+    J = [dict(j, tail=False) for j in jobs_s2.orc_jobs("full")]
+    for j in jobs_s2.all_jobs("full"):
+        # the first wave's automated model-based runs (seeds 0-1): hosted to the gate, then here
+        if j["group"] == "wave1" and j["lab"] == "vertical" and j["policy"] in MODEL_BASED:
+            J.append(dict(name=j["name"], lab=j["lab"], policy=j["policy"], seed=j["seed"], days=j["days"],
+                          screen=j["screen"], opts=dict(j["opts"]), tail=True))
+    out = []
+    for j in J:
+        if only and j["name"] not in only:
+            continue
+        o = dict(j["opts"])
+        opts = " ".join(f"{k}={v}" for k, v in o.items())
+        t = int(th[j["policy"]])
+        mem = MEM_GB[j["policy"]]
+        out.append(dict(name=j["name"], policy=j["policy"], seed=j["seed"], screen=j["screen"], tail=j["tail"],
+                        spec=f"{j['lab']} {j['policy']} {j['seed']} {j['days']} {opts}", threads=t,
+                        mem_kb=mem * 1048576, slurm_mem=f"{mem + 4}G", cpus=t))
+    return out
+
+
+def timing_tasks():
+    L = ["kernels-cpu"]
+    L += ["kernels-gpu"]                                   # one line; orc606.sh submits it once a GPU type
+    L += [f"state {p}" for p in MODEL_BASED]
+    L += [f"segment {p} {t}" for p in MODEL_BASED for t in (1, 4, 8, 16)]
+    L += [f"prof {k} {n} {t}" for k in ("gpbo7", "gpbo7_cal") for n in (1500, 2500, 4500) for t in (1, 16)]
+    return L
+
+
+def _segment(d):
+    """Wall seconds a simulated day over the segment (NAME.mem.jsonl), and decisions made."""
+    f = glob.glob(os.path.join(d, "*.mem.jsonl"))
+    if not f:
+        return None
+    rows = [json.loads(x) for x in open(f[0]) if x.strip()]
+    rows = [r for r in rows if r.get("day", 0) >= 365]
+    if len(rows) < 2:
+        return None
+    dd = rows[-1]["day"] - rows[0]["day"]
+    dw = rows[-1]["wall_s"] - rows[0]["wall_s"]
+    dec = [sum((v or {}).get("decisions", 0) for v in (r.get("counts") or {}).values()) for r in (rows[0], rows[-1])]
+    return dict(days=dd, wall_s_day=dw / dd if dd else None, decisions=dec[1] - dec[0])
+
+
+def decide(tdir, cores=1024, out=None):
+    """Each method's threads, by the rule: the T in {1, 4, 8, 16} that ends ORC's campaign soonest with ``cores``
+    cores at once, from each method's measured speedup on its real decisions (segment tasks)."""
+    sys.path.insert(0, str(HERE))
+    import orc_cost as OC                                  # noqa: E402
+    S = {}
+    for p in MODEL_BASED:
+        base = _segment(os.path.join(tdir, "segment", f"{p}_t1"))
+        if not base or not base["wall_s_day"]:
+            continue
+        S[p] = {}
+        for t in (1, 4, 8, 16):
+            r = _segment(os.path.join(tdir, "segment", f"{p}_t{t}"))
+            if r and r["wall_s_day"]:
+                S[p][t] = round(base["wall_s_day"] / r["wall_s_day"], 2)
+    missing = [p for p in MODEL_BASED if p not in S or len(S[p]) < 4]
+    R = OC.runs(horizon=1826)
+    best, best_days = None, None
+    import itertools
+    choices = {p: (sorted(S[p]) if p in S else [THREADS_DEFAULT[p]]) for p in MODEL_BASED}
+    # one T for the gpbo7 family's four MAP-model planners, one for gpbo7_cal and saasbo7, one for the networks (27
+    # combinations of three groups, at most 64 with four thread counts), so that the search is small and the rule simple
+    groups = {"map": ("gpbo7", "gpbo7_score", "gpbo7_ei"), "fb": ("gpbo7_cal", "saasbo7"),
+              "net": ("bofn7", "bofn7_noreuse", "pkgfn3_ga")}
+    opts = {g: sorted(set.intersection(*[set(choices[p]) for p in ps])) or [16] for g, ps in groups.items()}
+    timing = {"speedup": {p: {str(t): v for t, v in S[p].items()} for p in S}}
+    for combo in itertools.product(*[opts[g] for g in groups]):
+        th = {p: combo[i] for i, (g, ps) in enumerate(groups.items()) for p in ps}
+        c = OC.calendar(R, th, cores, "mean", timing)
+        if best_days is None or c["hours"] < best_days:
+            best, best_days = th, c["hours"]
+    res = dict(threads=best, calendar_days=round(best_days / 24.0, 1), cores=cores, speedup=S, missing=missing,
+               rule="README.md section 5: minimize the ORC campaign's calendar time at C cores, measured speedups")
+    if out:
+        Path(out).write_text(json.dumps(res, indent=1))
+    return res
+
+
+def status(rdir, fit_max="gate"):
+    L = ["| Run | State | Day | Links | Last CPU | Fails |", "|---|---|---|---|---|---|"]
+    for r in runs(fit_max):
+        d = Path(rdir) / r["name"]
+        st, links = {}, []
+        try:
+            st = json.loads((d / f"{r['name']}.status.json").read_text())
+        except (OSError, ValueError):
+            pass
+        if (d / "links.jsonl").exists():
+            links = [json.loads(x) for x in (d / "links.jsonl").read_text().splitlines() if x.strip()]
+        ends = [x for x in links if x.get("event") == "end"]
+        fails = sum(1 for x in ends if x.get("rc") not in ("0", "3"))
+        state = "done" if (d / f"{r['name']}.row.pkl.xz").exists() else (
+            "gate" if st.get("gate") is not None else (st.get("status") or "none"))
+        L.append(f"| `{r['name']}` | {state} | {st.get('day', '')} | {len(ends)} | "
+                 f"{(links[-1].get('cpu') if links else '')} | {fails} |")
+    return "\n".join(L)
+
+
+def pkgfn_tasks(seeds="0-19", kappas="0,0.5,1"):
+    a, b = (int(x) for x in seeds.split("-")) if "-" in seeds else (int(seeds), int(seeds))
+    return [f"{k} {s}" for k in kappas.split(",") for s in range(a, b + 1)]
+
+
+def main(argv):
+    cmd, kv = argv[0], _kv(argv[1:])
+    if cmd == "runs":
+        only = set(kv["only"].split(",")) if kv.get("only") else None
+        for r in runs(kv.get("fit-max", "gate"), only, kv.get("threads")):
+            print(json.dumps(r))
+    elif cmd == "timing-tasks":
+        print("\n".join(timing_tasks()))
+    elif cmd == "decide":
+        print(json.dumps(decide(argv[1], int(kv.get("cores", 1024)), kv.get("out")), indent=1))
+    elif cmd == "status":
+        print(status(argv[1], kv.get("fit-max", "gate")))
+    elif cmd == "pkgfn-tasks":
+        print("\n".join(pkgfn_tasks(kv.get("seeds", "0-19"), kv.get("kappas", "0,0.5,1"))))
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
