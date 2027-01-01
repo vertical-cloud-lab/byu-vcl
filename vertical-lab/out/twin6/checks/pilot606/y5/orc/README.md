@@ -7,7 +7,10 @@ simulated, and every figure below is a projection until ORC's timing test measur
 What has been tested, on a GitHub runner:
 - `bash -n` passes on every script;
 - `orc606.sh submit`, run against a fake Slurm, sent 264 of the 288 runs and skipped the right 24: one finished, one
-  queued, one held at the gate, one with 3 failed links, and 20 first-wave runs whose gate checkpoints weren't imported;
+  queued, one held at the gate, one with 3 failed links, and 20 first-wave runs whose gate checkpoints weren't imported.
+  Run again at the campaign's code with a run refused by its pin added
+  ([`../checks/local/orc_fake/`](../checks/local/orc_fake/), script and output): `submit gate` sent 263 and skipped the
+  right 25; `submit 1000` released the run held at the gate and still held the refused one;
 - `orc606.py runs`, `timing-tasks`, `pkgfn-tasks` and `decide` work (`decide` on synthetic segments recovered the
   speedups exactly, even with the one-thread segment stopped early);
 - `kernels606.py cpu` runs at 1 and 2 threads (30-59 GFLOP/s on one thread of an EPYC 9V45);
@@ -44,9 +47,9 @@ across methods. The only per-run choices made here are:
 ## 2. Steps, in order (each one submitted only with Sterling's approval)
 
 ```bash
-ORC=~/vcl_hpc/y5/<c7>/tree/vertical-lab/out/twin6/checks/pilot606/y5/orc/orc606.sh   # after setup
+ORC=~/vcl_hpc/y5/b4b113d/tree/vertical-lab/out/twin6/checks/pilot606/y5/orc/orc606.sh   # after setup
 bash orc606.sh limits                 # read-only: QOS and partition limits, per-user caps, quota (section 3)
-bash orc606.sh setup <COMMIT>         # the campaign's commit (y5/README.md section 8); login node; about 30 min
+bash orc606.sh setup b4b113d67585b5ee442b91f389791d5ee65641d3   # the campaign's commit (y5/README.md section 8); login node; about 30 min
 bash $ORC timing 1                    # kernels (CPU, then L40S and A100 if ORC has them) and 8 day-365 states
 bash $ORC timing 2                    # once every state exists: 32 segments and 12 profiles
 bash $ORC decide 1024                 # threads for each method -> threads.json (section 5)
