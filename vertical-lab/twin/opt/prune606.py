@@ -34,6 +34,9 @@ with torch's random state put back, so it runs as it would have. The first ``CHE
 at most ``CHECK_MAX_N`` points are also run BoTorch's way and the kept points compared (``STATS``); a difference sends
 every later prune BoTorch's way.
 
+A list of MAP models alone (``gpbo7``, ``gpbo7_score``) has no copies to save and the same memory either way, so it is
+left on BoTorch's function (``ENSEMBLE_ONLY``).
+
 Memory: one ``(draws, n, n)`` factor per fully Bayesian model and one ``(n, n)`` per MAP model, and the samples a slice
 at a time: at 4,500 points ``gpbo7_cal`` holds about 3 GB, against BoTorch's 10 GB dense matrix and its factor.
 Everything is simulated.
@@ -42,6 +45,7 @@ from __future__ import annotations
 
 import time
 
+ENSEMBLE_ONLY = True      # serve only lists with a fully Bayesian model: a list of MAP models costs BoTorch no copies
 CHECK_FIRST = 2           # prunes a process checks against BoTorch's own function (when small enough)
 CHECK_MAX_N = 800         # points at most, for a check
 SLICE_BYTES = 256 << 20   # samples per slice: at most this many bytes of samples at a time
@@ -64,7 +68,12 @@ def _applicable(model, X, kw):
         return False
     if float(kw.get("max_frac", 1.0)) != 1.0:
         return False
-    return all(getattr(m, "num_outputs", 1) == 1 for m in model.models)
+    if not all(getattr(m, "num_outputs", 1) == 1 for m in model.models):
+        return False
+    if ENSEMBLE_ONLY:
+        from botorch.utils.transforms import is_ensemble
+        return any(is_ensemble(m) for m in model.models)
+    return True
 
 
 def _mvns(model, X):

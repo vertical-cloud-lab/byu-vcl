@@ -170,6 +170,13 @@ if FAST:
     from twin.opt import fast606                       # noqa: E402
     fast606.MAP_LISTS = FAST_MAP
     fast606.install()
+# five years (2027-01-01; y5/): ``prune=1`` (the default) computes ``bo7.Acq``'s pruning for lists with a fully Bayesian
+# model one model and one draw at a time (twin/opt/prune606.py: the same points kept, without BoTorch's dense joint
+# matrix, which ran out of memory at 1,378 rows); ``prune=0`` leaves it to BoTorch's own function, as stage 0 ran
+PRUNE = kv.pop("prune", "1") == "1"
+if PRUNE:
+    from twin.opt import prune606                      # noqa: E402
+    prune606.install()
 # bofn7 asks for calculations only once its network decides, so that its old start is gpbo7's call for call (step 1:
 # one extra planner call on day 52 changed the conventional lab's whole start; bofn7.BOFN7.DEFER_SIMS)
 DEFER_SIMS = kv.pop("defer_sims", "1") == "1"
@@ -181,7 +188,7 @@ SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log
                 confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed(),
                 DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True, noise=NOISE, rule=RULE, legacy=LEGACY, inday=INDAY,
                 keep=list(KEEP), save_every=SAVE_EVERY, rec_days=list(CF.REC_DAYS), models=MODELS_EVERY, screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
-                fast_map=FAST_MAP if FAST else None, pin=os.environ.get("TWIN_PIN", ""))
+                fast_map=FAST_MAP if FAST else None, prune=PRUNE, pin=os.environ.get("TWIN_PIN", ""))
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
     calib606.use_in_arms606()
@@ -347,12 +354,14 @@ def _fast_log(stopped):
     """Stage 0: fast606's counters for this process (fast and BoTorch-path calls, fallbacks, checks, mismatches,
     the largest differences seen), one line a process in NAME.fast.jsonl, so a hosted run shows whether its cut ever
     fell back or disagreed with BoTorch's own path."""
-    if not FAST:
+    if not FAST and not PRUNE:
         return
     try:
+        rec = dict(stopped=bool(stopped), t=round(time.time(), 1), **(fast606.STATS if FAST else {}))
+        if PRUNE:                                    # five years: prune606's counters beside them (``prune_*``)
+            rec.update({f"prune_{k}": v for k, v in prune606.STATS.items()})
         with (OUT / f"{NAME}.fast.jsonl").open("a") as fh:
-            fh.write(json.dumps(dict(stopped=bool(stopped), t=round(time.time(), 1), **fast606.STATS),
-                                default=float) + "\n")
+            fh.write(json.dumps(rec, default=float) + "\n")
     except Exception as e:                                       # noqa: BLE001 (a record; never stops the run)
         print(f"{NAME}: fast606 counters not written: {e!r}", flush=True)
 
