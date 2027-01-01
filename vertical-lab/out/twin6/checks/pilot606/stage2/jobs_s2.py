@@ -220,7 +220,9 @@ def all_jobs(version="full"):
                     out.append(_job("orc", "vertical", pol, s, screen=scr, where="orc"))
     # the approximation's check (y5/README.md): one automated year with the cap scaled down to 150 rows, so that it
     # engages (the models have 150 rows by about day 200 and 410-463 at day 365), against the same year exact, paired
-    for pol, seeds in (("gpbo7", range(16)), ("gpbo7_cal", range(16)), ("bofn7", range(4))):
+    # 32 pairs for each planner (2027-01-01, y5/README.md section 4): as first drafted (16, 16 and 4 pairs, all three
+    # to pass) the check passed a harmless cap 3-7 % of the time at a paired sd of 0.025-0.029; 32 each, >= 91 %
+    for pol, seeds in (("gpbo7", range(32)), ("gpbo7_cal", range(32)), ("bofn7", range(32))):
         for s in seeds:
             for m in (FIT_MAX_CHECK, 0):
                 j = _job("approx1", "vertical", pol, s, days=YEAR1, extra={"fit_max": str(m), "prune": "1"})

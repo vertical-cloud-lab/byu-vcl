@@ -21,12 +21,12 @@ def test_the_job_list_is_the_five_year_campaign():
     full = [j for j in S2.all_jobs("full") if j["group"] != "selftest"]
     cheap = [j for j in S2.all_jobs("cheaper") if j["group"] != "selftest"]
     names = [j["name"] for j in full]
-    assert len(names) == len(set(names)) == 1096
+    assert len(names) == len(set(names)) == 1216
     n = {}
     for j in full:
         n[j["group"]] = n.get(j["group"], 0) + 1
     assert n == {"wave1": 80, "conv": 360, "conv_screen": 112, "auto": 120, "auto_screen": 84, "orc": 268,
-                 "approx1": 72}
+                 "approx1": 192}
     assert sum(j["group"] == "wave1" for j in cheap) == 2 * (7 * 2 + 4 * 2 * 2)      # labs x (methods + screen cases) x seeds
     # every method, both labs, 32 seeds to day 1,826; the screen cases 16 seeds; approx1's runs are one year
     by = {}
@@ -66,7 +66,7 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
     for j in a:
         pairs.setdefault((j["policy"], j["seed"]), set()).add(j["opts"]["fit_max"])
         assert j["lab"] == "vertical" and "gate_rows" not in j["opts"] and j["opts"]["prune"] == "1"
-    assert len(pairs) == 36 and all(v == {"150", "0"} for v in pairs.values())
+    assert len(pairs) == 96 and all(v == {"150", "0"} for v in pairs.values())
     assert {p for p, _ in pairs} == {"gpbo7", "gpbo7_cal", "bofn7"}
     # rule 9: capped fits in a campaign run before the check passed stop the chain; approx1's own don't
     ok = dict(lab="vertical", policy="gpbo7", state="stopped", day=420.0, cpu_h=0.1, peak_mb=10.0, cap_mb=3417.0,
@@ -103,7 +103,7 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
 
 def test_packs_two_a_job_most_cpu_first_and_at_most_256():
     J = S2.select("full")
-    assert len(J) == 828 and not any(j["where"] == "orc" for j in J)
+    assert len(J) == 948 and not any(j["where"] == "orc" for j in J)
     P = S2.packs(J)
     assert len(P) == S2.MAX_PACKS
     names = [m for p in P for m in p["members"].split()]
@@ -141,8 +141,8 @@ def test_the_ledger_counts_every_outcome_and_a_lost_run_as_missing(tmp_path):
     assert R["vertical_gpbo7_cal_s1"]["state"] == "refused"
     text, n = S2.summary(L, "full")
     assert n["done"] == 1 and n["stopped"] == 1 and n["failed"] == 1 and n["missing"] == 1
-    assert n["refused"] == 1 and n["restore-error"] == 1 and n["none"] == 828 - 6
-    assert "Missing (planned, nothing came back) | 1" in text and "Not started | 822" in text
+    assert n["refused"] == 1 and n["restore-error"] == 1 and n["none"] == 948 - 6
+    assert "Missing (planned, nothing came back) | 1" in text and "Not started | 942" in text
     # the next dispatch: the stopped, missing and unrestored runs carry on (from their last good save); the done,
     # failed and refused ones wait (done for good, the other two for a person)
     nxt = {j["name"] for j in S2.select("full", ledger=L)}

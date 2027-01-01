@@ -25,9 +25,10 @@ table below says what each part is now. A part is called done only once its file
   365, 730, 1,096 and 1,826 (years 1, 2, 3 and 5) all come from the same runs. This replaces stages 2, 3 and 4. No
   one-year run is started. Seeds 0 and 1 of every method also keep full checkpoints at days 120, 240, 365, 730 and
   1,096, for looking back.
-- **The job list** (`../stage2/jobs_s2.py`, full version): 1,098 runs. Every method in both labs, 32 seeds (the 12
+- **The job list** (`../stage2/jobs_s2.py`, full version): 1,218 runs. Every method in both labs, 32 seeds (the 12
   methods of the twin, 768 runs); the screen right and wrong for four methods, 16 seeds (256); the approximation's
-  check over year 1 (72); and the self-test (2). 828 go on GitHub-hosted runners. The automated lab's model-based runs
+  check over year 1 (192: 32 pairs for each of three planners since 2027-01-01, section 4); and the self-test (2).
+  948 go on GitHub-hosted runners. The automated lab's model-based runs
   from seed 2 on (268, with 28 screened `gpbo7` runs) go to ORC.
 - **Standard BO, SAASBO, BOFN and both random searches** run in both labs all the way, as asked.
 - **A run's code never changes partway through.** The whole campaign runs one commit, the one the first dispatch
@@ -128,8 +129,8 @@ at the exact method's law on all rows, so the simulated lab waits as long as it 
 **Checked before any run depends on it** (group `approx1`, hosted): `fit_max=150` against none, over year 1, on
 paired seeds. The verdict is two one-sided paired tests at 90 % on B at day 365 (the true utility of the best alloy
 tested), margin ±0.02, with R, B at day 240 and B at day 300 reported alongside
-([`approx/approx_y5.py`](approx/approx_y5.py)). As first drafted it had 72 runs: `gpbo7` and `gpbo7_cal` seeds 0 to
-15, `bofn7` seeds 0 to 3.
+([`approx/approx_y5.py`](approx/approx_y5.py)). As first drafted it had 72 runs (`gpbo7` and `gpbo7_cal` seeds 0 to
+15, `bofn7` seeds 0 to 3); it now has 192, 32 pairs for each planner (below).
 
 ### Is that check harsher than the real cap, and can it settle ±0.02? (Sterling's question, 2027-01-01)
 
@@ -181,13 +182,16 @@ approx1 would almost surely fail even for a harmless cap, and a fail sends every
    - *harm*: the interval lies wholly beyond −0.02, or the size check fails: `fit_max=0`;
    - *inconclusive*: more pairs, not an automatic fall-back to exact fits.
 
-Point 1 changes the first set; points 2 and 3 are new steps. Each is listed in section 10 as a decision with a
-recommendation, and section 9 says which were made.
+**Done on 2027-01-01:** point 1 (approx1 is now 32 pairs for each planner, seeds 0 to 31, 192 runs; the first set
+grows from 152 to 272 runs) and point 3 (`approx_y5.py` reports pass, harm, inconclusive or incomplete, exit 0 to 3,
+and only harm sends the runs to exact fits). Point 2, the model-level check, is not yet written: section 10 asks
+Sterling whether `fit_max=1000` should wait for it.
 
 **The gate.** Until `approx1` is read, no run may fit on more than 1,000 rows. So every automated model-based run
 stops and saves at the first day's boundary at which one of its models has 900 rows (`pilot606.py gate_rows=900`),
-and waits. Then the campaign resumes with `fit_max=1000` (the check passed) or `fit_max=0` (it didn't: exact fits
-throughout, on ORC, and the network planners aim for year 3). The ledger keeps held runs apart from failures.
+and waits. Then the campaign resumes with `fit_max=1000` (the check passed) or `fit_max=0` (it showed harm: exact
+fits throughout, on ORC, and the network planners aim for year 3). If it is inconclusive, the runs stay held while
+Sterling decides. The ledger keeps held runs apart from failures.
 
 ## 5. Wall time, and how far each method goes
 
@@ -284,7 +288,7 @@ Fixed in advance in [`analysis/analysis_y5.md`](analysis/analysis_y5.md), before
 1. Install `ci/stage2_606.yml` as `.github/workflows/stage2_606.yml`.
 2. Selftest: `groups=selftest`, `chain=4`, `release` empty, `tuning="hours=0.02 max_parallel=40 tests=0"`.
 3. First set: `version=full`, `groups=wave1,approx1`, `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`,
-   `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"` (152 runs).
+   `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"` (272 runs in 136 jobs).
 4. Read its verdict, then everything else on hosted: `groups` empty, `resume_run_id` = the first set's dispatch,
    `chain=60`, `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`.
 5. When `approx1` has finished, read it (`approx/approx_y5.py`) and resume with `fit_max=1000` or `fit_max=0`.
@@ -313,8 +317,10 @@ redone; its findings and what was done about each will be listed here.
 
 ## 10. For Sterling to decide
 
-1. **The approximation past 1,000 rows.** Recommended: `fit_max=1000` if `approx1` passes. If it doesn't, exact fits
-   on ORC, with the network planners compared at year 3.
+1. **The approximation past 1,000 rows.** Recommended: `fit_max=1000` if `approx1` passes (now 32 pairs for each
+   planner, section 4) **and** the model-level check at 1,500-4,500 rows agrees (to be written; it can run on ORC's
+   timing states before the first runs reach the gate, about day 470). If `approx1` shows harm, exact fits on ORC, with
+   the network planners compared at year 3. If it is inconclusive, add pairs (seeds 32-47) rather than fall back.
 2. **The network planners' reach.** Recommended: aim for year 5, with a closing date set now, and compare at the
    latest year every run reached by then.
 3. **GPUs on ORC.** Recommended: run the timing test's kernels on an L40S (and an A100 if ORC has one), and propose

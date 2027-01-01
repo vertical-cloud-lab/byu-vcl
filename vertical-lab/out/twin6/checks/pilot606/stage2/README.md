@@ -59,9 +59,11 @@ runner. It saves itself every hour and stops and saves at the job's `hours` (4.5
 `fit_max=1000` fits each model's hyperparameters (MAP or NUTS) on at most 1,000 keyed rows, while the model is still
 conditioned on all of them ([`../../../../../twin/opt/fitcap606.py`](../../../../../twin/opt/fitcap606.py)). It is an
 approximation and is labeled one. Before any run depends on it, `approx1` checks it over year 1 on paired seeds, with
-the cap scaled down to 150 rows so that it engages: `gpbo7` and `gpbo7_cal` seeds 0 to 15 and `bofn7` seeds 0 to 3,
-each with `fit_max=150` and with `fit_max=0`. It passes if the paired 90 % interval of B at day 365 lies within
-+-0.02 for each of the three ([`../y5/approx/approx_y5.py`](../y5/approx/approx_y5.py)).
+the cap scaled down to 150 rows so that it engages: `gpbo7`, `gpbo7_cal` and `bofn7`, seeds 0 to 31 each (192 runs;
+first drafted as 16, 16 and 4 pairs, too few to pass even a harmless cap: `../y5/README.md` section 4), each with
+`fit_max=150` and with `fit_max=0`. It passes if the paired 90 % interval of B at day 365 lies within +-0.02 for each
+of the three, shows harm if one lies wholly below -0.02, and is otherwise inconclusive, which Sterling decides
+([`../y5/approx/approx_y5.py`](../y5/approx/approx_y5.py)).
 
 Until it has been read, the dispatch's `fit_max` is `gate` (the default). Every automated run whose planner fits
 models then stops and saves at the first day's boundary at which one of its planners' models has 900 rows
@@ -81,7 +83,7 @@ cap never engaged before the gate, they are the exact planners from day 0. A cap
    last dispatch should plan nothing and start nothing.
 3. **The first set.** Inputs: `branch` as given, `version=full`, `groups=wave1,approx1`, `resume_run_id` empty,
    `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`, `runs` empty,
-   `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`. 152 runs in 76 jobs, one dispatch of about 5 hours,
+   `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`. 272 runs in 136 jobs, one dispatch of about 5 hours,
    with the tests job.
 4. **Read the verdict** (the dispatch summary, and `verdict.md` in its `stage2-ledger` artifact). If a stop rule
    holds, fix the fault, then dispatch the same groups again with `runs="fresh=NAME,... commit=SHA"` (or
@@ -92,7 +94,8 @@ cap never engaged before the gate, they are the exact planners from day 0. A cap
    `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`. Each dispatch starts the next until nothing is left, a
    dispatch moves nothing on, or a stop rule holds. A chain of 60 runs about two weeks; a person restarts it with
    `resume_run_id` when it ends with runs left.
-6. **Read approx1** when its 72 runs have finished (within the first few dispatches):
+6. **Read approx1** when its 192 runs have finished (within the first few dispatches; `bofn7`'s year 1 takes about
+   5 links):
    `python out/twin6/checks/pilot606/y5/approx/approx_y5.py collected_*.json` on the `stage2rec-*` artifacts of the
    dispatches that finished them. Then resume as in step 5 with `fit_max=1000` (passed) or `fit_max=0` (not passed)
    in `tuning`, which releases the runs held at the gate.

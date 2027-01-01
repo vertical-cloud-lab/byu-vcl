@@ -9,20 +9,27 @@ Everything is simulated; nothing here has been run on approx1's runs yet (they h
 ``stage2rec-PACK``; ``jobs_s2.py collect``), or run directories (``jobs606.collect`` reads them).
 
 **The check** (y5/README.md, fixed before any run). approx1 runs the automated lab for one year with the cap scaled
-down to ``fit_max=150`` against the same year exact (``fit_max=0``), paired by seed: ``gpbo7`` and ``gpbo7_cal`` seeds
-0-15, ``bofn7`` seeds 0-3. The models pass 150 rows at about day 200 and reach 410-463 by day 365, so about a third of
-the rows feed each fit by the year's end, a harsher cut than 1,000 of about 4,500 at year 5, with noisier fits.
+down to ``fit_max=150`` against the same year exact (``fit_max=0``), paired by seed: ``gpbo7``, ``gpbo7_cal`` and
+``bofn7``, seeds 0-31 each (first drafted as 16, 16 and 4 pairs, which passed a harmless cap 3-7 % of the time; y5/README.md
+section 4). The models pass 150 rows at about day 200 and reach 410-463 by day 365, so about a third of the rows feed
+each fit by the year's end. That is noisier fits than 1,000 rows, but a *milder* cut by share than 1,000 of 4,400-5,900
+at year 5, for 165 days rather than about 1,300: this check tests noisy fits, not the cap at year 5's sizes, which
+needs the model-level check of y5/README.md section 4.
 
-**It passes** if, for each of the three planners, the 90 % interval of the paired mean difference (capped minus exact)
-in **B at day 365** (the true utility of the best new aluminum alloy tested by then) lies within **+-0.02**: two
-one-sided tests at 5 % each, equivalence. R at day 365 (part 2's recommendation, true utility) and B at days 240 and
-300 are reported beside it, not tested. A run that is missing or failed fails the check for its planner. If it passes,
-the dispatch's ``fit_max`` becomes ``1000``; if not, ``0`` (every gated run carries on exact).
+**Three outcomes** for each of the three planners, on the 90 % interval of the paired mean difference (capped minus
+exact) in **B at day 365** (the true utility of the best new aluminum alloy tested by then), margin **+-0.02**:
+``pass`` (the interval lies within the margin: two one-sided tests at 5 % each, equivalence); ``harm`` (it lies wholly
+below -0.02); ``inconclusive`` (anything else, including wholly above +0.02, which is not harm but is not equivalence
+either); ``incomplete`` if a run is missing or failed (rerun it; not a fail). R at day 365 (part 2's recommendation,
+true utility) and B at days 240 and 300 are reported beside it, not tested. Overall: ``pass`` if every planner passes
+(the dispatch's ``fit_max`` becomes ``1000``, given the model-level check also passes); ``harm`` if any planner shows
+harm (``0``: every gated run carries on exact); otherwise ``inconclusive`` or ``incomplete``, which Sterling decides
+(more pairs, the model-level check), not an automatic fall-back to exact fits. Exit 0, 1, 2 and 3 respectively.
 
 **Why +-0.02.** Proposed before any run (Sterling to confirm): two thirds of the paired spread of B between any two
 automated methods in year 1 (0.029; y5/analysis/analysis_y5.md section 5), so an approximation that passes moves B by
-less than what separates a weak method from a strong one, with 16 pairs able to show it (a half-width of about 0.011
-if the pairs differ by 0.025, as two runs of one method whose picks part ways do).
+less than what separates a weak method from a strong one. With 32 pairs the half-width is about 0.0075 if the pairs
+differ by 0.025, as two runs of one method whose picks part ways do (0.011 with 16, 0.029 with 4).
 """
 from __future__ import annotations
 
@@ -35,7 +42,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PILOT = HERE.parents[1]
 MARGIN_B = 0.02
-PLAN = {"gpbo7": range(16), "gpbo7_cal": range(16), "bofn7": range(4)}
+PLAN = {"gpbo7": range(32), "gpbo7_cal": range(32), "bofn7": range(32)}   # 32 pairs each (y5/README.md section 4)
 CAPS = (150, 0)
 NAME = re.compile(r"^vertical_(?P<pol>[a-z0-9_]+?)_s(?P<seed>\d+)_d365_fm(?P<m>\d+)$")
 T90 = {0.90: 1.645, 0.95: 1.96}
@@ -99,6 +106,36 @@ def load(srcs):
     return out
 
 
+def outcome(t, missing, margin=MARGIN_B):
+    """One planner's outcome: pass, harm, inconclusive or incomplete (module docstring)."""
+    if missing or not t:
+        return "incomplete"
+    if t["equivalent"]:
+        return "pass"
+    if t["hi"] < -margin:
+        return "harm"
+    return "inconclusive"
+
+
+def overall(outs):
+    o = list(outs)
+    if o and all(x == "pass" for x in o):
+        return "pass"
+    if "harm" in o:
+        return "harm"
+    if "incomplete" in o:
+        return "incomplete"
+    return "inconclusive"
+
+
+ACTION = {"pass": "passed: resume with tuning fit_max=1000 (once the model-level check at 1,500-4,500 rows passes too)",
+          "harm": "harm: resume with tuning fit_max=0 (exact fits throughout)",
+          "inconclusive": "inconclusive: Sterling decides (more pairs, or the model-level check); not an automatic "
+                          "fall-back to exact fits",
+          "incomplete": "incomplete: a run is missing or failed; rerun it and read again"}
+EXIT = {"pass": 0, "harm": 1, "inconclusive": 2, "incomplete": 3}
+
+
 def verdict(runs):
     res, ok = {}, True
     for pol, seeds in PLAN.items():
@@ -114,7 +151,7 @@ def verdict(runs):
         r_t = tost(rr, MARGIN_B)
         passed = bool(t and t["equivalent"] and not missing)
         ok &= passed
-        res[pol] = dict(pairs=len(pairs), missing=missing, B365=t, R365=r_t, passed=passed,
+        res[pol] = dict(pairs=len(pairs), missing=missing, B365=t, R365=r_t, passed=passed, outcome=outcome(t, missing),
                         B240=[round(a["B240"] - b["B240"], 4) for _, a, b in pairs
                               if a["B240"] is not None and b["B240"] is not None],
                         B300=[round(a["B300"] - b["B300"], 4) for _, a, b in pairs
@@ -125,17 +162,17 @@ def verdict(runs):
 
 
 def report(ok, res):
+    o = overall(r["outcome"] for r in res.values())
     L = ["# approx1: the approximation's check (simulated)", "",
-         f"**Verdict: {'passed: resume with tuning fit_max=1000' if ok else 'not passed: resume with tuning fit_max=0'}**"
-         f" (B at day 365, capped minus exact, 90 % interval within +-{MARGIN_B})", "",
-         "| Planner | Pairs | Missing | B at 365: mean [90 % interval] | R at 365: mean [90 % interval] | Passed |",
+         f"**Verdict: {ACTION[o]}** (B at day 365, capped minus exact, 90 % interval against +-{MARGIN_B})", "",
+         "| Planner | Pairs | Missing | B at 365: mean [90 % interval] | R at 365: mean [90 % interval] | Outcome |",
          "|---|---|---|---|---|---|"]
     for pol, r in res.items():
         b, rr = r["B365"], r["R365"]
         fb = f"{b['mean']:+.4f} [{b['lo']:+.4f}, {b['hi']:+.4f}]" if b else "n/a"
         fr = f"{rr['mean']:+.4f} [{rr['lo']:+.4f}, {rr['hi']:+.4f}]" if rr else "n/a"
         L.append(f"| `{pol}` | {r['pairs']} | {', '.join(map(str, r['missing'])) or '-'} | {fb} | {fr} | "
-                 f"{'yes' if r['passed'] else 'no'} |")
+                 f"{r['outcome']} |")
     return "\n".join(L) + "\n"
 
 
@@ -155,9 +192,14 @@ def selftest():
         runs[("bofn7", s, 150)]["B365"] -= 0.05                # a real shift: must fail
     ok2, _ = verdict(runs)
     assert not ok2
+    _, res2 = verdict(runs)
+    assert res2["bofn7"]["outcome"] == "harm" and overall(r["outcome"] for r in res2.values()) == "harm"
     del runs[("gpbo7", 3, 0)]
     _, res3 = verdict(runs)
-    assert res3["gpbo7"]["missing"] == [3] and not res3["gpbo7"]["passed"]
+    assert res3["gpbo7"]["missing"] == [3] and not res3["gpbo7"]["passed"] and res3["gpbo7"]["outcome"] == "incomplete"
+    # a noisy, harmless planner: neither equivalence nor harm shown
+    t = tost([0.03, -0.04, 0.05, -0.03], MARGIN_B)
+    assert outcome(t, []) == "inconclusive" and overall(["pass", "inconclusive", "pass"]) == "inconclusive"
     print("selftest ok")
 
 
@@ -172,10 +214,12 @@ def main(argv):
     runs = load(argv)
     ok, res = verdict(runs)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "approx_y5.json").write_text(json.dumps(dict(passed=ok, margin_B=MARGIN_B, planners=res), indent=1))
+    o = overall(r["outcome"] for r in res.values())
+    (out / "approx_y5.json").write_text(json.dumps(dict(passed=ok, outcome=o, action=ACTION[o], margin_B=MARGIN_B,
+                                                        planners=res), indent=1))
     (out / "approx_y5.md").write_text(report(ok, res))
     print(report(ok, res))
-    return 0 if ok else 1
+    return EXIT[o]
 
 
 if __name__ == "__main__":
