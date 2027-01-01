@@ -1,0 +1,36 @@
+{
+ "a": "vertical_tiered_s2.ckpt.xz",
+ "b": "vertical_tiered_s2.ckpt.xz",
+ "days": [
+  365,
+  1826
+ ],
+ "hour": [
+  480.0,
+  480.0
+ ],
+ "h": [
+  8760.0,
+  43824.0
+ ],
+ "horizon_h": {
+  "flaime_al": [
+   87648.0,
+   87648.0
+  ],
+  "onr_cu": [
+   87648.0,
+   87648.0
+  ]
+ },
+ "n_designs": {
+  "flaime_al": 12288,
+  "onr_cu": 12288
+ },
+ "counts_a": {
+  "flaime_al": {},
+  "onr_cu": {}
+ },
+ "differences": [],
+ "identical": true
+}
