@@ -55,17 +55,17 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
     for name, gated in (("vertical_gpbo7_s0", True), ("vertical_random_filtered_s5", True),
                         ("vertical_gpbo7_right_s3", True), ("vertical_tiered_s0", False),
                         ("vertical_random_uniform_s9", False), ("conventional_saasbo7_s0", False)):
-        assert (S2.by_name(name)["opts"].get("stop_h") == str(S2.GATE_H)) == gated, name
-    assert S2.GATE_H == 500 * 24
+        assert (S2.by_name(name)["opts"].get("gate_rows") == str(S2.GATE_ROWS)) == gated, name
+    assert S2.GATE_ROWS == 900 and "stop_h" not in S2.by_name("vertical_gpbo7_s0")["opts"]
     monkeypatch.setattr(S2, "FIT_MODE", "1000")
-    assert "stop_h" not in S2.by_name("vertical_gpbo7_s0")["opts"]
+    assert "gate_rows" not in S2.by_name("vertical_gpbo7_s0")["opts"]
     monkeypatch.setattr(S2, "FIT_MODE", "gate")
     # approx1: one automated year, the cap scaled down to 150 against none, paired by seed
     a = [j for j in S2.all_jobs("full") if j["group"] == "approx1"]
     pairs = {}
     for j in a:
         pairs.setdefault((j["policy"], j["seed"]), set()).add(j["opts"]["fit_max"])
-        assert j["lab"] == "vertical" and "stop_h" not in j["opts"] and j["opts"]["prune"] == "1"
+        assert j["lab"] == "vertical" and "gate_rows" not in j["opts"] and j["opts"]["prune"] == "1"
     assert len(pairs) == 36 and all(v == {"150", "0"} for v in pairs.values())
     assert {p for p, _ in pairs} == {"gpbo7", "gpbo7_cal", "bofn7"}
     # rule 9: capped fits in a campaign run before the check passed stop the chain; approx1's own don't
@@ -78,24 +78,26 @@ def test_the_gate_and_the_approximations_check(monkeypatch):
     assert [(r[0], r[1]) for r in S2.verdict(L)] == [("9 approximation", "vertical_gpbo7_s0")]
     assert S2._seed("vertical_gpbo7_s0_d365_fm150") == 0 and S2._seed("vertical_gpbo7_right_s12") == 12
     # a run stopped at the gate waits there: not planned again while the dispatch says gate, and counted as held
-    Lg = {"version": "full", "runs": {"vertical_gpbo7_s0": {"state": "stopped", "day": 500.04},
+    Lg = {"version": "full", "runs": {"vertical_gpbo7_s0": {"state": "stopped", "day": 471.0,
+                                                            "checks": {"state": "stopped", "gate": 471.0}},
+                                      "vertical_gpbo7_s1": {"state": "stopped", "day": 480.0},
                                       "vertical_tiered_s0": {"state": "stopped", "day": 480.0}}}
     nxt = {j["name"] for j in S2.select("full", groups=("wave1",), ledger=Lg)}
-    assert "vertical_gpbo7_s0" not in nxt and "vertical_tiered_s0" in nxt
+    assert "vertical_gpbo7_s0" not in nxt and {"vertical_gpbo7_s1", "vertical_tiered_s0"} <= nxt
     text, _ = S2.summary(Lg, "full", ("wave1",))
-    assert "held at day 500 until approx1 is read (dispatch fit_max=gate) | 1 |" in text
+    assert "held at the gate until approx1 is read (dispatch fit_max=gate) | 1 |" in text
     # after approx1: 1000 releases them with the cap, 0 releases them exact
     for mode, fm in (("1000", "1000"), ("0", "0")):
         monkeypatch.setattr(S2, "FIT_MODE", mode)
         j = S2.by_name("vertical_gpbo7_s0")
-        assert "stop_h" not in j["opts"] and j["opts"]["fit_max"] == fm
+        assert "gate_rows" not in j["opts"] and j["opts"]["fit_max"] == fm
         assert "vertical_gpbo7_s0" in {j["name"] for j in S2.select("full", groups=("wave1",), ledger=Lg)}
     monkeypatch.setattr(S2, "FIT_MODE", "gate")
     # the orc group is never planned here, and its runs carry the same arguments and gate as a hosted run
     with pytest.raises(SystemExit):
         S2.select("full", groups=("orc",))
     O = S2.orc_jobs("full")
-    assert len(O) == 268 and all(o["opts"].get("stop_h") == str(S2.GATE_H) for o in O)
+    assert len(O) == 268 and all(o["opts"].get("gate_rows") == str(S2.GATE_ROWS) for o in O)
     assert all(o["opts"]["fit_max"] == "1000" and o["opts"]["prune"] == "1" for o in O)
 
 

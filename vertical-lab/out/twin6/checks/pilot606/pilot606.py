@@ -78,6 +78,11 @@ KEEP = tuple(int(x) for x in kv.pop("keep", "").split(",") if x.strip())
 # at most that much. 0: off. A save and its reload change nothing (twin/ckpt6.py; stage0/cmp_inday_s0.txt)
 SAVE_EVERY = float(kv.pop("save_every", "1.0"))
 STOP_H = float(kv.pop("stop_h", "nan"))                # tests only: stop (and save) at the first step at this hour
+# five years (2027-01-01): ``gate_rows=G`` stops and saves the run at the first day's boundary at which a model its
+# planners hold has G rows or more, and records ``gate`` in NAME.status.json (the gate of y5/README.md: no fit passes
+# ``fit_max`` before the approximation's check has been read; with G = 900 and refits at 10 % growth, every fit before
+# the stop has under 1,000 rows). 0 (the default): off
+GATE_ROWS = int(kv.pop("gate_rows", "0"))
 # stage 2 (2026-12-31): ``models=K`` saves the planners' fitted models every K simulated days and at the run's end
 # (``NAME.models.dDDD.pt.xz``: each model's class, state_dict and training data, found by walking the planner; see
 # ``_save_models``). It reads the models and changes nothing in the run. 0: off
@@ -195,7 +200,8 @@ SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log
                 confirm=dict(on=CONFIRM, days=CF.DAYS, top_k=CF.TOP_K, quant=CF.QUANT), calphad7=calphad7.installed(),
                 DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True, noise=NOISE, rule=RULE, legacy=LEGACY, inday=INDAY,
                 keep=list(KEEP), save_every=SAVE_EVERY, rec_days=list(CF.REC_DAYS), models=MODELS_EVERY, screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
-                fast_map=FAST_MAP if FAST else None, prune=PRUNE, fit_max=FIT_MAX, pin=os.environ.get("TWIN_PIN", ""))
+                fast_map=FAST_MAP if FAST else None, prune=PRUNE, fit_max=FIT_MAX, gate_rows=GATE_ROWS,
+                pin=os.environ.get("TWIN_PIN", ""))
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
     calib606.use_in_arms606()
@@ -283,6 +289,20 @@ _MEM = dict(stop=False, base_kb=None)
 _RUN = dict(stop_at=None, snap=None, kept=set())     # stage 0: the job's deadline, a ``keep`` stop due, the days kept
 
 
+def _max_rows(tw):
+    """The most rows any model held by the campaigns' planners has (their torch modules, found as models606 finds
+    them: the planner's own objects, never the lab's)."""
+    import models606
+    n = 0
+    for c in getattr(tw, "campaigns", {}).values():
+        for m in models606.module_paths(getattr(c, "policy", None), "policy", {}).values():
+            for sub in m.modules():
+                ti = getattr(sub, "train_inputs", None)
+                if ti is not None and len(ti) and hasattr(ti[0], "shape") and ti[0].dim() >= 2:
+                    n = max(n, int(ti[0].shape[-2]))
+    return n
+
+
 def _cap_kb():
     import resource
     soft = resource.getrlimit(resource.RLIMIT_AS)[0]
@@ -333,6 +353,9 @@ def run_async(self, *aa, **kw):
             return True                                          # inside a simulated day: saved at this hour's step
         if orig is not None and g > g0 and g >= STOP_H:          # tests: a stop at a given hour (NaN: never)
             return True
+        if orig is not None and GATE_ROWS and g > g0 and not g % 24.0 and _max_rows(self) >= GATE_ROWS:
+            _RUN["gate"] = round(g / 24.0, 3)                    # five years: the gate (see GATE_ROWS)
+            return True
         if orig is not None and RESTARTS < 200 and _mem_high(g):
             _MEM.update(stop=True, day=g / 24.0, vmsize_mb=round(_vmsize_kb() / 1024.0, 1),
                         cap_mb=round(_cap_kb() / 1024.0, 1))
@@ -382,9 +405,10 @@ def _write_status(state, info, wall, cpu):
     an older link's day (stage 2's review, 2026-12-31)."""
     p = OUT / f"{NAME}.status.json"
     tmp = p.with_name(p.name + ".tmp")
+    extra = dict(gate=_RUN["gate"]) if _RUN.get("gate") is not None and state == "stopped" else {}
     tmp.write_text(json.dumps(dict(status=state, day=info["day"], bytes=info.get("bytes"),
                                    segments=info.get("segments"), job_wall_s=round(wall, 1), job_cpu_s=round(cpu, 1),
-                                   **_status()), indent=1))
+                                   **extra, **_status()), indent=1))
     os.replace(tmp, p)
 
 
@@ -442,7 +466,8 @@ def main():
     if out is None:                                             # stopped and saved
         info = tw
         _write_status("stopped", info, wall, cpu)
-        print(f"{NAME}: stopped at day {info['day']} and saved ({info['bytes']} bytes)", flush=True)
+        why = f" at the gate ({GATE_ROWS} rows in a model)" if _RUN.get("gate") is not None else ""
+        print(f"{NAME}: stopped at day {info['day']}{why} and saved ({info['bytes']} bytes)", flush=True)
         return 3
     S = tw.__dict__.get("_p606", {})
     for k, c in out["campaigns"].items():

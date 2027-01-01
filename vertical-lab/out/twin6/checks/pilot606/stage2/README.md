@@ -64,11 +64,12 @@ each with `fit_max=150` and with `fit_max=0`. It passes if the paired 90 % inter
 +-0.02 for each of the three ([`../y5/approx/approx_y5.py`](../y5/approx/approx_y5.py)).
 
 Until it has been read, the dispatch's `fit_max` is `gate` (the default). Every automated run whose planner fits
-models then stops and saves at day 500 (`stop_h=12000`), before any of its models can reach 1,000 rows (about 460 at
-day 365, about 3 more a day), and waits there: it is not planned again, and the summary counts it as held at the gate.
-Once approx1 has been read, resume with `tuning` `fit_max=1000` if it passed, or `fit_max=0` if it failed. With
-`fit_max=0` the held runs carry on exact, and since the cap never engaged before day 500, they are the exact planners
-from day 0. A capped fit in any run other than approx1's while the dispatch says `gate` or `0` is stop rule 9.
+models then stops and saves at the first day's boundary at which one of its planners' models has 900 rows
+(`gate_rows=900`; about day 430 to 520, since the largest model has about 460 to 600 rows at day 365 and gains about
+3 to 4.3 a day, and refits at 10 % growth keep every fit before the stop under 1,000 rows). It waits there: it is not
+planned again, and the summary counts it as held at the gate. Once approx1 has been read, resume with `tuning`
+`fit_max=1000` if it passed, or `fit_max=0` if it failed. With `fit_max=0` the held runs carry on exact, and since the
+cap never engaged before the gate, they are the exact planners from day 0. A capped fit in any run other than approx1's while the dispatch says `gate` or `0` is stop rule 9.
 
 ## How to run it
 
@@ -94,7 +95,7 @@ from day 0. A capped fit in any run other than approx1's while the dispatch says
 6. **Read approx1** when its 72 runs have finished (within the first few dispatches):
    `python out/twin6/checks/pilot606/y5/approx/approx_y5.py collected_*.json` on the `stage2rec-*` artifacts of the
    dispatches that finished them. Then resume as in step 5 with `fit_max=1000` (passed) or `fit_max=0` (not passed)
-   in `tuning`, which releases the runs held at day 500.
+   in `tuning`, which releases the runs held at the gate.
 7. **ORC** ([`../y5/orc/`](../y5/orc/)), with Sterling's approval code: the timing test first, then the `orc` group
    (`python $S2/jobs_s2.py orc` lists its runs and arguments, under the same `S2_FIT_MAX`).
 
@@ -285,8 +286,8 @@ tested the same over-cap designs as the other model-based runs of its lab and se
 See [`../y5/cost/costs_y5.md`](../y5/cost/costs_y5.md) and [`../y5/README.md`](../y5/README.md): each method's CPU
 and wall time to each readout, on a hosted runner, an ORC CPU node and an ORC GPU, marked measured or projected. In
 short: every conventional run and every automated run without a model of its own reaches day 1,826 on hosted runners
-within the chain's first two weeks or so; the automated model-based planners reach day 500 there and then wait at the
-gate, and their seeds 2 to 31 run on ORC.
+within the chain's first two weeks or so; the automated model-based planners reach the gate there (about day 430 to
+520) and wait, and their seeds 2 to 31 run on ORC.
 
 **Year 1's wall time** (kept for reference; the one-year design, 2026-12-31): on hosted runners alone, simulated
 dispatch by dispatch (`../plan/reprice_s0.py`, `simulate`), 3.6 to 5.1 days for the full version at 20 to 40 jobs at

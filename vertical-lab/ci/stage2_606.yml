@@ -17,9 +17,10 @@
 # The gate (tuning fit_max): every five-year run carries fit_max=1000 (y5/README.md: hyperparameters fitted on at most
 # 1,000 keyed rows, the model conditioned on all of them; inert below 1,000 rows, which the conventional lab never
 # reaches). Until approx1 has been read, the dispatch says fit_max=gate (the default): the automated lab's runs whose
-# planner fits models stop and save at day 500, before any model has 1,000 rows, and wait there (not planned again).
-# After approx1: fit_max=1000 if it passed (they carry on with the cap), fit_max=0 if it failed (they carry on exact:
-# the cap never engaged before day 500, so they are the exact planners from day 0).
+# planner fits models stop and save at the first day's boundary at which one of their models has 900 rows (about day
+# 430 to 520), before any fit has 1,000 rows, and wait there (not planned again). After approx1: fit_max=1000 if it
+# passed (they carry on with the cap), fit_max=0 if it failed (they carry on exact: the cap never engaged before the
+# gate, so they are the exact planners from day 0).
 #
 # How to run it (stage2/README.md):
 #   1. groups=selftest, release empty, chain=4, tuning="hours=0.02 max_parallel=40 tests=0": about half an hour. Its
@@ -36,7 +37,7 @@
 #      runs carry on with the rest, and each dispatch starts the next until nothing is left, a dispatch moves nothing
 #      on, or a stop rule holds.
 #   4. When approx1's runs have finished: read it (y5/approx/approx_y5.py), then resume with tuning fit_max=1000 (it
-#      passed) or fit_max=0 (it failed), which releases the gated runs at day 500.
+#      passed) or fit_max=0 (it failed), which releases the runs held at the gate.
 # Every dispatch of a campaign must name the same version and pin: the ledger refuses another version, run_pack_s2.sh
 # another pin (pin-mismatch; to change it, restart those runs with fresh=). Every job of every dispatch runs one commit:
 # the branch's head when the first dispatch planned, kept in the ledger, so pushes to the branch mid-campaign change

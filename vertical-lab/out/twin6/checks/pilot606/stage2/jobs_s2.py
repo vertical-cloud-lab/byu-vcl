@@ -48,11 +48,12 @@ lists too since five years); ``prune=1`` (prune606, exact); ``fit_max=1000`` (fi
 inert while no model has more than 1,000 rows, which the conventional lab never reaches); ``models=30``;
 ``keep=120,240,365,730,1096`` for seeds 0 and 1 (resumable states for checks on saved states; the finished day 1,826
 is kept as the run's end); ``save_every=1``. **The gate** (the dispatch's ``fit_max``, ``S2_FIT_MAX``): while it
-is ``gate``, every automated run whose planner fits models gets ``stop_h=12000``: it stops and saves at day 500,
-before any of its models can reach 1,000 rows (the automated lab has about 460 at day 365 and adds about 3 a day), and
-waits there (not planned again). Once ``approx1`` has been read: ``1000`` if it passed (they carry on with the cap),
-``0`` if not (they carry on with ``fit_max=0``: the cap never engaged before the hold, so they are the exact planners
-from day 0).
+is ``gate``, every automated run whose planner fits models gets ``gate_rows=900``: it stops and saves at the first
+day's boundary at which one of its planners' models has 900 rows (about day 430 to 520: the largest model has about
+460 to 600 rows at day 365 and gains about 3 to 4.3 a day; refits at 10 % growth keep every fit before it under 1,000
+rows), and waits there (not planned again). Once ``approx1`` has been read: ``1000`` if it passed (they carry on with
+the cap), ``0`` if not (they carry on with ``fit_max=0``: the cap never engaged before the hold, so they are the exact
+planners from day 0).
 
 **Packs.** Two runs a job, one per physical core of a hosted runner (4 vCPUs on 2 cores, 16 GB), as in stage 0: the
 runs with the most CPU left first, two of the same lab and method together where they can be. At most 256 packs a
@@ -102,7 +103,7 @@ READOUTS = (365, 730, 1096, 1826)
 KEEP5 = "120,240,365,730,1096"
 FIT_MAX = 1000
 FIT_MAX_CHECK = 150                                  # approx1: the cap scaled down so that it engages within year 1
-GATE_H = 12000                                       # the gate: day 500
+GATE_ROWS = 900                                      # the gate: a run stops when a model of its planners has 900 rows
 MAP_KB, FB_KB = 6000000, 8000000                     # a run's address-space cap (two runs share a 16 GB runner)
 BIG_KB = ("gpbo7_cal", "saasbo7", "bofn7", "bofn7_noreuse", "pkgfn3_ga")
 SLOTS = 2
@@ -159,8 +160,8 @@ def price(lab, pol, days=DAYS):
 
 
 def gated(lab, pol):
-    """A five-year run that stops and saves at day 500 while the dispatch says ``gate``: the automated lab's planners
-    that fit models (their rows pass 1,000 only after day 500)."""
+    """A five-year run that stops and saves at the gate while the dispatch says ``gate``: the automated lab's planners
+    that fit models (the conventional lab's models never reach 900 rows: about 650 at most by day 1,826)."""
     return FIT_MODE == "gate" and lab == "vertical" and pol in FITS
 
 
@@ -172,7 +173,7 @@ def _job(group, lab, pol, seed, days=DAYS, extra=None, screen=None, where="hoste
         if seed <= 1:
             opts["keep"] = KEEP5
         if gated(lab, pol):
-            opts["stop_h"] = str(GATE_H)
+            opts["gate_rows"] = str(GATE_ROWS)
     if screen:
         opts["screen"] = screen
     opts.update(extra or {})
@@ -264,8 +265,9 @@ def plannable(j, L, fresh=()):
 
 
 def at_gate(j, r):
-    return (r.get("state") == "stopped" and j["opts"].get("stop_h") == str(GATE_H)
-            and (r.get("day") or 0.0) * 24.0 >= GATE_H - 24.0)
+    """Stopped at the gate (its status says so) and still gated by the dispatch."""
+    return (r.get("state") == "stopped" and j["opts"].get("gate_rows") is not None
+            and ((r.get("checks") or {}).get("gate") is not None or r.get("gate") is not None))
 
 
 def remaining(j, L):
@@ -361,6 +363,8 @@ def checks(d):
         r["state"] = "done" if done else st.get("status", "none")
         r["day"] = float(j["days"] if done else st.get("day") or 0.0)
         r["horizon"] = j["days"]
+        if not done and st.get("gate") is not None:
+            r["gate"] = st["gate"]                       # stopped at the gate (pilot606 gate_rows)
         r["cpu_h"] = _segments_cpu_h(st) if st else None
         rec = sub / f"{name}.rec.json"
         if done and rec.exists():
@@ -537,13 +541,13 @@ def summary(L, version=None, groups=None):
     for k in COUNT_ORDER:
         out.append(f"| {LABEL[k]} | {len(cnt.get(k, []))} |")
     gate = sorted(n for n in cnt.get("stopped", []) if at_gate(runs[n], L["runs"][n]))
-    out.append(f"| of the stopped: held at day 500 until approx1 is read (dispatch fit_max={FIT_MODE}) | {len(gate)} |")
+    out.append(f"| of the stopped: held at the gate until approx1 is read (dispatch fit_max={FIT_MODE}) | {len(gate)} |")
     for k in ("failed", "refused", "restore-error", "missing", "stopped"):
         for n in sorted(cnt.get(k, [])):
             r = L["runs"].get(n, {})
             extra = f" at day {r.get('day', 0):g}" if k == "stopped" else (f": {r.get('why')}" if r.get("why") else "")
             if k == "stopped" and at_gate(runs[n], r):
-                extra += " (the gate)"
+                extra += f" (the gate: a model at {GATE_ROWS} rows)"
             if k == "missing":
                 extra = f" ({r.get('missing', 1)} time{'s' if r.get('missing', 1) > 1 else ''})"
             if k == "restore-error":
