@@ -1,0 +1,71 @@
+{
+ "name": "vertical_gpbo7_score_s0_fm1",
+ "lab": "vertical",
+ "policy": "gpbo7_score",
+ "seed": 0,
+ "days": 365,
+ "opts": {
+  "a7": "edge,lots,targets,ids,keyed,routes",
+  "WARM_GENS": 25,
+  "CU_LIQUIDUS_CAP": true,
+  "REFIT_GROWTH_BY": {
+   "log_por": 0.05
+  },
+  "CU_CENSORED": false,
+  "confirm": {
+   "on": true,
+   "days": {
+    "flaime_al": [
+     300,
+     330
+    ]
+   },
+   "top_k": 3,
+   "quant": 0.1
+  },
+  "calphad7": "calphad7-1",
+  "DEFER_SIMS": true,
+  "BOFN7_RELEASE": true,
+  "noise": "fixed",
+  "rule": "part2",
+  "legacy": false,
+  "inday": true,
+  "keep": [],
+  "save_every": 0.0,
+  "rec_days": [
+   120,
+   150,
+   180,
+   210,
+   240,
+   270,
+   300,
+   330,
+   365
+  ],
+  "models": 30,
+  "screen": "pilot",
+  "pin_late": false,
+  "fast": true,
+  "fast_map": true,
+  "prune": true,
+  "fit_max": 0,
+  "gate_rows": 900,
+  "pin": "",
+  "threads": 1,
+  "node_cap": 0
+ },
+ "code": {
+  "commit": "511186ccdd717d5bfccb1668d731edee47f3038e",
+  "twin_tree": "7f929f64071e168f7d6d75a01c0c95f59b42cb0a",
+  "twin_dirty": false
+ },
+ "carried": {
+  "threads": 1,
+  "hours": 5.0,
+  "save_every": 0.0,
+  "mem_restart": 0.6
+ },
+ "t_utc": "2027-01-01T05:07:22Z",
+ "changes": []
+}

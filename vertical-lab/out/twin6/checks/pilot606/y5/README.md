@@ -15,7 +15,7 @@ table below says what each part is now. A part is called done only once its file
 | Part | Where | State now |
 |---|---|---|
 | 1. One campaign to day 1,826 | [`../stage2/`](../stage2/) (job list, workflow, ledger), this file section 1 | job list and workflow committed; each run pinned to its options and commit; horizon check 1 of 4 committed (automated `gpbo7` s0, identical); the other 3 are jobs of [`../../../../../ci/checks606.yml`](../../../../../ci/checks606.yml), not yet run |
-| 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`, uncapped network nodes); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of the cuts **not yet run** (checks606 `cut_gpbo7`, `cut_gpbo7_score`, `cut_gpbo7_cal`); `approx1` (the approximation's check) designed and revised after the review (32 pairs, `fit_max=100`, one-sided), not run; costs projected with the lab's own protocol fits, measured only in year 1 and in single fits |
+| 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`, uncapped network nodes); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of the cuts: `cut_gpbo7_score` run here at the campaign's code and passed (260 of 260 aluminum decisions identical), `cut_gpbo7` and `cut_gpbo7_cal` **not yet run** (checks606); `approx1` (the approximation's check) designed and revised after the review (32 pairs, `fit_max=100`, one-sided), not run; costs projected with the lab's own protocol fits, measured only in year 1 and in single fits |
 | 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | committed; the oracles for seeds 8 to 31 computed and committed (`../oracle/oracle606.md`: no run beats its seed's oracle) |
 | 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | the screen cases are in the job list (committed); the authors' pKGFN for ORC: their code copied (`msnt/SOURCES.md`) and its 60 runs packaged (`orc/pkgfn_msnt.sbatch`), **not run** |
 | 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review done, 10 findings, each fixed or listed, then a second review of the fixes, 7 findings, each fixed or listed (section 9); the campaign's commit is `b4b113d` (section 8) |
@@ -109,6 +109,7 @@ Two exact speed cuts, each on by default in every run that can use it, and each 
 | Pair | Decisions compared | Identical | Planner CPU, cut against none |
 |---|---|---|---|
 | automated `gpbo7`, seed 0, `fast_map=1` against `0` | not run yet (checks606 `cut_gpbo7`) | | |
+| automated `gpbo7_score`, seed 0, `fast_map=1` against `0`, to day 365 (the one-model list, finding 5) | aluminum 260, copper 9 | **all**, and the runs' rows (best new alloy, new alloys, spend, demonstrated, spend curve) | aluminum planner 322 s against 1,220 s (3.8 times less); whole run 832 s against 1,709 s ([`checks/local/cut_gpbo7_score/`](checks/local/cut_gpbo7_score/), this session's runner, code of `b4b113d`) |
 | automated `gpbo7_cal`, seed 0, `prune=1` against `0` | not run yet (checks606 `cut_gpbo7_cal`) | | |
 
 - **Tried or weighed, and not used.** Larger candidate chunks: already 256 on the MAP path. Pruning MAP lists the
@@ -255,9 +256,10 @@ L40S's double precision is likely too slow for it to).
 - **Automated lab, model-based: year 5 on ORC.** `gpbo7`, `gpbo7_ei` and `gpbo7_score`: 1 to 3 days on a 16-thread
   node (up to 10 at the high end). `gpbo7_cal`: about 6 days (up to 15). `saasbo7`: about 12 days (up to 50).
 - **The network planners (`bofn7`, `bofn7_noreuse`, `pkgfn3_ga`) aim for year 5, with year 3 as the least.** Year 3
-  on a 16-thread node: 3 to 5 days (up to 12). Year 5: 12 to 22 days (up to 65; `pkgfn3_ga` up to 130). A GPU
-  might halve that, if a port were made and the timing test showed it paid. So comparisons that include them are made at the latest year that all their runs reached by the closing
-  date (the analysis plan's fallback to day 1,096).
+  on a 16-thread node: 2.5 to 5 days (up to 12; `pkgfn3_ga` up to 23). Year 5: 12 to 22 days (up to 65; `pkgfn3_ga`
+  up to 130). A GPU might halve that, if a port were made and the timing test showed it paid. So comparisons that
+  include them are made at the latest year that all their runs reached by the closing date (the analysis plan's
+  fallback to day 1,096).
 - **Seeds 0 and 1 of the automated model-based methods** (the first wave) start on hosted runners and carry on there
   until the gate. After the gate, they and the other seeds go to ORC.
 
@@ -298,8 +300,9 @@ Fixed in advance in [`analysis/analysis_y5.md`](analysis/analysis_y5.md), before
 
 **The campaign's commit is `b4b113d67585b5ee442b91f389791d5ee65641d3`** (`b4b113d`), the one after both reviews'
 fixes. Its code is that of `05ba6e6`, where the last tests ran; it adds only the workflow's comments and the test
-records. Every later commit on this branch changes documents only; to check, this prints nothing from the
-repository's root: `git diff --stat b4b113d HEAD -- vertical-lab ':!*.md'`. Every job below runs that commit: checks606 takes it as
+records. Every later commit on this branch changes only documents and check records; to check, this prints nothing
+from the repository's root:
+`git diff --stat b4b113d HEAD -- vertical-lab ':!*.md' ':!vertical-lab/out/twin6/checks/pilot606/y5/checks/local'`. Every job below runs that commit: checks606 takes it as
 `branch`, and the campaign's first dispatch takes it as `runs="commit=..."`, which the ledger keeps for every later
 dispatch (the stage 2 workflow's `branch` input must name a branch).
 
@@ -356,7 +359,7 @@ everything is simulated.
 | 2 | approx1 could not settle ±0.02 (as drafted, a harmless cap passed 3-7 % of the time), and a cap of 150 is milder by share than 1,000 at year 5. | should-fix | 32 pairs for each planner; `fit_max=100`, the same share of rows at day 365 as year 5; one-sided non-inferiority; three outcomes. A harmless cap now passes 94 % of the time at sd 0.03. The model-level audit at 1,500-4,500 rows is specified, not yet written (section 4). | fixed, `507942a`, `d4eaeb1`; audit open |
 | 3 | `pkgfn3_ga`'s nodes keep at most 300 rows, and past the cap a node never rebuilds its model. From about day 300 it stopped learning, for four years. | should-fix | `net3.NODE_MAX`, set by `pilot606.py node_cap`. Five-year runs get `node_cap=0`: every node keeps every row, as the other planners' models do, with `fit_max` capping its fits. Test: `test_node_cap606.py`. The projection already priced it as growing. | fixed, `bf56c07` |
 | 4 | The cost projection left out the lab's protocol fits, which grow as n³, so stop rule 7 would have halted the methods without a model. | should-fix | One protocol fit measured at 550-2,000 rows exact and 550-4,000 capped ([`cost/protofit_y5.jsonl`](cost/protofit_y5.jsonl)). The projection adds the protocol on its days and has two branches: capped, and exact (`cpu_h_exact`). Rule 7 prices by the dispatch's branch. Automated `random_uniform`: 8.2 CPU-h capped (1.1 before), 173 exact, both upper bounds (priced at `random_filtered`'s rows). ORC: 916,790 core-hours (913,209 before), 1,384,555 exact. | fixed, `70e8dbc` |
-| 5 | fast606 fell back to BoTorch's path on every call for `gpbo7_score`, whose one-model list has a 2-D factor. | should-fix | Reshaped. A new test agrees with BoTorch to 1e-10 with no fallback, and checks606 gains `cut_gpbo7_score`. | fixed, `42f661f` |
+| 5 | fast606 fell back to BoTorch's path on every call for `gpbo7_score`, whose one-model list has a 2-D factor. | should-fix | Reshaped. A new test agrees with BoTorch to 1e-10 with no fallback, and checks606 gains `cut_gpbo7_score`, run here at the campaign's code: all 260 aluminum decisions of a year identical, the planner 3.8 times faster (section 3). | fixed, `42f661f` |
 | 6 | fitcap606's subset was drawn by position from a seed keyed on its size, so a row's membership changed whenever a row was added. | should-fix | The subset is now the M rows with the smallest hash of their own inputs. It is blind to the targets, stable as rows are added, and nested in M. New test. | fixed, `bf56c07` |
 | 7 | Save and reload are proven exact only for MAP models, early in the year. A fully Bayesian model's reload changes last bits, so checks whose arms reload on different days differ for that reason alone. | should-fix | The paired checks no longer reload in one arm only (no hourly save, no memory restart where both arms can't match). `reload_gpbo7_cal` measures a reload's effect from a day-365 state. Reload checks for `bofn7` and `saasbo7` need the first set's kept day-365 states. | fixed in part, `42f661f` |
 | 8 | A run's options and commit weren't pinned. A later dispatch with `fast=0` or `commit=SHA` would silently switch runs under way. | should-fix | `NAME.pin.json` at a run's first start. A resume that would change it exits 4, except the gate's release. The ledger holds the run as refused, and ORC's `submit` skips it. Checked on real links ([`checks/local/pin/`](checks/local/pin/)). | fixed, `70e8dbc` |
@@ -387,7 +390,8 @@ campaign runs. It returned 7 findings.
 | 6 | `test_no_truth.py` left the five-year switches installed for later tests in the same process. | nit | A module fixture uninstalls them. | fixed |
 | 7 | A stale comment; a released run killed in its first hour is published again; ORC's per-day price list ignored the branch. | nit | Comment replaced. The per-day list follows the branch (`gpbo7` at day 1,826: 590 CPU-h capped, 1,089 exact). The second publication replaces the first with the same save, so it is left. | fixed in part |
 
-Found sound by the second review: the dispatch's branch in rule 7, the 1,218 jobs and approx1's names, `approx_y5.py`,
+Found sound by the second review: the dispatch's branch in rule 7, the job list (1,216 runs and the selftest's 2) and
+approx1's names, `approx_y5.py`,
 the projection (recomputed with no mismatch), prune606's random state, the pin across restarts and copies, the gate
 (no run stops before day 365), the release filter, and the tests.
 

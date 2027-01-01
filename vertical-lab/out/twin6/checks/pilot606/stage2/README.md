@@ -2,7 +2,7 @@
 
 **Nothing here has been dispatched, and the workflow file is not installed.** Two independent reviews have reported
 and their findings are fixed or listed ([`../y5/README.md`](../y5/README.md) section 9). The campaign's commit is
-`b4b113d67585b5ee442b91f389791d5ee65641d3` (`b4b113d`); later commits change documents only. The heavy checks
+`b4b113d67585b5ee442b91f389791d5ee65641d3` (`b4b113d`); later commits change only documents and check records. The heavy checks
 (`ci/checks606.yml`) run at that commit first (step 2 below). On 2027-01-01 Sterling chose the full version over five
 years: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder now runs
 that campaign on GitHub-hosted runners, and [`../y5/`](../y5/) holds the rest: profiles, speedups, the projection of
