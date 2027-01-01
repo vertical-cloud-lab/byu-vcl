@@ -205,32 +205,33 @@ Sterling decides. The ledger keeps held runs apart from failures.
 
 Full table: [`cost/costs_y5.md`](cost/costs_y5.md) (`cost/project_y5.py`). Wall hours of one run from day 0, as mean
 (high end), with `fit_max=1000` past the gate. Year 1 on hosted runners is **measured** (stage 0, before this PR's
-cuts). Everything else is **projected** from stage 0's CPU a day at its end, scaled by the profiles.
+cuts). Everything else is **projected** from stage 0's CPU a day at its end, scaled by the profiles, plus the lab's
+own protocol fits (scaled from single fits measured at up to 4,000 rows; the review's finding 4).
 
 | Lab | Method | Year 1, hosted | Year 2: hosted / ORC CPU / ORC GPU | Year 3: hosted / ORC CPU / ORC GPU | Year 5: hosted / ORC CPU / ORC GPU |
 |---|---|---|---|---|---|
-| automated | `random_uniform` | 1 (1) | 1 (1) / 0 (1) / 0 (1) | 1 (1) / 1 (1) / 1 (1) | 2 (2) / 1 (1) / 1 (1) |
-| automated | `random_filtered` | 1 (1) | 10 (10) / 1 (2) / 1 (2) | 26 (31) / 3 (4) / 2 (4) | 97 (117) / 10 (16) / 5 (14) |
-| automated | `tiered` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) |
-| automated | `expert` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) |
-| automated | `gpbo7` | 2 (3) | 26 (46) / 3 (7) / 2 (7) | 107 (250) / 11 (32) / 5 (29) | 663 (1,867) / 62 (231) / 25 (208) |
-| automated | `gpbo7_cal` | 3 (10) | 46 (71) / 6 (13) / 4 (12) | 224 (393) / 23 (53) / 10 (48) | 1,504 (2,953) / 140 (367) / 56 (331) |
-| automated | `gpbo7_score` | 1 (2) | 10 (15) / 2 (2) / 1 (2) | 41 (56) / 4 (8) / 2 (7) | 235 (377) / 23 (47) / 10 (43) |
-| automated | `gpbo7_ei` | 2 (2) | 15 (20) / 2 (3) / 1 (3) | 46 (97) / 5 (13) / 3 (12) | 275 (688) / 26 (86) / 11 (78) |
-| automated | `saasbo7` | 10 (26) | 97 (240) / 13 (48) / 8 (45) | 454 (1,290) / 46 (176) / 21 (161) | 2,953 (9,598) / 276 (1,195) / 110 (1,078) |
-| automated | `bofn7` | 20 (46) | 265 (418) / 36 (83) / 22 (78) | 1,076 (2,004) / 110 (278) / 51 (254) | 5,498 (12,510) / 517 (1,566) / 207 (1,413) |
-| automated | `bofn7_noreuse` | 15 (46) | 143 (245) / 19 (62) / 12 (59) | 581 (1,102) / 60 (167) / 28 (154) | 2,968 (6,778) / 280 (863) / 112 (780) |
-| automated | `pkgfn3_ga` | 20 (87) | 265 (831) / 36 (165) / 22 (156) | 1,076 (4,009) / 110 (555) / 51 (507) | 5,498 (25,021) / 517 (3,130) / 207 (2,825) |
+| automated | `random_uniform` | 1 (1) | 2 (4) / 2 (3) / 2 (3) | 5 (10) / 4 (6) / 4 (6) | 10 (15) / 8 (13) / 8 (13) |
+| automated | `random_filtered` | 1 (1) | 10 (15) / 2 (2) / 1 (2) | 31 (36) / 3 (5) / 2 (5) | 107 (128) / 11 (17) / 5 (16) |
+| automated | `tiered` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (3) / 2 (2) / 2 (2) |
+| automated | `expert` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 2 (2) / 1 (1) / 1 (1) | 5 (10) / 4 (6) / 4 (6) |
+| automated | `gpbo7` | 2 (3) | 26 (46) / 3 (8) / 2 (7) | 112 (255) / 11 (33) / 5 (30) | 673 (1,882) / 63 (233) / 26 (210) |
+| automated | `gpbo7_cal` | 3 (10) | 51 (76) / 6 (14) / 4 (13) | 230 (398) / 23 (53) / 10 (49) | 1,510 (2,968) / 141 (368) / 56 (332) |
+| automated | `gpbo7_score` | 1 (2) | 15 (15) / 2 (3) / 1 (3) | 46 (61) / 5 (9) / 2 (8) | 245 (388) / 23 (49) / 10 (44) |
+| automated | `gpbo7_ei` | 2 (2) | 15 (20) / 2 (4) / 1 (3) | 51 (102) / 6 (13) / 3 (12) | 280 (704) / 27 (88) / 11 (79) |
+| automated | `saasbo7` | 10 (26) | 102 (245) / 13 (48) / 8 (45) | 459 (1,300) / 46 (177) / 21 (162) | 2,963 (9,614) / 277 (1,196) / 110 (1,079) |
+| automated | `bofn7` | 20 (46) | 265 (418) / 36 (83) / 22 (78) | 1,081 (2,009) / 111 (278) / 51 (254) | 5,508 (12,526) / 518 (1,567) / 207 (1,414) |
+| automated | `bofn7_noreuse` | 15 (46) | 148 (250) / 20 (62) / 12 (60) | 586 (1,112) / 60 (168) / 28 (155) | 2,978 (6,793) / 280 (864) / 112 (782) |
+| automated | `pkgfn3_ga` | 20 (87) | 265 (831) / 36 (166) / 22 (156) | 1,081 (4,014) / 111 (556) / 51 (508) | 5,508 (25,031) / 518 (3,132) / 207 (2,826) |
 | conventional | `random_uniform` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) |
 | conventional | `random_filtered` | 1 (1) | 2 (2) / 0 (1) / 0 (1) | 10 (10) / 1 (2) / 1 (2) | 31 (46) / 3 (6) / 2 (6) |
-| conventional | `tiered` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (0) / 0 (0) | 2 (2) / 1 (1) / 1 (1) |
-| conventional | `expert` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (0) / 0 (0) | 2 (2) / 1 (1) / 1 (1) |
-| conventional | `gpbo7` | 1 (1) | 1 (2) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) | 3 (5) / 1 (2) / 1 (2) |
-| conventional | `gpbo7_cal` | 1 (1) | 2 (2) / 1 (1) / 0 (1) | 3 (5) / 1 (1) / 1 (1) | 15 (26) / 2 (4) / 1 (4) |
-| conventional | `gpbo7_score` | 1 (1) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 0 (1) | 4 (4) / 1 (1) / 1 (1) |
-| conventional | `gpbo7_ei` | 1 (1) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) | 3 (4) / 1 (1) / 1 (1) |
-| conventional | `saasbo7` | 1 (2) | 3 (5) / 1 (2) / 1 (2) | 10 (20) / 2 (4) / 1 (3) | 51 (117) / 5 (15) / 3 (14) |
-| conventional | `bofn7` | 1 (1) | 4 (5) / 1 (1) / 1 (1) | 15 (20) / 2 (3) / 1 (3) | 56 (102) / 6 (14) / 3 (12) |
+| conventional | `tiered` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 1 (1) / 1 (1) |
+| conventional | `expert` | 1 (1) | 1 (1) / 0 (0) / 0 (0) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 2 (2) / 2 (2) |
+| conventional | `gpbo7` | 1 (1) | 1 (2) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) | 4 (5) / 1 (2) / 1 (2) |
+| conventional | `gpbo7_cal` | 1 (1) | 2 (2) / 1 (1) / 0 (1) | 3 (5) / 1 (1) / 1 (1) | 15 (26) / 2 (4) / 2 (4) |
+| conventional | `gpbo7_score` | 1 (1) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 0 (1) | 4 (5) / 1 (2) / 1 (2) |
+| conventional | `gpbo7_ei` | 1 (1) | 1 (1) / 0 (1) / 0 (1) | 2 (2) / 1 (1) / 1 (1) | 4 (4) / 1 (1) / 1 (1) |
+| conventional | `saasbo7` | 1 (2) | 3 (5) / 1 (2) / 1 (2) | 10 (20) / 2 (4) / 1 (3) | 51 (117) / 5 (16) / 3 (14) |
+| conventional | `bofn7` | 1 (1) | 4 (5) / 1 (1) / 1 (1) | 15 (20) / 2 (3) / 1 (3) | 56 (107) / 6 (14) / 3 (13) |
 | conventional | `bofn7_noreuse` | 1 (1) | 2 (3) / 1 (1) / 0 (1) | 10 (15) / 1 (2) / 1 (2) | 36 (61) / 4 (8) / 2 (7) |
 | conventional | `pkgfn3_ga` | 1 (2) | 4 (10) / 1 (3) / 1 (3) | 15 (41) / 2 (6) / 1 (6) | 56 (204) / 6 (27) / 3 (24) |
 
@@ -245,8 +246,9 @@ L40S's double precision is likely too slow for it to).
 - **Conventional lab: every method reaches day 1,826 on hosted runners.** It never has more than about 600 rows. The
   longest are `saasbo7`, `bofn7` and `pkgfn3_ga`, about 50 to 60 hours each (up to about 200 at the high end), a
   dozen links of a chain.
-- **Automated lab, no model of its own** (`random_uniform`, `tiered`, `expert`): day 1,826 on hosted in a few hours.
-  `random_filtered`: about 100 hours on hosted, so it stays there too.
+- **Automated lab, no model of its own** (`random_uniform`, `tiered`, `expert`): day 1,826 on hosted in 2 to 10
+  hours (up to 15), a few links, most of it the lab's own protocol fits on up to 4,300 rows. `random_filtered`: about
+  110 hours on hosted, so it stays there too. With every fit exact they would need 170-500 CPU-h and go to ORC.
 - **Automated lab, model-based: year 5 on ORC.** `gpbo7`, `gpbo7_ei` and `gpbo7_score`: 1 to 3 days on a 16-thread
   node (up to 10 at the high end). `gpbo7_cal`: about 6 days (up to 15). `saasbo7`: about 12 days (up to 50).
 - **The network planners (`bofn7`, `bofn7_noreuse`, `pkgfn3_ga`) aim for year 5, with year 3 as the least.** Year 3
