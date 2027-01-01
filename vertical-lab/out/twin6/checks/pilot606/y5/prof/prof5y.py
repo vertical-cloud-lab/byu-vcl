@@ -51,15 +51,25 @@ pin = CS.setup(str(OUT.parent / "acqlog"))
 import numpy as np                                              # noqa: E402
 import torch                                                    # noqa: E402
 
+# ``threads=T`` (ORC's timing test, y5/orc/): torch's algebra on T threads; CS.setup set 1
+THREADS = int(kv.get("threads", "1"))
+torch.set_num_threads(THREADS)
+
 from twin import ckpt6                                          # noqa: E402
 from twin.opt import acqopt as AO                               # noqa: E402
 from twin.opt import bo7                                        # noqa: E402
 
-R = dict(state=STATE.name, N=N, kind=KIND, pin=pin, parts=PARTS, cpu=open("/proc/cpuinfo").read().split("model name")[1].split("\n")[0].strip(": \t"))
+R = dict(state=STATE.name, N=N, kind=KIND, pin=pin, parts=PARTS, threads=THREADS, cpu=open("/proc/cpuinfo").read().split("model name")[1].split("\n")[0].strip(": \t"))
+
+
+# ``clock=wall`` (ORC's timing test): every part timed in wall seconds instead of process CPU seconds, since CPU seconds
+# add up over threads and so can't show what more threads save
+CLOCK = kv.get("clock", "cpu")
+R["clock"] = CLOCK
 
 
 def cpu():
-    return time.process_time()
+    return time.perf_counter() if CLOCK == "wall" else time.process_time()
 
 
 def save():

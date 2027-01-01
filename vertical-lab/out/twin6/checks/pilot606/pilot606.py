@@ -108,7 +108,11 @@ if not LEGACY:
 import numpy as np                                      # noqa: E402
 import torch                                            # noqa: E402
 
-torch.set_num_threads(1)
+# five years (2027-01-01; y5/orc/): ``threads=T`` gives torch's algebra T threads (the job sets OMP_NUM_THREADS and the
+# BLAS's to T as well); 1, the default, is how every hosted run runs. On ORC each method's T is fixed for all its runs
+# and links (y5/orc/README.md): with the pin off, a thread count can move the last bits, as a CPU model does
+THREADS = int(kv.pop("threads", "1"))
+torch.set_num_threads(THREADS)
 from twin import bench6 as B6                          # noqa: E402
 from twin import confirm606 as CF                      # noqa: E402
 from twin import round6 as R6                          # noqa: E402
@@ -201,7 +205,7 @@ SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log
                 DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True, noise=NOISE, rule=RULE, legacy=LEGACY, inday=INDAY,
                 keep=list(KEEP), save_every=SAVE_EVERY, rec_days=list(CF.REC_DAYS), models=MODELS_EVERY, screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
                 fast_map=FAST_MAP if FAST else None, prune=PRUNE, fit_max=FIT_MAX, gate_rows=GATE_ROWS,
-                pin=os.environ.get("TWIN_PIN", ""))
+                pin=os.environ.get("TWIN_PIN", ""), threads=THREADS)
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
     calib606.use_in_arms606()

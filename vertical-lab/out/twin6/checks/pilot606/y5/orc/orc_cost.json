@@ -1,0 +1,1551 @@
+{
+ "Year 5 for every method": {
+  "runs": 288,
+  "methods": {
+   "gpbo7": {
+    "runs": 64,
+    "cpu": 37233.79342465753,
+    "cpu_hi": 105246.57095890418,
+    "longest": 582.41,
+    "longest_hi": 1645.63,
+    "core_h_mean": {
+     "1": 37234,
+     "4": 41702,
+     "8": 47659,
+     "16": 59574
+    },
+    "wall_longest_mean": {
+     "1": 582.4,
+     "4": 163.1,
+     "8": 93.2,
+     "16": 58.2
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 105247,
+     "4": 132310,
+     "8": 168395,
+     "16": 240564
+    },
+    "wall_longest_hi": {
+     "1": 1645.6,
+     "4": 517.2,
+     "8": 329.1,
+     "16": 235.1
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "gpbo7_cal": {
+    "runs": 32,
+    "cpu": 42338.114246575344,
+    "cpu_hi": 83245.04931506852,
+    "longest": 1323.88,
+    "longest_hi": 2602.73,
+    "core_h_mean": {
+     "1": 42338,
+     "4": 47419,
+     "8": 54193,
+     "16": 67741
+    },
+    "wall_longest_mean": {
+     "1": 1323.9,
+     "4": 370.7,
+     "8": 211.8,
+     "16": 132.4
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 83245,
+     "4": 104651,
+     "8": 133192,
+     "16": 190274
+    },
+    "wall_longest_hi": {
+     "1": 2602.7,
+     "4": 818.0,
+     "8": 520.5,
+     "16": 371.8
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "gpbo7_score": {
+    "runs": 32,
+    "cpu": 6568.053150684933,
+    "cpu_hi": 10543.561643835612,
+    "longest": 205.43,
+    "longest_hi": 329.71,
+    "core_h_mean": {
+     "1": 6568,
+     "4": 7356,
+     "8": 8407,
+     "16": 10509
+    },
+    "wall_longest_mean": {
+     "1": 205.4,
+     "4": 57.5,
+     "8": 32.9,
+     "16": 20.5
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 10544,
+     "4": 13255,
+     "8": 16870,
+     "16": 24100
+    },
+    "wall_longest_hi": {
+     "1": 329.7,
+     "4": 103.6,
+     "8": 65.9,
+     "16": 47.1
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "gpbo7_ei": {
+    "runs": 32,
+    "cpu": 7662.902191780825,
+    "cpu_hi": 19413.553424657537,
+    "longest": 239.67999999999998,
+    "longest_hi": 606.99,
+    "core_h_mean": {
+     "1": 7663,
+     "4": 8582,
+     "8": 9809,
+     "16": 12261
+    },
+    "wall_longest_mean": {
+     "1": 239.7,
+     "4": 67.1,
+     "8": 38.3,
+     "16": 24.0
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 19414,
+     "4": 24406,
+     "8": 31062,
+     "16": 44374
+    },
+    "wall_longest_hi": {
+     "1": 607.0,
+     "4": 190.8,
+     "8": 121.4,
+     "16": 86.7
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "saasbo7": {
+    "runs": 32,
+    "cpu": 83308.74712328769,
+    "cpu_hi": 270798.0156164385,
+    "longest": 2605.19,
+    "longest_hi": 8467.17,
+    "core_h_mean": {
+     "1": 83309,
+     "4": 93306,
+     "8": 106635,
+     "16": 133294
+    },
+    "wall_longest_mean": {
+     "1": 2605.2,
+     "4": 729.5,
+     "8": 416.8,
+     "16": 260.5
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 270798,
+     "4": 340432,
+     "8": 433277,
+     "16": 618967
+    },
+    "wall_longest_hi": {
+     "1": 8467.2,
+     "4": 2661.1,
+     "8": 1693.4,
+     "16": 1209.6
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "bofn7": {
+    "runs": 32,
+    "cpu": 154973.51178082198,
+    "cpu_hi": 352912.75452054787,
+    "longest": 4847.85,
+    "longest_hi": 11036.73,
+    "core_h_mean": {
+     "1": 154974,
+     "4": 173570,
+     "8": 198366,
+     "16": 247958
+    },
+    "wall_longest_mean": {
+     "1": 4847.9,
+     "4": 1357.4,
+     "8": 775.7,
+     "16": 484.8
+    },
+    "gpu_h_if_ported_mean": 6199,
+    "core_h_hi": {
+     "1": 352913,
+     "4": 443662,
+     "8": 564660,
+     "16": 806658
+    },
+    "wall_longest_hi": {
+     "1": 11036.7,
+     "4": 3468.7,
+     "8": 2207.3,
+     "16": 1576.7
+    },
+    "gpu_h_if_ported_hi": 44114
+   },
+   "bofn7_noreuse": {
+    "runs": 32,
+    "cpu": 83696.3246575342,
+    "cpu_hi": 191095.75561643828,
+    "longest": 2618.17,
+    "longest_hi": 5977.24,
+    "core_h_mean": {
+     "1": 83696,
+     "4": 93740,
+     "8": 107131,
+     "16": 133914
+    },
+    "wall_longest_mean": {
+     "1": 2618.2,
+     "4": 733.1,
+     "8": 418.9,
+     "16": 261.8
+    },
+    "gpu_h_if_ported_mean": 3348,
+    "core_h_hi": {
+     "1": 191096,
+     "4": 240235,
+     "8": 305753,
+     "16": 436790
+    },
+    "wall_longest_hi": {
+     "1": 5977.2,
+     "4": 1878.6,
+     "8": 1195.4,
+     "16": 853.9
+    },
+    "gpu_h_if_ported_hi": 23887
+   },
+   "pkgfn3_ga": {
+    "runs": 32,
+    "cpu": 154973.51178082198,
+    "cpu_hi": 705799.4041095894,
+    "longest": 4847.85,
+    "longest_hi": 22072.64,
+    "core_h_mean": {
+     "1": 154974,
+     "4": 173570,
+     "8": 198366,
+     "16": 247958
+    },
+    "wall_longest_mean": {
+     "1": 4847.9,
+     "4": 1357.4,
+     "8": 775.7,
+     "16": 484.8
+    },
+    "gpu_h_if_ported_mean": 6199,
+    "core_h_hi": {
+     "1": 705799,
+     "4": 887291,
+     "8": 1129279,
+     "16": 1613256
+    },
+    "wall_longest_hi": {
+     "1": 22072.6,
+     "4": 6937.1,
+     "8": 4414.5,
+     "16": 3153.2
+    },
+    "gpu_h_if_ported_hi": 88225
+   }
+  },
+  "core_h": {
+   "mean": {
+    "1": 570756,
+    "4": 639245,
+    "8": 730566,
+    "16": 913209
+   },
+   "hi": {
+    "1": 1739056,
+    "4": 2186242,
+    "8": 2782488,
+    "16": 3974983
+   }
+  },
+  "cpu_h": 570755,
+  "cpu_h_hi": 1739055,
+  "calendar": {
+   "16 threads each|512": {
+    "mean": {
+     "hours": 1785.3,
+     "days": 74.4,
+     "core_h": 913208,
+     "bound_h": 1783.6
+    },
+    "hi": {
+     "hours": 7769.2,
+     "days": 323.7,
+     "core_h": 3974982,
+     "bound_h": 7763.6
+    }
+   },
+   "16 threads each|1024": {
+    "mean": {
+     "hours": 898.2,
+     "days": 37.4,
+     "core_h": 913208,
+     "bound_h": 891.8
+    },
+    "hi": {
+     "hours": 3894.0,
+     "days": 162.2,
+     "core_h": 3974982,
+     "bound_h": 3881.8
+    }
+   },
+   "16 threads each|2048": {
+    "mean": {
+     "hours": 484.8,
+     "days": 20.2,
+     "core_h": 913208,
+     "bound_h": 484.8
+    },
+    "hi": {
+     "hours": 3153.2,
+     "days": 131.4,
+     "core_h": 3974982,
+     "bound_h": 3153.2
+    }
+   },
+   "16 threads each|4096": {
+    "mean": {
+     "hours": 484.8,
+     "days": 20.2,
+     "core_h": 913208,
+     "bound_h": 484.8
+    },
+    "hi": {
+     "hours": 3153.2,
+     "days": 131.4,
+     "core_h": 3974982,
+     "bound_h": 3153.2
+    }
+   },
+   "8 threads each|512": {
+    "mean": {
+     "hours": 1437.2,
+     "days": 59.9,
+     "core_h": 730566,
+     "bound_h": 1426.9
+    },
+    "hi": {
+     "hours": 5451.5,
+     "days": 227.1,
+     "core_h": 2782487,
+     "bound_h": 5434.5
+    }
+   },
+   "8 threads each|1024": {
+    "mean": {
+     "hours": 775.7,
+     "days": 32.3,
+     "core_h": 730566,
+     "bound_h": 775.7
+    },
+    "hi": {
+     "hours": 4414.5,
+     "days": 183.9,
+     "core_h": 2782487,
+     "bound_h": 4414.5
+    }
+   },
+   "8 threads each|2048": {
+    "mean": {
+     "hours": 775.7,
+     "days": 32.3,
+     "core_h": 730566,
+     "bound_h": 775.7
+    },
+    "hi": {
+     "hours": 4414.5,
+     "days": 183.9,
+     "core_h": 2782487,
+     "bound_h": 4414.5
+    }
+   },
+   "8 threads each|4096": {
+    "mean": {
+     "hours": 775.7,
+     "days": 32.3,
+     "core_h": 730566,
+     "bound_h": 775.7
+    },
+    "hi": {
+     "hours": 4414.5,
+     "days": 183.9,
+     "core_h": 2782487,
+     "bound_h": 4414.5
+    }
+   },
+   "4 threads each|512": {
+    "mean": {
+     "hours": 1357.4,
+     "days": 56.6,
+     "core_h": 639246,
+     "bound_h": 1357.4
+    },
+    "hi": {
+     "hours": 6937.1,
+     "days": 289.0,
+     "core_h": 2186240,
+     "bound_h": 6937.1
+    }
+   },
+   "4 threads each|1024": {
+    "mean": {
+     "hours": 1357.4,
+     "days": 56.6,
+     "core_h": 639246,
+     "bound_h": 1357.4
+    },
+    "hi": {
+     "hours": 6937.1,
+     "days": 289.0,
+     "core_h": 2186240,
+     "bound_h": 6937.1
+    }
+   },
+   "4 threads each|2048": {
+    "mean": {
+     "hours": 1357.4,
+     "days": 56.6,
+     "core_h": 639246,
+     "bound_h": 1357.4
+    },
+    "hi": {
+     "hours": 6937.1,
+     "days": 289.0,
+     "core_h": 2186240,
+     "bound_h": 6937.1
+    }
+   },
+   "4 threads each|4096": {
+    "mean": {
+     "hours": 1357.4,
+     "days": 56.6,
+     "core_h": 639246,
+     "bound_h": 1357.4
+    },
+    "hi": {
+     "hours": 6937.1,
+     "days": 289.0,
+     "core_h": 2186240,
+     "bound_h": 6937.1
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|512": {
+    "mean": {
+     "hours": 1752.4,
+     "days": 73.0,
+     "core_h": 868183,
+     "bound_h": 1695.7
+    },
+    "hi": {
+     "hours": 7600.6,
+     "days": 316.7,
+     "core_h": 3750292,
+     "bound_h": 7324.8
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|1024": {
+    "mean": {
+     "hours": 1005.8,
+     "days": 41.9,
+     "core_h": 868183,
+     "bound_h": 847.8
+    },
+    "hi": {
+     "hours": 3971.2,
+     "days": 165.5,
+     "core_h": 3750292,
+     "bound_h": 3662.4
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|2048": {
+    "mean": {
+     "hours": 521.0,
+     "days": 21.7,
+     "core_h": 868183,
+     "bound_h": 484.8
+    },
+    "hi": {
+     "hours": 3153.2,
+     "days": 131.4,
+     "core_h": 3750292,
+     "bound_h": 3153.2
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|4096": {
+    "mean": {
+     "hours": 484.8,
+     "days": 20.2,
+     "core_h": 868183,
+     "bound_h": 484.8
+    },
+    "hi": {
+     "hours": 3153.2,
+     "days": 131.4,
+     "core_h": 3750292,
+     "bound_h": 3153.2
+    }
+   }
+  }
+ },
+ "Year 5, the network planners to year 3": {
+  "runs": 288,
+  "methods": {
+   "gpbo7": {
+    "runs": 64,
+    "cpu": 37233.79342465753,
+    "cpu_hi": 105246.57095890418,
+    "longest": 582.41,
+    "longest_hi": 1645.63,
+    "core_h_mean": {
+     "1": 37234,
+     "4": 41702,
+     "8": 47659,
+     "16": 59574
+    },
+    "wall_longest_mean": {
+     "1": 582.4,
+     "4": 163.1,
+     "8": 93.2,
+     "16": 58.2
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 105247,
+     "4": 132310,
+     "8": 168395,
+     "16": 240564
+    },
+    "wall_longest_hi": {
+     "1": 1645.6,
+     "4": 517.2,
+     "8": 329.1,
+     "16": 235.1
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "gpbo7_cal": {
+    "runs": 32,
+    "cpu": 42338.114246575344,
+    "cpu_hi": 83245.04931506852,
+    "longest": 1323.88,
+    "longest_hi": 2602.73,
+    "core_h_mean": {
+     "1": 42338,
+     "4": 47419,
+     "8": 54193,
+     "16": 67741
+    },
+    "wall_longest_mean": {
+     "1": 1323.9,
+     "4": 370.7,
+     "8": 211.8,
+     "16": 132.4
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 83245,
+     "4": 104651,
+     "8": 133192,
+     "16": 190274
+    },
+    "wall_longest_hi": {
+     "1": 2602.7,
+     "4": 818.0,
+     "8": 520.5,
+     "16": 371.8
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "gpbo7_score": {
+    "runs": 32,
+    "cpu": 6568.053150684933,
+    "cpu_hi": 10543.561643835612,
+    "longest": 205.43,
+    "longest_hi": 329.71,
+    "core_h_mean": {
+     "1": 6568,
+     "4": 7356,
+     "8": 8407,
+     "16": 10509
+    },
+    "wall_longest_mean": {
+     "1": 205.4,
+     "4": 57.5,
+     "8": 32.9,
+     "16": 20.5
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 10544,
+     "4": 13255,
+     "8": 16870,
+     "16": 24100
+    },
+    "wall_longest_hi": {
+     "1": 329.7,
+     "4": 103.6,
+     "8": 65.9,
+     "16": 47.1
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "gpbo7_ei": {
+    "runs": 32,
+    "cpu": 7662.902191780825,
+    "cpu_hi": 19413.553424657537,
+    "longest": 239.67999999999998,
+    "longest_hi": 606.99,
+    "core_h_mean": {
+     "1": 7663,
+     "4": 8582,
+     "8": 9809,
+     "16": 12261
+    },
+    "wall_longest_mean": {
+     "1": 239.7,
+     "4": 67.1,
+     "8": 38.3,
+     "16": 24.0
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 19414,
+     "4": 24406,
+     "8": 31062,
+     "16": 44374
+    },
+    "wall_longest_hi": {
+     "1": 607.0,
+     "4": 190.8,
+     "8": 121.4,
+     "16": 86.7
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "saasbo7": {
+    "runs": 32,
+    "cpu": 83308.74712328769,
+    "cpu_hi": 270798.0156164385,
+    "longest": 2605.19,
+    "longest_hi": 8467.17,
+    "core_h_mean": {
+     "1": 83309,
+     "4": 93306,
+     "8": 106635,
+     "16": 133294
+    },
+    "wall_longest_mean": {
+     "1": 2605.2,
+     "4": 729.5,
+     "8": 416.8,
+     "16": 260.5
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 270798,
+     "4": 340432,
+     "8": 433277,
+     "16": 618967
+    },
+    "wall_longest_hi": {
+     "1": 8467.2,
+     "4": 2661.1,
+     "8": 1693.4,
+     "16": 1209.6
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "bofn7": {
+    "runs": 32,
+    "cpu": 30192.3917808219,
+    "cpu_hi": 56270.19452054797,
+    "longest": 948.4399999999998,
+    "longest_hi": 1766.65,
+    "core_h_mean": {
+     "1": 30192,
+     "4": 33815,
+     "8": 38646,
+     "16": 48308
+    },
+    "wall_longest_mean": {
+     "1": 948.4,
+     "4": 265.6,
+     "8": 151.8,
+     "16": 94.8
+    },
+    "gpu_h_if_ported_mean": 1208,
+    "core_h_hi": {
+     "1": 56270,
+     "4": 70740,
+     "8": 90032,
+     "16": 128618
+    },
+    "wall_longest_hi": {
+     "1": 1766.7,
+     "4": 555.2,
+     "8": 353.3,
+     "16": 252.4
+    },
+    "gpu_h_if_ported_hi": 7034
+   },
+   "bofn7_noreuse": {
+    "runs": 32,
+    "cpu": 16308.484657534236,
+    "cpu_hi": 30902.795616438336,
+    "longest": 512.3,
+    "longest_hi": 971.21,
+    "core_h_mean": {
+     "1": 16308,
+     "4": 18266,
+     "8": 20875,
+     "16": 26094
+    },
+    "wall_longest_mean": {
+     "1": 512.3,
+     "4": 143.4,
+     "8": 82.0,
+     "16": 51.2
+    },
+    "gpu_h_if_ported_mean": 652,
+    "core_h_hi": {
+     "1": 30903,
+     "4": 38849,
+     "8": 49444,
+     "16": 70635
+    },
+    "wall_longest_hi": {
+     "1": 971.2,
+     "4": 305.2,
+     "8": 194.2,
+     "16": 138.7
+    },
+    "gpu_h_if_ported_hi": 3863
+   },
+   "pkgfn3_ga": {
+    "runs": 32,
+    "cpu": 30192.3917808219,
+    "cpu_hi": 112527.40410958904,
+    "longest": 948.4399999999998,
+    "longest_hi": 3532.89,
+    "core_h_mean": {
+     "1": 30192,
+     "4": 33815,
+     "8": 38646,
+     "16": 48308
+    },
+    "wall_longest_mean": {
+     "1": 948.4,
+     "4": 265.6,
+     "8": 151.8,
+     "16": 94.8
+    },
+    "gpu_h_if_ported_mean": 1208,
+    "core_h_hi": {
+     "1": 112527,
+     "4": 141463,
+     "8": 180044,
+     "16": 257205
+    },
+    "wall_longest_hi": {
+     "1": 3532.9,
+     "4": 1110.3,
+     "8": 706.6,
+     "16": 504.7
+    },
+    "gpu_h_if_ported_hi": 14066
+   }
+  },
+  "core_h": {
+   "mean": {
+    "1": 253804,
+    "4": 284261,
+    "8": 324870,
+    "16": 406089
+   },
+   "hi": {
+    "1": 688948,
+    "4": 866106,
+    "8": 1102316,
+    "16": 1574737
+   }
+  },
+  "cpu_h": 253805,
+  "cpu_h_hi": 688947,
+  "calendar": {
+   "16 threads each|512": {
+    "mean": {
+     "hours": 794.8,
+     "days": 33.1,
+     "core_h": 406088,
+     "bound_h": 793.1
+    },
+    "hi": {
+     "hours": 3081.2,
+     "days": 128.4,
+     "core_h": 1574736,
+     "bound_h": 3075.7
+    }
+   },
+   "16 threads each|1024": {
+    "mean": {
+     "hours": 397.5,
+     "days": 16.6,
+     "core_h": 406088,
+     "bound_h": 396.6
+    },
+    "hi": {
+     "hours": 1549.8,
+     "days": 64.6,
+     "core_h": 1574736,
+     "bound_h": 1537.8
+    }
+   },
+   "16 threads each|2048": {
+    "mean": {
+     "hours": 260.5,
+     "days": 10.9,
+     "core_h": 406088,
+     "bound_h": 260.5
+    },
+    "hi": {
+     "hours": 1209.6,
+     "days": 50.4,
+     "core_h": 1574736,
+     "bound_h": 1209.6
+    }
+   },
+   "16 threads each|4096": {
+    "mean": {
+     "hours": 260.5,
+     "days": 10.9,
+     "core_h": 406088,
+     "bound_h": 260.5
+    },
+    "hi": {
+     "hours": 1209.6,
+     "days": 50.4,
+     "core_h": 1574736,
+     "bound_h": 1209.6
+    }
+   },
+   "8 threads each|512": {
+    "mean": {
+     "hours": 636.1,
+     "days": 26.5,
+     "core_h": 324870,
+     "bound_h": 634.5
+    },
+    "hi": {
+     "hours": 2169.8,
+     "days": 90.4,
+     "core_h": 1102315,
+     "bound_h": 2153.0
+    }
+   },
+   "8 threads each|1024": {
+    "mean": {
+     "hours": 416.8,
+     "days": 17.4,
+     "core_h": 324870,
+     "bound_h": 416.8
+    },
+    "hi": {
+     "hours": 1693.4,
+     "days": 70.6,
+     "core_h": 1102315,
+     "bound_h": 1693.4
+    }
+   },
+   "8 threads each|2048": {
+    "mean": {
+     "hours": 416.8,
+     "days": 17.4,
+     "core_h": 324870,
+     "bound_h": 416.8
+    },
+    "hi": {
+     "hours": 1693.4,
+     "days": 70.6,
+     "core_h": 1102315,
+     "bound_h": 1693.4
+    }
+   },
+   "8 threads each|4096": {
+    "mean": {
+     "hours": 416.8,
+     "days": 17.4,
+     "core_h": 324870,
+     "bound_h": 416.8
+    },
+    "hi": {
+     "hours": 1693.4,
+     "days": 70.6,
+     "core_h": 1102315,
+     "bound_h": 1693.4
+    }
+   },
+   "4 threads each|512": {
+    "mean": {
+     "hours": 729.5,
+     "days": 30.4,
+     "core_h": 284261,
+     "bound_h": 729.5
+    },
+    "hi": {
+     "hours": 2661.1,
+     "days": 110.9,
+     "core_h": 866105,
+     "bound_h": 2661.1
+    }
+   },
+   "4 threads each|1024": {
+    "mean": {
+     "hours": 729.5,
+     "days": 30.4,
+     "core_h": 284261,
+     "bound_h": 729.5
+    },
+    "hi": {
+     "hours": 2661.1,
+     "days": 110.9,
+     "core_h": 866105,
+     "bound_h": 2661.1
+    }
+   },
+   "4 threads each|2048": {
+    "mean": {
+     "hours": 729.5,
+     "days": 30.4,
+     "core_h": 284261,
+     "bound_h": 729.5
+    },
+    "hi": {
+     "hours": 2661.1,
+     "days": 110.9,
+     "core_h": 866105,
+     "bound_h": 2661.1
+    }
+   },
+   "4 threads each|4096": {
+    "mean": {
+     "hours": 729.5,
+     "days": 30.4,
+     "core_h": 284261,
+     "bound_h": 729.5
+    },
+    "hi": {
+     "hours": 2661.1,
+     "days": 110.9,
+     "core_h": 866105,
+     "bound_h": 2661.1
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|512": {
+    "mean": {
+     "hours": 722.0,
+     "days": 30.1,
+     "core_h": 361062,
+     "bound_h": 705.2
+    },
+    "hi": {
+     "hours": 2699.7,
+     "days": 112.5,
+     "core_h": 1350046,
+     "bound_h": 2636.8
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|1024": {
+    "mean": {
+     "hours": 370.7,
+     "days": 15.4,
+     "core_h": 361062,
+     "bound_h": 370.7
+    },
+    "hi": {
+     "hours": 1377.9,
+     "days": 57.4,
+     "core_h": 1350046,
+     "bound_h": 1318.4
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|2048": {
+    "mean": {
+     "hours": 370.7,
+     "days": 15.4,
+     "core_h": 361062,
+     "bound_h": 370.7
+    },
+    "hi": {
+     "hours": 1209.6,
+     "days": 50.4,
+     "core_h": 1350046,
+     "bound_h": 1209.6
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|4096": {
+    "mean": {
+     "hours": 370.7,
+     "days": 15.4,
+     "core_h": 361062,
+     "bound_h": 370.7
+    },
+    "hi": {
+     "hours": 1209.6,
+     "days": 50.4,
+     "core_h": 1350046,
+     "bound_h": 1209.6
+    }
+   }
+  }
+ },
+ "Year 3 for every method": {
+  "runs": 288,
+  "methods": {
+   "gpbo7": {
+    "runs": 64,
+    "cpu": 5798.913424657525,
+    "cpu_hi": 13832.170958904126,
+    "longest": 91.24,
+    "longest_hi": 217.28000000000003,
+    "core_h_mean": {
+     "1": 5799,
+     "4": 6495,
+     "8": 7423,
+     "16": 9278
+    },
+    "wall_longest_mean": {
+     "1": 91.2,
+     "4": 25.5,
+     "8": 14.6,
+     "16": 9.1
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 13832,
+     "4": 17389,
+     "8": 22131,
+     "16": 31616
+    },
+    "wall_longest_hi": {
+     "1": 217.3,
+     "4": 68.3,
+     "8": 43.5,
+     "16": 31.0
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "gpbo7_cal": {
+    "runs": 32,
+    "cpu": 6304.834246575345,
+    "cpu_hi": 10960.249315068491,
+    "longest": 197.84,
+    "longest_hi": 343.83,
+    "core_h_mean": {
+     "1": 6305,
+     "4": 7061,
+     "8": 8070,
+     "16": 10088
+    },
+    "wall_longest_mean": {
+     "1": 197.8,
+     "4": 55.4,
+     "8": 31.7,
+     "16": 19.8
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 10960,
+     "4": 13779,
+     "8": 17536,
+     "16": 25052
+    },
+    "wall_longest_hi": {
+     "1": 343.8,
+     "4": 108.1,
+     "8": 68.8,
+     "16": 49.1
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "gpbo7_score": {
+    "runs": 32,
+    "cpu": 1097.9731506849316,
+    "cpu_hi": 1525.6416438356168,
+    "longest": 34.49000000000001,
+    "longest_hi": 47.9,
+    "core_h_mean": {
+     "1": 1098,
+     "4": 1230,
+     "8": 1405,
+     "16": 1757
+    },
+    "wall_longest_mean": {
+     "1": 34.5,
+     "4": 9.7,
+     "8": 5.5,
+     "16": 3.4
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 1526,
+     "4": 1918,
+     "8": 2441,
+     "16": 3487
+    },
+    "wall_longest_hi": {
+     "1": 47.9,
+     "4": 15.1,
+     "8": 9.6,
+     "16": 6.8
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "gpbo7_ei": {
+    "runs": 32,
+    "cpu": 1289.142191780822,
+    "cpu_hi": 2613.5534246575335,
+    "longest": 40.5,
+    "longest_hi": 81.99,
+    "core_h_mean": {
+     "1": 1289,
+     "4": 1444,
+     "8": 1650,
+     "16": 2063
+    },
+    "wall_longest_mean": {
+     "1": 40.5,
+     "4": 11.3,
+     "8": 6.5,
+     "16": 4.0
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 2614,
+     "4": 3286,
+     "8": 4182,
+     "16": 5974
+    },
+    "wall_longest_hi": {
+     "1": 82.0,
+     "4": 25.8,
+     "8": 16.4,
+     "16": 11.7
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "saasbo7": {
+    "runs": 32,
+    "cpu": 12713.867123287675,
+    "cpu_hi": 36269.37561643837,
+    "longest": 399.1,
+    "longest_hi": 1138.1499999999999,
+    "core_h_mean": {
+     "1": 12714,
+     "4": 14240,
+     "8": 16274,
+     "16": 20342
+    },
+    "wall_longest_mean": {
+     "1": 399.1,
+     "4": 111.7,
+     "8": 63.9,
+     "16": 39.9
+    },
+    "gpu_h_if_ported_mean": null,
+    "core_h_hi": {
+     "1": 36269,
+     "4": 45596,
+     "8": 58031,
+     "16": 82901
+    },
+    "wall_longest_hi": {
+     "1": 1138.1,
+     "4": 357.7,
+     "8": 227.6,
+     "16": 162.6
+    },
+    "gpu_h_if_ported_hi": null
+   },
+   "bofn7": {
+    "runs": 32,
+    "cpu": 30192.3917808219,
+    "cpu_hi": 56270.19452054797,
+    "longest": 948.4399999999998,
+    "longest_hi": 1766.65,
+    "core_h_mean": {
+     "1": 30192,
+     "4": 33815,
+     "8": 38646,
+     "16": 48308
+    },
+    "wall_longest_mean": {
+     "1": 948.4,
+     "4": 265.6,
+     "8": 151.8,
+     "16": 94.8
+    },
+    "gpu_h_if_ported_mean": 1208,
+    "core_h_hi": {
+     "1": 56270,
+     "4": 70740,
+     "8": 90032,
+     "16": 128618
+    },
+    "wall_longest_hi": {
+     "1": 1766.7,
+     "4": 555.2,
+     "8": 353.3,
+     "16": 252.4
+    },
+    "gpu_h_if_ported_hi": 7034
+   },
+   "bofn7_noreuse": {
+    "runs": 32,
+    "cpu": 16308.484657534236,
+    "cpu_hi": 30902.795616438336,
+    "longest": 512.3,
+    "longest_hi": 971.21,
+    "core_h_mean": {
+     "1": 16308,
+     "4": 18266,
+     "8": 20875,
+     "16": 26094
+    },
+    "wall_longest_mean": {
+     "1": 512.3,
+     "4": 143.4,
+     "8": 82.0,
+     "16": 51.2
+    },
+    "gpu_h_if_ported_mean": 652,
+    "core_h_hi": {
+     "1": 30903,
+     "4": 38849,
+     "8": 49444,
+     "16": 70635
+    },
+    "wall_longest_hi": {
+     "1": 971.2,
+     "4": 305.2,
+     "8": 194.2,
+     "16": 138.7
+    },
+    "gpu_h_if_ported_hi": 3863
+   },
+   "pkgfn3_ga": {
+    "runs": 32,
+    "cpu": 30192.3917808219,
+    "cpu_hi": 112527.40410958904,
+    "longest": 948.4399999999998,
+    "longest_hi": 3532.89,
+    "core_h_mean": {
+     "1": 30192,
+     "4": 33815,
+     "8": 38646,
+     "16": 48308
+    },
+    "wall_longest_mean": {
+     "1": 948.4,
+     "4": 265.6,
+     "8": 151.8,
+     "16": 94.8
+    },
+    "gpu_h_if_ported_mean": 1208,
+    "core_h_hi": {
+     "1": 112527,
+     "4": 141463,
+     "8": 180044,
+     "16": 257205
+    },
+    "wall_longest_hi": {
+     "1": 3532.9,
+     "4": 1110.3,
+     "8": 706.6,
+     "16": 504.7
+    },
+    "gpu_h_if_ported_hi": 14066
+   }
+  },
+  "core_h": {
+   "mean": {
+    "1": 103897,
+    "4": 116366,
+    "8": 132989,
+    "16": 166238
+   },
+   "hi": {
+    "1": 264901,
+    "4": 333020,
+    "8": 423841,
+    "16": 605488
+   }
+  },
+  "cpu_h": 103898,
+  "cpu_h_hi": 264901,
+  "calendar": {
+   "16 threads each|512": {
+    "mean": {
+     "hours": 326.0,
+     "days": 13.6,
+     "core_h": 166237,
+     "bound_h": 324.7
+    },
+    "hi": {
+     "hours": 1186.4,
+     "days": 49.4,
+     "core_h": 605489,
+     "bound_h": 1182.6
+    }
+   },
+   "16 threads each|1024": {
+    "mean": {
+     "hours": 163.7,
+     "days": 6.8,
+     "core_h": 166237,
+     "bound_h": 162.3
+    },
+    "hi": {
+     "hours": 596.5,
+     "days": 24.9,
+     "core_h": 605489,
+     "bound_h": 591.3
+    }
+   },
+   "16 threads each|2048": {
+    "mean": {
+     "hours": 94.8,
+     "days": 4.0,
+     "core_h": 166237,
+     "bound_h": 94.8
+    },
+    "hi": {
+     "hours": 504.7,
+     "days": 21.0,
+     "core_h": 605489,
+     "bound_h": 504.7
+    }
+   },
+   "16 threads each|4096": {
+    "mean": {
+     "hours": 94.8,
+     "days": 4.0,
+     "core_h": 166237,
+     "bound_h": 94.8
+    },
+    "hi": {
+     "hours": 504.7,
+     "days": 21.0,
+     "core_h": 605489,
+     "bound_h": 504.7
+    }
+   },
+   "8 threads each|512": {
+    "mean": {
+     "hours": 261.9,
+     "days": 10.9,
+     "core_h": 132989,
+     "bound_h": 259.7
+    },
+    "hi": {
+     "hours": 835.1,
+     "days": 34.8,
+     "core_h": 423842,
+     "bound_h": 827.8
+    }
+   },
+   "8 threads each|1024": {
+    "mean": {
+     "hours": 151.8,
+     "days": 6.3,
+     "core_h": 132989,
+     "bound_h": 151.8
+    },
+    "hi": {
+     "hours": 706.6,
+     "days": 29.4,
+     "core_h": 423842,
+     "bound_h": 706.6
+    }
+   },
+   "8 threads each|2048": {
+    "mean": {
+     "hours": 151.8,
+     "days": 6.3,
+     "core_h": 132989,
+     "bound_h": 151.8
+    },
+    "hi": {
+     "hours": 706.6,
+     "days": 29.4,
+     "core_h": 423842,
+     "bound_h": 706.6
+    }
+   },
+   "8 threads each|4096": {
+    "mean": {
+     "hours": 151.8,
+     "days": 6.3,
+     "core_h": 132989,
+     "bound_h": 151.8
+    },
+    "hi": {
+     "hours": 706.6,
+     "days": 29.4,
+     "core_h": 423842,
+     "bound_h": 706.6
+    }
+   },
+   "4 threads each|512": {
+    "mean": {
+     "hours": 265.6,
+     "days": 11.1,
+     "core_h": 116366,
+     "bound_h": 265.6
+    },
+    "hi": {
+     "hours": 1110.3,
+     "days": 46.3,
+     "core_h": 333019,
+     "bound_h": 1110.3
+    }
+   },
+   "4 threads each|1024": {
+    "mean": {
+     "hours": 265.6,
+     "days": 11.1,
+     "core_h": 116366,
+     "bound_h": 265.6
+    },
+    "hi": {
+     "hours": 1110.3,
+     "days": 46.3,
+     "core_h": 333019,
+     "bound_h": 1110.3
+    }
+   },
+   "4 threads each|2048": {
+    "mean": {
+     "hours": 265.6,
+     "days": 11.1,
+     "core_h": 116366,
+     "bound_h": 265.6
+    },
+    "hi": {
+     "hours": 1110.3,
+     "days": 46.3,
+     "core_h": 333019,
+     "bound_h": 1110.3
+    }
+   },
+   "4 threads each|4096": {
+    "mean": {
+     "hours": 265.6,
+     "days": 11.1,
+     "core_h": 116366,
+     "bound_h": 265.6
+    },
+    "hi": {
+     "hours": 1110.3,
+     "days": 46.3,
+     "core_h": 333019,
+     "bound_h": 1110.3
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|512": {
+    "mean": {
+     "hours": 320.7,
+     "days": 13.4,
+     "core_h": 159281,
+     "bound_h": 311.1
+    },
+    "hi": {
+     "hours": 1155.7,
+     "days": 48.2,
+     "core_h": 575731,
+     "bound_h": 1124.5
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|1024": {
+    "mean": {
+     "hours": 174.7,
+     "days": 7.3,
+     "core_h": 159281,
+     "bound_h": 155.5
+    },
+    "hi": {
+     "hours": 612.8,
+     "days": 25.5,
+     "core_h": 575731,
+     "bound_h": 562.2
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|2048": {
+    "mean": {
+     "hours": 94.8,
+     "days": 4.0,
+     "core_h": 159281,
+     "bound_h": 94.8
+    },
+    "hi": {
+     "hours": 504.7,
+     "days": 21.0,
+     "core_h": 575731,
+     "bound_h": 504.7
+    }
+   },
+   "mixed: 16 for the network planners and SAASBO, 4 for the rest|4096": {
+    "mean": {
+     "hours": 94.8,
+     "days": 4.0,
+     "core_h": 159281,
+     "bound_h": 94.8
+    },
+    "hi": {
+     "hours": 504.7,
+     "days": 21.0,
+     "core_h": 575731,
+     "bound_h": 504.7
+    }
+   }
+  }
+ },
+ "check_880k": {
+  "column_wall_h": {
+   "gpbo7": 62.4,
+   "gpbo7_score": 22.6,
+   "gpbo7_ei": 26.3,
+   "gpbo7_cal": 140.3,
+   "saasbo7": 276.3,
+   "bofn7": 517.0,
+   "bofn7_noreuse": 279.5,
+   "pkgfn3_ga": 517.0
+  },
+  "column_sum_h": 1841.4,
+  "core_h": 883872.0,
+  "core_h_hi": 3592367.9999999995,
+  "core_h_this_model": 828960.0
+ }
+}
