@@ -6,7 +6,9 @@
 #   bash orc606.sh limits                         # read-only: QOS and partition time limits, node types, quota
 #   bash orc606.sh setup COMMIT                   # worktree at COMMIT, the twin's env, the authors' pKGFN env
 #   bash orc606.sh timing [1|2]                   # the timing test: 1 = kernels and day-365 states, 2 = segments, profiles
-#   bash orc606.sh decide [CORES]                 # threads a method from the timing test (writes Y5/threads.json)
+#   bash orc606.sh decide [CORES]                 # threads a method from the timing test, and the prune comparison's
+#                                                 # verdict (writes Y5/threads.json; submit holds the fully Bayesian
+#                                                 # runs until it is "1" or "0")
 #   bash orc606.sh submit [FIT_MAX] [NAMES]       # the campaign's runs: FIT_MAX gate (default), 1000 or 0 (FIT_EXACT=
 #                                                 # saasbo7 keeps saasbo7 exact beside 1000, if approx1 says so)
 #   bash orc606.sh submit-pkgfn [EFFORT] [SEEDS] [KAPPAS]     # the authors' pKGFN at the MS&T level (reduced, 0-19, 0,0.5,1)
@@ -158,15 +160,15 @@ for k in ("spec", "threads", "mem_kb", "slurm_mem", "cpus"):
     print(f"R_{k.upper()}={shlex.quote(str(r[k]))}")' "$line")"
         mkdir -p "$D"
         SB_TIME="$((${LINK_H%.*} + 2)):00:00"
-        NAME="$name" SPEC="$R_SPEC" THREADS="$R_THREADS" MEM_KB="$R_MEM_KB" Y5="$Y5" LINK_H="$LINK_H" \
         BM="$(bigmem_args "$R_SLURM_MEM")"
+        NAME="$name" SPEC="$R_SPEC" THREADS="$R_THREADS" MEM_KB="$R_MEM_KB" Y5="$Y5" LINK_H="$LINK_H" \
         SB_TIME="$SB_TIME" SB_CPUS="$R_CPUS" SB_MEM="$R_SLURM_MEM" SB_QOS="$QOS" SB_PLACE="$BM" \
         SELF_RESUBMIT="${SELF_RESUBMIT:-1}" TWIN_PIN="${TWIN_PIN:-off}" \
             sbatch --job-name=y5-606 --comment="$name" --time="$SB_TIME" --cpus-per-task="$R_CPUS" --mem="$R_SLURM_MEM" \
             ${QOS:+--qos=$QOS} $BM --output="$Y5/logs/%x_%j.out" --export=ALL \
             "$HERE/run606.sbatch" > /dev/null && n=$((n + 1))
     done < <($PY out/twin6/checks/pilot606/y5/orc/orc606.py runs --fit-max "$FIT_MAX" ${FIT_EXACT:+--exact "$FIT_EXACT"} \
-                 ${ONLY:+--only "$ONLY"} $th --runs-dir "$Y5/runs")
+                 ${ONLY:+--only "$ONLY"} $th --runs-dir "$Y5/runs" --prune-hold 1)
     echo "submitted $n link(s) (fit_max=$FIT_MAX${FIT_EXACT:+, exact: $FIT_EXACT})"
     ;;
 submit-pkgfn)

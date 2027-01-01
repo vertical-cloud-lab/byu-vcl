@@ -2,7 +2,7 @@
 Everything the runs simulate is simulated.
 
     python orc606.py runs [--fit-max gate|1000|0] [--exact saasbo7] [--only NAME,...] [--threads threads.json]
-                          [--runs-dir DIR] [--mem mem.json]         # mem.json: {"mem_gb": {"gpbo7_cal": 160, ...}}
+                          [--runs-dir DIR] [--mem mem.json] [--prune-hold 1]   # mem.json: {"mem_gb": {"gpbo7_cal": 160}}
     python orc606.py timing-tasks                                   # the timing test's TASKS_FILE lines
     python orc606.py decide TIMING_DIR [--cores C] [--out threads.json]   # threads a method, from the timing test
     python orc606.py status RUNS_DIR [--fit-max ...]                # markdown: each run's state, day, links, CPU model
@@ -22,6 +22,17 @@ threads, address-space cap, and Slurm memory. The gate (``--fit-max``, as the ho
 cores at once, using each method's measured speedup S(T) on its real decisions (the ``segment`` tasks), and among the
 choices within 10% of that end, the one with the fewest core-hours; the same T for every run and link of a method.
 Until then ``THREADS_DEFAULT``.
+
+**Pruning at full size** (``decide``, 2027-01-01): the timing test's ``prunecmp`` tasks compare prune606 with BoTorch's
+dense ``prune_inferior_points`` at 2,500 and 4,500 rows for ``gpbo7_cal`` and ``saasbo7`` (every pruning of one pick).
+``decide`` writes the verdict to ``threads.json`` (``prune``): ``"1"`` when every pruning was checked and none kept other
+points, ``"0"`` when any did, and then every fully Bayesian run here gets ``prune=0`` (BoTorch's own pruning), and
+``"undecided"`` when a record is missing or a check failed or was skipped. ``submit`` (``--prune-hold 1``) holds the
+fully Bayesian runs until the verdict is ``"1"`` or ``"0"``; a person may write either into ``threads.json`` after reading
+the records. ``prune`` is pinned (pilot606 ``PIN_KEYS``), so under ``"0"`` the first wave's four fully Bayesian tails,
+which ran to the gate with prune606, are refused by their pins and held: restart them from day 0, or carry them on with
+``P606_REPIN=1`` (recorded in the pin; prune606 matched BoTorch's pruning wherever that fitted in memory, up to about
+1,400 rows, so the runs to the gate are the same either way to floating point).
 
 **Exact methods** (``--exact``, 2027-01-01): methods kept at ``fit_max=0`` beside ``--fit-max 1000``, as the hosted
 dispatch's ``exact=`` (stage2/jobs_s2.py ``FIT_EXACT``): ``saasbo7`` if its own 32 pairs in approx1 do not pass.
@@ -67,13 +78,16 @@ def _kv(argv):
     return out
 
 
-def runs(fit_max="gate", only=None, threads=None, runs_dir=None, mem=None, exact=""):
+def runs(fit_max="gate", only=None, threads=None, runs_dir=None, mem=None, exact="", prune_hold=False):
     os.environ["S2_FIT_MAX"] = fit_max
     os.environ["S2_FIT_EXACT"] = exact or ""
     import jobs_s2                                         # noqa: E402  (reads S2_FIT_MAX at import)
     th = dict(THREADS_DEFAULT)
-    if threads:
-        th.update(json.loads(Path(threads).read_text())["threads"])
+    tj = json.loads(Path(threads).read_text()) if threads else {}
+    if tj:
+        th.update(tj["threads"])
+    pv = tj.get("prune")                                   # decide's prune verdict (prune_verdict), or a person's
+    held = []
     mg = dict(MEM_GB)
     if mem:
         mg.update({k: int(v) for k, v in json.loads(Path(mem).read_text())["mem_gb"].items()})
@@ -100,13 +114,49 @@ def runs(fit_max="gate", only=None, threads=None, runs_dir=None, mem=None, exact
         if only and j["name"] not in only:
             continue
         o = dict(j["opts"])
+        if j["policy"] in FB:
+            if pv == "0":
+                o["prune"] = "0"                           # BoTorch's own pruning: prune606 differed at full size
+            elif prune_hold and pv != "1":
+                held.append(j["name"])
+                continue
         opts = " ".join(f"{k}={v}" for k, v in o.items())
         t = int(th.get(j["policy"], 4))
         mem = mg.get(j["policy"], 8)
         out.append(dict(name=j["name"], policy=j["policy"], seed=j["seed"], screen=j["screen"], tail=j["tail"],
                         spec=f"{j['lab']} {j['policy']} {j['seed']} {j['days']} {opts}", threads=t,
                         mem_kb=mem * 1048576, slurm_mem=f"{mem + 4}G", cpus=t))
+    if held:
+        print(f"held: {len(held)} fully Bayesian runs until the prune comparison has a verdict (prune in threads.json: "
+              f"{pv!r}; run the timing test's prunecmp tasks, then orc606.sh decide)", file=sys.stderr)
     return out
+
+
+FB = ("gpbo7_cal", "saasbo7")
+PRUNECMP = tuple((k, n) for k in FB for n in (2500, 4500))
+
+
+def prune_verdict(tdir):
+    """prune606 against BoTorch's dense pruning at full size (timing606.sbatch ``prunecmp``, 2027-01-01): ``"1"`` when
+    all four records checked every lean pruning and none kept other points; ``"0"`` when any pruning differs (the fully
+    Bayesian planners then run ``prune=0``); ``"undecided"`` when a record is missing or a check failed, was skipped
+    for memory or covered fewer prunings than ran. Returns (verdict, the records' counts, the reasons)."""
+    recs, differ, why = {}, [], []
+    for k, n in PRUNECMP:
+        key = f"{k}_{n}"
+        try:
+            s = json.loads((Path(tdir) / "prunecmp" / f"{key}.json").read_text()).get("prune606") or {}
+        except (OSError, ValueError):
+            why.append(f"{key}: no record")
+            continue
+        recs[key] = {x: s.get(x) for x in ("lean", "checked", "differ", "check_failed", "check_skipped_mem", "max_n")}
+        if s.get("differ"):
+            differ.append(f"{key}: {s['differ']} of {s.get('checked')} prunings kept other points")
+        elif (not s.get("checked") or s.get("check_failed") or s.get("check_skipped_mem")
+              or s.get("checked", 0) < s.get("lean", 0)):
+            why.append(f"{key}: {s.get('checked')} of {s.get('lean')} prunings checked, {s.get('check_failed')} "
+                       f"failed, {s.get('check_skipped_mem')} skipped for memory")
+    return ("0" if differ else "undecided" if why else "1"), recs, differ + why
 
 
 def timing_tasks():
@@ -180,6 +230,7 @@ def decide(tdir, cores=1024, out=None):
     res = dict(threads=best, calendar_days=round(best_days / 24.0, 1), core_h=core_h, cores=cores, speedup=S,
                missing=missing, rule="README.md section 5: the soonest end of ORC's campaign at C cores from the "
                "measured speedups; among choices within 10% of it, the fewest core-hours")
+    res["prune"], res["prune_records"], res["prune_why"] = prune_verdict(tdir)
     if out:
         Path(out).write_text(json.dumps(res, indent=1))
     return res
@@ -216,7 +267,7 @@ def main(argv):
     if cmd == "runs":
         only = set(kv["only"].split(",")) if kv.get("only") else None
         for r in runs(kv.get("fit-max", "gate"), only, kv.get("threads"), kv.get("runs-dir"), kv.get("mem"),
-                      kv.get("exact", "")):
+                      kv.get("exact", ""), kv.get("prune-hold") == "1"):
             print(json.dumps(r))
     elif cmd == "timing-tasks":
         print("\n".join(timing_tasks()))
