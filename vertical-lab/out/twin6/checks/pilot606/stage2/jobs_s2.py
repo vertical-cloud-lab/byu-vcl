@@ -44,7 +44,9 @@ lab's seeds 2-31; ``conv_screen``: its screen cases' seeds 2-15; ``auto``: the a
 ``selftest``).
 
 **Options every five-year run gets.** ``fast`` from the dispatch (``S2_FAST``, 1 by default: fast606's cut, for MAP
-lists too since five years); ``prune=1`` (prune606, exact); ``fit_max``: ``0`` while the dispatch says ``gate``,
+lists too since five years); ``prune=1`` (prune606, exact); ``node_cap=0`` (``pkgfn3_ga``'s network nodes keep every
+row, as every other planner's models do: at round 3's 300-row cap a node stops learning for good, review finding 3);
+``fit_max``: ``0`` while the dispatch says ``gate``,
 then the dispatch's choice (fitcap606's ``1000``, the labeled approximation, or ``0``); ``models=30``;
 ``keep=120,240,365,730,1096`` for seeds 0 and 1 (resumable states for checks on saved states; the finished day 1,826
 is kept as the run's end); ``save_every=1``. **The gate** (the dispatch's ``fit_max``, ``S2_FIT_MAX``): while it
@@ -175,7 +177,9 @@ def _job(group, lab, pol, seed, days=DAYS, extra=None, screen=None, where="hoste
     name = f"{lab}_{pol}" + (f"_{screen}" if screen else "") + f"_s{seed}" + (f"_d{days}" if days != DAYS else "")
     opts = {"name": name, "fast": "1" if FAST else "0", "models": str(MODELS_EVERY if days >= 60 else 10)}
     if days == DAYS:
-        opts.update(prune="1", fit_max=str(FIT_MAX) if FIT_MODE == "1000" else "0")
+        # node_cap=0: net3's network nodes (pkgfn3_ga) keep every row, as every other planner's models do (review
+        # finding 3: at the old 300-row cap a node stops learning for good, about day 300 in the automated lab)
+        opts.update(prune="1", fit_max=str(FIT_MAX) if FIT_MODE == "1000" else "0", node_cap="0")
         if seed <= 1:
             opts["keep"] = KEEP5
         if gated(lab, pol):

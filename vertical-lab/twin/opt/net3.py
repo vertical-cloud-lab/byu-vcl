@@ -45,6 +45,8 @@ from twin.opt import policies2 as P2
 from twin.opt.gp import Node
 from twin.opt.policies2 import _ann, _feat_comp, al_u, cu_u, logit, sigm
 
+NODE_MAX = 300          # the nodes' row cap (round 3); 0: none (PR 606's five-year runs, see Net3.__init__)
+
 # station-hours of each step, from the routes in twin/campaign.py
 PATHS = {
     "flaime_al": {
@@ -98,11 +100,15 @@ class Net3(P2.BOFNBlend):
             self.nodes["imm_cond"] = [Node("gp", 4, seed=seed)]
         # round 3 makes data several times faster than round 2: hyperparameters are refit when a node's data have
         # grown by its refit_every and by a quarter (in between, the GP is rebuilt on the new data with the last
-        # hyperparameters, as in round 2), and the large nodes keep at most 300 rows (the newest half and a random half)
+        # hyperparameters, as in round 2), and the large nodes keep at most 300 rows (the newest half and a random half).
+        # ``NODE_MAX`` 0 (PR 606's five-year runs, ``pilot606.py node_cap=0``): no cap, every node keeps every row, as
+        # the gpbo7 family's GP has since issue 591's audit (``max_n = None``). Past its cap ``gp.Node.fit`` never
+        # rebuilds the model (notes/twin_saas6.md section 2.3), so at 300 a node stops learning for good, within
+        # months in the automated lab: the review of 2027-01-01, finding 3
         for nodes in self.nodes.values():
             for nd in nodes:
                 nd.growth = self.GROWTH
-                nd.max_n = min(nd.max_n, 300)
+                nd.max_n = min(nd.max_n, NODE_MAX) if NODE_MAX else None
         self._seed_q = None
         self._n_adm = 0
         self._cache_key, self._down, self._down_t = None, [], -1e9

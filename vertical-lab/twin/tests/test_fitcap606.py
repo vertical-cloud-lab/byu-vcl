@@ -67,7 +67,7 @@ def test_over_the_cap_fits_the_subset_and_keeps_every_row(cap, fixed):
     m_full = _map(X, Y, fixed)
     # the reference: the same model's copy on the keyed subset, in the model's own units, fitted by BoTorch
     m_full.train()
-    idx = torch.as_tensor(fitcap606.subset(60, 25, fitcap606._key(m_full.train_targets)))
+    idx = torch.as_tensor(fitcap606.subset_rows(m_full.train_inputs[0], 25))
     ref = copy.deepcopy(m_full)
     ref.set_train_data(inputs=(ref.train_inputs[0][idx],), targets=ref.train_targets[idx], strict=False)
     if fixed:
@@ -86,11 +86,25 @@ def test_over_the_cap_fits_the_subset_and_keeps_every_row(cap, fixed):
     assert torch.isfinite(p.mean).all()
 
 
-def test_subset_is_keyed_on_the_data():
-    a = fitcap606.subset(100, 10, b"abc")
-    assert (a == fitcap606.subset(100, 10, b"abc")).all()
-    assert not (a == fitcap606.subset(100, 10, b"abd")).all()
-    assert len(set(a.tolist())) == 10 and (a[:-1] < a[1:]).all()
+def test_subset_is_stable_nested_and_blind_to_the_targets():
+    """The review of 2027-01-01 (finding 6): the subset is keyed on each row's identity, so it is the same for the same
+    rows, a refit on more rows keeps most of it, and the targets (their round-off included) don't move it."""
+    X, _ = _data(400, seed=5)
+    a = fitcap606.subset_rows(X, 100)
+    assert (a == fitcap606.subset_rows(X.clone(), 100)).all()
+    assert len(set(a.tolist())) == 100 and (a[:-1] < a[1:]).all()
+    # 10 % more rows: the rows kept are the old subset but for those displaced by new rows with smaller hashes
+    X2 = torch.cat([X, _data(40, seed=6)[0]])
+    b = fitcap606.subset_rows(X2, 100)
+    kept = set(a.tolist()) & set(b.tolist())
+    assert len(kept) >= 75 and set(b.tolist()) - kept <= set(range(400, 440))
+    # a repeat of a design (identical inputs) is its own row
+    X3 = torch.cat([X, X[:1]])
+    h = fitcap606.row_hashes(X3)
+    assert h[0] != h[-1]
+    # the subset is a uniform draw: about m/n of any block of rows
+    frac = [((a >= lo) & (a < lo + 100)).sum() for lo in range(0, 400, 100)]
+    assert all(10 <= f <= 45 for f in frac)
 
 
 def test_nuts_over_the_cap(cap):

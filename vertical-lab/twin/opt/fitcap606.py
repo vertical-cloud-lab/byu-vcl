@@ -16,9 +16,12 @@ data away (plan606.md section 9).
 **The rule, the same for every model-based planner** (``gpbo7`` and its ablations, ``gpbo7_cal``, ``saasbo7``, the
 network planners' node models, ``random_filtered``'s models, the recommendation's models):
 
-* which rows: a uniform random subset of ``M``, without replacement, keyed on the model's own data (its row count and
-  its targets' bytes), so the same model at the same point of a run always gets the same subset, across processes and
-  resumes, and any two runs share nothing but the rule;
+* which rows: the ``M`` rows whose own identity hashes smallest, a row's identity being its inputs' bytes and which
+  repeat of those inputs it is (``subset_rows``). So the subset is a uniform random one, the same for the same rows
+  across processes and resumes, and **stable and nested**: a row stays in it until ``M`` rows with smaller hashes have
+  arrived, so a refit on 10 % more rows changes about 10 % of the subset, and round-off in the targets changes nothing.
+  (Until the review of 2027-01-01, finding 6, it was a fresh draw keyed on the row count and every target's bytes:
+  each refit drew a new subset, overlapping the last by about ``M``/n, and a last-bit change anywhere reshuffled it.);
 * in the model's own units: the subset is a copy of the model with those rows (its inputs and its standardized targets,
   and for a fixed-noise model those rows' noise), so the outcome transform is the one fitted to all rows;
 * the fit itself is BoTorch's, unchanged (the same optimizer, priors, NUTS settings and seed); MAP: the copy's fitted
@@ -46,17 +49,26 @@ def _t():
     return torch
 
 
-def subset(n: int, m: int, key: bytes):
-    """The rows a capped fit sees: ``m`` of ``n``, uniform without replacement, sorted, keyed on ``key``."""
+def row_hashes(X):
+    """Each row's hash: SHA-256 of its inputs' bytes (float64) and its occurrence among identical inputs (a repeat of
+    a design is its own row), first 8 bytes. ``X``: (n, d)."""
     import numpy as np
-    h = int.from_bytes(hashlib.sha256(bytes(key)).digest()[:8], "little")
-    rng = np.random.default_rng(np.random.SeedSequence([int(n), int(m), h]))
-    return np.sort(rng.choice(int(n), size=int(m), replace=False))
-
-
-def _key(y):
     torch = _t()
-    return y.detach().to(torch.double).contiguous().cpu().numpy().tobytes()
+    A = X.detach().to(torch.double).contiguous().cpu().numpy()
+    seen, h = {}, np.empty(A.shape[0], dtype=np.uint64)
+    for i in range(A.shape[0]):
+        b = A[i].tobytes()
+        k = seen.get(b, 0)
+        seen[b] = k + 1
+        h[i] = int.from_bytes(hashlib.sha256(b + int(k).to_bytes(4, "little")).digest()[:8], "little")
+    return h
+
+
+def subset_rows(X, m: int):
+    """The rows a capped fit sees: the ``m`` rows of ``X`` (n, d) whose ``row_hashes`` are smallest, sorted."""
+    import numpy as np
+    h = row_hashes(X)
+    return np.sort(np.argsort(h, kind="stable")[:int(m)])
 
 
 def _fit_mll(mll, *args, **kwargs):
@@ -77,7 +89,7 @@ def _fit_mll(mll, *args, **kwargs):
     if n <= M:
         STATS["map_full"] += 1
         return orig(mll, *args, **kwargs)
-    idx = torch.as_tensor(subset(n, M, _key(model.train_targets)), dtype=torch.long)
+    idx = torch.as_tensor(subset_rows(model.train_inputs[0], M), dtype=torch.long)
     sub = copy.deepcopy(model)
     X0 = sub.train_inputs[0]
     sub.set_train_data(inputs=(X0[..., idx, :],), targets=sub.train_targets[..., idx], strict=False)
@@ -107,7 +119,7 @@ def _fit_nuts(model, *args, **kwargs):
     if n <= M:
         STATS["nuts_full"] += 1
         return orig(model, *args, **kwargs)
-    idx = torch.as_tensor(subset(n, M, _key(pm.train_Y)), dtype=torch.long)
+    idx = torch.as_tensor(subset_rows(pm.train_X, M), dtype=torch.long)
     sub = copy.deepcopy(model)
     spm = sub.pyro_model
     yv = spm.train_Yvar

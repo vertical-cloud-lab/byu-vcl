@@ -197,6 +197,14 @@ FIT_MAX = int(kv.pop("fit_max", "0"))
 if FIT_MAX:
     from twin.opt import fitcap606                     # noqa: E402
     fitcap606.install(FIT_MAX)
+# five years (the review of 2027-01-01, finding 3): ``node_cap=K`` caps the network nodes of ``net3``'s planners
+# (``pkgfn3_ga``) at K rows, 300 by default (round 3, as stage 0 and round 6 ran). Past its cap a node never rebuilds
+# its model (notes/twin_saas6.md section 2.3), so in the automated lab ``pkgfn3_ga`` stopped learning at about day
+# 300 for four years. ``node_cap=0``, every five-year run's: no cap, every node keeps every row, as the gpbo7 family's
+# GP has since issue 591's audit, with ``fit_max`` capping the fits as for every other planner
+from twin.opt import net3 as _net3                      # noqa: E402
+NODE_CAP = int(kv.pop("node_cap", "300"))
+_net3.NODE_MAX = NODE_CAP
 # bofn7 asks for calculations only once its network decides, so that its old start is gpbo7's call for call (step 1:
 # one extra planner call on day 52 changed the conventional lab's whole start; bofn7.BOFN7.DEFER_SIMS)
 DEFER_SIMS = kv.pop("defer_sims", "1") == "1"
@@ -209,7 +217,7 @@ SWITCHES = dict(a7=A7, WARM_GENS=25, CU_LIQUIDUS_CAP=True, REFIT_GROWTH_BY={"log
                 DEFER_SIMS=DEFER_SIMS, BOFN7_RELEASE=True, noise=NOISE, rule=RULE, legacy=LEGACY, inday=INDAY,
                 keep=list(KEEP), save_every=SAVE_EVERY, rec_days=list(CF.REC_DAYS), models=MODELS_EVERY, screen=SCREEN, pin_late=__import__("twin").repro.STATE.get("late"), fast=FAST,
                 fast_map=FAST_MAP if FAST else None, prune=PRUNE, fit_max=FIT_MAX, gate_rows=GATE_ROWS,
-                pin=os.environ.get("TWIN_PIN", ""), threads=THREADS)
+                pin=os.environ.get("TWIN_PIN", ""), threads=THREADS, node_cap=NODE_CAP)
 if POLICY == "gpbo7_cal":
     from twin.opt import calib606                       # step 3's fix (see arms606.GPBO7Cal)
     calib606.use_in_arms606()
