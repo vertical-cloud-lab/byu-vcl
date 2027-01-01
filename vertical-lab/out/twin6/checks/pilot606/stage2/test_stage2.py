@@ -121,6 +121,23 @@ def _records(tmp, pack, status=None, exits=None, checks=None):
     return d
 
 
+def test_a_link_refused_by_its_pin_holds_the_run_where_it_was(tmp_path):
+    """pilot606.py exits 4 when a link's options or commit are not the run's own (NAME.pin.json; the review of
+    2027-01-01, finding 8): the run is refused and held for a person, and its last save stays its source."""
+    name = "vertical_gpbo7_s3"
+    L = S2.ledger(None, _records(tmp_path, "p001", status={name: {"status": "stopped", "day": 120.0}},
+                                 exits={name: "3"}, checks={name: {"state": "stopped", "day": 120.0, "cpu_h": 2.0}}),
+                  "111", [name], "full")
+    assert L["runs"][name]["state"] == "stopped" and L["runs"][name]["where"] == "111"
+    d2 = tmp_path / "second"
+    d2.mkdir()
+    L2 = S2.ledger(L, _records(d2, "p002", exits={name: "4"}), "222", [name], "full")
+    r = L2["runs"][name]
+    assert r["state"] == "refused" and r["where"] == "111" and r["day"] == 120.0
+    assert "pin" in r["why"]
+    assert name not in {j["name"] for j in S2.select("full", ledger=L2)}
+
+
 def test_the_ledger_counts_every_outcome_and_a_lost_run_as_missing(tmp_path):
     planned = ["conventional_gpbo7_s0", "vertical_bofn7_s0", "conventional_bofn7_s0", "conventional_gpbo7_s1",
                "vertical_gpbo7_cal_s0", "vertical_gpbo7_cal_s1"]
@@ -371,3 +388,17 @@ def test_the_model_snapshot_keeps_the_planners_models_and_not_the_labs(tmp_path)
     none = Camp()
     none.policy = Policy()
     assert M.save_models({"flaime_al": none}, tmp_path / "y.pt.xz", "y", 30) is None
+
+
+def test_rule_7_prices_the_lab_protocol_and_the_dispatch_branch(monkeypatch):
+    """The review of 2027-01-01, finding 4: the projection holds the lab's own protocol fits (a method without a model
+    costs several CPU-h by day 1,826, not about one), and stop rule 7 prices a run by the dispatch's branch: capped
+    fits (gate and 1000) or exact (0)."""
+    p5 = S2.PRICE5[("vertical", "random_uniform")]
+    assert p5["proto_h"]["1826"] > 3 and p5["cpu_h_hi"]["1826"] > 5
+    capped = S2.price_hi_at("vertical", "random_uniform", 1826)
+    assert capped == p5["cpu_h_hi"]["1826"]
+    monkeypatch.setattr(S2, "FIT_MODE", "0")
+    exact = S2.price_hi_at("vertical", "random_uniform", 1826)
+    assert exact == p5["cpu_h_hi_exact"]["1826"] and exact > 5 * capped
+    assert S2.price("vertical", "gpbo7")[1] == S2.PRICE5[("vertical", "gpbo7")]["cpu_h_hi_exact"]["1826"]

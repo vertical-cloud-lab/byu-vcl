@@ -233,6 +233,33 @@ def main(argv):
           f"**{y5['core_h']['mean'][16]:,} core-hours** at 16 threads (high end {y5['core_h']['hi'][16]:,}). If every "
           f"run had one thread it would be {y5['core_h']['mean'][1]:,} (high end {y5['core_h']['hi'][1]:,}), with runs "
           f"10 times longer.", ""]
+    # the exact branch (approx1 finds harm: every fit on all its rows, the planner's and the lab's protocol's)
+    saved = {k: (v["cpu_h"], v["cpu_h_hi"]) for k, v in COSTS.items()}
+    try:
+        for v in COSTS.values():
+            if "cpu_h_exact" in v:
+                v["cpu_h"], v["cpu_h_hi"] = v["cpu_h_exact"], v["cpu_h_hi_exact"]
+        R = runs(horizon=1826)
+        M = by_method(R, timing)
+        tx = {w: {t: sum(M[p][f"core_h_{w}"][t] for p in M) for t in THREADS} for w in ("mean", "hi")}
+        c16 = {p: 16 for p in ORDER}
+        cal = {C: dict(mean=calendar(R, c16, C, "mean", timing), hi=calendar(R, c16, C, "hi", timing))
+               for C in (1024, 2048)}
+        hosted = {k: (v["cpu_h"]["1826"], v["cpu_h_hi"]["1826"]) for k, v in COSTS.items()
+                  if k.split("|")[1] in ("random_uniform", "random_filtered", "tiered", "expert")}
+    finally:
+        for k, (a, b) in saved.items():
+            COSTS[k]["cpu_h"], COSTS[k]["cpu_h_hi"] = a, b
+    out["exact"] = dict(core_h=tx, calendar_16=cal, methods=M, no_model_cpu_h_1826=hosted)
+    L += ["## If approx1 finds harm: every fit exact", "",
+          "The same runs with every fit on all its rows, the planner's and the lab's own protocol's "
+          "(`costs_y5.json`'s `cpu_h_exact`): **" + f"{tx['mean'][16]:,}" + " core-hours** at 16 threads (high end "
+          f"{tx['hi'][16]:,}). At 1,024 cores, 16 threads a run: {cal[1024]['mean']['days']:,.0f} days "
+          f"({cal[1024]['hi']['days']:,.0f} at the high end); at 2,048: {cal[2048]['mean']['days']:,.0f} "
+          f"({cal[2048]['hi']['days']:,.0f}). The methods without a model grow too, since the protocol's fits are exact: "
+          "the automated lab's " + ", ".join(f"`{k.split('|')[1]}` {a:,.0f} CPU-h ({b:,.0f})" for k, (a, b) in
+                                             hosted.items() if k.startswith("vertical")) + " to day 1,826, which is "
+          "past a hosted chain's sensible length for the larger ones.", ""]
     (HERE / "orc_cost.json").write_text(json.dumps(out, indent=1, default=float))
     (HERE / "orc_cost.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))

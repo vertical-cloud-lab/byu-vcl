@@ -457,6 +457,90 @@ def _write_status(state, info, wall, cpu):
     os.replace(tmp, p)
 
 
+# five years (the review of 2027-01-01, finding 8): a run's options and code are pinned at its first start
+# (``NAME.pin.json``) and checked at every resume, so that a later dispatch (``fast=0``, ``commit=SHA``) cannot switch a
+# run under way. The options that shape its rows must match, and so must the commit (and twin/'s tree, clean). The one
+# change allowed is the gate's release: a run started gated and exact (``gate_rows=G fit_max=0``) resumes without the
+# gate, with ``fit_max`` 1000 (approx1 passed) or 0. Anything else exits 4 with the differences, before the run moves;
+# ``P606_REPIN=1`` accepts a deliberate change and records it in the pin's ``changes``. A resume with no pin file (a
+# state copied in by a check or ORC's timing test) pins what it runs with. Threads, hours, saves, memory restarts and
+# ``keep`` are how a run is carried, not what it computes, and are recorded, not pinned
+PIN = OUT / f"{NAME}.pin.json"
+PIN_KEYS = ("a7", "noise", "rule", "legacy", "screen", "fast", "fast_map", "prune", "node_cap", "DEFER_SIMS",
+            "BOFN7_RELEASE", "WARM_GENS", "CU_LIQUIDUS_CAP", "REFIT_GROWTH_BY", "CU_CENSORED", "confirm", "rec_days",
+            "calphad7", "cal", "pin", "pin_late")
+PIN_EXIT = 4
+
+
+def _pin_now():
+    j = json.loads(json.dumps(SWITCHES, default=str))
+    return dict(name=NAME, lab=LAB, policy=POLICY, seed=SEED, days=DAYS, opts=j, code=B6._code(),
+                carried=dict(threads=THREADS, hours=HOURS, save_every=SAVE_EVERY, mem_restart=MEM_RESTART),
+                t_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+
+
+def _pin_diff(old, new):
+    """The differences between a run's pin and what this link would run with (empty: the same run)."""
+    bad = []
+    js = lambda x: json.dumps(x, sort_keys=True)
+    for k in ("lab", "policy", "seed", "days"):
+        if old.get(k) != new.get(k):
+            bad.append(f"{k}: {old.get(k)!r} -> {new.get(k)!r}")
+    o, n = old.get("opts") or {}, new["opts"]
+    for k in PIN_KEYS:
+        if js(o.get(k)) != js(n.get(k)):
+            bad.append(f"{k}: {o.get(k)!r} -> {n.get(k)!r}")
+    fo, go, fn, gn = o.get("fit_max", 0), o.get("gate_rows", 0), n.get("fit_max", 0), n.get("gate_rows", 0)
+    if (fo, go) != (fn, gn) and not (go and not fo and not gn):
+        bad.append(f"fit_max/gate_rows: {fo}/{go} -> {fn}/{gn} (only a run started gated and exact may be released "
+                   f"from the gate, to fit_max 1000 or 0)")
+    co, cn = old.get("code") or {}, new["code"]
+    for k in ("commit", "twin_tree"):
+        if co.get(k) and cn.get(k) and co[k] != cn[k]:
+            bad.append(f"{k}: {co[k][:12]} -> {cn[k][:12]}")
+    if cn.get("twin_dirty"):
+        bad.append("twin/ differs from its commit")
+    return bad
+
+
+def _pin(resumed):
+    """Writes the pin at a fresh start, checks it at a resume (see ``PIN``); returns an exit code or None."""
+    new = _pin_now()
+    if not resumed or not PIN.exists():
+        new["changes"] = [] if not resumed else [dict(t_utc=new["t_utc"], what="pinned at a resume: no pin file")]
+        _write_json(PIN, new)
+        return None
+    old = json.loads(PIN.read_text())
+    bad = _pin_diff(old, new)
+    if bad and os.environ.get("P606_REPIN") != "1":
+        print(f"{NAME}: REFUSED: this link would change the run under way ({'; '.join(bad)}). Resume it with the "
+              f"options and commit it started with (NAME.pin.json), restart it from day 0, or set P606_REPIN=1 to "
+              f"accept the change on the record", flush=True)
+        return PIN_EXIT
+    ch = list(old.get("changes") or [])
+    o, n = old.get("opts") or {}, new["opts"]
+    if (o.get("fit_max"), o.get("gate_rows")) != (n.get("fit_max"), n.get("gate_rows")) or bad:
+        ch.append(dict(t_utc=new["t_utc"], what="released from the gate" if not bad else "P606_REPIN=1",
+                       diff=bad, fit_max=n.get("fit_max"), gate_rows=n.get("gate_rows"),
+                       commit=new["code"].get("commit")))
+    if old.get("carried") != new["carried"]:
+        ch.append(dict(t_utc=new["t_utc"], what="carried differently", carried=new["carried"]))
+    if bad or ch != list(old.get("changes") or []):
+        keep = dict(old) if not bad else dict(new)
+        keep["opts"] = dict(old.get("opts") or {}, fit_max=n.get("fit_max"), gate_rows=n.get("gate_rows")) \
+            if not bad else n
+        keep["carried"] = new["carried"]
+        keep["changes"] = ch
+        _write_json(PIN, keep)
+    return None
+
+
+def _write_json(p, obj):
+    tmp = p.with_name(p.name + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=1, default=str))
+    os.replace(tmp, p)
+
+
 def main():
     cfg = B6._cfg(LAB, "parallel" if LAB == "vertical" else "external", POLICY, "generous", SEED, r6c=True,
                   **(dict(a7=A7) if A7 not in ("", "none") else {}), **kv)
@@ -464,6 +548,9 @@ def main():
     _RUN["stop_at"] = stop_at
     _RUN["kept"] = {int(p.name.split(".d")[-1].split(".")[0]) for p in OUT.glob(f"{NAME}.d*.ckpt.xz")}
     resumed = CKPT.exists()
+    rc = _pin(resumed)
+    if rc is not None:
+        return rc
     print(f"{NAME}: {'resuming from ' + str(CKPT) if resumed else 'fresh'}; stop at {HOURS} h; memory restart at "
           f"{MEM_RESTART:g} of the cap ({_cap_kb() and round(_cap_kb() / 1024.0)} MB; restarts so far {RESTARTS}); "
           f"switches {SWITCHES}", flush=True)

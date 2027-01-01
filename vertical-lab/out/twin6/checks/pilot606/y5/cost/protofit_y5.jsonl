@@ -1,0 +1,8 @@
+{"M": 0, "n": 300, "fit_cpu_s": 3.58, "fit_wall_s": 3.58, "post_cpu_s": 0.01, "threads": 1, "cpu": "AMD EPYC 9V45 96-Core Processor", "omp": "1", "date": "2027-01-01"}
+{"M": 0, "n": 550, "fit_cpu_s": 8.05, "fit_wall_s": 8.08, "post_cpu_s": 0.03, "threads": 1, "cpu": "AMD EPYC 9V45 96-Core Processor", "omp": "1", "date": "2027-01-01"}
+{"M": 0, "n": 1000, "fit_cpu_s": 68.13, "fit_wall_s": 68.3, "post_cpu_s": 0.13, "threads": 1, "cpu": "AMD EPYC 9V45 96-Core Processor", "omp": "1", "date": "2027-01-01"}
+{"M": 0, "n": 2000, "fit_cpu_s": 386.34, "fit_wall_s": 386.66, "post_cpu_s": 0.86, "threads": 1, "cpu": "AMD EPYC 9V45 96-Core Processor", "omp": "1", "date": "2027-01-01"}
+{"M": 1000, "n": 550, "fit_cpu_s": 11.57, "fit_wall_s": 11.62, "post_cpu_s": 0.03, "threads": 1, "cpu": "AMD EPYC 9V45 96-Core Processor", "omp": "1", "date": "2027-01-01"}
+{"M": 1000, "n": 1000, "fit_cpu_s": 92.26, "fit_wall_s": 92.48, "post_cpu_s": 0.15, "threads": 1, "cpu": "AMD EPYC 9V45 96-Core Processor", "omp": "1", "date": "2027-01-01"}
+{"M": 1000, "n": 2000, "fit_cpu_s": 60.29, "fit_wall_s": 60.5, "post_cpu_s": 0.97, "threads": 1, "cpu": "AMD EPYC 9V45 96-Core Processor", "omp": "1", "date": "2027-01-01"}
+{"M": 1000, "n": 4000, "fit_cpu_s": 55.71, "fit_wall_s": 55.72, "post_cpu_s": 4.73, "threads": 1, "cpu": "AMD EPYC 9V45 96-Core Processor", "omp": "1", "date": "2027-01-01"}

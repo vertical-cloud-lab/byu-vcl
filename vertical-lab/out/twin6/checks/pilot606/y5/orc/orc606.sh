@@ -120,6 +120,7 @@ submit)
         if [ "$tail" = True ] && [ ! -e "$D/$name.ckpt.xz" ]; then echo "$name: its gate checkpoint isn't imported yet"; continue; fi
         gate="$($PY -c 'import json,sys; print(json.load(open(sys.argv[1])).get("gate") is not None)' "$D/$name.status.json" 2>/dev/null || echo False)"
         if [ "$gate" = True ] && [ "$FIT_MAX" = gate ]; then continue; fi
+        if [ -e "$D/.refused" ]; then echo "$name: refused by its pin (options or commit not its own); held until $D/.refused is removed"; continue; fi
         bad="$($PY - "$D/links.jsonl" <<'PY' 2>/dev/null || echo 0
 import json, sys
 print(sum(1 for l in open(sys.argv[1]) if l.strip() and json.loads(l).get("event") == "end" and json.loads(l).get("rc") not in ("0", "3")))

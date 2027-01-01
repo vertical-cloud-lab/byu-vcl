@@ -108,7 +108,12 @@ Every dispatch of a campaign must name the same version and pin. The ledger refu
 - **One commit for the whole campaign.** Every job of every dispatch runs the branch's head as of the first
   dispatch's plan, which the ledger keeps. A push to the branch mid-campaign changes nothing, so a run's code never
   changes partway through, and both methods in a comparison run the same code. `runs=commit=SHA` moves the campaign
-  to another commit, after a fix, and the ledger records when.
+  to another commit, after a fix, and the ledger records when. It moves only runs restarted from day 0 (`fresh=`):
+- **Each run is pinned** (the review of 2027-01-01, finding 8). At its first start, `pilot606.py` records the run's
+  options and commit in `NAME.pin.json` and checks them at every resume. A link that would change them, say after a
+  dispatch with `fast=0` or `commit=SHA`, exits 4 before the run moves, and the ledger marks the run refused and holds
+  it where it was. The one change allowed is the gate's release to `fit_max=1000` or `0`. To move a run on deliberately,
+  restart it with `fresh=`, or set `P606_REPIN=1`, which records the change in the pin.
 - **Resuming by hand.** To resume a broken chain, dispatch again with `resume_run_id` set to the last dispatch that
   finished. A cancelled dispatch records nothing and starts nothing, so resume from the one before it.
 - **Don't re-run a dispatch** whose `next` job already started the next one: two chains would run side by side.

@@ -62,7 +62,13 @@ bash $ORC status                      # at any time; `orc606.sh fetch` on a runn
 - finished,
 - queued or running,
 - held at the gate (while `fit_max` is `gate`),
+- refused by its pin (`.refused` in its directory),
 - or failed 3 times, whatever the reason.
+
+**Each run is pinned** (the review of 2027-01-01, finding 8). At its first start a run records its options and commit
+in `NAME.pin.json`. A link whose options or commit differ exits 4 before the run moves. The one exception is the gate's
+release, to `fit_max` 1000 or 0. A refused link writes `.refused`, and `submit` leaves that run alone until a person has
+read the console log and removed the file. Threads may differ from a hosted start, as the tails' do.
 
 A link that stops and saves resubmits itself (`SELF_RESUBMIT=1`) if compute nodes can run `sbatch`. If they can't,
 `submit` from the login node sends the next link, so run it at the start of each session.
@@ -84,8 +90,8 @@ A link that stops and saves resubmits itself (`SELF_RESUBMIT=1`) if compute node
   - if Slurm still ends a link, it loses at most the hour since the last save.
 - **If the limit is shorter:** if `limits` shows `m12` below 3 days, set `LINK_H` to the limit minus 2 h. `submit`
   prints the partition's limit each time.
-- **How many links:** at 16 threads, a mean `bofn7` or `pkgfn3_ga` run (about 485 wall hours) takes 7 links. At the
-  high end, `pkgfn3_ga` (3,153 h) takes 46.
+- **How many links:** at 16 threads, a mean `bofn7` or `pkgfn3_ga` run (about 486 wall hours) takes 7 links. At the
+  high end, `pkgfn3_ga` (3,155 h) takes 46.
 - **Queue waits add to calendar time.** Every link goes back into the queue. The calendars in section 4 leave these
   waits out.
 
@@ -94,7 +100,8 @@ A link that stops and saves resubmits itself (`SELF_RESUBMIT=1`) if compute node
 **Definitions.** Core-hours are cores held × wall hours. CPU-hours are one thread's.
 
 **How the projection works.** One run's CPU-hours come from `../cost/costs_y5.json`: year 1 is measured, later
-years are projected, and `fit_max=1000` applies past the gate. S(T), the speedup of T threads over one, follows
+years are projected, and `fit_max=1000` applies past the gate. Since the review of 2027-01-01 (finding 4) it includes
+the lab's own protocol fits: about 8 CPU-h of an automated run's five years with the cap. S(T), the speedup of T threads over one, follows
 Amdahl's law from S(16) = 10 (7 at the high end). That is the draft's assumption, and the timing test replaces it
 for each method. Full tables are in [`orc_cost.md`](orc_cost.md).
 
@@ -102,24 +109,29 @@ Year 5 for every method (288 runs):
 
 | Method | Runs | Core-hours at 16 threads, mean (high) | at 1 thread | Longest run, wall hours at 16 threads (high) | GPU-hours if ported (high) |
 |---|---|---|---|---|---|
-| `gpbo7` | 64 | 59,574 (240,564) | 37,234 | 58 (235) | no port planned |
-| `gpbo7_score` | 32 | 10,509 (24,100) | 6,568 | 20 (47) | no port planned |
-| `gpbo7_ei` | 32 | 12,261 (44,374) | 7,663 | 24 (87) | no port planned |
-| `gpbo7_cal` | 32 | 67,741 (190,274) | 42,338 | 132 (372) | no port planned |
-| `saasbo7` | 32 | 133,294 (618,967) | 83,309 | 260 (1,210) | no port planned |
-| `bofn7` | 32 | 247,958 (806,658) | 154,974 | 485 (1,577) | 6,199 (44,114) |
-| `bofn7_noreuse` | 32 | 133,914 (436,790) | 83,696 | 262 (854) | 3,348 (23,887) |
-| `pkgfn3_ga` | 32 | 247,958 (1,613,256) | 154,974 | 485 (3,153) | 6,199 (88,225) |
-| **All** | 288 | **913,209 (3,974,983)** | **570,756** | | |
+| `gpbo7` | 64 | 60,354 (242,377) | 37,721 | 59 (237) | no port planned |
+| `gpbo7_score` | 32 | 10,888 (24,949) | 6,805 | 21 (49) | no port planned |
+| `gpbo7_ei` | 32 | 12,642 (45,285) | 7,901 | 25 (88) | no port planned |
+| `gpbo7_cal` | 32 | 68,140 (191,169) | 42,587 | 133 (374) | no port planned |
+| `saasbo7` | 32 | 133,693 (619,862) | 83,558 | 261 (1,211) | no port planned |
+| `bofn7` | 32 | 248,372 (807,590) | 155,233 | 486 (1,578) | 6,209 (44,165) |
+| `bofn7_noreuse` | 32 | 134,329 (437,722) | 83,955 | 263 (856) | 3,358 (23,938) |
+| `pkgfn3_ga` | 32 | 248,372 (1,614,188) | 155,233 | 486 (3,155) | 6,209 (88,276) |
+| **All** | 288 | **916,790 (3,983,142)** | **572,993** | | |
 
 **Your ~880,000 estimate checks out.** Year 5 for the 8 model-based methods, 30 seeds each, at 16 threads, from
-`costs_y5.md`'s ORC column: 1,841 h × 16 cores × 30 seeds = **883,872 core-hours** (3,592,368 at the high end).
-- `orc_cost.py`'s own model gives 828,960 for the same runs, because it leaves out the engine and each link's
+`costs_y5.md`'s ORC column: 1,848 h × 16 cores × 30 seeds = **886,992 core-hours** (3,598,944 at the high end).
+- `orc_cost.py`'s own model gives 831,984 for the same runs, because it leaves out the engine and each link's
   restore and save.
-- The whole ORC share is larger, 913,209, because it adds the 28 screened runs and the 20 first-wave tails.
+- The whole ORC share is larger, 916,790, because it adds the 28 screened runs and the 20 first-wave tails.
 
-**Smaller campaigns.** Taking the network planners only to year 3 brings the total to **406,089** core-hours
-(1,574,737 at the high end). Taking every method only to year 3 brings it to **166,238** (605,488).
+**If approx1 finds harm** and every fit is exact, the planner's and the lab's protocol's alike, the same 288 runs need
+**1,384,555 core-hours** at 16 threads (5,653,201 at the high end): 57 days at 1,024 cores (233 at the high end). The
+methods without a model then grow as well. The automated lab's `random_uniform` needs 173 CPU-h (508) and
+`random_filtered` 416 (805), which is past a hosted chain's sensible length. `orc_cost.md` has the table.
+
+**Smaller campaigns.** Taking the network planners only to year 3 brings the total to **408,999** core-hours
+(1,581,380 at the high end). Taking every method only to year 3 brings it to **167,902** (609,248).
 
 **Many runs on few threads, or few runs on many?** Threads cost core-hours: at S(16) = 10, a 16-thread run holds 16
 cores but goes only 10 times faster, so each core does 62% of a single-thread core's work. But the longest runs set
@@ -128,15 +140,15 @@ brackets; runs start longest first; queue waits left out):
 
 | Threads a run | C = 512 | C = 1,024 | C = 2,048 | C = 4,096 | Core-hours |
 |---|---|---|---|---|---|
-| 16 each | 74 d (324 d) | 37 d (162 d) | 20 d (131 d) | 20 d (131 d) | 913,209 |
-| 8 each | 60 d (227 d) | 32 d (184 d) | 32 d (184 d) | 32 d (184 d) | 730,566 |
-| 4 each | 57 d (289 d) | 57 d (289 d) | 57 d (289 d) | 57 d (289 d) | 639,246 |
-| 16 for the networks and SAASBO, 4 for the rest | 73 d (317 d) | 42 d (166 d) | 22 d (131 d) | 20 d (131 d) | 868,183 |
+| 16 each | 75 d (324 d) | 38 d (163 d) | 20 d (132 d) | 20 d (132 d) | 916,790 |
+| 8 each | 60 d (228 d) | 32 d (184 d) | 32 d (184 d) | 32 d (184 d) | 733,432 |
+| 4 each | 57 d (289 d) | 57 d (289 d) | 57 d (289 d) | 57 d (289 d) | 641,753 |
+| 16 for the networks and SAASBO, 4 for the rest | 73 d (317 d) | 42 d (166 d) | 22 d (132 d) | 20 d (132 d) | 871,183 |
 
 - **Realistic C:** about 1,024 cores at once, which is 6% of `m12`, is the planning figure, and 512 the cautious one.
   `limits` shows any per-user cap.
 - **At 1,024 cores,** 8 threads for every run ends soonest (32 days) and also costs 20% fewer core-hours than 16
-  threads (731k against 913k).
+  threads (733k against 917k).
 - **Past 2,048 cores,** the longest single run sets the end: 20 days at 16 threads. Extra cores no longer help.
 - **This is what the threads rule decides** (section 5), from measured speedups. Giving the longest runs (networks,
   SAASBO) many threads and the many short runs few gives most of the calendar for fewer core-hours.

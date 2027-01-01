@@ -156,12 +156,20 @@ def arms(version):
     return TWIN12 if version == "full" else CORE7
 
 
+def _branch(p5, key):
+    """costs_y5.json's prices for the dispatch's branch: every fit exact once approx1 has sent the runs to
+    ``fit_max=0`` (``cpu_h_exact``: the planner's fits and the lab's own protocol fits on all rows, review finding 4),
+    else every fit on at most 1,000 rows (``cpu_h``; while the gate holds the runs stop at 900 rows, where the two
+    agree)."""
+    return p5.get(key + "_exact") or p5[key] if FIT_MODE == "0" else p5[key]
+
+
 def price(lab, pol, days=DAYS):
     """A run's CPU-h to ``days`` (mean, high end): five years' projection where there is one, else year 1's price."""
     p5 = PRICE5.get((lab, pol))
     if p5 and days > YEAR1:
         d = str(min(READOUTS, key=lambda r: abs(r - days)))
-        return p5["cpu_h"][d], p5["cpu_h_hi"][d]
+        return _branch(p5, "cpu_h")[d], _branch(p5, "cpu_h_hi")[d]
     h, hi = PRICE.get((lab, pol), (0.05, 0.1))
     return h, hi
 
@@ -494,9 +502,11 @@ def ledger(old, rec_dir, run_id, planned, version, fresh=(), commit=None, ack=()
         if s is None and rc is None:
             r["state"] = "missing"
             r["missing"] = r.get("missing", 0) + 1
-        elif rc in ("pin-mismatch", "seed-missing"):
+        elif rc in ("pin-mismatch", "seed-missing", "4"):
+            # 4: pilot606.py refused to resume, the link's options or commit not the run's own (NAME.pin.json, the
+            # review of 2027-01-01, finding 8); its save is untouched, so the run stays where it was, held for a person
             r["state"] = "refused"
-            r["why"] = rc
+            r["why"] = "options or commit changed (NAME.pin.json)" if rc == "4" else rc
         elif rc == "restore-error":
             # the download kept failing (a passing fault): the next dispatch tries the same save; twice stops (rule 1)
             r["state"] = "restore-error"
@@ -534,7 +544,7 @@ def ledger(old, rec_dir, run_id, planned, version, fresh=(), commit=None, ack=()
 
 COUNT_ORDER = ("done", "stopped", "failed", "refused", "restore-error", "missing", "none")
 LABEL = {"done": "Finished", "stopped": "Stopped and saved, to carry on", "failed": "Failed (raised)",
-         "refused": "Refused (pin mismatch or a missing seed artifact)", "restore-error": "Could not restore",
+         "refused": "Refused (pin mismatch, options or commit changed, or a missing seed artifact)", "restore-error": "Could not restore",
          "missing": "Missing (planned, nothing came back)", "none": "Not started"}
 
 
@@ -661,7 +671,7 @@ def price_hi_at(lab, pol, day, horizon=DAYS):
     p5 = PRICE5.get((lab, pol))
     if not p5:
         return hi1 * day / YEAR1
-    pts = [(YEAR1, hi1)] + [(r, p5["cpu_h_hi"][str(r)]) for r in READOUTS if r > YEAR1]
+    pts = [(YEAR1, hi1)] + [(r, _branch(p5, "cpu_h_hi")[str(r)]) for r in READOUTS if r > YEAR1]
     for (d0, v0), (d1, v1) in zip(pts, pts[1:]):
         if day <= d1:
             return v0 + (v1 - v0) * (day - d0) / (d1 - d0)

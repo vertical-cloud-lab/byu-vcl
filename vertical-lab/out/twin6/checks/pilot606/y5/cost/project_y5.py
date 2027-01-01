@@ -20,6 +20,18 @@ rows. The network planners (``bofn7``, ``bofn7_noreuse``, ``pkgfn3_ga``) and ``r
 alone. ``lo`` and ``hi`` bracket the exponents, the pace, the decision rate and the deflation. Wall times: a hosted run
 has one core and 4.5-hour links; an ORC node speeds the parts that grow with the rows by threads (``ORC_EFF`` a thread,
 projected); a GPU (not ported: the planners run on CPU) by ``GPU_X`` on the same parts (projected only).
+
+**The lab's own protocol** (the review of 2027-01-01, finding 4). Every method's lab runs confirm606's recommendation
+rules every 30 days from day 395 and on each readout day, and its repeats before each readout: 51 recommendation days
+and 6 repeat days in years 2-5, each fitting every quantity's GP afresh on all the lab's rows (fitcap606 caps these fits
+too when ``fit_max`` is on). Stage 0 measured 65 s a recommendation day at about 500 rows (hosted core); one such fit's
+CPU at 550-2,000 rows exact and 550-4,000 with ``fit_max=1000`` is measured in ``protofit_y5.jsonl``
+(``protofit_y5.py``), and a protocol day is stage 0's scaled by that law. ``BASE`` (the lab's own CPU a day at the end
+of year 1) already holds the protocol at year 1's sizes, which is taken out of it first.
+
+**Two branches.** ``cpu_h``/``cpu_h_hi`` with every fit on at most ``FIT_MAX`` = 1,000 rows (the labeled approximation,
+if approx1 passes), and ``cpu_h_exact``/``cpu_h_hi_exact`` with every fit on all rows (if approx1 finds harm); the
+protocol's share of each is ``proto_h``. stage2/jobs_s2.py prices runs (stop rule 7) by the branch the dispatch is on.
 """
 from __future__ import annotations
 
@@ -161,6 +173,60 @@ NEW_PATH = {"gpbo7": (0.7, 0.5), "gpbo7_score": (1.0, 1.0), "gpbo7_ei": (1.0, 1.
 #   the planner's CPU at the anchor on the five-year path against stage 0's (hi, lo): the MAP cut halved gpbo7's planner
 #   time a decision over days 0-300 in the full-year pair (y5/checks/); prune606 halves the ensemble lists' pruning
 #   (lean_cal_500); the qLogEI planners have neither
+# the lab's own protocol (see the module): stage 0's recommendation day (aluminum and copper, hosted core) at about 502
+# aluminum rows, the median of 20 in the automated lab's rec.json at 450-650 rows; a repeat day against it (one rule, not
+# two: stage 0's repeats at 486-506 rows cost 15-48 s); the protocol's CPU a day inside BASE (days 300-365, stage 0's
+# runs without a model: the rec.json's recommendation and repeat CPU over those 65 days)
+PROTO_S0 = (502, 65.0)
+PROTO_CONF_X = 0.5
+PROTO_Y1 = {"vertical": 0.37, "conventional": 0.15}
+REC_Y5 = sorted(set(range(395, 1827, 30)) | {730, 1096, 1826})
+CONF_OFF = {"vertical": (65, 35), "conventional": (95, 65)}
+
+
+def _protofit():
+    """protofit_y5.jsonl: one protocol fit's CPU s (fit and the posterior at every row) by rows, exact and capped."""
+    pts = {"exact": [], "capped": []}
+    p = HERE / "protofit_y5.jsonl"
+    for line in p.read_text().splitlines() if p.exists() else []:
+        if line.strip():
+            r = json.loads(line)
+            pts["capped" if r["M"] else "exact"].append((r["n"], r["fit_cpu_s"] + r["post_cpu_s"], r["M"]))
+    return pts
+
+
+PF = _protofit()
+
+
+def proto_events(lab):
+    """Protocol days past day 365 and their weight (1 a recommendation day, PROTO_CONF_X a repeat day)."""
+    ev = {d: 1.0 for d in REC_Y5}
+    for r in READOUTS[1:]:
+        for o in CONF_OFF[lab]:
+            ev[r - o] = ev.get(r - o, 0.0) + PROTO_CONF_X
+    return ev
+
+
+def proto_s(N, hi):
+    """A recommendation day's CPU s (hosted core) at N rows: stage 0's, scaled by one fit's measured law (a power law
+    through the exact points at 550 rows or more; 0.25 steeper at the high end), on at most FIT_MAX rows, plus the
+    posterior at all N rows (measured with the cap)."""
+    ex = [(n, s) for n, s, _ in PF["exact"] if n >= 550]
+    if len(ex) >= 2:
+        f0, e = _fit_pts(ex, PROTO_S0[0])
+    else:
+        f0, e = 8.0, 3.0
+    e += 0.25 if hi else 0.0
+    nf = min(N, FIT_MAX)
+    fit = f0 * (nf / PROTO_S0[0]) ** e
+    cp = [(n, s) for n, s, m in PF["capped"] if n > m]
+    post = 0.0
+    if cp:
+        nmax, _ = max(cp)
+        pmax = [r for r in (json.loads(x) for x in (HERE / "protofit_y5.jsonl").read_text().splitlines() if x.strip())
+                if r["M"] and r["n"] == nmax][0]["post_cpu_s"]
+        post = pmax * (N / nmax) ** 3 if N > FIT_MAX else 0.0
+    return PROTO_S0[1] * (fit + post) / f0 * (1.3 if hi else 1.0)
 
 
 def _fit_pts(pts, n):
@@ -262,7 +328,8 @@ def project(S0, C, costs1):
             # decisions a day at the year's end: the last quarter's share of a year's decisions is about a third
             dec_day = st.mean(decs) / 365 * 1.6 if decs else 1.0
             y1 = costs1.get(f"{lab}|{pol}") or {}
-            rec = dict(rows={}, cpu_h={}, cpu_h_hi={}, day_cpu_s={}, basis_y1=y1.get("basis"),
+            ev = proto_events(lab)
+            rec = dict(rows={}, cpu_h={}, cpu_h_hi={}, proto_h={}, proto_h_hi={}, day_cpu_s={}, basis_y1=y1.get("basis"),
                        rows_basis=f"stage 0 `{src}` ({len(v)} run{'s' if len(v) > 1 else ''}): {n365:.0f} tests at "
                                   f"day 365, {pace:.2f} a day over the last quarter")
             for hi in (False, True):
@@ -270,14 +337,21 @@ def project(S0, C, costs1):
                 p = pace_hi * 1.1 if hi else pace
                 dd = dec_day * (1.3 if hi else 1.0)
                 tot = h * 3600.0
+                pro = 0.0
                 key = "cpu_h_hi" if hi else "cpu_h"
+                pkey = "proto_h_hi" if hi else "proto_h"
                 rec[key]["365"] = round(h, 2)
                 for d in range(366, READOUTS[-1] + 1):
                     n = n365 + p * (d - 365)
                     b, g = per_day(lab, pol, n, p, dd, C, S0, hi)
-                    tot += b + g
+                    # the protocol: out of the flat base (its year-1 share), in on its own days at this day's rows
+                    q = ev.get(d, 0.0) * proto_s(n * POR_X, hi)
+                    b = max(b - PROTO_Y1[lab], 0.0)
+                    pro += q
+                    tot += b + g + q
                     if d in READOUTS:
                         rec[key][str(d)] = round(tot / 3600.0, 2)
+                        rec[pkey][str(d)] = round(pro / 3600.0, 2)
                         if not hi:
                             rec["rows"][str(d)] = round(n)
                             rec["day_cpu_s"][str(d)] = round(b + g, 1)
@@ -358,24 +432,59 @@ def md(R, C, S0):
     for k, r in R.items():
         lab, pol = k.split("|")
         L.append(f"| {lab} | `{pol}` | " + " | ".join(cell(r, d) for d in READOUTS) + " |")
+    ex = [(n, s) for n, s, _ in PF["exact"]]
+    cp = [(n, s) for n, s, _ in PF["capped"]]
+    L += ["", "## The lab's own protocol, and exact fits", "",
+          "Every method's lab fits each quantity's GP afresh on all its rows on 51 recommendation days and 6 repeat days "
+          "in years 2-5 (confirm606), the same protocol whatever plans its tests (the review of 2027-01-01, finding 4: "
+          "the first projection left these fits out, so stop rule 7 would have halted the methods without a model). "
+          f"Stage 0: {PROTO_S0[1]:.0f} s a recommendation day at about {PROTO_S0[0]} rows (hosted core). One such fit, "
+          "measured here ([`protofit_y5.jsonl`](protofit_y5.jsonl), one thread, fit and posterior, CPU s): exact "
+          + ", ".join(f"{n:,}: {s:.0f}" for n, s in ex) + "; with `fit_max=1000` "
+          + ", ".join(f"{n:,}: {s:.0f}" for n, s in cp) + ". A protocol day is stage 0's scaled by the exact points' "
+          "power law (0.25 steeper at the high end), on at most 1,000 rows with the cap; a repeat day is half a "
+          "recommendation day. The columns before this section are the `fit_max=1000` branch, the labeled "
+          "approximation; **exact** is every fit on all its rows, the planner's and the protocol's (if approx1 finds "
+          "harm). Protocol CPU-h are included in both.", "",
+          "| Lab | Method | Protocol CPU-h to 1,826, `fit_max=1000` (hi) | Protocol, exact (hi) | All CPU-h to 1,826, "
+          "`fit_max=1000` (hi) | All, exact (hi) |", "|---|---|---|---|---|---|"]
+    for k, r in R.items():
+        lab, pol = k.split("|")
+        L.append(f"| {lab} | `{pol}` | {r['proto_h']['1826']:,.1f} ({r['proto_h_hi']['1826']:,.0f}) | "
+                 f"{r['proto_h_exact']['1826']:,.1f} ({r['proto_h_hi_exact']['1826']:,.0f}) | "
+                 f"{r['cpu_h']['1826']:,.1f} ({r['cpu_h_hi']['1826']:,.0f}) | "
+                 f"{r['cpu_h_exact']['1826']:,.1f} ({r['cpu_h_hi_exact']['1826']:,.0f}) |")
     return "\n".join(L) + "\n"
 
 
 def main():
+    global FIT_MAX
     S0 = _stage0()
     P = _prof()
     C = components(P)
     costs1 = _json(PILOT / "plan" / "costs_s0.json")["year1"]
     R = project(S0, C, costs1)
+    fm, FIT_MAX = FIT_MAX, 10 ** 9                     # the exact branch: every fit on all its rows
+    try:
+        RX = project(S0, C, costs1)
+    finally:
+        FIT_MAX = fm
+    for k, r in R.items():
+        for a in ("cpu_h", "cpu_h_hi", "proto_h", "proto_h_hi"):
+            r[a + "_exact"] = RX[k][a]
     out = dict(note="PR 606 five years: CPU-h by readout day (365 measured or priced in stage 0; later days projected) "
                     "and wall hours (hosted, ORC CPU, ORC GPU: projected). Simulated.",
                readouts=list(READOUTS), fit_max=FIT_MAX, components=C, base_cpu_s_day=BASE,
+               protocol=dict(s0=PROTO_S0, conf_x=PROTO_CONF_X, in_base_s_day=PROTO_Y1, rec_days=REC_Y5,
+                             conf_offsets=CONF_OFF, fit_points=PF),
                anchors={f"{k[0]}|{k[1]}": v for k, v in ANCHOR.items()}, runs=R)
     (HERE / "costs_y5.json").write_text(json.dumps(out, indent=1, default=float))
     (HERE / "costs_y5.md").write_text(md(R, C, S0))
     for k, r in R.items():
         print(f"{k:34s} rows {r['rows']['1826']:>6}  cpu_h " + " ".join(f"{r['cpu_h'][str(d)]:8.1f}" for d in READOUTS)
-              + "  hi " + " ".join(f"{r['cpu_h_hi'][str(d)]:8.0f}" for d in READOUTS))
+              + "  hi " + " ".join(f"{r['cpu_h_hi'][str(d)]:8.0f}" for d in READOUTS)
+              + f"  proto {r['proto_h']['1826']:6.1f}  exact {r['cpu_h_exact']['1826']:9.0f}"
+              + f" (hi {r['cpu_h_hi_exact']['1826']:9.0f}, proto {r['proto_h_exact']['1826']:7.0f})")
 
 
 if __name__ == "__main__":

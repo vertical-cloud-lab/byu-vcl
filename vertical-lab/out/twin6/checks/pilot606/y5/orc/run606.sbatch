@@ -76,6 +76,12 @@ rc=$?
 link end "$rc"
 gate="$(python -c 'import json,sys; print(json.load(open(sys.argv[1])).get("gate") is not None)' "$D/$NAME.status.json" 2>/dev/null || echo False)"
 echo "$NAME: exit $rc (gate: $gate)"
+if [ "$rc" = 4 ]; then
+    # pilot606.py refused to resume: this link's options or commit are not the run's own ($NAME.pin.json; the review
+    # of 2027-01-01, finding 8). Its save is untouched. Held: orc606.sh submit skips it until a person removes .refused
+    date -u +%FT%TZ > "$D/.refused"
+    echo "$NAME: refused by its pin; held (see $D/console_${SLURM_JOB_ID}.log)"
+fi
 if [ "$rc" = 3 ] && [ "$gate" != True ] && [ "${SELF_RESUBMIT:-1}" = 1 ] && command -v sbatch > /dev/null; then
     sbatch --job-name="$SLURM_JOB_NAME" --comment="$NAME" --time="$SB_TIME" --cpus-per-task="$SB_CPUS" --mem="$SB_MEM" \
         ${SB_QOS:+--qos="$SB_QOS"} ${SB_CONSTRAINT:+--constraint="$SB_CONSTRAINT"} --output="$Y5/logs/%x_%j.out" \

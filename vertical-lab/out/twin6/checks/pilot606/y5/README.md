@@ -308,9 +308,10 @@ Fixed in advance in [`analysis/analysis_y5.md`](analysis/analysis_y5.md), before
 4. After `approx1`: `submit 1000` (or `0`).
 5. The authors' pKGFN: `submit-pkgfn reduced` (60 runs, 850-2,700 core-hours), then `authors` (at least 18,600).
 
-Size (projected): year 5 for ORC's 288 runs is **913,209 core-hours** at 16 threads (high end 3,974,983); Sterling's
-~880,000 checks out (costs_y5's ORC column: 883,872 for the 8 methods × 30 seeds). About 37 days at 1,024 cores at
-once (162 at the high end). Everything ORC produces is kept.
+Size (projected): year 5 for ORC's 288 runs is **916,790 core-hours** at 16 threads (high end 3,983,142), with every
+fit on at most 1,000 rows. Sterling's ~880,000 checks out: costs_y5's ORC column gives 886,992 for the 8 methods × 30
+seeds. That is about 38 days at 1,024 cores at once (163 at the high end). With every fit exact it is 1,384,555 (57
+days). Everything ORC produces is kept.
 
 ## 9. Reviewed
 
