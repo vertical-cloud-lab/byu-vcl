@@ -1,0 +1,11 @@
+$ /tmp/venv606/bin/python /home/runner/work/byu-vcl/byu-vcl/vertical-lab/out/twin6/checks/pilot606/oracle/oracle606.py job 30 onr_cu big
+# cap 4.0 GB, limit 3600 s
+30 onr_cu GA 0 0.79174 evals 15018
+30 onr_cu GA 1 0.79177 evals 23933
+30 onr_cu GA 2 0.79177 evals 32927
+30 onr_cu GA 3 0.79177 evals 41896
+30 onr_cu climb 0 0.79177 -> 0.79177
+30 onr_cu climb 1 0.78216 -> 0.7884
+30 onr_cu climb 2 0.7191 -> 0.76112
+30 onr_cu climb 3 0.71901 -> 0.7651
+done 30 onr_cu 0.79177 cpu 62.2 refs 3.8
