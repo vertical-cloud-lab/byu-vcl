@@ -1,7 +1,7 @@
 # PR 606, five years: one campaign to day 1,826 (2027-01-01; simulated)
 
-**Status: reviewed twice; code locked at `b4b113d`; ready to start on hosted runners; ORC package written, not run**
-(2027-01-01, 05:30 UTC).
+**Status: reviewed twice; code locked at `b4b113d`; ready to start on hosted runners once Sterling has chosen on the
+MAP cut (section 10 item 9: `cut_gpbo7` failed its rule here); ORC package written, not run** (2027-01-01, 06:55 UTC).
 Sterling, 2027-01-01: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder reworks the benchmark around that. Nothing here has
 been dispatched, and no ORC job has run. Everything is simulated: a digital twin of two alloy-discovery labs, not a
 real lab. Measured numbers are marked as measured. Everything else is projected.

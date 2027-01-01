@@ -1,4 +1,4 @@
-# PR 606's five-year campaign (formerly stage 2): reviewed, ready to start, not started (2027-01-01; simulated)
+# PR 606's five-year campaign (formerly stage 2): reviewed, ready to start after one choice, not started (2027-01-01; simulated)
 
 **Nothing here has been dispatched, and the workflow file is not installed.** Two independent reviews have reported
 and their findings are fixed or listed ([`../y5/README.md`](../y5/README.md) section 9). The campaign's commit is
