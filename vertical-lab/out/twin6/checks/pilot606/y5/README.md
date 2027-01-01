@@ -171,12 +171,15 @@ approx1 would almost surely fail even for a harmless cap, and a fail sends every
 1. **32 pairs for each planner** (seeds 0 to 31, the campaign's own): at least a 91 % chance of passing if the cap is
    harmless, at sd up to 0.029. This takes 192 runs, about 1,340 CPU-hours on hosted runners (2,800 at the high end),
    mostly `bofn7`'s year 1.
-2. **A check at year 5's sizes, on the models themselves.** On saved states at 1,500, 2,500 and 4,500 rows (ORC's
-   timing test grows them, and every ORC run saves its models every 30 days), fit exact and capped on the same data,
-   and ask whether the capped model's pick is the exact model's pick, or within the exact model's top 1 %, and how
-   much acquisition value it loses. There is no campaign noise, so about 10 states per size and planner settle it,
-   at the sizes where the cap matters. Then repeat it on a few seeds' real states at each readout (days 730 and
-   1,096) as an audit while the campaign runs.
+2. **A check at year 5's sizes, on the models themselves.** On real saved states at 1,500, 2,500 and 4,500 rows,
+   fit exact and capped on the same data, and ask two things: is the capped model's pick the exact model's pick, or
+   within the exact model's top 1 %? How much acquisition value does it lose? There is no campaign noise, so about 10
+   states per size and planner settle it, at the sizes where the cap matters.
+   - **Real states only.** The profiler's grown states can't be used: their added rows are the model's own mean plus
+     noise, too smooth by construction to show a subset missing fine structure.
+   - **So it runs as an audit while the campaign goes on.** Every run saves its models every 30 days, and seeds 0-1
+     keep whole states at days 730 and 1,096. It catches a problem at the size where it appears. If it fails, the
+     methods affected are re-run exactly from their last passing state, or labeled, as Sterling decides.
 3. **Three outcomes, not two:**
    - *pass*: `fit_max=1000`;
    - *harm*: the interval lies wholly beyond −0.02, or the size check fails: `fit_max=0`;
@@ -184,8 +187,8 @@ approx1 would almost surely fail even for a harmless cap, and a fail sends every
 
 **Done on 2027-01-01:** point 1 (approx1 is now 32 pairs for each planner, seeds 0 to 31, 192 runs; the first set
 grows from 152 to 272 runs) and point 3 (`approx_y5.py` reports pass, harm, inconclusive or incomplete, exit 0 to 3,
-and only harm sends the runs to exact fits). Point 2, the model-level check, is not yet written: section 10 asks
-Sterling whether `fit_max=1000` should wait for it.
+and only harm sends the runs to exact fits). Point 2, the model-level audit, is specified above but not yet
+written; it is first needed at about 1,500 rows (around day 650-750), so it can follow the first set (section 10).
 
 **The gate.** Until `approx1` is read, no run may fit on more than 1,000 rows. So every automated model-based run
 stops and saves at the first day's boundary at which one of its models has 900 rows (`pilot606.py gate_rows=900`),
@@ -318,8 +321,8 @@ redone; its findings and what was done about each will be listed here.
 ## 10. For Sterling to decide
 
 1. **The approximation past 1,000 rows.** Recommended: `fit_max=1000` if `approx1` passes (now 32 pairs for each
-   planner, section 4) **and** the model-level check at 1,500-4,500 rows agrees (to be written; it can run on ORC's
-   timing states before the first runs reach the gate, about day 470). If `approx1` shows harm, exact fits on ORC, with
+   planner, section 4), with the model-level audit at 1,500-4,500 rows (to be written) run on real saved states at each
+   readout, the methods re-run exactly from their last passing state if it fails. If `approx1` shows harm, exact fits on ORC, with
    the network planners compared at year 3. If it is inconclusive, add pairs (seeds 32-47) rather than fall back.
 2. **The network planners' reach.** Recommended: aim for year 5, with a closing date set now, and compare at the
    latest year every run reached by then.

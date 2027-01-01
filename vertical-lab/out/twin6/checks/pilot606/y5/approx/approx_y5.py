@@ -22,7 +22,7 @@ exact) in **B at day 365** (the true utility of the best new aluminum alloy test
 below -0.02); ``inconclusive`` (anything else, including wholly above +0.02, which is not harm but is not equivalence
 either); ``incomplete`` if a run is missing or failed (rerun it; not a fail). R at day 365 (part 2's recommendation,
 true utility) and B at days 240 and 300 are reported beside it, not tested. Overall: ``pass`` if every planner passes
-(the dispatch's ``fit_max`` becomes ``1000``, given the model-level check also passes); ``harm`` if any planner shows
+(the dispatch's ``fit_max`` becomes ``1000``, with the model-level audit of y5/README.md section 4 at each readout); ``harm`` if any planner shows
 harm (``0``: every gated run carries on exact); otherwise ``inconclusive`` or ``incomplete``, which Sterling decides
 (more pairs, the model-level check), not an automatic fall-back to exact fits. Exit 0, 1, 2 and 3 respectively.
 
@@ -128,7 +128,7 @@ def overall(outs):
     return "inconclusive"
 
 
-ACTION = {"pass": "passed: resume with tuning fit_max=1000 (once the model-level check at 1,500-4,500 rows passes too)",
+ACTION = {"pass": "passed: resume with tuning fit_max=1000 (the model-level audit then runs at each readout)",
           "harm": "harm: resume with tuning fit_max=0 (exact fits throughout)",
           "inconclusive": "inconclusive: Sterling decides (more pairs, or the model-level check); not an automatic "
                           "fall-back to exact fits",
