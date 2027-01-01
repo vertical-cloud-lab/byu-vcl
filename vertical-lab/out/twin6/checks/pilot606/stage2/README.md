@@ -1,7 +1,10 @@
-# PR 606's five-year campaign (formerly stage 2): not started, under review (2027-01-01; simulated)
+# PR 606's five-year campaign (formerly stage 2): reviewed, ready to start, not started (2027-01-01; simulated)
 
-**Nothing here has been dispatched, and the workflow file is not installed.** Not yet to be started: the heavy checks (`ci/checks606.yml`) and the independent review are still to report, and the commit the campaign is locked to comes after the review's fixes ([`../y5/README.md`](../y5/README.md), status table). On 2027-01-01 Sterling chose the full
-version over five years: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder now runs
+**Nothing here has been dispatched, and the workflow file is not installed.** Two independent reviews have reported
+and their findings are fixed or listed ([`../y5/README.md`](../y5/README.md) section 9). The campaign's commit is
+`b4b113d67585b5ee442b91f389791d5ee65641d3` (`b4b113d`); later commits change documents only. The heavy checks
+(`ci/checks606.yml`) run at that commit first (step 2 below). On 2027-01-01 Sterling chose the full version over five
+years: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder now runs
 that campaign on GitHub-hosted runners, and [`../y5/`](../y5/) holds the rest: profiles, speedups, the projection of
 CPU and wall time, the measures, the approximation's check and the ORC package. Everything here is simulated.
 
@@ -81,31 +84,38 @@ approx1's while the dispatch says `gate` or `0` is stop rule 9.
 
 ## How to run it
 
-1. **Install** `ci/stage2_606.yml` as `.github/workflows/stage2_606.yml`.
-2. **Selftest.** Inputs: `groups=selftest`, `chain=4`, `release` empty,
-   `tuning="hours=0.02 max_parallel=40 tests=0"`, the rest default. About half an hour. Its two 20-day runs stop after
-   about a minute and are carried on by the chain's next dispatches, so the restores, the ledger and
+1. **Install** `ci/stage2_606.yml` as `.github/workflows/stage2_606.yml`, and `ci/checks606.yml` as
+   `.github/workflows/checks606.yml`, on `main`.
+2. **The heavy checks** at the campaign's commit, `b4b113d67585b5ee442b91f389791d5ee65641d3`: dispatch `checks606.yml` with
+   `branch` set to it and `checks=selftest`, then with `checks` empty, and read `checks606-summary`
+   ([`../y5/README.md`](../y5/README.md) section 8). This step can run alongside step 3; step 4 waits for it.
+3. **Selftest.** Inputs: `branch` as given, `groups=selftest`, `chain=4`, `release` empty,
+   `runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3"`, `tuning="hours=0.02 max_parallel=40 tests=0"`, the rest
+   default. About half an hour. Its two 20-day runs stop after about a minute and are carried on by the chain's next
+   dispatches, so the restores, the ledger and
    `gh workflow run` are tried before the campaign needs them. The last summary should show 2 finished runs, and the
    last dispatch should plan nothing and start nothing.
-3. **The first set.** Inputs: `branch` as given, `version=full`, `groups=wave1,approx1`, `resume_run_id` empty,
-   `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`, `runs` empty,
-   `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`. 272 runs in 136 jobs, one dispatch of about 5 hours,
-   with the tests job.
-4. **Read the verdict** (the dispatch summary, and `verdict.md` in its `stage2-ledger` artifact). If a stop rule
+4. **The first set.** Inputs: `branch` as given, `version=full`, `groups=wave1,approx1`, `resume_run_id` empty,
+   `chain=0`, `pin=off`, `fast=1` (`fast=0` if a speed-cut check of step 2 failed), `release=y5-606-data`,
+   `runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`. 272 runs
+   in 136 jobs, one dispatch of about 5 hours, with the tests job. The ledger keeps the commit for every later
+   dispatch, so later dispatches leave `runs` empty unless they move it after a fix.
+5. **Read the verdict** (the dispatch summary, and `verdict.md` in its `stage2-ledger` artifact). If a stop rule
    holds, fix the fault, then dispatch the same groups again with `runs="fresh=NAME,... commit=SHA"` (or
    `fresh=failed`): the affected runs restart from day 0 on the fixed commit. A finding read and accepted is
    acknowledged with `runs=ack=NAME,...` instead.
-5. **Everything else on hosted runners.** Inputs: `groups` empty (every hosted group), `resume_run_id` = the first
+6. **Everything else on hosted runners.** Inputs: `groups` empty (every hosted group), `resume_run_id` = the first
    set's dispatch, `chain=60`, the same `version`, `pin`, `fast` and `release`,
    `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`. Each dispatch starts the next until nothing is left, a
    dispatch moves nothing on, or a stop rule holds. A chain of 60 runs about two weeks; a person restarts it with
    `resume_run_id` when it ends with runs left.
-6. **Read approx1** when its 192 runs have finished (within the first few dispatches; `bofn7`'s year 1 takes about
+7. **Read approx1** when its 192 runs have finished (within the first few dispatches; `bofn7`'s year 1 takes about
    5 links):
    `python out/twin6/checks/pilot606/y5/approx/approx_y5.py collected_*.json` on the `stage2rec-*` artifacts of the
-   dispatches that finished them. Then resume as in step 5 with `fit_max=1000` (passed) or `fit_max=0` (not passed)
-   in `tuning`, which releases the runs held at the gate.
-7. **ORC** ([`../y5/orc/`](../y5/orc/)), with Sterling's approval code: the timing test first, then the `orc` group
+   dispatches that finished them. Then resume as in step 6 with `fit_max=1000` (passed) or `fit_max=0` (harm) in
+   `tuning`, which releases the runs held at the gate. If it is inconclusive or incomplete, the runs stay held while
+   Sterling decides (more pairs, seeds 32-47, is the recommendation).
+8. **ORC** ([`../y5/orc/`](../y5/orc/)), with Sterling's approval code: the timing test first, then the `orc` group
    (`python $S2/jobs_s2.py orc` lists its runs and arguments, under the same `S2_FIT_MAX`).
 
 Every dispatch of a campaign must name the same version and pin. The ledger refuses another version, and
@@ -193,16 +203,16 @@ snapshots (61 of them) with the rows, and a kept state is 7 to 15 MB in year 1 (
 | conventional lab, seeds 0-1 (40, with the kept states) | 60 to 120 MB | 2.5 to 5 GB |
 | automated lab, hosted methods, seeds 2+ (204) | 8 MB (`random_filtered` 40 to 130 MB with its models) | 3 to 8 GB |
 | automated lab, seeds 0-1 (40, with the kept states) | 150 to 500 MB | 6 to 20 GB |
-| `approx1` (72 one-year runs) | 25 to 40 MB | 2 to 3 GB |
-| **Hosted total** | | **about 20 to 45 GB** |
+| `approx1` (192 one-year runs) | 25 to 40 MB | 5 to 8 GB |
+| **Hosted total** | | **about 20 to 50 GB** |
 | ORC (268, not kept here; [`../y5/orc/`](../y5/orc/)) | 0.2 to 0.5 GB (decision logs and model snapshots at up to 5,000 rows) | 50 to 130 GB |
 
 The artifacts last 90 days; the release keeps finished runs for good, in tar files under 2 GB each.
 
 ## The first set, and the stop rules
 
-**What it is.** The first dispatch (step 3): the first wave (seeds 0 and 1 of every method in both labs and of the
-screen cases, 80 runs) and the approximation's check (72 one-year runs). Its first link takes every conventional run
+**What it is.** The first dispatch (step 4): the first wave (seeds 0 and 1 of every method in both labs and of the
+screen cases, 80 runs) and the approximation's check (192 one-year runs). Its first link takes every conventional run
 and every automated run without a model well into its first year or past it, and every automated model-based run to
 between day 250 and day 365, past where stage 0's faults showed up. These runs are part of the campaign, not extra:
 the stopped ones carry on in the main chain.

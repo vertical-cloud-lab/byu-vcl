@@ -1,6 +1,7 @@
 # PR 606, five years: one campaign to day 1,826 (2027-01-01; simulated)
 
-**Status: reviewed, ready to start on hosted runners; ORC package written, not run** (2027-01-01, 04:10 UTC).
+**Status: reviewed twice; code locked at `b4b113d`; ready to start on hosted runners; ORC package written, not run**
+(2027-01-01, 05:30 UTC).
 Sterling, 2027-01-01: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder reworks the benchmark around that. Nothing here has
 been dispatched, and no ORC job has run. Everything is simulated: a digital twin of two alloy-discovery labs, not a
 real lab. Measured numbers are marked as measured. Everything else is projected.
@@ -17,7 +18,7 @@ table below says what each part is now. A part is called done only once its file
 | 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`, uncapped network nodes); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of the cuts **not yet run** (checks606 `cut_gpbo7`, `cut_gpbo7_score`, `cut_gpbo7_cal`); `approx1` (the approximation's check) designed and revised after the review (32 pairs, `fit_max=100`, one-sided), not run; costs projected with the lab's own protocol fits, measured only in year 1 and in single fits |
 | 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | committed; the oracles for seeds 8 to 31 computed and committed (`../oracle/oracle606.md`: no run beats its seed's oracle) |
 | 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | the screen cases are in the job list (committed); the authors' pKGFN for ORC: their code copied (`msnt/SOURCES.md`) and its 60 runs packaged (`orc/pkgfn_msnt.sbatch`), **not run** |
-| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review done, 10 findings, each fixed or listed (section 9) |
+| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review done, 10 findings, each fixed or listed, then a second review of the fixes, 7 findings, each fixed or listed (section 9); the campaign's commit is `b4b113d` (section 8) |
 
 ## 1. One campaign, with readouts from the same runs
 
@@ -295,19 +296,39 @@ Fixed in advance in [`analysis/analysis_y5.md`](analysis/analysis_y5.md), before
 
 ## 8. Ready to start
 
+**The campaign's commit is `b4b113d67585b5ee442b91f389791d5ee65641d3`** (`b4b113d`), the one after both reviews'
+fixes. Its code is that of `05ba6e6`, where the last tests ran; it adds only the workflow's comments and the test
+records. Every later commit on this branch changes documents only; to check, this prints nothing from the
+repository's root: `git diff --stat b4b113d HEAD -- vertical-lab ':!*.md'`. Every job below runs that commit: checks606 takes it as
+`branch`, and the campaign's first dispatch takes it as `runs="commit=..."`, which the ledger keeps for every later
+dispatch (the stage 2 workflow's `branch` input must name a branch).
+
 **On GitHub-hosted runners, now** ([`../stage2/README.md`](../stage2/README.md), "How to run it"):
 
-1. Install `ci/stage2_606.yml` as `.github/workflows/stage2_606.yml`.
-2. Selftest: `groups=selftest`, `chain=4`, `release` empty, `tuning="hours=0.02 max_parallel=40 tests=0"`.
-3. First set: `version=full`, `groups=wave1,approx1`, `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`,
-   `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"` (272 runs in 136 jobs).
-4. Read its verdict, then everything else on hosted: `groups` empty, `resume_run_id` = the first set's dispatch,
-   `chain=60`, `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`.
-5. When `approx1` has finished, read it (`approx/approx_y5.py`) and resume with `fit_max=1000` or `fit_max=0`.
+1. Install `ci/checks606.yml` and `ci/stage2_606.yml` as `.github/workflows/checks606.yml` and
+   `.github/workflows/stage2_606.yml` on `main` (a person's commit: the Claude app can't write there).
+2. The heavy checks, at the campaign's commit:
+   `gh workflow run checks606.yml -f branch=b4b113d67585b5ee442b91f389791d5ee65641d3 -f checks=selftest` (about 10 minutes), then
+   `gh workflow run checks606.yml -f branch=b4b113d67585b5ee442b91f389791d5ee65641d3` (every check but the oracles, which are done; about
+   8 hours end to end, `state` then `prof4500` being the longest path). Read `checks606-summary`. A check that fails
+   is run again alone (`-f checks=NAME`).
+3. Selftest of the campaign's workflow (it can run alongside step 2): `branch=claude/issue-605-20261225-1556`,
+   `groups=selftest`, `chain=4`, `release` empty, `runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3"`,
+   `tuning="hours=0.02 max_parallel=40 tests=0"`. With `gh` (`branch` and `release` are the defaults):
+   `gh workflow run stage2_606.yml -f groups=selftest -f chain=4 -f runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3" -f tuning="hours=0.02 max_parallel=40 tests=0"`
+4. First set, once step 2's checks have been read: `branch=claude/issue-605-20261225-1556`, `version=full`,
+   `groups=wave1,approx1`, `chain=0`, `pin=off`, `fast=1`, `release=y5-606-data`,
+   `runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3"`, `tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"` (272 runs in
+   136 jobs). If a speed-cut check failed, dispatch with `fast=0` instead. With `gh`:
+   `gh workflow run stage2_606.yml -f version=full -f groups=wave1,approx1 -f chain=0 -f pin=off -f fast=1 -f release=y5-606-data -f runs="commit=b4b113d67585b5ee442b91f389791d5ee65641d3" -f tuning="hours=4.5 max_parallel=40 tests=1 fit_max=gate"`
+5. Read its verdict, then everything else on hosted: `groups` empty, `resume_run_id` = the first set's dispatch,
+   `chain=60`, `runs` empty (the ledger has the commit), `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`.
+6. When `approx1` has finished, read it (`approx/approx_y5.py`) and resume with `fit_max=1000` (passed) or
+   `fit_max=0` (harm). If it is inconclusive or incomplete, the runs stay held while Sterling decides.
 
 **On ORC, with Sterling's approval code** ([`orc/README.md`](orc/README.md) section 2, commands in order):
 
-1. `orc606.sh limits` (read-only), then `setup <campaign commit>`.
+1. `orc606.sh limits` (read-only), then `setup b4b113d67585b5ee442b91f389791d5ee65641d3`.
 2. The timing test (under 7,200 core-hours at its high end): float64 kernels on 16 Zen 3 cores at 1, 4, 8 and 16
    threads and on a GPU; each model-based method's day-365 state carried on for 20 simulated days at 1, 4, 8 and 16
    threads; profiles at 1,500, 2,500 and 4,500 rows. `decide` then sets each method's threads by the rule written
@@ -372,9 +393,13 @@ the projection (recomputed with no mismatch), prune606's random state, the pin a
 
 Checked after these fixes: prune606 14 passed; stage2 12; `test_no_truth.py` with the five-year switches, with
 fitcap606, node_cap606, fast606 and prune606, 47 passed and 7 slow arms skipped as by default; `approx_y5.py
-selftest` ok; the pin's legs on real links as before ([`checks/local/pin/`](checks/local/pin/)).
+selftest` ok; the pin's legs on real links as before ([`checks/local/pin/`](checks/local/pin/)); and the slow
+truth-leak tests, in which each of the 9 model arms makes a model decision through the five-year code (fast606 with
+MAP lists, prune606, fitcap606 at a cap that engages, uncapped nodes) and reads no truth: 9 passed
+([`checks/local/notruth_slow/`](checks/local/notruth_slow/)).
 
-**The campaign's commit** is the one after these fixes. Section 8 and the PR thread give it, with the dispatch inputs.
+**The campaign's commit** is `b4b113d`, the one after both reviews' fixes. Section 8 gives it in full, with the
+dispatch inputs.
 
 ## 10. For Sterling to decide
 
