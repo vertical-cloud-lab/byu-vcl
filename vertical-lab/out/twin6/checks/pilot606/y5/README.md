@@ -16,8 +16,8 @@ table below says what each part is now. A part is called done only once its file
 | 1. One campaign to day 1,826 | [`../stage2/`](../stage2/) (job list, workflow, ledger), this file section 1 | job list and workflow committed; horizon check 1 of 4 committed (automated `gpbo7` s0, identical); the other 3 are jobs of [`../../../../../ci/checks606.yml`](../../../../../ci/checks606.yml), not yet run |
 | 2. Five years in the automated lab: profiles, speed cuts, the approximation | [`prof/`](prof/), [`checks/`](checks/), [`approx/`](approx/), [`cost/`](cost/), `twin/opt/fast606.py`, `prune606.py`, `fitcap606.py` | code and unit tests committed (the MAP cut, prune606, `fit_max`); profiles committed at 500 and 1,500 rows, **not yet at 2,500 and 4,500** (checks606 `prof2500`, `prof4500`); the full-year checks of both cuts **not yet run** (checks606 `cut_gpbo7`, `cut_gpbo7_cal`; the earlier session's `gpbo7` result was reported in its comment but never committed); `approx1` (the approximation's check) designed, not run; costs projected, not measured past year 1 |
 | 3. What to measure over five years | [`analysis/analysis_y5.md`](analysis/analysis_y5.md) | committed; the oracles for seeds 8 to 31, needed before any scoring, **not yet computed** (checks606 `oracle`) |
-| 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | the screen cases are in the job list (committed); the authors' pKGFN package for ORC **not written** when this was first drafted (in progress) |
-| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/`](orc/) | hosted workflow and dispatch inputs committed, **not reviewed**; ORC package **not written** when this was first drafted (in progress); independent review **not reported** (in progress) |
+| 4. The screen right and wrong; the authors' pKGFN | section 7; [`orc/`](orc/) | the screen cases are in the job list (committed); the authors' pKGFN for ORC: their code copied (`msnt/SOURCES.md`) and its 60 runs packaged (`orc/pkgfn_msnt.sbatch`, committed 2027-01-01), **not run** |
+| 5. Ready to start: hosted runs, ORC package | [`../stage2/README.md`](../stage2/README.md), [`orc/README.md`](orc/README.md) | hosted workflow and dispatch inputs committed; ORC package committed 2027-01-01 (scripts, timing test, threads rule, sizing; `submit` tested against a fake Slurm), **not run**; independent review **in progress** (section 9) |
 
 ## 1. One campaign, with readouts from the same runs
 
@@ -170,7 +170,10 @@ cuts). Everything else is **projected** from stage 0's CPU a day at its end, sca
 | conventional | `pkgfn3_ga` | 1 (2) | 4 (10) / 1 (3) / 1 (3) | 15 (41) / 2 (6) / 1 (6) | 56 (204) / 6 (27) / 3 (24) |
 
 Hosted: one core, 4.5-hour links of a chain. ORC CPU: 16 threads. ORC GPU: one GPU in double precision. The last two
-assume speedups (16 threads 7 to 10 times one, a GPU 8 to 25 times) that the ORC timing test measures first.
+assume speedups (16 threads 7 to 10 times one, a GPU 8 to 25 times) that the ORC timing test measures first. **The GPU
+column is a what-if:** no planner has a GPU path today (only the SAASBO timing study's `saas6.py` has one), so it
+assumes a port that would be its own request ([`orc/README.md`](orc/README.md) section 5 says when one would pay; an
+L40S's double precision is likely too slow for it to).
 
 **What this means:**
 
@@ -182,8 +185,8 @@ assume speedups (16 threads 7 to 10 times one, a GPU 8 to 25 times) that the ORC
 - **Automated lab, model-based: year 5 on ORC.** `gpbo7`, `gpbo7_ei` and `gpbo7_score`: 1 to 3 days on a 16-thread
   node (up to 10 at the high end). `gpbo7_cal`: about 6 days (up to 15). `saasbo7`: about 12 days (up to 50).
 - **The network planners (`bofn7`, `bofn7_noreuse`, `pkgfn3_ga`) aim for year 5, with year 3 as the least.** Year 3
-  on a 16-thread node: 3 to 5 days (up to 12). Year 5: 12 to 22 days (up to 65; `pkgfn3_ga` up to 130). A GPU might
-  halve that. So comparisons that include them are made at the latest year that all their runs reached by the closing
+  on a 16-thread node: 3 to 5 days (up to 12). Year 5: 12 to 22 days (up to 65; `pkgfn3_ga` up to 130). A GPU
+  might halve that, if a port were made and the timing test showed it paid. So comparisons that include them are made at the latest year that all their runs reached by the closing
   date (the analysis plan's fallback to day 1,096).
 - **Seeds 0 and 1 of the automated model-based methods** (the first wave) start on hosted runners and carry on there
   until the gate. After the gate, they and the other seeds go to ORC.
@@ -233,9 +236,21 @@ Fixed in advance in [`analysis/analysis_y5.md`](analysis/analysis_y5.md), before
    `chain=60`, `tuning="hours=4.5 max_parallel=40 tests=0 fit_max=gate"`.
 5. When `approx1` has finished, read it (`approx/approx_y5.py`) and resume with `fit_max=1000` or `fit_max=0`.
 
-**On ORC, with Sterling's approval code** ([`orc/`](orc/)): the timing test first (CPU at 1, 8 and 16 threads, and
-a GPU, at 1,500 to 4,500 rows), then the `orc` group, whose jobs save and resume from checkpoints. Everything ORC
-produces is kept.
+**On ORC, with Sterling's approval code** ([`orc/README.md`](orc/README.md) section 2, commands in order):
+
+1. `orc606.sh limits` (read-only), then `setup <campaign commit>`.
+2. The timing test (under 7,200 core-hours at its high end): float64 kernels on 16 Zen 3 cores at 1, 4, 8 and 16
+   threads and on a GPU; each model-based method's day-365 state carried on for 20 simulated days at 1, 4, 8 and 16
+   threads; profiles at 1,500, 2,500 and 4,500 rows. `decide` then sets each method's threads by the rule written
+   before it runs.
+3. `submit gate`: the `orc` group's 268 runs from day 0 (70 h links under ORC's 3-day limit, saved every hour,
+   resumed from the save), which stop at the gate; the first wave's 20 tails join them from their gate checkpoints.
+4. After `approx1`: `submit 1000` (or `0`).
+5. The authors' pKGFN: `submit-pkgfn reduced` (60 runs, 850-2,700 core-hours), then `authors` (at least 18,600).
+
+Size (projected): year 5 for ORC's 288 runs is **913,209 core-hours** at 16 threads (high end 3,974,983); Sterling's
+~880,000 checks out (costs_y5's ORC column: 883,872 for the 8 methods × 30 seeds). About 37 days at 1,024 cores at
+once (162 at the high end). Everything ORC produces is kept.
 
 ## 9. Reviewed
 
@@ -249,11 +264,16 @@ redone; its findings and what was done about each will be listed here.
    on ORC, with the network planners compared at year 3.
 2. **The network planners' reach.** Recommended: aim for year 5, with a closing date set now, and compare at the
    latest year every run reached by then.
-3. **GPUs on ORC.** Recommended: run the timing test on a GPU node too, and move the network planners there if it is
-   at least twice as fast as 16 threads.
+3. **GPUs on ORC.** Recommended: run the timing test's kernels on an L40S (and an A100 if ORC has one), and propose
+   a port of the network planners' GP algebra, as a separate request, only if a GPU runs float64 Cholesky, solve and
+   products at 2,500 rows or more at least 3 times as fast as 16 threads ([`orc/README.md`](orc/README.md) section
+   5). No planner has a GPU path today.
 4. **48 seeds for `bofn7` and `gpbo7` in the automated lab**, or stay at 32. Recommended: 48, if ORC time allows after
    the timing test.
-5. The analysis plan's own items (caps' valve, T95 margins, `expert` once it runs out of moves, the closing date):
+5. **The authors' pKGFN's search effort.** Recommended: `reduced` for all 60 runs first (PR 656's setting, directly
+   comparable, 850-2,700 core-hours), then the authors' own effort for all 60 (at least 18,600 core-hours, 2% of the
+   twin's ORC campaign) ([`orc/README.md`](orc/README.md) section 6).
+6. The analysis plan's own items (caps' valve, T95 margins, `expert` once it runs out of moves, the closing date):
    [`analysis/analysis_y5.md`](analysis/analysis_y5.md) section 9, each with a recommendation.
 
 ## Files
@@ -261,11 +281,14 @@ redone; its findings and what was done about each will be listed here.
 - `README.md` (this file).
 - `analysis/`: what to measure, caps, seeds and power (`analysis_y5.md`, `history_y5.*`, `seeds_y5.*`).
 - `approx/approx_y5.py`: reads `approx1`.
-- `checks/`: the full-year checks of the speed cuts.
+- `checks/`: `checks606.py`, the heavy checks' driver (the full-year cut pairs, the remaining horizon checks, the
+  profiles at 2,500 and 4,500 rows, the oracles for seeds 8 to 31), run one check per hosted job by
+  `ci/checks606.yml`; `local/selftest/`, its self-test on this branch's runner.
 - `cost/`: `project_y5.py`, `costs_y5.json`, `costs_y5.md` (CPU and wall time by method, lab and readout).
 - `horizon/`: `horizon_y5.py` and its results.
 - `jobs_y5.py`: the five-year job list (a thin layer over `../stage2/jobs_s2.py`).
-- `orc/`: the ORC package.
+- `orc/`: the ORC package ([`orc/README.md`](orc/README.md)): `orc606.sh`, the job scripts, the timing test,
+  `orc606.py` (run list, threads rule), `orc_cost.py` and its tables.
 - `prof/`: `prof5y.py` and its results.
 - Code in `twin/opt/`: `fast606.py` (the candidate cut), `prune606.py` (leaner pruning), `fitcap606.py` (the
   approximation), each with tests in `twin/tests/`.

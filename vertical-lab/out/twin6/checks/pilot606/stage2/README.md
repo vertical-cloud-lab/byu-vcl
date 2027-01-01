@@ -1,6 +1,6 @@
-# PR 606's five-year campaign (formerly stage 2): ready, not started (2027-01-01; simulated)
+# PR 606's five-year campaign (formerly stage 2): not started, under review (2027-01-01; simulated)
 
-**Nothing here has been dispatched, and the workflow file is not installed.** On 2027-01-01 Sterling chose the full
+**Nothing here has been dispatched, and the workflow file is not installed.** Not yet to be started: the heavy checks (`ci/checks606.yml`) and the independent review are still to report, and the commit the campaign is locked to comes after the review's fixes ([`../y5/README.md`](../y5/README.md), status table). On 2027-01-01 Sterling chose the full
 version over five years: "Go beyond a year (ideally closer to 3-5) and don't restrict budget." This folder now runs
 that campaign on GitHub-hosted runners, and [`../y5/`](../y5/) holds the rest: profiles, speedups, the projection of
 CPU and wall time, the measures, the approximation's check and the ORC package. Everything here is simulated.
