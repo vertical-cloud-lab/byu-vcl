@@ -32,7 +32,8 @@ a 0.4 mm left nozzle, and waited for a person until the cutoff it had stated in 
 | 11:32:34 | HMS: two maintenance reminders (lubricate the threaded rods; clean and lubricate the linear rails and rods) |
 | 11:34:09 | Frame and verdict posted at the top of the tracking comment |
 | 11:35–11:41 | Sliced for the left nozzle at 0.4 mm and exported |
-| 11:43–13:15 | Thread polled every 30 s, with a Device-page frame every 6 min |
+| 11:43–13:15 | Thread polled every 30 s, with a Device-page frame every 5–6 min: no reply, and the plate, nozzle labels and job panel unchanged |
+| 13:15:45 | Signed out of the Bambu account; Studio closed, its config and the raw recording deleted |
 
 ## What was new
 
@@ -51,7 +52,7 @@ a 0.4 mm left nozzle, and waited for a person until the cutoff it had stated in 
   0.4 mm *Standard*, Studio made the right nozzle the one in use. Clicking *Left Nozzle* in the toggle fixed that and
   switched the process preset to `0.20mm Standard @BBL H2D`.
 - **The first slice asked to sync the nozzles and AMS from the printer** (*Sync now* / *Later*). *Later* keeps the
-  0.4 mm setting; *Sync now* would have set 0.6 mm. A one-time *First Guide* prompt (a tutorial video) followed: *No*.
+  0.4 mm setting; *Sync now* would have read in the printer's 0.6 mm nozzles. A one-time *First Guide* prompt (a tutorial video) followed: *No*.
 - **Reading the slice:** in single-diameter mode, `slice_info.config` lists `nozzle_diameters` as `0.4,0.4`. The
   filament still maps to one nozzle (`filament_maps` 1, `first_extruder` 0), and the start G-code names only the left
   one: `T1001`, then `M104 S220 T1` (Studio's left nozzle is physical extruder 1 under `physical_extruder_map` 1,0).

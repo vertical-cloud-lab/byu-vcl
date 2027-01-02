@@ -55,15 +55,18 @@
   "posted_utc": "2027-01-02T11:34:09Z",
   "during_wait": [
    "frames/20270102T121117Z_h2d_camera.jpg",
-   "frames/20270102T123859Z_h2d_camera.jpg"
+   "frames/20270102T123859Z_h2d_camera.jpg",
+   "frames/20270102T131051Z_h2d_camera.jpg"
   ],
-  "cadence": "a Device-page frame every 6 min from 11:44 UTC; plate-region MAE against the 11:44 baseline stayed 6.8-7.1/255, nozzle labels and job panel identical"
+  "cadence": "a Device-page frame every 5-6 min from 11:44 to 13:11 UTC (16 frames); plate-region MAE against the 11:44 baseline stayed 6.8-7.1/255, nozzle labels and job panel identical throughout"
  },
  "slice": "sliced/gcode_check.json",
  "wait": {
   "polled": "thread every 30 s from 11:43 UTC",
   "cutoff_utc": "13:15",
-  "replies": []
+  "replies": [],
+  "ended_utc": "13:15:07",
+  "outcome": "cutoff reached with no reply; nothing sent"
  },
  "timeline_utc": [
   [
@@ -113,7 +116,27 @@
   [
    "12:12",
    "GitHub token re-minted"
+  ],
+  [
+   "12:41:18",
+   "heartbeat in the tracking comment (over REST after the re-mint)"
+  ],
+  [
+   "13:05",
+   "GitHub token re-minted"
+  ],
+  [
+   "13:15:07",
+   "cutoff reached, no reply"
+  ],
+  [
+   "13:15:45",
+   "signed out of the Bambu account"
+  ],
+  [
+   "13:16",
+   "Studio closed; its config, slice cache and the raw recording deleted"
   ]
  ],
- "recording": "not published (nothing printed); raw segments include the login and are deleted at the end"
+ "recording": "not published (nothing printed); the raw segments (3.3 GB, including the login) were deleted at 13:16 UTC"
 }
