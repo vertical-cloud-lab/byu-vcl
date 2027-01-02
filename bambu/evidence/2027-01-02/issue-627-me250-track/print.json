@@ -1,0 +1,119 @@
+{
+ "issue": "https://github.com/vertical-cloud-lab/byu-vcl/issues/627",
+ "tracking_comment": "https://github.com/vertical-cloud-lab/byu-vcl/issues/627#issuecomment-8305697430",
+ "run": "https://github.com/vertical-cloud-lab/byu-vcl/actions/runs/53281240196",
+ "printer": "BYU VCL H2D - Théoden",
+ "source": {
+  "branch": "me250-bond-energy-track",
+  "commit": "6e2b9de",
+  "path": "hardware/me250-bond-energy-track/energy_well_track_gate.stl",
+  "stl_sha256": "e51401f400a3c74529cb8e18e51b6a875a041a25532254b39349e2cb7319de84"
+ },
+ "requested": {
+  "nozzle": "left, 0.4 mm",
+  "filament": "one PLA already loaded, at least 180 g, no color changes",
+  "process": "0.20 mm Standard, 2 walls, 12% infill, no supports, no scaling",
+  "when": "Sat 2027-01-02 only if it finishes that day; not Sunday; otherwise Monday or after"
+ },
+ "studio": "Bambu Studio 02.09.02.65 (02.08.02.61's AppImage is no longer on GitHub)",
+ "sent": false,
+ "why_not_sent": "Both nozzles read 0.6 mm (left Standard, right High Flow) on Studio's Device page. CLAUDE.md: every nozzle a print uses must be 0.2 or 0.4 mm; otherwise don't send, don't re-slice for the installed nozzle, and wait for a person to swap it.",
+ "checks": {
+  "state": "idle; last job pen_holder 100%, layer 339/339, Finished",
+  "temperatures_C": {
+   "left_nozzle": 28,
+   "right_nozzle": 26,
+   "bed": 25,
+   "chamber": 26,
+   "targets": 0
+  },
+  "nozzles": {
+   "left": "0.6 mm Standard",
+   "right": "0.6 mm High Flow (UHF)"
+  },
+  "hms": [
+   "Threaded rods need lubrication now.",
+   "Please clean and lubricate the X-axis linear rail, YZ-axis linear rods, and the extruder lift linear rail."
+  ],
+  "ams": {
+   "left_AMS_2_Pro": [
+    "A1 empty",
+    "A2 PLA",
+    "A3 PETG",
+    "A4 PLA (blue)"
+   ],
+   "right_AMS_HT": [
+    "A empty",
+    "external spool TPU"
+   ],
+   "grams_left": "not shown"
+  },
+  "plate": "empty in every frame, mean luma 109-110/255; the white outline is printed on the plate (same as 2026-11-19's empty plate)"
+ },
+ "frames": {
+  "first": "20270102T113103Z_h2d_camera_studio.jpg",
+  "posted_utc": "2027-01-02T11:34:09Z",
+  "during_wait": [
+   "frames/20270102T121117Z_h2d_camera.jpg",
+   "frames/20270102T123859Z_h2d_camera.jpg"
+  ],
+  "cadence": "a Device-page frame every 6 min from 11:44 UTC; plate-region MAE against the 11:44 baseline stayed 6.8-7.1/255, nozzle labels and job panel identical"
+ },
+ "slice": "sliced/gcode_check.json",
+ "wait": {
+  "polled": "thread every 30 s from 11:43 UTC",
+  "cutoff_utc": "13:15",
+  "replies": []
+ },
+ "timeline_utc": [
+  [
+   "09:55:32",
+   "issue opened; run waiting for approval"
+  ],
+  [
+   "11:24",
+   "run approved and started"
+  ],
+  [
+   "11:25",
+   "setup_runner.sh: AppImage download 404 (02.08.02.61 assets removed)"
+  ],
+  [
+   "11:27:18",
+   "recording started; Studio 02.09.02.65 up"
+  ],
+  [
+   "11:27:54",
+   "Log In pressed; authenticator-code dialog"
+  ],
+  [
+   "11:28:11",
+   "code confirmed; presets sync declined"
+  ],
+  [
+   "11:29:17",
+   "Device page, H2D selected"
+  ],
+  [
+   "11:31:03",
+   "first camera frame"
+  ],
+  [
+   "11:32:34",
+   "HMS list read"
+  ],
+  [
+   "11:34:09",
+   "frame and verdict posted"
+  ],
+  [
+   "11:40",
+   "sliced for a 0.4 mm left nozzle; exported"
+  ],
+  [
+   "12:12",
+   "GitHub token re-minted"
+  ]
+ ],
+ "recording": "not published (nothing printed); raw segments include the login and are deleted at the end"
+}
