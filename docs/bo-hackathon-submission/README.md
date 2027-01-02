@@ -1,9 +1,22 @@
-# BO Hackathon paper: revised submission files (v3)
+# BO Hackathon paper: revised submission files (v4)
 
 Files for the revision of "Bayesian Optimization Hackathon for Chemistry and Materials" (Digital Discovery,
-DD-ART-06-2026-000353), built on 30 December 2026 from AC-BO PR 171 at `9c09b44` plus the two patches in
-[`patches/`](patches/). Nothing here has been uploaded, submitted or published. The original June cover letter is
+DD-ART-06-2026-000353), built on 30 December 2026 and, for the manuscript files, again on 2 January 2027 (v4),
+from AC-BO PR 171 at `9c09b44` plus the two patches in [`patches/`](patches/). Nothing here has been uploaded, submitted or published. The original June cover letter is
 used, so this folder has no cover letter.
+
+## What changed in v4
+
+- **AI statement.** The clause after the Zenodo link ("; they are not complete session logs, and they do not
+  include the January 2025 summarization prompt, which is not in the hackathon repository") is cut, so the
+  sentence ends at the link and the next sentence is "The authors reviewed and edited all AI-generated
+  content...". Nothing else in the text or the figures changed. Rebuilt as `_v4`: manuscript, marked-up copy
+  (latexdiff against the same baseline, `6d2c616`) and LaTeX source zip; [patch 0032](patches/) carries the same
+  cut. The ESI files, the Zenodo folder, the data availability statement and the response letter are unchanged.
+- **Checks.** The text of each v4 PDF differs from v3 only by that clause. Pages 1 to 21 of the manuscript and 1
+  to 23 of the marked-up copy are unchanged; after that, the reference list starts a few lines higher, so its page
+  breaks move. In the zip only `main.tex` changed. The marked-up build log has the same 24 latexdiff table-markup
+  errors as a rebuild of v3 on the same machine, whose text matches the committed v3 copy.
 
 ## What changed in v3
 
@@ -22,10 +35,10 @@ used, so this folder has no cover letter.
 
 | File | Portal designation | Notes |
 | --- | --- | --- |
-| [`response/Response_to_Referees_v2.pdf`](response/Response_to_Referees_v2.pdf) | Letter to Referees | 6 pages, unchanged. Its page pointers were rechecked against the v3 manuscript: only pages 21 to 26 move, and the pointers to pages 21 and 22 (Section VII, Data availability, the AI statement) still hold. It refers to no cover letter. Source: [`response/Response_to_Referees.md`](response/Response_to_Referees.md). |
-| [`manuscript/BO_Hackathon_Manuscript_Revised_v3.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_v3.pdf) | Main Article | 26 pages, 0 unresolved references or citations. |
-| [`manuscript/BO_Hackathon_Manuscript_Revised_marked_changes_v3.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_marked_changes_v3.pdf) | Revised manuscript with changes marked | 28 pages, latexdiff against the submitted source (`6d2c616`), 0 unresolved. |
-| [`manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v3.zip`](manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v3.zip) | LaTeX source files | Unzipped into an empty folder and compiled with plain `pdflatex`/`bibtex`: 26 pages, 0 errors, 0 unresolved. Its text is that of the v3 PDF, except that one line falls at the foot of page 8 instead of the top of page 9. Needs TeX Live 2023. |
+| [`response/Response_to_Referees_v2.pdf`](response/Response_to_Referees_v2.pdf) | Letter to Referees | 6 pages, unchanged. Its page pointers were rechecked against the v4 manuscript: pages 1 to 21 are unchanged from v3, and page 22 still holds the Acknowledgements with the AI statement, so every pointer (pages 20, 21 and 22) still holds. It refers to no cover letter. Source: [`response/Response_to_Referees.md`](response/Response_to_Referees.md). |
+| [`manuscript/BO_Hackathon_Manuscript_Revised_v4.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_v4.pdf) | Main Article | 26 pages, 0 errors, 0 unresolved references or citations. |
+| [`manuscript/BO_Hackathon_Manuscript_Revised_marked_changes_v4.pdf`](manuscript/BO_Hackathon_Manuscript_Revised_marked_changes_v4.pdf) | Revised manuscript with changes marked | 28 pages, latexdiff against the submitted source (`6d2c616`), 0 unresolved. |
+| [`manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v4.zip`](manuscript/BO_Hackathon_Manuscript_Revised_LaTeX_source_v4.zip) | LaTeX source files | Unzipped into an empty folder and compiled with plain `pdflatex`/`bibtex`: 26 pages, 0 errors, 0 unresolved. Its text is that of the v4 PDF, except that one line falls at the foot of page 8 instead of the top of page 9. Needs TeX Live 2023. |
 | [`esi/ESI_AC-BO-Hackathon-2024-All-Projects_Revised.pdf`](esi/ESI_AC-BO-Hackathon-2024-All-Projects_Revised.pdf) | Electronic Supplementary Information | The project ESI, unchanged. |
 | [`esi/ESI_AI_History.pdf`](esi/ESI_AI_History.pdf) | Electronic Supplementary Information | *History of the AI prompts and posted outputs*, 41 pages (a copy of `ai-history/zenodo/ESI_AI_History.pdf`). |
 | [`esi/ESI_AI_History_Outputs.zip`](esi/ESI_AI_History_Outputs.zip) | Electronic Supplementary Information | Its companion file (HTML and JSONL), zipped. |
@@ -53,7 +66,7 @@ After publication the same filter works on
 
 ## The AI statement
 
-As in [patch 0032](patches/), in the Acknowledgements of the v3 manuscript:
+As in [patch 0032](patches/), in the Acknowledgements of the v4 manuscript:
 
 > Generative AI tools were used in preparing this article. Draft project summaries were generated from the video
 > transcripts in January 2025, as described in Section III: OpenAI's GPT-4o made first drafts of five summaries,
@@ -75,9 +88,8 @@ As in [patch 0032](patches/), in the Acknowledgements of the v3 manuscript:
 > the LaTeX source; and to check the references against Crossref. The prompts and the outputs the tools posted
 > (issue and pull request comments, commits and the Edison task files) are listed in the ESI (*History of the AI
 > prompts and posted outputs*), which also gives the record behind each model named here, and are archived on
-> Zenodo at https://doi.org/10.5281/zenodo.25774361; they are not complete session logs, and they do not include
-> the January 2025 summarization prompt, which is not in the hackathon repository. The authors reviewed and edited
-> all AI-generated content and take full responsibility for the content of this article.
+> Zenodo at https://doi.org/10.5281/zenodo.25774361. The authors reviewed and edited all AI-generated content and
+> take full responsibility for the content of this article.
 
 The record behind each model (SI Section 1.5 and Table 3; rows are those of the SI):
 
@@ -102,7 +114,7 @@ Apply on `9c09b44` (the head of PR 171) with `git am --keep-cr`:
 [`0031`](patches/0031-Response-letter-drop-the-authorship-line-from-Other-.patch) (response letter, as before)
 and [`0032`](patches/0032-AI-statement-and-data-availability-the-records-behin.patch) (AI statement, data
 availability, rebuilt `copilot-main-fixed.pdf` and `copilot-main-diff.pdf`). Both were tested on a fresh
-worktree of `9c09b44`; the result is the tree the v3 files were built from. Patches 0001 to 0030 are already in
+worktree of `9c09b44`; the result is the tree the v4 files were built from. Patches 0001 to 0030 are already in
 PR 171 at `9c09b44`.
 
 ## Checks
