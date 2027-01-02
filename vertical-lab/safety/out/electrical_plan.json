@@ -1,0 +1,405 @@
+{
+ "gear": {
+  "T1": {
+   "label": "T1 480-208Y/120 V, 112.5 kVA",
+   "rect_mm": [
+    250,
+    1114,
+    3006,
+    3717
+   ],
+   "face": "-y",
+   "volts_to_ground": "151-600",
+   "condition": 2,
+   "depth_mm": 1067,
+   "working_space_mm": [
+    250,
+    1114,
+    1939,
+    3006
+   ],
+   "what": "ventilated dry-type transformer on a 100 mm pad, about 34 x 28 x 50 in (ours, typical)",
+   "parked_or_standing_in_it": [],
+   "pivot_spots_in_it": [],
+   "approach_lanes_through_it": [],
+   "gear_in_a_powder_zone": [],
+   "aisle": false,
+   "ok": true
+  },
+  "LP-N": {
+   "label": "LP-N 208Y/120 V (2 sections)",
+   "rect_mm": [
+    1400,
+    2416,
+    3571,
+    3717
+   ],
+   "face": "-y",
+   "volts_to_ground": "0-150",
+   "condition": 1,
+   "depth_mm": 914,
+   "working_space_mm": [
+    1400,
+    2416,
+    2657,
+    3571
+   ],
+   "what": "panelboards for the docks, both Shuttles, the plant and the north row: about 60 poles",
+   "parked_or_standing_in_it": [],
+   "pivot_spots_in_it": [],
+   "approach_lanes_through_it": [],
+   "gear_in_a_powder_zone": [],
+   "aisle": false,
+   "ok": true
+  },
+  "LP-S": {
+   "label": "LP-S 208Y/120 V",
+   "rect_mm": [
+    2700,
+    3208,
+    3571,
+    3717
+   ],
+   "face": "-y",
+   "volts_to_ground": "0-150",
+   "condition": 1,
+   "depth_mm": 914,
+   "working_space_mm": [
+    2573,
+    3335,
+    2657,
+    3571
+   ],
+   "what": "panelboard for the south row: the EDM, the Instrons, the chargers, the hood, the DED",
+   "parked_or_standing_in_it": [],
+   "pivot_spots_in_it": [],
+   "approach_lanes_through_it": [],
+   "gear_in_a_powder_zone": [],
+   "aisle": false,
+   "ok": true
+  },
+  "T2": {
+   "label": "T2 480-400Y/230 V, 112.5 kVA",
+   "rect_mm": [
+    3500,
+    4364,
+    3006,
+    3717
+   ],
+   "face": "-y",
+   "volts_to_ground": "151-600",
+   "condition": 2,
+   "depth_mm": 1067,
+   "working_space_mm": [
+    3500,
+    4364,
+    1939,
+    3006
+   ],
+   "what": "for the rePowder now (about 30 kVA), the EOS and the Meltio cell later (about 110 kVA, needs.md)",
+   "parked_or_standing_in_it": [],
+   "pivot_spots_in_it": [],
+   "approach_lanes_through_it": [],
+   "gear_in_a_powder_zone": [],
+   "aisle": false,
+   "ok": true
+  },
+  "PP-4": {
+   "label": "PP-4 400Y/230 V",
+   "rect_mm": [
+    4650,
+    5158,
+    3571,
+    3717
+   ],
+   "face": "-y",
+   "volts_to_ground": "151-600",
+   "condition": 2,
+   "depth_mm": 1067,
+   "working_space_mm": [
+    4523,
+    5285,
+    2504,
+    3571
+   ],
+   "what": "panelboard for the 400 V machines",
+   "parked_or_standing_in_it": [],
+   "pivot_spots_in_it": [],
+   "approach_lanes_through_it": [],
+   "gear_in_a_powder_zone": [],
+   "aisle": false,
+   "ok": true
+  },
+  "DS-1": {
+   "label": "Shuttle 1 disconnect",
+   "rect_mm": [
+    740,
+    1060,
+    1562,
+    1702
+   ],
+   "face": "+y",
+   "volts_to_ground": "0-150",
+   "condition": 1,
+   "depth_mm": 914,
+   "working_space_mm": [
+    519,
+    1281,
+    1702,
+    2616
+   ],
+   "what": "#318's box on Shuttle 1's back, at x 900",
+   "parked_or_standing_in_it": [],
+   "pivot_spots_in_it": [],
+   "approach_lanes_through_it": [],
+   "gear_in_a_powder_zone": [],
+   "aisle": false,
+   "ok": true
+  },
+  "DS-2": {
+   "label": "Shuttle 2 disconnect",
+   "rect_mm": [
+    4370,
+    4690,
+    1562,
+    1702
+   ],
+   "face": "+y",
+   "volts_to_ground": "0-150",
+   "condition": 1,
+   "depth_mm": 914,
+   "working_space_mm": [
+    4149,
+    4911,
+    1702,
+    2616
+   ],
+   "what": "#318's box on Shuttle 2's back, at x 4530",
+   "parked_or_standing_in_it": [],
+   "pivot_spots_in_it": [],
+   "approach_lanes_through_it": [],
+   "gear_in_a_powder_zone": [],
+   "aisle": false,
+   "ok": true
+  }
+ },
+ "rules": {
+  "depth_in": {
+   "0-150": {
+    "1": 36,
+    "2": 36,
+    "3": 36
+   },
+   "151-600": {
+    "1": 36,
+    "2": 42,
+    "3": 48
+   }
+  },
+  "width_min_in": 30,
+  "height_min_in": 78,
+  "source": "NEC 2023 110.26(A)(1)-(3), (B); OSHA 1910.303(g)(1)(i)-(ii), Table S-1"
+ },
+ "disconnect_height": {
+  "drawn_mm": [
+   2390,
+   2850
+  ],
+  "handle_max_mm": 2000,
+  "proposed_handle_mm": 1500,
+  "source": "setup_lab.utilities (round 14): z_end 2650, the box z_end - 260 to z_end + 200; NEC 2023 404.8(A)"
+ },
+ "gfci": {
+  "G-charg": {
+   "label": "chargers' box",
+   "at_mm": [
+    -900.0,
+    -6778.0
+   ],
+   "note": "the chargers' junction box: 1.4 m from the hood's shower",
+   "to_water_mm": {
+    "shower, fume hood": 1447,
+    "shower, ICP-MS": 11959,
+    "chiller (ThermoFlex 900)": 8674
+   },
+   "within_6ft": [
+    "shower, fume hood"
+   ]
+  },
+  "G-hood": {
+   "label": "hood's box",
+   "at_mm": [
+    900.0,
+    -6778.0
+   ],
+   "note": "the fume hood's junction box: 0.7 m from its shower",
+   "to_water_mm": {
+    "shower, fume hood": 689,
+    "shower, ICP-MS": 10167,
+    "chiller (ThermoFlex 900)": 8289
+   },
+   "within_6ft": [
+    "shower, fume hood"
+   ]
+  },
+  "G-edm": {
+   "label": "EDM's box",
+   "at_mm": [
+    6600.0,
+    -6778.0
+   ],
+   "note": "over the wire EDM's front, where its work tank is (ours)",
+   "to_water_mm": {
+    "shower, fume hood": 6172,
+    "shower, ICP-MS": 4533,
+    "chiller (ThermoFlex 900)": 9527
+   },
+   "within_6ft": []
+  },
+  "G-plant": {
+   "label": "plant box",
+   "at_mm": [
+    1815.0,
+    1900.0
+   ],
+   "note": "new: the chiller, compressor and N2 generator in the Shuttles' gap",
+   "to_water_mm": {
+    "shower, fume hood": 9301,
+    "shower, ICP-MS": 11965,
+    "chiller (ThermoFlex 900)": 440
+   },
+   "within_6ft": [
+    "chiller (ThermoFlex 900)"
+   ]
+  },
+  "G-icp": {
+   "label": "ICP-MS station",
+   "at_mm": [
+    10400.0,
+    -6000.0
+   ],
+   "note": "the station's own receptacles, when it goes in",
+   "to_water_mm": {
+    "shower, fume hood": 10035,
+    "shower, ICP-MS": 664,
+    "chiller (ThermoFlex 900)": 11373
+   },
+   "within_6ft": [
+    "shower, ICP-MS"
+   ]
+  }
+ },
+ "shower_vs_chargers": {
+  "charger 0": {
+   "plate_mm": 1233,
+   "parked_mir_mm": 1255
+  },
+  "charger 1": {
+   "plate_mm": 33,
+   "parked_mir_mm": 85
+  },
+  "charger 2": {
+   "plate_mm": 2833,
+   "parked_mir_mm": 2854
+  },
+  "spray_square_mm": [
+   44,
+   856,
+   -7097,
+   -6284
+  ],
+  "note": "the 32 in spray square round the head, 24 in from the pipe (safety_other); the parked MiR250's body only: its Class D unit rides on its far side"
+ },
+ "charging_area": {
+  "charger 0": {
+   "halo_mm": [
+    -2725,
+    -275,
+    -7639,
+    -6238
+   ],
+   "in_it": []
+  },
+  "charger 1": {
+   "halo_mm": [
+    -1525,
+    925,
+    -7639,
+    -6238
+   ],
+   "in_it": [
+    "fumehood",
+    "shower (fumehood)"
+   ]
+  },
+  "charger 2": {
+   "halo_mm": [
+    -4325,
+    -1875,
+    -7639,
+    -6238
+   ],
+   "in_it": [
+    "instron_small"
+   ]
+  }
+ },
+ "pail": {
+  "at_mm": [
+   -2300.0,
+   -7750.0
+  ],
+  "to_chargers_mm": [
+   986,
+   1826,
+   986
+  ],
+  "to_parked_mirs_mm": [
+   1411,
+   1995,
+   1411
+  ],
+  "hits": [],
+  "min_to_charger_mm": 914
+ },
+ "abc_for_chargers": {
+  "at_mm": [
+   -2300.0,
+   -12150.0
+  ],
+  "to_chargers_m": [
+   5.45,
+   5.68,
+   5.45
+  ],
+  "max_m": 6.1,
+  "nearest_class_d_m": 7.61,
+  "hits": [],
+  "note": "straight lines; safety_other.abc_check's walking rules (3 m from every Class D unit, and a Class D unit nearer by 3 m at every powder station) still have to be run on it"
+ },
+ "abc_now": {
+  "charger 0": 9.11,
+  "charger 1": 9.04,
+  "charger 2": 8.79
+ },
+ "abc_now_note": "metres from each charger's plate to the nearest of safety_other's three B456 units",
+ "epo": {
+  "EPO-W": {
+   "at_mm": [
+    -11300.0,
+    -2200.0
+   ],
+   "note": "on a post at the aisle's west end, the button 48 in up",
+   "hits": []
+  },
+  "EPO-E": {
+   "at_mm": [
+    11350.0,
+    -2200.0
+   ],
+   "note": "on a post at the aisle's east end, the button 48 in up",
+   "hits": []
+  }
+ },
+ "ok": true
+}

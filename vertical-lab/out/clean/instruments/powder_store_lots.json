@@ -1,0 +1,66 @@
+{
+ "name": "instruments/powder_store_lots",
+ "fps": 30,
+ "n_frames": 651,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/7",
+   "caption": "Tray O, the atomized lots: 489 labelled jars (255 x 30 mL, 164 x 60 mL, 70 x 125 mL). Every run gets a six-character ID (DAL #157: jz31op, 8rthq2, c3k0n5, ...).",
+   "start_frame": 0,
+   "end_frame": 134
+  },
+  {
+   "label": "2/7",
+   "caption": "Each run's sieve fractions go in jars of their own: < 63 um for LPBF, 63-106, 106-150, 150-250 and > 250 um.",
+   "start_frame": 135,
+   "end_frame": 245
+  },
+  {
+   "label": "3/7",
+   "caption": "Clear glass, a black cap, a white label with the run and fraction.",
+   "start_frame": 246,
+   "end_frame": 332
+  },
+  {
+   "label": "4/7",
+   "caption": "Tinted for now (legend, top right): the < 63 um LPBF cut, and the other cuts of run jz31op.",
+   "start_frame": 333,
+   "end_frame": 401
+  },
+  {
+   "label": "5/7",
+   "caption": "Only a highlight, held for a few seconds...",
+   "start_frame": 402,
+   "end_frame": 476
+  },
+  {
+   "label": "6/7",
+   "caption": "...then back to plain glass and black caps.",
+   "start_frame": 477,
+   "end_frame": 545
+  },
+  {
+   "label": "7/7",
+   "caption": "The arm picks by seat: out/powder_store.json lists every jar, what is in it and whether the arm reaches it.",
+   "start_frame": 546,
+   "end_frame": 650
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/instruments/powder_store_lots.mp4",
+  "sha256": "dd426bd94d49c649543c27ae80db41d571065a08c676863a5fc9df52a036ec64",
+  "bytes": 8903007,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/instruments/powder_store_lots.mp4",
+   "revision": "1ba1a1d"
+  },
+  "youtube": "n40uxQRM8ug",
+  "round": 21,
+  "run": "V3"
+ }
+}

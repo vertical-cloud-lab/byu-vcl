@@ -1,0 +1,54 @@
+{
+ "name": "fabrication/form_wash",
+ "fps": 30,
+ "n_frames": 360,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/5",
+   "caption": "The lid lifts on its rear hinge, to 714 mm.",
+   "start_frame": 0,
+   "end_frame": 74
+  },
+  {
+   "label": "2/5",
+   "caption": "The Form 4's build platform goes onto the elevator, parts face down.",
+   "start_frame": 75,
+   "end_frame": 143
+  },
+  {
+   "label": "3/5",
+   "caption": "Lid shut.",
+   "start_frame": 144,
+   "end_frame": 185
+  },
+  {
+   "label": "4/5",
+   "caption": "The elevator lowers the parts into the IPA and the impeller under them stirs it.",
+   "start_frame": 186,
+   "end_frame": 290
+  },
+  {
+   "label": "5/5",
+   "caption": "Washed: the elevator lifts the parts out of the solvent to drip dry.",
+   "start_frame": 291,
+   "end_frame": 359
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/fabrication/form_wash.mp4",
+  "sha256": "0fd47272742662df73e026aeaf003be7975645c4109f43890ef54c283cef2fa8",
+  "bytes": 558090,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/fabrication/form_wash.mp4",
+   "revision": "bb077c6"
+  },
+  "youtube": "we3e6bkm1aA",
+  "round": 21,
+  "run": "V3"
+ }
+}

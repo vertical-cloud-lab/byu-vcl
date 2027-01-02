@@ -1,0 +1,84 @@
+{
+ "name": "fabrication/snowpod",
+ "fps": 30,
+ "n_frames": 651,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/8",
+   "caption": "The chamber door swings open on its left-hand hinge.",
+   "start_frame": 0,
+   "end_frame": 68
+  },
+  {
+   "label": "2/8",
+   "caption": "An 80 mm build plate goes onto the platform.",
+   "start_frame": 69,
+   "end_frame": 131
+  },
+  {
+   "label": "3/8",
+   "caption": "Door shut; nitrogen from the NitroPod, made from air, fills the chamber. Drawn see-through from here.",
+   "start_frame": 132,
+   "end_frame": 194
+  },
+  {
+   "label": "4/8",
+   "caption": "The recoater spreads 316L powder from the sealed supply cartridge over the plate.",
+   "start_frame": 195,
+   "end_frame": 248
+  },
+  {
+   "label": "5/8",
+   "caption": "The fibre laser, a 40 um spot, melts the layer's cross-section.",
+   "start_frame": 249,
+   "end_frame": 317
+  },
+  {
+   "label": "6/8",
+   "caption": "The platform drops a layer; the recoater spreads fresh powder over it.",
+   "start_frame": 318,
+   "end_frame": 371
+  },
+  {
+   "label": "7/8",
+   "caption": "",
+   "start_frame": 372,
+   "end_frame": 440
+  },
+  {
+   "label": "8/8",
+   "caption": "The platform drops a layer; the recoater spreads fresh powder over it.",
+   "start_frame": 441,
+   "end_frame": 494
+  },
+  {
+   "label": "8/8",
+   "caption": "",
+   "start_frame": 495,
+   "end_frame": 563
+  },
+  {
+   "label": "8/8",
+   "caption": "660 mm tall, so it goes through the opening with 196.5 mm to spare. A Kickstarter kit: not shipping yet.",
+   "start_frame": 564,
+   "end_frame": 650
+  }
+ ],
+ "kept": {
+  "file": "vertical-lab/out/r21/fabrication/snowpod.mp4",
+  "sha256": "664e4de0f9bab62065ef17289cf2f47ea44f803103347327819b3f6f453c5002",
+  "bytes": 681640,
+  "hf": {
+   "repo": "byu-vcl/vertical-lab-renders",
+   "path": "r21/v3/fabrication/snowpod.mp4",
+   "revision": "bb077c6"
+  },
+  "youtube": "R_86jsbzF6c",
+  "round": 21,
+  "run": "V3"
+ }
+}

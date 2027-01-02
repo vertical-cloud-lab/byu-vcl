@@ -1,0 +1,76 @@
+1
+00:00:00,600 --> 00:00:04,440
+The vertical cloud lab, as of December 2026.
+
+2
+00:00:05,040 --> 00:00:14,853
+First, the charge. The arm sets an empty aluminum cup on the doser's shuttle; the silicon module docks, and its auger doses into the cup on the balance.
+
+3
+00:00:21,250 --> 00:00:28,503
+Both arms work the atomizer. The melt pours onto the vibrating plate, and the droplets freeze into powder in the argon.
+
+4
+00:00:33,350 --> 00:00:40,689
+The arm runs the sieve shaker on its own. Each size fraction stays on its sieve, and the fine cut goes to the printer.
+
+5
+00:00:44,850 --> 00:00:51,079
+A sample of the powder goes into the X-ray diffractometer. The pattern shown is computed, not measured.
+
+6
+00:00:57,817 --> 00:01:04,985
+The printed bars are cut off, heat treated and pulled apart. The stress-strain curve is illustrative, from a data sheet.
+
+7
+00:01:09,783 --> 00:01:16,780
+Sections are mounted and polished. Each grit gets its own disc, since no robot has been shown re-papering one.
+
+8
+00:01:21,483 --> 00:01:28,630
+Then the electron microscope: the arm sets the mount in its grounded cup, and the chamber pumps down for imaging.
+
+9
+00:01:32,983 --> 00:01:41,239
+This part is real: the lab's own atomizer in October, the melt through the furnace port, the jet atomizing, and its powder, sieved.
+
+10
+00:01:43,483 --> 00:01:51,334
+Between runs, an arm swaps the atomizer's ultrasonic plate: the old one slides off its stud, and a coated one goes on.
+
+11
+00:01:54,250 --> 00:02:01,311
+Each tray docks to its services. Earth makes first, and power is switched on only once every contact is home.
+
+12
+00:02:04,750 --> 00:02:12,110
+A metal powder fire needs a Class D extinguisher, so every mobile base carries one, and so does each powder station.
+
+13
+00:02:15,250 --> 00:02:23,314
+Eighteen more safety topics share one floor layout: the exits, the gas cylinders, the chemical cabinets and a bay for visitors.
+
+14
+00:02:26,750 --> 00:02:32,681
+A third unit cleans the floor along the atomizer's front. A visible spill stays a person's job.
+
+15
+00:02:37,250 --> 00:02:45,143
+Changing the vacuum's liner is a person's job too: sealed where it is, then set in its pail. Powder never rides a robot.
+
+16
+00:02:47,750 --> 00:02:54,683
+An alloy that passes the route goes on to a large printer with four lasers, here building two antenna brackets.
+
+17
+00:02:58,250 --> 00:03:06,314
+Side by side, the vertical lab needs twenty-seven percent less floor for the same instruments, but its lift modules need a high bay.
+
+18
+00:03:09,750 --> 00:03:18,198
+Is it worth it? For the lab the twin simulates, a queue model says no. The robots are rarely busy, and floor is the one real gain.
+
+19
+00:03:22,250 --> 00:03:29,503
+The whole lab at speed: a model year, month by month. All of it is a model, not a measurement, and the code is public.
+

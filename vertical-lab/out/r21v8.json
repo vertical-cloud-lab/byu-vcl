@@ -1,0 +1,54 @@
+{
+ "run": "V8",
+ "issue": "https://github.com/vertical-cloud-lab/byu-vcl/issues/303",
+ "dataset": "byu-vcl/vertical-lab-renders",
+ "dataset_dir": "r21/v8",
+ "private": true,
+ "note": "Round 21, part 4 (V8): the highlight and the one-minute overview, recut from round 21's kept clip files by highlight_r21.py (out/highlight/2026-12-06/ and out/highlight/2026-12-06-overview/, where each MP4 is also committed beside its record, as every edition's is), kept in the dataset under dataset_dir. Fetch with hf_hub_download(repo_id, path, repo_type='dataset', revision=...) and HF_TOKEN; check the sha256.",
+ "files": {
+  "vertical_lab_highlight_2026-12-06.mp4": {
+   "kind": "highlight",
+   "file": "vertical-lab/out/highlight/2026-12-06/vertical_lab_highlight_2026-12-06.mp4",
+   "sha256": "a82ced5b6a28c158d9378c705a09efdf7caf7b1af211cd4ca797707195dd1307",
+   "bytes": 36444598,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 6711,
+   "seconds": 223.7,
+   "record": "out/highlight/2026-12-06/highlight.json",
+   "built": "2026-12-06T15:09:57Z",
+   "round": 21,
+   "run": "V8",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v8/vertical_lab_highlight_2026-12-06.mp4",
+    "revision": "9e2f742"
+   }
+  },
+  "vertical_lab_overview_2026-12-06.mp4": {
+   "kind": "overview",
+   "file": "vertical-lab/out/highlight/2026-12-06-overview/vertical_lab_overview_2026-12-06.mp4",
+   "sha256": "b9995cd17950ca7cd4e15a4cba2f5edd0191311ba1e3134713bbe0de9165da20",
+   "bytes": 24967089,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30.0,
+   "frames": 2424,
+   "seconds": 80.8,
+   "record": "out/highlight/2026-12-06-overview/overview.json",
+   "built": "2026-12-06T15:11:47Z",
+   "round": 21,
+   "run": "V8",
+   "hf": {
+    "repo": "byu-vcl/vertical-lab-renders",
+    "path": "r21/v8/vertical_lab_overview_2026-12-06.mp4",
+    "revision": "4016720"
+   }
+  }
+ }
+}

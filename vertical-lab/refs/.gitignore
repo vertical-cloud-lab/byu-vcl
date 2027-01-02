@@ -1,0 +1,6 @@
+# frames from makers' and others' videos are fetched again by register.py (see its docstring); the lab's own are kept
+# (repowder_photos: Audrey's photos at the machine, Dec 29 2026, downsized)
+*/*.jpg
+!polisher/*.jpg
+!repowder/*.jpg
+!repowder_photos/*.jpg

@@ -1,0 +1,71 @@
+{
+ "name": "instruments/ot2_corrosion_prep",
+ "fps": 30,
+ "n_frames": 795,
+ "size": [
+  1280,
+  720
+ ],
+ "substeps": [
+  {
+   "label": "1/5",
+   "caption": "The OT-2 beside the CubXL on tray A makes the CubXL's sulfide stock in seawater. Its door, windows and frame fade: a P300 on the right mount, a P20 on the left.",
+   "start_frame": 0,
+   "end_frame": 104
+  },
+  {
+   "label": "2/5",
+   "caption": "Before a night: the CubXL's 0.1 mg/L sulfide stock, made from its 10 mg/L stock, not from solid (DAL protocol §3). The P300 takes a tip and puts 300 µL of seawater (ASTM D1141) from trough 1 into deep well H6.",
+   "start_frame": 105,
+   "end_frame": 257
+  },
+  {
+   "label": "3/5",
+   "caption": "Six more transfers, five of 300 µL and one of 180: 1980 µL, all from above the liquid. The tip goes into the trash.",
+   "start_frame": 258,
+   "end_frame": 434
+  },
+  {
+   "label": "4/5",
+   "caption": "Sulfide last: the P20 adds 20 µL of the 10 mg/L stock below the surface: 2.0 mL at 0.1 mg/L S, a night's worth, for the CubXL's 0.1 mg/L vial.",
+   "start_frame": 435,
+   "end_frame": 599
+  },
+  {
+   "label": "5/5",
+   "caption": "The head parks. No acid on this deck: the CubXL adds 20 µL of 1 M HNO3 to each of its tubes itself, and the capped tubes go to the ICP-MS station on the floor, whose dilutor in a metal-free fume hood makes the 10x dilution.",
+   "start_frame": 600,
+   "end_frame": 794
+  }
+ ],
+ "published": {
+  "file": "vertical-lab/out/r21/instruments/ot2_corrosion_prep.mp4",
+  "bytes": 7673769,
+  "sha256": "bac9e89ee12da74c1c8eaea7cecff4a00a6eec991112e47f3804aa0398fe02c1",
+  "rendered_from": "b9d49e4",
+  "run": "round 21, V2 (issue #516)",
+  "hf": {
+   "repo": "datasets/byu-vcl/vertical-lab-renders",
+   "path": "r21/v2/instruments/ot2_corrosion_prep.mp4",
+   "revision": "e559dc7286c75daffb0d82f13a3f5d702aa28759",
+   "sha256": "bac9e89ee12da74c1c8eaea7cecff4a00a6eec991112e47f3804aa0398fe02c1",
+   "uploaded": "2026-12-05T22:26:15Z"
+  },
+  "youtube": {
+   "id": "-Yu1D7RzNJc",
+   "privacy": "unlisted",
+   "title": "Vertical cloud lab: the OT-2 making the CubXL's sulfide stock (3-D, round 21)",
+   "uploaded": "2026-12-05T22:26:15Z",
+   "sha256": "bac9e89ee12da74c1c8eaea7cecff4a00a6eec991112e47f3804aa0398fe02c1"
+  },
+  "audit": {
+   "file": "out/collisions/instruments/ot2_corrosion_prep.json",
+   "rules": "round 11 (strict)",
+   "frames_checked": 702,
+   "frames_with_collisions": 0,
+   "movers_frames_checked": 702,
+   "movers_frames": 3,
+   "frames_with_collisions_all": 3
+  }
+ }
+}

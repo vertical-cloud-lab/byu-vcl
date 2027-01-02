@@ -1,0 +1,177 @@
+{
+ "topics": 18,
+ "named_in_a_caption": 18,
+ "missing": [],
+ "by_topic": {
+  "point-of-use": {
+   "pr": "#483",
+   "issue": "#452",
+   "doc": "notes/point_of_use.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 10 (The people's door, also the visitors' (#)"
+   ],
+   "cards": []
+  },
+  "respiratory-protection": {
+   "pr": "#472",
+   "issue": "#453",
+   "doc": "safety/respiratory-protection.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 4 (Respiratory protection (#472): the clean)",
+    "r21/safety_batch.mp4 step 5 (Into the powder area: respiratory protec)"
+   ],
+   "cards": []
+  },
+  "chemical-hygiene-plan": {
+   "pr": "#486",
+   "issue": "#454",
+   "doc": "safety/chemical-hygiene-plan.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 5 (Into the powder area: respiratory protec)",
+    "r21/safety_batch.mp4 step 9 (Behind the fume hood (#482, #486, #479, )",
+    "r21/safety_batch.mp4 step 11 (The chemical hygiene plan's SDS station )"
+   ],
+   "cards": []
+  },
+  "lockout-tagout": {
+   "pr": "#474",
+   "issue": "#455",
+   "doc": "safety/lockout-tagout.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 7 (The electrical bay (#481) and the isolat)"
+   ],
+   "cards": []
+  },
+  "working-at-height": {
+   "pr": "#484",
+   "issue": "#456",
+   "doc": "safety/working-at-height.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 2 (Working at height (#484): the lift's bay)",
+    "service_panels.png (caption band)"
+   ],
+   "cards": []
+  },
+  "flammable-corrosive-storage": {
+   "pr": "#482",
+   "issue": "#457",
+   "doc": "safety/flammable-corrosive-storage.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 9 (Behind the fume hood (#482, #486, #479, )"
+   ],
+   "cards": []
+  },
+  "gas-cylinders": {
+   "pr": "#470",
+   "issue": "#458",
+   "doc": "safety/gas-cylinders.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 3 (The gas bank (#470))"
+   ],
+   "cards": []
+  },
+  "cold-storage-and-food": {
+   "pr": "#479",
+   "issue": "#459",
+   "doc": "safety/cold-storage-and-food.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 9 (Behind the fume hood (#482, #486, #479, )"
+   ],
+   "cards": []
+  },
+  "powder-grounding-bonding": {
+   "pr": "#485",
+   "issue": "#460",
+   "doc": "safety/powder-grounding-bonding.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 6 (Kits on the station's post (#478, #476, )"
+   ],
+   "cards": []
+  },
+  "exhausted-enclosures-combitac-exhaust": {
+   "pr": "#480",
+   "issue": "#461",
+   "doc": "safety/exhausted-enclosures-combitac-exhaust.md",
+   "captions": [
+    "r21/vlm_hookups.mp4 step 10 (6/6)",
+    "r21/vlm_services.mp4 step 0 (1/6)"
+   ],
+   "cards": []
+  },
+  "hand-wash-sinks": {
+   "pr": "#473",
+   "issue": "#462",
+   "doc": "safety/hand-wash-sinks.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 10 (The people's door, also the visitors' (#)"
+   ],
+   "cards": []
+  },
+  "fire-blanket-burn-kit": {
+   "pr": "#478",
+   "issue": "#463",
+   "doc": "safety/fire-blanket-burn-kit.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 6 (Kits on the station's post (#478, #476, )"
+   ],
+   "cards": []
+  },
+  "hydrogen-detection": {
+   "pr": "#471",
+   "issue": "#464",
+   "doc": "safety/hydrogen-detection.md",
+   "captions": [
+    "safety_top.png (caption band)"
+   ],
+   "cards": []
+  },
+  "sharps-broken-glass": {
+   "pr": "#476",
+   "issue": "#465",
+   "doc": "safety/sharps-broken-glass.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 6 (Kits on the station's post (#478, #476, )",
+    "r21/safety_batch.mp4 step 9 (Behind the fume hood (#482, #486, #479, )"
+   ],
+   "cards": []
+  },
+  "electrical-safety": {
+   "pr": "#481",
+   "issue": "#466",
+   "doc": "safety/electrical-safety.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 7 (The electrical bay (#481) and the isolat)"
+   ],
+   "cards": []
+  },
+  "egress-and-emergency-info": {
+   "pr": "#477",
+   "issue": "#467",
+   "doc": "safety/egress-and-emergency-info.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 1 (Exit W, the main entrance (#477))"
+   ],
+   "cards": []
+  },
+  "visitors": {
+   "pr": "#475",
+   "issue": "#468",
+   "doc": "safety/visitors.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 1 (Exit W, the main entrance (#477))",
+    "r21/safety_batch.mp4 step 10 (The people's door, also the visitors' (#)"
+   ],
+   "cards": []
+  },
+  "exposure-monitoring": {
+   "pr": "#487",
+   "issue": "#469",
+   "doc": "safety/exposure-monitoring.md",
+   "captions": [
+    "r21/safety_batch.mp4 step 8 (Exposure monitoring (#487): the DustTrak)"
+   ],
+   "cards": []
+  }
+ },
+ "method": "each topic's PR number in a clip's step label or caption (its JSON), or in a caption band, badge or chapter label this file draws, a range such as #470-#487 not counted; cards listed apart"
+}

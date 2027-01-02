@@ -1,0 +1,3305 @@
+{
+ "what": "Unit 3's nightly pass across the lab (floor_pass.py): the route, its work spots and studs, and its time step by step, on floor_cleaning.py's floor, reach and pass model. Ours, a model.",
+ "assumed": {
+  "bond_s_a_spot": 20.0,
+  "look_s": 10.0,
+  "check_s": 10.0,
+  "pick_up_s": 120.0,
+  "return_s": 120.0,
+  "scoop_s": 60.0,
+  "wheel_strip_s": 60.0,
+  "keep_out_mm": 1000.0,
+  "stud_share_mm": 800.0,
+  "loose_powder_at": [
+   -1985.0,
+   -2090.0
+  ],
+  "visible_spill_at": [
+   -150.0,
+   -1950.0
+  ],
+  "route": [
+   {
+    "station": "atomizer",
+    "zones": [
+     "glovebox",
+     "atomizer",
+     "sieving",
+     "opening 1",
+     "aisle"
+    ]
+   },
+   {
+    "station": "printer line",
+    "zones": [
+     "opening 2",
+     "midi",
+     "DED",
+     "aisle"
+    ]
+   }
+  ],
+  "note": "the two powder events are illustrations: the model has no spill rate"
+ },
+ "summary": {
+  "total_min": 85.3,
+  "model_night_min": 40.5,
+  "by_step_min": {
+   "undock": 0.2,
+   "drive": 6.1,
+   "turn": 0.9,
+   "pickup": 4.0,
+   "bond": 8.5,
+   "look": 8.5,
+   "clean": 33.7,
+   "check": 8.5,
+   "unbond": 8.5,
+   "spill": 0.5,
+   "scoop": 1.0,
+   "ret": 4.0,
+   "dock": 1.0
+  },
+  "spots": 51,
+  "studs": 40,
+  "cleaned_m2": 72.7,
+  "robot_zones_m2": 75.3,
+  "cleaned_share_of_robot_zones": 0.965,
+  "left_for_the_person_m2": 2.27,
+  "drive_m": 182.3
+ },
+ "zones": {
+  "glovebox": {
+   "spots": 2,
+   "cleaned_m2": 1.39,
+   "area_m2": 1.41
+  },
+  "atomizer": {
+   "spots": 6,
+   "cleaned_m2": 6.2,
+   "area_m2": 6.21
+  },
+  "sieving": {
+   "spots": 2,
+   "cleaned_m2": 1.23,
+   "area_m2": 1.42
+  },
+  "opening 1": {
+   "spots": 1,
+   "cleaned_m2": 0.29,
+   "area_m2": 2.09
+  },
+  "aisle": {
+   "spots": 28,
+   "cleaned_m2": 58.29,
+   "area_m2": 59.02
+  },
+  "opening 2": {
+   "spots": 1,
+   "cleaned_m2": 2.07,
+   "area_m2": 2.07
+  },
+  "midi": {
+   "spots": 7,
+   "cleaned_m2": 4.75,
+   "area_m2": 5.04
+  },
+  "DED": {
+   "spots": 4,
+   "cleaned_m2": 3.33,
+   "area_m2": 3.33
+  }
+ },
+ "spots": [
+  {
+   "zone": "glovebox",
+   "station": "atomizer",
+   "xy": [
+    -7420,
+    -1788
+   ],
+   "heading": 0.0,
+   "area_m2": 1.34,
+   "stud": [
+    -7420,
+    -2228
+   ]
+  },
+  {
+   "zone": "glovebox",
+   "station": "atomizer",
+   "xy": [
+    -8420,
+    -1788
+   ],
+   "heading": 0.0,
+   "area_m2": 0.05,
+   "stud": [
+    -8420,
+    -2228
+   ]
+  },
+  {
+   "zone": "atomizer",
+   "station": "atomizer",
+   "xy": [
+    -5820,
+    -2388
+   ],
+   "heading": 0.0,
+   "area_m2": 1.22,
+   "stud": [
+    -5820,
+    -2828
+   ]
+  },
+  {
+   "zone": "atomizer",
+   "station": "atomizer",
+   "xy": [
+    -4420,
+    -3588
+   ],
+   "heading": 0.0,
+   "area_m2": 1.19,
+   "stud": [
+    -4420,
+    -4028
+   ]
+  },
+  {
+   "zone": "atomizer",
+   "station": "atomizer",
+   "xy": [
+    -3220,
+    -4388
+   ],
+   "heading": 0.0,
+   "area_m2": 0.47,
+   "stud": [
+    -3220,
+    -4828
+   ]
+  },
+  {
+   "zone": "atomizer",
+   "station": "atomizer",
+   "xy": [
+    -1620,
+    -2788
+   ],
+   "heading": 90.0,
+   "area_m2": 1.49,
+   "stud": [
+    -1180,
+    -2788
+   ]
+  },
+  {
+   "zone": "atomizer",
+   "station": "atomizer",
+   "xy": [
+    -2020,
+    -188
+   ],
+   "heading": 90.0,
+   "area_m2": 1.21,
+   "stud": [
+    -1580,
+    -188
+   ]
+  },
+  {
+   "zone": "atomizer",
+   "station": "atomizer",
+   "xy": [
+    -4020,
+    12
+   ],
+   "heading": 0.0,
+   "area_m2": 0.62,
+   "stud": [
+    -4020,
+    -428
+   ]
+  },
+  {
+   "zone": "sieving",
+   "station": "atomizer",
+   "xy": [
+    -2020,
+    -188
+   ],
+   "heading": 90.0,
+   "area_m2": 0.03,
+   "stud": [
+    -1580,
+    -188
+   ]
+  },
+  {
+   "zone": "sieving",
+   "station": "atomizer",
+   "xy": [
+    -1620,
+    -2388
+   ],
+   "heading": 90.0,
+   "area_m2": 0.12,
+   "stud": [
+    -1180,
+    -2788
+   ]
+  },
+  {
+   "zone": "opening 1",
+   "station": "atomizer",
+   "xy": [
+    1180,
+    -2788
+   ],
+   "heading": 0.0,
+   "area_m2": 0.28,
+   "stud": [
+    1180,
+    -3228
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -1220,
+    -3588
+   ],
+   "heading": 0.0,
+   "area_m2": 3.63,
+   "stud": [
+    -1220,
+    -4028
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -1220,
+    -4188
+   ],
+   "heading": 0.0,
+   "area_m2": 1.37,
+   "stud": [
+    -1220,
+    -4028
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -1020,
+    -5788
+   ],
+   "heading": 0.0,
+   "area_m2": 0.18,
+   "stud": [
+    -1020,
+    -6228
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -2820,
+    -4988
+   ],
+   "heading": 0.0,
+   "area_m2": 2.54,
+   "stud": [
+    -3220,
+    -4828
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -3820,
+    -4588
+   ],
+   "heading": 0.0,
+   "area_m2": 1.8,
+   "stud": [
+    -3220,
+    -4828
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -5220,
+    -4988
+   ],
+   "heading": 0.0,
+   "area_m2": 2.16,
+   "stud": [
+    -5220,
+    -5428
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -6420,
+    -4188
+   ],
+   "heading": 0.0,
+   "area_m2": 3.44,
+   "stud": [
+    -6420,
+    -4628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -6620,
+    -3188
+   ],
+   "heading": 0.0,
+   "area_m2": 1.71,
+   "stud": [
+    -6620,
+    -3628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -8620,
+    -2988
+   ],
+   "heading": 0.0,
+   "area_m2": 3.48,
+   "stud": [
+    -8620,
+    -3428
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -8820,
+    -4188
+   ],
+   "heading": 0.0,
+   "area_m2": 2.86,
+   "stud": [
+    -8820,
+    -4628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -9820,
+    -4188
+   ],
+   "heading": 0.0,
+   "area_m2": 0.67,
+   "stud": [
+    -9820,
+    -4628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -10420,
+    -3588
+   ],
+   "heading": 0.0,
+   "area_m2": 0.17,
+   "stud": [
+    -10420,
+    -4028
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "atomizer",
+   "xy": [
+    -8220,
+    -5788
+   ],
+   "heading": 0.0,
+   "area_m2": 0.37,
+   "stud": [
+    -8220,
+    -6228
+   ]
+  },
+  {
+   "zone": "opening 2",
+   "station": "printer line",
+   "xy": [
+    3580,
+    -2188
+   ],
+   "heading": 0.0,
+   "area_m2": 2.07,
+   "stud": [
+    3580,
+    -2628
+   ]
+  },
+  {
+   "zone": "midi",
+   "station": "printer line",
+   "xy": [
+    4580,
+    -2388
+   ],
+   "heading": 0.0,
+   "area_m2": 0.43,
+   "stud": [
+    4580,
+    -2828
+   ]
+  },
+  {
+   "zone": "midi",
+   "station": "printer line",
+   "xy": [
+    6380,
+    -2188
+   ],
+   "heading": 90.0,
+   "area_m2": 1.07,
+   "stud": [
+    6820,
+    -2188
+   ]
+  },
+  {
+   "zone": "midi",
+   "station": "printer line",
+   "xy": [
+    7380,
+    -3188
+   ],
+   "heading": 0.0,
+   "area_m2": 0.07,
+   "stud": [
+    7380,
+    -3628
+   ]
+  },
+  {
+   "zone": "midi",
+   "station": "printer line",
+   "xy": [
+    8580,
+    -988
+   ],
+   "heading": 90.0,
+   "area_m2": 1.99,
+   "stud": [
+    8580,
+    -438
+   ]
+  },
+  {
+   "zone": "midi",
+   "station": "printer line",
+   "xy": [
+    7980,
+    212
+   ],
+   "heading": 90.0,
+   "area_m2": 0.51,
+   "stud": [
+    8580,
+    -438
+   ]
+  },
+  {
+   "zone": "midi",
+   "station": "printer line",
+   "xy": [
+    6180,
+    812
+   ],
+   "heading": 0.0,
+   "area_m2": 0.53,
+   "stud": [
+    6180,
+    372
+   ]
+  },
+  {
+   "zone": "midi",
+   "station": "printer line",
+   "xy": [
+    5580,
+    812
+   ],
+   "heading": 0.0,
+   "area_m2": 0.15,
+   "stud": [
+    6180,
+    372
+   ]
+  },
+  {
+   "zone": "DED",
+   "station": "printer line",
+   "xy": [
+    3980,
+    -5788
+   ],
+   "heading": 0.0,
+   "area_m2": 1.73,
+   "stud": [
+    3980,
+    -6228
+   ]
+  },
+  {
+   "zone": "DED",
+   "station": "printer line",
+   "xy": [
+    3780,
+    -5788
+   ],
+   "heading": 90.0,
+   "area_m2": 0.17,
+   "stud": [
+    3980,
+    -6228
+   ]
+  },
+  {
+   "zone": "DED",
+   "station": "printer line",
+   "xy": [
+    2780,
+    -7588
+   ],
+   "heading": 0.0,
+   "area_m2": 0.72,
+   "stud": [
+    2780,
+    -8028
+   ]
+  },
+  {
+   "zone": "DED",
+   "station": "printer line",
+   "xy": [
+    5180,
+    -7388
+   ],
+   "heading": 90.0,
+   "area_m2": 0.71,
+   "stud": [
+    4740,
+    -7388
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    4780,
+    -5388
+   ],
+   "heading": 0.0,
+   "area_m2": 2.69,
+   "stud": [
+    4780,
+    -5828
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    3780,
+    -4188
+   ],
+   "heading": 0.0,
+   "area_m2": 3.8,
+   "stud": [
+    3780,
+    -4628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    4780,
+    -2988
+   ],
+   "heading": 0.0,
+   "area_m2": 2.44,
+   "stud": [
+    4580,
+    -2828
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    5580,
+    -3588
+   ],
+   "heading": 0.0,
+   "area_m2": 1.92,
+   "stud": [
+    5580,
+    -4028
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    6380,
+    -4188
+   ],
+   "heading": 0.0,
+   "area_m2": 2.2,
+   "stud": [
+    6380,
+    -4628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    7380,
+    -2988
+   ],
+   "heading": 0.0,
+   "area_m2": 2.46,
+   "stud": [
+    7380,
+    -3628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    8980,
+    -4188
+   ],
+   "heading": 0.0,
+   "area_m2": 4.52,
+   "stud": [
+    8980,
+    -4628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    9380,
+    -3388
+   ],
+   "heading": 0.0,
+   "area_m2": 1.04,
+   "stud": [
+    9380,
+    -3828
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    9580,
+    -5788
+   ],
+   "heading": 0.0,
+   "area_m2": 0.2,
+   "stud": [
+    9580,
+    -6228
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    7380,
+    -5388
+   ],
+   "heading": 0.0,
+   "area_m2": 0.55,
+   "stud": [
+    7380,
+    -5828
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    2180,
+    -5388
+   ],
+   "heading": 0.0,
+   "area_m2": 2.01,
+   "stud": [
+    2180,
+    -5828
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    1180,
+    -4188
+   ],
+   "heading": 0.0,
+   "area_m2": 3.8,
+   "stud": [
+    1180,
+    -4628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    580,
+    -3788
+   ],
+   "heading": 0.0,
+   "area_m2": 0.65,
+   "stud": [
+    1180,
+    -4628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    380,
+    -4188
+   ],
+   "heading": 0.0,
+   "area_m2": 0.23,
+   "stud": [
+    380,
+    -4628
+   ]
+  },
+  {
+   "zone": "aisle",
+   "station": "printer line",
+   "xy": [
+    2180,
+    -2988
+   ],
+   "heading": 0.0,
+   "area_m2": 1.65,
+   "stud": [
+    2180,
+    -3428
+   ]
+  }
+ ],
+ "studs": [
+  [
+   -7420,
+   -2228
+  ],
+  [
+   -8420,
+   -2228
+  ],
+  [
+   -5820,
+   -2828
+  ],
+  [
+   -4420,
+   -4028
+  ],
+  [
+   -3220,
+   -4828
+  ],
+  [
+   -1180,
+   -2788
+  ],
+  [
+   -1580,
+   -188
+  ],
+  [
+   -4020,
+   -428
+  ],
+  [
+   1180,
+   -3228
+  ],
+  [
+   -1220,
+   -4028
+  ],
+  [
+   -1020,
+   -6228
+  ],
+  [
+   -5220,
+   -5428
+  ],
+  [
+   -6420,
+   -4628
+  ],
+  [
+   -6620,
+   -3628
+  ],
+  [
+   -8620,
+   -3428
+  ],
+  [
+   -8820,
+   -4628
+  ],
+  [
+   -9820,
+   -4628
+  ],
+  [
+   -10420,
+   -4028
+  ],
+  [
+   -8220,
+   -6228
+  ],
+  [
+   3580,
+   -2628
+  ],
+  [
+   4580,
+   -2828
+  ],
+  [
+   6820,
+   -2188
+  ],
+  [
+   7380,
+   -3628
+  ],
+  [
+   8580,
+   -438
+  ],
+  [
+   6180,
+   372
+  ],
+  [
+   3980,
+   -6228
+  ],
+  [
+   2780,
+   -8028
+  ],
+  [
+   4740,
+   -7388
+  ],
+  [
+   4780,
+   -5828
+  ],
+  [
+   3780,
+   -4628
+  ],
+  [
+   5580,
+   -4028
+  ],
+  [
+   6380,
+   -4628
+  ],
+  [
+   8980,
+   -4628
+  ],
+  [
+   9380,
+   -3828
+  ],
+  [
+   9580,
+   -6228
+  ],
+  [
+   7380,
+   -5828
+  ],
+  [
+   2180,
+   -5828
+  ],
+  [
+   1180,
+   -4628
+  ],
+  [
+   380,
+   -4628
+  ],
+  [
+   2180,
+   -3428
+  ]
+ ],
+ "events": [
+  {
+   "kind": "undock",
+   "t0_min": 0.0,
+   "t1_min": 0.17,
+   "text": "01:00: unit 3 leaves its charger"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 0.17,
+   "t1_min": 0.33,
+   "text": "To the atomizer's vacuum station"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 0.33,
+   "t1_min": 0.39,
+   "text": "To the atomizer's vacuum station"
+  },
+  {
+   "kind": "pickup",
+   "t0_min": 0.39,
+   "t1_min": 2.39,
+   "text": "The atomizer's station: the Al-family wand out of its holster; continuity on the station's fixture, 0.1 ohm a joint at most (vacuum SOP 1); vacuum on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 2.39,
+   "t1_min": 2.47,
+   "text": "glovebox: work spot 1"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 2.47,
+   "t1_min": 2.64,
+   "zone": "glovebox",
+   "text": "glovebox, spot 1: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 2.64,
+   "t1_min": 2.81,
+   "zone": "glovebox",
+   "text": "glovebox, spot 1: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 2.81,
+   "t1_min": 3.42,
+   "zone": "glovebox",
+   "area_m2": 1.34,
+   "text": "glovebox, spot 1: squeegee lanes, 14 in at 0.15 m/s (1.3 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 3.42,
+   "t1_min": 3.59,
+   "zone": "glovebox",
+   "text": "glovebox, spot 1: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 3.59,
+   "t1_min": 3.76,
+   "zone": "glovebox",
+   "text": "glovebox, spot 1: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 3.76,
+   "t1_min": 3.79,
+   "text": "glovebox: work spot 2"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 3.79,
+   "t1_min": 3.96,
+   "zone": "glovebox",
+   "text": "glovebox, spot 2: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 3.96,
+   "t1_min": 4.12,
+   "zone": "glovebox",
+   "text": "glovebox, spot 2: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 4.12,
+   "t1_min": 4.15,
+   "zone": "glovebox",
+   "area_m2": 0.05,
+   "text": "glovebox, spot 2: squeegee lanes, 14 in at 0.15 m/s (0.0 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 4.15,
+   "t1_min": 4.31,
+   "zone": "glovebox",
+   "text": "glovebox, spot 2: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 4.31,
+   "t1_min": 4.48,
+   "zone": "glovebox",
+   "text": "glovebox, spot 2: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 4.48,
+   "t1_min": 4.58,
+   "text": "atomizer (rePowder): work spot 1"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 4.58,
+   "t1_min": 4.74,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 1: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 4.74,
+   "t1_min": 4.91,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 1: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 4.91,
+   "t1_min": 5.47,
+   "zone": "atomizer",
+   "area_m2": 1.22,
+   "text": "atomizer (rePowder), spot 1: squeegee lanes, 14 in at 0.15 m/s (1.2 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 5.47,
+   "t1_min": 5.64,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 1: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 5.64,
+   "t1_min": 5.81,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 1: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 5.81,
+   "t1_min": 5.89,
+   "text": "atomizer (rePowder): work spot 2"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 5.89,
+   "t1_min": 6.06,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 2: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 6.06,
+   "t1_min": 6.22,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 2: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 6.22,
+   "t1_min": 6.77,
+   "zone": "atomizer",
+   "area_m2": 1.19,
+   "text": "atomizer (rePowder), spot 2: squeegee lanes, 14 in at 0.15 m/s (1.2 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 6.77,
+   "t1_min": 6.94,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 2: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 6.94,
+   "t1_min": 7.11,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 2: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 7.11,
+   "t1_min": 7.15,
+   "text": "atomizer (rePowder): work spot 3"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 7.15,
+   "t1_min": 7.32,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 3: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 7.32,
+   "t1_min": 7.49,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 3: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 7.49,
+   "t1_min": 7.71,
+   "zone": "atomizer",
+   "area_m2": 0.47,
+   "text": "atomizer (rePowder), spot 3: squeegee lanes, 14 in at 0.15 m/s (0.5 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 7.71,
+   "t1_min": 7.87,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 3: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 7.87,
+   "t1_min": 8.04,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 3: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 8.04,
+   "t1_min": 8.12,
+   "text": "atomizer (rePowder): work spot 4"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 8.12,
+   "t1_min": 8.19,
+   "text": "atomizer (rePowder): work spot 4"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 8.19,
+   "t1_min": 8.36,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 4: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 8.36,
+   "t1_min": 8.52,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 4: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "spill",
+   "t0_min": 8.52,
+   "t1_min": 9.02,
+   "zone": "atomizer",
+   "text": "A visible layer in front of Shuttle 1's opening: a person's job (vacuum SOP 8). Unit 3 keeps 1 m away, leaves it, and messages the person and EHS"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 9.02,
+   "t1_min": 9.71,
+   "zone": "atomizer",
+   "area_m2": 1.49,
+   "text": "atomizer (rePowder), spot 4: squeegee lanes, 14 in at 0.15 m/s (1.5 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 9.71,
+   "t1_min": 9.88,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 4: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 9.88,
+   "t1_min": 10.04,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 4: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 10.04,
+   "t1_min": 10.71,
+   "text": "atomizer (rePowder): work spot 5"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 10.71,
+   "t1_min": 10.88,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 5: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 10.88,
+   "t1_min": 11.04,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 5: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 11.04,
+   "t1_min": 11.61,
+   "zone": "atomizer",
+   "area_m2": 1.21,
+   "text": "atomizer (rePowder), spot 5: squeegee lanes, 14 in at 0.15 m/s (1.2 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 11.61,
+   "t1_min": 11.77,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 5: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 11.77,
+   "t1_min": 11.94,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 5: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 11.94,
+   "t1_min": 12.02,
+   "text": "atomizer (rePowder): work spot 6"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 12.02,
+   "t1_min": 12.09,
+   "text": "atomizer (rePowder): work spot 6"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 12.09,
+   "t1_min": 12.26,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 6: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 12.26,
+   "t1_min": 12.42,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 6: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 12.42,
+   "t1_min": 12.71,
+   "zone": "atomizer",
+   "area_m2": 0.62,
+   "text": "atomizer (rePowder), spot 6: squeegee lanes, 14 in at 0.15 m/s (0.6 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 12.71,
+   "t1_min": 12.88,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 6: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 12.88,
+   "t1_min": 13.04,
+   "zone": "atomizer",
+   "text": "atomizer (rePowder), spot 6: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 13.04,
+   "t1_min": 13.13,
+   "text": "sieving cell: work spot 1"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 13.13,
+   "t1_min": 13.19,
+   "text": "sieving cell: work spot 1"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 13.19,
+   "t1_min": 13.36,
+   "zone": "sieving",
+   "text": "sieving cell, spot 1: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 13.36,
+   "t1_min": 13.53,
+   "zone": "sieving",
+   "text": "sieving cell, spot 1: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 13.53,
+   "t1_min": 13.54,
+   "zone": "sieving",
+   "area_m2": 0.03,
+   "text": "sieving cell, spot 1: squeegee lanes, 14 in at 0.15 m/s (0.0 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 13.54,
+   "t1_min": 13.71,
+   "zone": "sieving",
+   "text": "sieving cell, spot 1: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 13.71,
+   "t1_min": 13.87,
+   "zone": "sieving",
+   "text": "sieving cell, spot 1: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 13.87,
+   "t1_min": 14.58,
+   "text": "sieving cell: work spot 2"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 14.58,
+   "t1_min": 14.74,
+   "zone": "sieving",
+   "text": "sieving cell, spot 2: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 14.74,
+   "t1_min": 14.91,
+   "zone": "sieving",
+   "text": "sieving cell, spot 2: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "scoop",
+   "t0_min": 14.91,
+   "t1_min": 15.91,
+   "zone": "sieving",
+   "text": "Loose powder by the door: scooped and brushed into the conductive bag first (conductive scoop, natural bristles: NFPA 484 11.5)"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 15.91,
+   "t1_min": 15.96,
+   "zone": "sieving",
+   "area_m2": 0.12,
+   "text": "sieving cell, spot 2: squeegee lanes, 14 in at 0.15 m/s (0.1 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 15.96,
+   "t1_min": 16.13,
+   "zone": "sieving",
+   "text": "sieving cell, spot 2: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 16.13,
+   "t1_min": 16.3,
+   "zone": "sieving",
+   "text": "sieving cell, spot 2: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 16.3,
+   "t1_min": 16.39,
+   "text": "Shuttle 1's opening: work spot 1"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 16.39,
+   "t1_min": 16.46,
+   "text": "Shuttle 1's opening: work spot 1"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 16.46,
+   "t1_min": 16.62,
+   "zone": "opening 1",
+   "text": "Shuttle 1's opening, spot 1: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 16.62,
+   "t1_min": 16.79,
+   "zone": "opening 1",
+   "text": "Shuttle 1's opening, spot 1: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 16.79,
+   "t1_min": 16.92,
+   "zone": "opening 1",
+   "area_m2": 0.28,
+   "text": "Shuttle 1's opening, spot 1: squeegee lanes, 14 in at 0.15 m/s (0.3 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 16.92,
+   "t1_min": 17.09,
+   "zone": "opening 1",
+   "text": "Shuttle 1's opening, spot 1: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 17.09,
+   "t1_min": 17.25,
+   "zone": "opening 1",
+   "text": "Shuttle 1's opening, spot 1: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 17.25,
+   "t1_min": 17.34,
+   "text": "aisle: work spot 1"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 17.34,
+   "t1_min": 17.5,
+   "zone": "aisle",
+   "text": "aisle, spot 1: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 17.5,
+   "t1_min": 17.67,
+   "zone": "aisle",
+   "text": "aisle, spot 1: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 17.67,
+   "t1_min": 19.35,
+   "zone": "aisle",
+   "area_m2": 3.63,
+   "text": "aisle, spot 1: squeegee lanes, 14 in at 0.15 m/s (3.6 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 19.35,
+   "t1_min": 19.52,
+   "zone": "aisle",
+   "text": "aisle, spot 1: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 19.52,
+   "t1_min": 19.68,
+   "zone": "aisle",
+   "text": "aisle, spot 1: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 19.68,
+   "t1_min": 19.7,
+   "text": "aisle: work spot 2"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 19.7,
+   "t1_min": 19.87,
+   "zone": "aisle",
+   "text": "aisle, spot 2: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 19.87,
+   "t1_min": 20.04,
+   "zone": "aisle",
+   "text": "aisle, spot 2: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 20.04,
+   "t1_min": 20.67,
+   "zone": "aisle",
+   "area_m2": 1.37,
+   "text": "aisle, spot 2: squeegee lanes, 14 in at 0.15 m/s (1.4 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 20.67,
+   "t1_min": 20.84,
+   "zone": "aisle",
+   "text": "aisle, spot 2: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 20.84,
+   "t1_min": 21.0,
+   "zone": "aisle",
+   "text": "aisle, spot 2: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 21.0,
+   "t1_min": 21.06,
+   "text": "aisle: work spot 3"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 21.06,
+   "t1_min": 21.22,
+   "zone": "aisle",
+   "text": "aisle, spot 3: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 21.22,
+   "t1_min": 21.39,
+   "zone": "aisle",
+   "text": "aisle, spot 3: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 21.39,
+   "t1_min": 21.47,
+   "zone": "aisle",
+   "area_m2": 0.18,
+   "text": "aisle, spot 3: squeegee lanes, 14 in at 0.15 m/s (0.2 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 21.47,
+   "t1_min": 21.64,
+   "zone": "aisle",
+   "text": "aisle, spot 3: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 21.64,
+   "t1_min": 21.81,
+   "zone": "aisle",
+   "text": "aisle, spot 3: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 21.81,
+   "t1_min": 21.87,
+   "text": "aisle: work spot 4"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 21.87,
+   "t1_min": 22.04,
+   "zone": "aisle",
+   "text": "aisle, spot 4: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 22.04,
+   "t1_min": 22.21,
+   "zone": "aisle",
+   "text": "aisle, spot 4: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 22.21,
+   "t1_min": 23.38,
+   "zone": "aisle",
+   "area_m2": 2.54,
+   "text": "aisle, spot 4: squeegee lanes, 14 in at 0.15 m/s (2.5 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 23.38,
+   "t1_min": 23.55,
+   "zone": "aisle",
+   "text": "aisle, spot 4: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 23.55,
+   "t1_min": 23.72,
+   "zone": "aisle",
+   "text": "aisle, spot 4: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 23.72,
+   "t1_min": 23.75,
+   "text": "aisle: work spot 5"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 23.75,
+   "t1_min": 23.92,
+   "zone": "aisle",
+   "text": "aisle, spot 5: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 23.92,
+   "t1_min": 24.08,
+   "zone": "aisle",
+   "text": "aisle, spot 5: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 24.08,
+   "t1_min": 24.92,
+   "zone": "aisle",
+   "area_m2": 1.8,
+   "text": "aisle, spot 5: squeegee lanes, 14 in at 0.15 m/s (1.8 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 24.92,
+   "t1_min": 25.09,
+   "zone": "aisle",
+   "text": "aisle, spot 5: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 25.09,
+   "t1_min": 25.25,
+   "zone": "aisle",
+   "text": "aisle, spot 5: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 25.25,
+   "t1_min": 25.3,
+   "text": "aisle: work spot 6"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 25.3,
+   "t1_min": 25.47,
+   "zone": "aisle",
+   "text": "aisle, spot 6: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 25.47,
+   "t1_min": 25.63,
+   "zone": "aisle",
+   "text": "aisle, spot 6: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 25.63,
+   "t1_min": 26.63,
+   "zone": "aisle",
+   "area_m2": 2.16,
+   "text": "aisle, spot 6: squeegee lanes, 14 in at 0.15 m/s (2.2 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 26.63,
+   "t1_min": 26.8,
+   "zone": "aisle",
+   "text": "aisle, spot 6: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 26.8,
+   "t1_min": 26.97,
+   "zone": "aisle",
+   "text": "aisle, spot 6: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 26.97,
+   "t1_min": 27.02,
+   "text": "aisle: work spot 7"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 27.02,
+   "t1_min": 27.18,
+   "zone": "aisle",
+   "text": "aisle, spot 7: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 27.18,
+   "t1_min": 27.35,
+   "zone": "aisle",
+   "text": "aisle, spot 7: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 27.35,
+   "t1_min": 28.94,
+   "zone": "aisle",
+   "area_m2": 3.44,
+   "text": "aisle, spot 7: squeegee lanes, 14 in at 0.15 m/s (3.4 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 28.94,
+   "t1_min": 29.11,
+   "zone": "aisle",
+   "text": "aisle, spot 7: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 29.11,
+   "t1_min": 29.27,
+   "zone": "aisle",
+   "text": "aisle, spot 7: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 29.27,
+   "t1_min": 29.31,
+   "text": "aisle: work spot 8"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 29.31,
+   "t1_min": 29.47,
+   "zone": "aisle",
+   "text": "aisle, spot 8: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 29.47,
+   "t1_min": 29.64,
+   "zone": "aisle",
+   "text": "aisle, spot 8: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 29.64,
+   "t1_min": 30.43,
+   "zone": "aisle",
+   "area_m2": 1.71,
+   "text": "aisle, spot 8: squeegee lanes, 14 in at 0.15 m/s (1.7 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 30.43,
+   "t1_min": 30.6,
+   "zone": "aisle",
+   "text": "aisle, spot 8: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 30.6,
+   "t1_min": 30.76,
+   "zone": "aisle",
+   "text": "aisle, spot 8: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 30.76,
+   "t1_min": 30.83,
+   "text": "aisle: work spot 9"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 30.83,
+   "t1_min": 31.0,
+   "zone": "aisle",
+   "text": "aisle, spot 9: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 31.0,
+   "t1_min": 31.16,
+   "zone": "aisle",
+   "text": "aisle, spot 9: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 31.16,
+   "t1_min": 32.77,
+   "zone": "aisle",
+   "area_m2": 3.48,
+   "text": "aisle, spot 9: squeegee lanes, 14 in at 0.15 m/s (3.5 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 32.77,
+   "t1_min": 32.94,
+   "zone": "aisle",
+   "text": "aisle, spot 9: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 32.94,
+   "t1_min": 33.11,
+   "zone": "aisle",
+   "text": "aisle, spot 9: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 33.11,
+   "t1_min": 33.15,
+   "text": "aisle: work spot 10"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 33.15,
+   "t1_min": 33.31,
+   "zone": "aisle",
+   "text": "aisle, spot 10: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 33.31,
+   "t1_min": 33.48,
+   "zone": "aisle",
+   "text": "aisle, spot 10: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 33.48,
+   "t1_min": 34.81,
+   "zone": "aisle",
+   "area_m2": 2.86,
+   "text": "aisle, spot 10: squeegee lanes, 14 in at 0.15 m/s (2.9 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 34.81,
+   "t1_min": 34.97,
+   "zone": "aisle",
+   "text": "aisle, spot 10: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 34.97,
+   "t1_min": 35.14,
+   "zone": "aisle",
+   "text": "aisle, spot 10: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 35.14,
+   "t1_min": 35.17,
+   "text": "aisle: work spot 11"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 35.17,
+   "t1_min": 35.34,
+   "zone": "aisle",
+   "text": "aisle, spot 11: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 35.34,
+   "t1_min": 35.51,
+   "zone": "aisle",
+   "text": "aisle, spot 11: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 35.51,
+   "t1_min": 35.82,
+   "zone": "aisle",
+   "area_m2": 0.67,
+   "text": "aisle, spot 11: squeegee lanes, 14 in at 0.15 m/s (0.7 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 35.82,
+   "t1_min": 35.98,
+   "zone": "aisle",
+   "text": "aisle, spot 11: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 35.98,
+   "t1_min": 36.15,
+   "zone": "aisle",
+   "text": "aisle, spot 11: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 36.15,
+   "t1_min": 36.18,
+   "text": "aisle: work spot 12"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 36.18,
+   "t1_min": 36.34,
+   "zone": "aisle",
+   "text": "aisle, spot 12: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 36.34,
+   "t1_min": 36.51,
+   "zone": "aisle",
+   "text": "aisle, spot 12: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 36.51,
+   "t1_min": 36.59,
+   "zone": "aisle",
+   "area_m2": 0.17,
+   "text": "aisle, spot 12: squeegee lanes, 14 in at 0.15 m/s (0.2 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 36.59,
+   "t1_min": 36.76,
+   "zone": "aisle",
+   "text": "aisle, spot 12: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 36.76,
+   "t1_min": 36.92,
+   "zone": "aisle",
+   "text": "aisle, spot 12: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 36.92,
+   "t1_min": 37.03,
+   "text": "aisle: work spot 13"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 37.03,
+   "t1_min": 37.19,
+   "zone": "aisle",
+   "text": "aisle, spot 13: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 37.19,
+   "t1_min": 37.36,
+   "zone": "aisle",
+   "text": "aisle, spot 13: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 37.36,
+   "t1_min": 37.53,
+   "zone": "aisle",
+   "area_m2": 0.37,
+   "text": "aisle, spot 13: squeegee lanes, 14 in at 0.15 m/s (0.4 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 37.53,
+   "t1_min": 37.7,
+   "zone": "aisle",
+   "text": "aisle, spot 13: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 37.7,
+   "t1_min": 37.87,
+   "zone": "aisle",
+   "text": "aisle, spot 13: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 37.87,
+   "t1_min": 38.01,
+   "text": "Back to the atomizer's station"
+  },
+  {
+   "kind": "ret",
+   "t0_min": 38.01,
+   "t1_min": 40.01,
+   "text": "The atomizer's station: 20 s of run-on in clean air, off, 60 s to settle, the wand in its holster (vacuum SOP 4.1-4.3)"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 40.01,
+   "t1_min": 40.47,
+   "text": "To the printer line's vacuum station"
+  },
+  {
+   "kind": "pickup",
+   "t0_min": 40.47,
+   "t1_min": 42.47,
+   "text": "The printer line's station: the Al-family wand out of its holster; continuity on the station's fixture, 0.1 ohm a joint at most (vacuum SOP 1); vacuum on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 42.47,
+   "t1_min": 42.53,
+   "text": "Shuttle 2's opening: work spot 1"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 42.53,
+   "t1_min": 42.7,
+   "zone": "opening 2",
+   "text": "Shuttle 2's opening, spot 1: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 42.7,
+   "t1_min": 42.86,
+   "zone": "opening 2",
+   "text": "Shuttle 2's opening, spot 1: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 42.86,
+   "t1_min": 43.82,
+   "zone": "opening 2",
+   "area_m2": 2.07,
+   "text": "Shuttle 2's opening, spot 1: squeegee lanes, 14 in at 0.15 m/s (2.1 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 43.82,
+   "t1_min": 43.99,
+   "zone": "opening 2",
+   "text": "Shuttle 2's opening, spot 1: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 43.99,
+   "t1_min": 44.15,
+   "zone": "opening 2",
+   "text": "Shuttle 2's opening, spot 1: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 44.15,
+   "t1_min": 44.19,
+   "text": "Aconity MIDI: work spot 1"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 44.19,
+   "t1_min": 44.35,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 1: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 44.35,
+   "t1_min": 44.52,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 1: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 44.52,
+   "t1_min": 44.72,
+   "zone": "midi",
+   "area_m2": 0.43,
+   "text": "Aconity MIDI, spot 1: squeegee lanes, 14 in at 0.15 m/s (0.4 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 44.72,
+   "t1_min": 44.89,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 1: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 44.89,
+   "t1_min": 45.05,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 1: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 45.05,
+   "t1_min": 45.12,
+   "text": "Aconity MIDI: work spot 2"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 45.12,
+   "t1_min": 45.18,
+   "text": "Aconity MIDI: work spot 2"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 45.18,
+   "t1_min": 45.35,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 2: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 45.35,
+   "t1_min": 45.52,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 2: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 45.52,
+   "t1_min": 46.01,
+   "zone": "midi",
+   "area_m2": 1.07,
+   "text": "Aconity MIDI, spot 2: squeegee lanes, 14 in at 0.15 m/s (1.1 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 46.01,
+   "t1_min": 46.18,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 2: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 46.18,
+   "t1_min": 46.35,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 2: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 46.35,
+   "t1_min": 46.39,
+   "text": "Aconity MIDI: work spot 3"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 46.39,
+   "t1_min": 46.46,
+   "text": "Aconity MIDI: work spot 3"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 46.46,
+   "t1_min": 46.63,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 3: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 46.63,
+   "t1_min": 46.79,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 3: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 46.79,
+   "t1_min": 46.83,
+   "zone": "midi",
+   "area_m2": 0.07,
+   "text": "Aconity MIDI, spot 3: squeegee lanes, 14 in at 0.15 m/s (0.1 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 46.83,
+   "t1_min": 46.99,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 3: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 46.99,
+   "t1_min": 47.16,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 3: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 47.16,
+   "t1_min": 47.25,
+   "text": "Aconity MIDI: work spot 4"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 47.25,
+   "t1_min": 47.31,
+   "text": "Aconity MIDI: work spot 4"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 47.31,
+   "t1_min": 47.48,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 4: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 47.48,
+   "t1_min": 47.65,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 4: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 47.65,
+   "t1_min": 48.57,
+   "zone": "midi",
+   "area_m2": 1.99,
+   "text": "Aconity MIDI, spot 4: squeegee lanes, 14 in at 0.15 m/s (2.0 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 48.57,
+   "t1_min": 48.74,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 4: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 48.74,
+   "t1_min": 48.9,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 4: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 48.9,
+   "t1_min": 48.96,
+   "text": "Aconity MIDI: work spot 5"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 48.96,
+   "t1_min": 49.13,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 5: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 49.13,
+   "t1_min": 49.29,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 5: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 49.29,
+   "t1_min": 49.53,
+   "zone": "midi",
+   "area_m2": 0.51,
+   "text": "Aconity MIDI, spot 5: squeegee lanes, 14 in at 0.15 m/s (0.5 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 49.53,
+   "t1_min": 49.7,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 5: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 49.7,
+   "t1_min": 49.86,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 5: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 49.86,
+   "t1_min": 49.93,
+   "text": "Aconity MIDI: work spot 6"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 49.93,
+   "t1_min": 50.0,
+   "text": "Aconity MIDI: work spot 6"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 50.0,
+   "t1_min": 50.17,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 6: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 50.17,
+   "t1_min": 50.33,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 6: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 50.33,
+   "t1_min": 50.58,
+   "zone": "midi",
+   "area_m2": 0.53,
+   "text": "Aconity MIDI, spot 6: squeegee lanes, 14 in at 0.15 m/s (0.5 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 50.58,
+   "t1_min": 50.74,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 6: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 50.74,
+   "t1_min": 50.91,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 6: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 50.91,
+   "t1_min": 50.93,
+   "text": "Aconity MIDI: work spot 7"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 50.93,
+   "t1_min": 51.1,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 7: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 51.1,
+   "t1_min": 51.26,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 7: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 51.26,
+   "t1_min": 51.33,
+   "zone": "midi",
+   "area_m2": 0.15,
+   "text": "Aconity MIDI, spot 7: squeegee lanes, 14 in at 0.15 m/s (0.1 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 51.33,
+   "t1_min": 51.5,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 7: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 51.5,
+   "t1_min": 51.66,
+   "zone": "midi",
+   "text": "Aconity MIDI, spot 7: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 51.66,
+   "t1_min": 52.03,
+   "text": "DED: work spot 1"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 52.03,
+   "t1_min": 52.2,
+   "zone": "DED",
+   "text": "DED, spot 1: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 52.2,
+   "t1_min": 52.37,
+   "zone": "DED",
+   "text": "DED, spot 1: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 52.37,
+   "t1_min": 53.17,
+   "zone": "DED",
+   "area_m2": 1.73,
+   "text": "DED, spot 1: squeegee lanes, 14 in at 0.15 m/s (1.7 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 53.17,
+   "t1_min": 53.34,
+   "zone": "DED",
+   "text": "DED, spot 1: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 53.34,
+   "t1_min": 53.5,
+   "zone": "DED",
+   "text": "DED, spot 1: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 53.5,
+   "t1_min": 53.51,
+   "text": "DED: work spot 2"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 53.51,
+   "t1_min": 53.58,
+   "text": "DED: work spot 2"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 53.58,
+   "t1_min": 53.74,
+   "zone": "DED",
+   "text": "DED, spot 2: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 53.74,
+   "t1_min": 53.91,
+   "zone": "DED",
+   "text": "DED, spot 2: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 53.91,
+   "t1_min": 53.99,
+   "zone": "DED",
+   "area_m2": 0.17,
+   "text": "DED, spot 2: squeegee lanes, 14 in at 0.15 m/s (0.2 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 53.99,
+   "t1_min": 54.16,
+   "zone": "DED",
+   "text": "DED, spot 2: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 54.16,
+   "t1_min": 54.32,
+   "zone": "DED",
+   "text": "DED, spot 2: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 54.32,
+   "t1_min": 54.43,
+   "text": "DED: work spot 3"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 54.43,
+   "t1_min": 54.5,
+   "text": "DED: work spot 3"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 54.5,
+   "t1_min": 54.67,
+   "zone": "DED",
+   "text": "DED, spot 3: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 54.67,
+   "t1_min": 54.83,
+   "zone": "DED",
+   "text": "DED, spot 3: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 54.83,
+   "t1_min": 55.16,
+   "zone": "DED",
+   "area_m2": 0.72,
+   "text": "DED, spot 3: squeegee lanes, 14 in at 0.15 m/s (0.7 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 55.16,
+   "t1_min": 55.33,
+   "zone": "DED",
+   "text": "DED, spot 3: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 55.33,
+   "t1_min": 55.5,
+   "zone": "DED",
+   "text": "DED, spot 3: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 55.5,
+   "t1_min": 55.65,
+   "text": "DED: work spot 4"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 55.65,
+   "t1_min": 55.72,
+   "text": "DED: work spot 4"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 55.72,
+   "t1_min": 55.88,
+   "zone": "DED",
+   "text": "DED, spot 4: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 55.88,
+   "t1_min": 56.05,
+   "zone": "DED",
+   "text": "DED, spot 4: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 56.05,
+   "t1_min": 56.38,
+   "zone": "DED",
+   "area_m2": 0.71,
+   "text": "DED, spot 4: squeegee lanes, 14 in at 0.15 m/s (0.7 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 56.38,
+   "t1_min": 56.54,
+   "zone": "DED",
+   "text": "DED, spot 4: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 56.54,
+   "t1_min": 56.71,
+   "zone": "DED",
+   "text": "DED, spot 4: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 56.71,
+   "t1_min": 57.0,
+   "text": "aisle: work spot 1"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 57.0,
+   "t1_min": 57.07,
+   "text": "aisle: work spot 1"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 57.07,
+   "t1_min": 57.23,
+   "zone": "aisle",
+   "text": "aisle, spot 1: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 57.23,
+   "t1_min": 57.4,
+   "zone": "aisle",
+   "text": "aisle, spot 1: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 57.4,
+   "t1_min": 58.64,
+   "zone": "aisle",
+   "area_m2": 2.69,
+   "text": "aisle, spot 1: squeegee lanes, 14 in at 0.15 m/s (2.7 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 58.64,
+   "t1_min": 58.81,
+   "zone": "aisle",
+   "text": "aisle, spot 1: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 58.81,
+   "t1_min": 58.98,
+   "zone": "aisle",
+   "text": "aisle, spot 1: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 58.98,
+   "t1_min": 59.03,
+   "text": "aisle: work spot 2"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 59.03,
+   "t1_min": 59.2,
+   "zone": "aisle",
+   "text": "aisle, spot 2: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 59.2,
+   "t1_min": 59.36,
+   "zone": "aisle",
+   "text": "aisle, spot 2: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 59.36,
+   "t1_min": 61.12,
+   "zone": "aisle",
+   "area_m2": 3.8,
+   "text": "aisle, spot 2: squeegee lanes, 14 in at 0.15 m/s (3.8 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 61.12,
+   "t1_min": 61.29,
+   "zone": "aisle",
+   "text": "aisle, spot 2: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 61.29,
+   "t1_min": 61.46,
+   "zone": "aisle",
+   "text": "aisle, spot 2: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 61.46,
+   "t1_min": 61.51,
+   "text": "aisle: work spot 3"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 61.51,
+   "t1_min": 61.67,
+   "zone": "aisle",
+   "text": "aisle, spot 3: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 61.67,
+   "t1_min": 61.84,
+   "zone": "aisle",
+   "text": "aisle, spot 3: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 61.84,
+   "t1_min": 62.97,
+   "zone": "aisle",
+   "area_m2": 2.44,
+   "text": "aisle, spot 3: squeegee lanes, 14 in at 0.15 m/s (2.4 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 62.97,
+   "t1_min": 63.14,
+   "zone": "aisle",
+   "text": "aisle, spot 3: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 63.14,
+   "t1_min": 63.3,
+   "zone": "aisle",
+   "text": "aisle, spot 3: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 63.3,
+   "t1_min": 63.34,
+   "text": "aisle: work spot 4"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 63.34,
+   "t1_min": 63.5,
+   "zone": "aisle",
+   "text": "aisle, spot 4: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 63.5,
+   "t1_min": 63.67,
+   "zone": "aisle",
+   "text": "aisle, spot 4: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 63.67,
+   "t1_min": 64.56,
+   "zone": "aisle",
+   "area_m2": 1.92,
+   "text": "aisle, spot 4: squeegee lanes, 14 in at 0.15 m/s (1.9 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 64.56,
+   "t1_min": 64.73,
+   "zone": "aisle",
+   "text": "aisle, spot 4: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 64.73,
+   "t1_min": 64.89,
+   "zone": "aisle",
+   "text": "aisle, spot 4: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 64.89,
+   "t1_min": 64.93,
+   "text": "aisle: work spot 5"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 64.93,
+   "t1_min": 65.09,
+   "zone": "aisle",
+   "text": "aisle, spot 5: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 65.09,
+   "t1_min": 65.26,
+   "zone": "aisle",
+   "text": "aisle, spot 5: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 65.26,
+   "t1_min": 66.28,
+   "zone": "aisle",
+   "area_m2": 2.2,
+   "text": "aisle, spot 5: squeegee lanes, 14 in at 0.15 m/s (2.2 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 66.28,
+   "t1_min": 66.45,
+   "zone": "aisle",
+   "text": "aisle, spot 5: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 66.45,
+   "t1_min": 66.61,
+   "zone": "aisle",
+   "text": "aisle, spot 5: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 66.61,
+   "t1_min": 66.66,
+   "text": "aisle: work spot 6"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 66.66,
+   "t1_min": 66.83,
+   "zone": "aisle",
+   "text": "aisle, spot 6: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 66.83,
+   "t1_min": 67.0,
+   "zone": "aisle",
+   "text": "aisle, spot 6: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 67.0,
+   "t1_min": 68.14,
+   "zone": "aisle",
+   "area_m2": 2.46,
+   "text": "aisle, spot 6: squeegee lanes, 14 in at 0.15 m/s (2.5 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 68.14,
+   "t1_min": 68.3,
+   "zone": "aisle",
+   "text": "aisle, spot 6: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 68.3,
+   "t1_min": 68.47,
+   "zone": "aisle",
+   "text": "aisle, spot 6: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 68.47,
+   "t1_min": 68.54,
+   "text": "aisle: work spot 7"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 68.54,
+   "t1_min": 68.7,
+   "zone": "aisle",
+   "text": "aisle, spot 7: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 68.7,
+   "t1_min": 68.87,
+   "zone": "aisle",
+   "text": "aisle, spot 7: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 68.87,
+   "t1_min": 70.96,
+   "zone": "aisle",
+   "area_m2": 4.52,
+   "text": "aisle, spot 7: squeegee lanes, 14 in at 0.15 m/s (4.5 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 70.96,
+   "t1_min": 71.13,
+   "zone": "aisle",
+   "text": "aisle, spot 7: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 71.13,
+   "t1_min": 71.3,
+   "zone": "aisle",
+   "text": "aisle, spot 7: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 71.3,
+   "t1_min": 71.33,
+   "text": "aisle: work spot 8"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 71.33,
+   "t1_min": 71.49,
+   "zone": "aisle",
+   "text": "aisle, spot 8: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 71.49,
+   "t1_min": 71.66,
+   "zone": "aisle",
+   "text": "aisle, spot 8: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 71.66,
+   "t1_min": 72.14,
+   "zone": "aisle",
+   "area_m2": 1.04,
+   "text": "aisle, spot 8: squeegee lanes, 14 in at 0.15 m/s (1.0 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 72.14,
+   "t1_min": 72.31,
+   "zone": "aisle",
+   "text": "aisle, spot 8: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 72.31,
+   "t1_min": 72.48,
+   "zone": "aisle",
+   "text": "aisle, spot 8: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 72.48,
+   "t1_min": 72.56,
+   "text": "aisle: work spot 9"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 72.56,
+   "t1_min": 72.72,
+   "zone": "aisle",
+   "text": "aisle, spot 9: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 72.72,
+   "t1_min": 72.89,
+   "zone": "aisle",
+   "text": "aisle, spot 9: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 72.89,
+   "t1_min": 72.98,
+   "zone": "aisle",
+   "area_m2": 0.2,
+   "text": "aisle, spot 9: squeegee lanes, 14 in at 0.15 m/s (0.2 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 72.98,
+   "t1_min": 73.15,
+   "zone": "aisle",
+   "text": "aisle, spot 9: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 73.15,
+   "t1_min": 73.32,
+   "zone": "aisle",
+   "text": "aisle, spot 9: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 73.32,
+   "t1_min": 73.39,
+   "text": "aisle: work spot 10"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 73.39,
+   "t1_min": 73.56,
+   "zone": "aisle",
+   "text": "aisle, spot 10: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 73.56,
+   "t1_min": 73.72,
+   "zone": "aisle",
+   "text": "aisle, spot 10: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 73.72,
+   "t1_min": 73.98,
+   "zone": "aisle",
+   "area_m2": 0.55,
+   "text": "aisle, spot 10: squeegee lanes, 14 in at 0.15 m/s (0.5 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 73.98,
+   "t1_min": 74.14,
+   "zone": "aisle",
+   "text": "aisle, spot 10: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 74.14,
+   "t1_min": 74.31,
+   "zone": "aisle",
+   "text": "aisle, spot 10: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 74.31,
+   "t1_min": 74.48,
+   "text": "aisle: work spot 11"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 74.48,
+   "t1_min": 74.65,
+   "zone": "aisle",
+   "text": "aisle, spot 11: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 74.65,
+   "t1_min": 74.82,
+   "zone": "aisle",
+   "text": "aisle, spot 11: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 74.82,
+   "t1_min": 75.75,
+   "zone": "aisle",
+   "area_m2": 2.01,
+   "text": "aisle, spot 11: squeegee lanes, 14 in at 0.15 m/s (2.0 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 75.75,
+   "t1_min": 75.91,
+   "zone": "aisle",
+   "text": "aisle, spot 11: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 75.91,
+   "t1_min": 76.08,
+   "zone": "aisle",
+   "text": "aisle, spot 11: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 76.08,
+   "t1_min": 76.13,
+   "text": "aisle: work spot 12"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 76.13,
+   "t1_min": 76.3,
+   "zone": "aisle",
+   "text": "aisle, spot 12: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 76.3,
+   "t1_min": 76.46,
+   "zone": "aisle",
+   "text": "aisle, spot 12: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 76.46,
+   "t1_min": 78.22,
+   "zone": "aisle",
+   "area_m2": 3.8,
+   "text": "aisle, spot 12: squeegee lanes, 14 in at 0.15 m/s (3.8 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 78.22,
+   "t1_min": 78.39,
+   "zone": "aisle",
+   "text": "aisle, spot 12: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 78.39,
+   "t1_min": 78.56,
+   "zone": "aisle",
+   "text": "aisle, spot 12: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 78.56,
+   "t1_min": 78.58,
+   "text": "aisle: work spot 13"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 78.58,
+   "t1_min": 78.75,
+   "zone": "aisle",
+   "text": "aisle, spot 13: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 78.75,
+   "t1_min": 78.91,
+   "zone": "aisle",
+   "text": "aisle, spot 13: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 78.91,
+   "t1_min": 79.22,
+   "zone": "aisle",
+   "area_m2": 0.65,
+   "text": "aisle, spot 13: squeegee lanes, 14 in at 0.15 m/s (0.7 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 79.22,
+   "t1_min": 79.38,
+   "zone": "aisle",
+   "text": "aisle, spot 13: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 79.38,
+   "t1_min": 79.55,
+   "zone": "aisle",
+   "text": "aisle, spot 13: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 79.55,
+   "t1_min": 79.56,
+   "text": "aisle: work spot 14"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 79.56,
+   "t1_min": 79.73,
+   "zone": "aisle",
+   "text": "aisle, spot 14: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 79.73,
+   "t1_min": 79.9,
+   "zone": "aisle",
+   "text": "aisle, spot 14: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 79.9,
+   "t1_min": 80.01,
+   "zone": "aisle",
+   "area_m2": 0.23,
+   "text": "aisle, spot 14: squeegee lanes, 14 in at 0.15 m/s (0.2 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 80.01,
+   "t1_min": 80.17,
+   "zone": "aisle",
+   "text": "aisle, spot 14: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 80.17,
+   "t1_min": 80.34,
+   "zone": "aisle",
+   "text": "aisle, spot 14: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 80.34,
+   "t1_min": 80.41,
+   "text": "aisle: work spot 15"
+  },
+  {
+   "kind": "bond",
+   "t0_min": 80.41,
+   "t1_min": 80.58,
+   "zone": "aisle",
+   "text": "aisle, spot 15: the bonding lead on the floor stud; the bond read before suction (NFPA 484 11.6.3.1: after each move)"
+  },
+  {
+   "kind": "look",
+   "t0_min": 80.58,
+   "t1_min": 80.75,
+   "zone": "aisle",
+   "text": "aisle, spot 15: the camera looks over the floor in reach"
+  },
+  {
+   "kind": "clean",
+   "t0_min": 80.75,
+   "t1_min": 81.51,
+   "zone": "aisle",
+   "area_m2": 1.65,
+   "text": "aisle, spot 15: squeegee lanes, 14 in at 0.15 m/s (1.7 m2 here)"
+  },
+  {
+   "kind": "check",
+   "t0_min": 81.51,
+   "t1_min": 81.68,
+   "zone": "aisle",
+   "text": "aisle, spot 15: colour check: the floor's colour must show through (NFPA 484 11.4.1)"
+  },
+  {
+   "kind": "unbond",
+   "t0_min": 81.68,
+   "t1_min": 81.84,
+   "zone": "aisle",
+   "text": "aisle, spot 15: unclip, move on"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 81.84,
+   "t1_min": 81.96,
+   "text": "Back to the printer line's station"
+  },
+  {
+   "kind": "ret",
+   "t0_min": 81.96,
+   "t1_min": 83.96,
+   "text": "The printer line's station: 20 s of run-on in clean air, off, 60 s to settle, the wand in its holster (vacuum SOP 4.1-4.3)"
+  },
+  {
+   "kind": "drive",
+   "t0_min": 83.96,
+   "t1_min": 84.26,
+   "text": "Back to the charger"
+  },
+  {
+   "kind": "turn",
+   "t0_min": 84.26,
+   "t1_min": 84.33,
+   "text": "Back to the charger"
+  },
+  {
+   "kind": "dock",
+   "t0_min": 84.33,
+   "t1_min": 85.33,
+   "text": "On the charger, outside every zone; the wheels over the brush strip"
+  }
+ ],
+ "render": {
+  "frames": 1357,
+  "seconds": 90.5,
+  "gif_frames": 905,
+  "gif_mb": 1.09,
+  "mp4_mb": 1.54
+ }
+}

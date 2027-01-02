@@ -1,0 +1,63 @@
+{
+ "source": "Audrey Christiansen, 2026-12-29, photo 8176 (A in photo_readings_2026-12-29.md): the cone's outlet, the couplings and Mark A, from the front; the zip on digital-alloy-lab PR 647 issuecomment-8206314163, downsized to 1050 x 1400",
+ "camera": "audrey_phone",
+ "points": {
+  "mark a": [
+   357,
+   1025
+  ],
+  "flange edge front": [
+   358,
+   1112
+  ],
+  "flange edge back": [
+   355,
+   950
+  ],
+  "coupling elbow": [
+   658,
+   228
+  ],
+  "coupling bottom": [
+   615,
+   688
+  ],
+  "right front foot": [
+   858,
+   925
+  ]
+ },
+ "curves": {
+  "outlet bottom edge": [
+   [
+    154,
+    530
+   ]
+  ],
+  "cabinet front bottom edge": [
+   [
+    30,
+    562
+   ],
+   [
+    120,
+    566
+   ]
+  ],
+  "hose far leg": [
+   [
+    970,
+    452
+   ]
+  ]
+ },
+ "picked_by": "Claude, by eye on gridded crops (PR 318, 2026-12-31); +-5 px on the floor marks and fittings, +-10 px on the foot and the hose",
+ "lens": {
+  "focal_px": 1050.0,
+  "k1": 0.0,
+  "why": "a phone's main camera, 26 mm equivalent, across the 1050 px short side; held fixed so the before and now fits use the same camera"
+ },
+ "notes": {
+  "hose far leg": "the 166 mm tape's end mark (A1), at the KF face's height; its distance back (y) is not known, so the anchor is a line along y"
+ }
+}

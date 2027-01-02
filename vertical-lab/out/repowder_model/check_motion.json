@@ -1,0 +1,694 @@
+{
+ "cup": false,
+ "steps": 31,
+ "as_built_contacts": [
+  [
+   "base_frame",
+   "cabinet"
+  ],
+  [
+   "base_frame",
+   "feet"
+  ],
+  [
+   "bolt_housing",
+   "latch_bolt"
+  ],
+  [
+   "booster",
+   "transducer"
+  ],
+  [
+   "bottom_insulation",
+   "crucible"
+  ],
+  [
+   "bottom_insulation",
+   "furnace_body"
+  ],
+  [
+   "bottom_insulation",
+   "side_insulation"
+  ],
+  [
+   "cabinet",
+   "cabinet_ports"
+  ],
+  [
+   "cabinet",
+   "cone_hoses"
+  ],
+  [
+   "cabinet",
+   "control_panel"
+  ],
+  [
+   "cabinet",
+   "furnace_ext"
+  ],
+  [
+   "cabinet",
+   "hood"
+  ],
+  [
+   "cabinet",
+   "latch_bolt"
+  ],
+  [
+   "cabinet",
+   "main_switch"
+  ],
+  [
+   "catch_bowl",
+   "chamber"
+  ],
+  [
+   "chamber",
+   "chamber_slots"
+  ],
+  [
+   "chamber",
+   "chute"
+  ],
+  [
+   "chamber",
+   "clamp_body0"
+  ],
+  [
+   "chamber",
+   "clamp_body1"
+  ],
+  [
+   "chamber",
+   "door"
+  ],
+  [
+   "chamber",
+   "door_hinge"
+  ],
+  [
+   "chamber",
+   "graphite_seal"
+  ],
+  [
+   "chamber",
+   "platform"
+  ],
+  [
+   "chamber",
+   "viewport_flange"
+  ],
+  [
+   "chute",
+   "cone_couplings"
+  ],
+  [
+   "chute",
+   "cone_latch_l"
+  ],
+  [
+   "chute",
+   "cone_latch_r"
+  ],
+  [
+   "clamp0",
+   "clamp_body0"
+  ],
+  [
+   "clamp0",
+   "door"
+  ],
+  [
+   "clamp0",
+   "viewport_flange"
+  ],
+  [
+   "clamp1",
+   "clamp_body1"
+  ],
+  [
+   "clamp1",
+   "door"
+  ],
+  [
+   "clamp_body0",
+   "viewport_flange"
+  ],
+  [
+   "coil_lead0",
+   "coil_lead1"
+  ],
+  [
+   "cone_couplings",
+   "cone_hoses"
+  ],
+  [
+   "cone_latch_l",
+   "cone_latch_l_grip"
+  ],
+  [
+   "cone_latch_r",
+   "cone_latch_r_grip"
+  ],
+  [
+   "connector",
+   "plate"
+  ],
+  [
+   "connector_plate",
+   "furnace_body"
+  ],
+  [
+   "connector_plate",
+   "furnace_ext"
+  ],
+  [
+   "control_panel",
+   "panel_keys"
+  ],
+  [
+   "control_panel",
+   "panel_lcd"
+  ],
+  [
+   "crucible",
+   "nozzle_holder"
+  ],
+  [
+   "crucible",
+   "nozzle_white"
+  ],
+  [
+   "crucible",
+   "slug3"
+  ],
+  [
+   "crucible",
+   "top_insulation"
+  ],
+  [
+   "door",
+   "door_glass"
+  ],
+  [
+   "door",
+   "door_kf_clamp"
+  ],
+  [
+   "furnace_body",
+   "furnace_ext"
+  ],
+  [
+   "furnace_body",
+   "hood_hinge"
+  ],
+  [
+   "furnace_body",
+   "lift_post"
+  ],
+  [
+   "furnace_body",
+   "oring"
+  ],
+  [
+   "furnace_body",
+   "platform"
+  ],
+  [
+   "furnace_body",
+   "tc_plug"
+  ],
+  [
+   "furnace_ext",
+   "hood_hinge"
+  ],
+  [
+   "furnace_ext",
+   "latch_base"
+  ],
+  [
+   "furnace_ext",
+   "latch_foot"
+  ],
+  [
+   "furnace_ext",
+   "lift_post"
+  ],
+  [
+   "furnace_ext",
+   "oring"
+  ],
+  [
+   "furnace_ext",
+   "platform"
+  ],
+  [
+   "furnace_ext",
+   "tc_plug"
+  ],
+  [
+   "graphite_seal",
+   "nut"
+  ],
+  [
+   "hmi",
+   "hmi_arm"
+  ],
+  [
+   "hmi",
+   "hmi_screen"
+  ],
+  [
+   "hmi_screen",
+   "hmi_widgets"
+  ],
+  [
+   "hood",
+   "hood_hinge_leaf"
+  ],
+  [
+   "hood",
+   "hood_hot_label"
+  ],
+  [
+   "hood",
+   "hood_knob"
+  ],
+  [
+   "hood",
+   "hood_window"
+  ],
+  [
+   "hood",
+   "latch_keeper"
+  ],
+  [
+   "hood_hinge",
+   "hood_hinge_leaf"
+  ],
+  [
+   "hood_window",
+   "hood_window_plate"
+  ],
+  [
+   "latch_base",
+   "latch_loop"
+  ],
+  [
+   "latch_base",
+   "latch_pin"
+  ],
+  [
+   "latch_bolt",
+   "latch_lever"
+  ],
+  [
+   "latch_foot",
+   "latch_lever"
+  ],
+  [
+   "latch_foot",
+   "platform"
+  ],
+  [
+   "latch_keeper",
+   "latch_loop"
+  ],
+  [
+   "latch_lever",
+   "latch_loop"
+  ],
+  [
+   "latch_loop",
+   "latch_pin"
+  ],
+  [
+   "lever_clevis",
+   "lever_pin"
+  ],
+  [
+   "lift_post",
+   "oring"
+  ],
+  [
+   "main_switch",
+   "main_switch_handle"
+  ],
+  [
+   "nozzle",
+   "nozzle_holder"
+  ],
+  [
+   "nozzle",
+   "nozzle_white"
+  ],
+  [
+   "plate",
+   "sonotrode"
+  ],
+  [
+   "plate",
+   "upper_sonotrode"
+  ],
+  [
+   "side_insulation",
+   "top_insulation"
+  ],
+  [
+   "slug3",
+   "top_insulation"
+  ],
+  [
+   "tc_plug",
+   "top_insulation"
+  ]
+ ],
+ "joints": {
+  "lid": {
+   "parts": [
+    "hood",
+    "hood_window",
+    "hood_window_plate",
+    "hood_hot_label",
+    "hood_knob",
+    "hood_hinge_leaf",
+    "latch_keeper"
+   ],
+   "deg_or_mm": 105.0,
+   "interferences": {},
+   "as_built_contacts_held": [
+    "cabinet / hood",
+    "hood_hinge / hood_hinge_leaf",
+    "latch_keeper / latch_loop"
+   ],
+   "closest_clear": [
+    {
+     "part": "furnace_body",
+     "mm": 0.0,
+     "at": 0.0
+    },
+    {
+     "part": "furnace_ext",
+     "mm": 0.0,
+     "at": 0.0
+    },
+    {
+     "part": "latch_lever",
+     "mm": 1.4,
+     "at": 0.0
+    }
+   ]
+  },
+  "latch": {
+   "parts": [
+    "latch_lever"
+   ],
+   "deg_or_mm": 150.0,
+   "interferences": {
+    "latch_lever / latch_base": [
+     0.167,
+     1.0
+    ],
+    "latch_lever / furnace_ext": [
+     0.233,
+     0.867
+    ]
+   },
+   "as_built_contacts_held": [
+    "latch_bolt / latch_lever",
+    "latch_foot / latch_lever",
+    "latch_lever / latch_loop"
+   ],
+   "closest_clear": [
+    {
+     "part": "latch_pin",
+     "mm": 0.4,
+     "at": 1.0
+    },
+    {
+     "part": "furnace_ext",
+     "mm": 0.9,
+     "at": 0.167
+    },
+    {
+     "part": "hood",
+     "mm": 1.4,
+     "at": 0.0
+    }
+   ]
+  },
+  "loop": {
+   "parts": [
+    "latch_loop"
+   ],
+   "deg_or_mm": 180.0,
+   "interferences": {
+    "latch_loop / hood": [
+     0.033,
+     0.067
+    ],
+    "latch_loop / furnace_ext": [
+     0.067,
+     0.433
+    ],
+    "latch_loop / furnace_body": [
+     0.133,
+     0.4
+    ],
+    "latch_loop / oring": [
+     0.167,
+     0.167
+    ],
+    "latch_loop / latch_bolt": [
+     0.5,
+     0.5
+    ]
+   },
+   "as_built_contacts_held": [
+    "latch_base / latch_loop",
+    "latch_keeper / latch_loop",
+    "latch_loop / latch_pin"
+   ],
+   "closest_clear": [
+    {
+     "part": "hood",
+     "mm": 4.4,
+     "at": 0.0
+    },
+    {
+     "part": "latch_pin",
+     "mm": 6.0,
+     "at": 0.167
+    },
+    {
+     "part": "latch_base",
+     "mm": 7.2,
+     "at": 1.0
+    }
+   ]
+  },
+  "bolt": {
+   "parts": [
+    "latch_bolt"
+   ],
+   "deg_or_mm": [
+    3.67394039744206e-15,
+    60.0,
+    0.0
+   ],
+   "interferences": {},
+   "as_built_contacts_held": [
+    "bolt_housing / latch_bolt",
+    "cabinet / latch_bolt",
+    "latch_bolt / latch_lever"
+   ],
+   "closest_clear": [
+    {
+     "part": "latch_base",
+     "mm": 0.4,
+     "at": 0.833
+    },
+    {
+     "part": "latch_lever",
+     "mm": 4.0,
+     "at": 1.0
+    },
+    {
+     "part": "furnace_ext",
+     "mm": 8.0,
+     "at": 0.0
+    }
+   ]
+  },
+  "door": {
+   "parts": [
+    "door",
+    "door_glass",
+    "door_kf_clamp",
+    "connector",
+    "plate",
+    "upper_sonotrode",
+    "sonotrode",
+    "booster",
+    "transducer",
+    "stack_cover"
+   ],
+   "deg_or_mm": 100.0,
+   "interferences": {},
+   "as_built_contacts_held": [
+    "chamber / door",
+    "clamp0 / door",
+    "clamp1 / door"
+   ],
+   "closest_clear": [
+    {
+     "part": "door_hinge",
+     "mm": 2.0,
+     "at": 0.0
+    },
+    {
+     "part": "chamber",
+     "mm": 2.1,
+     "at": 0.0
+    },
+    {
+     "part": "clamp_body0",
+     "mm": 9.2,
+     "at": 0.0
+    }
+   ]
+  },
+  "clamp0": {
+   "parts": [
+    "clamp0"
+   ],
+   "deg_or_mm": 180.0,
+   "interferences": {
+    "clamp0 / chamber": [
+     0.333,
+     0.867
+    ],
+    "clamp0 / viewport_glass": [
+     0.8,
+     1.0
+    ]
+   },
+   "as_built_contacts_held": [
+    "clamp0 / clamp_body0",
+    "clamp0 / door",
+    "clamp0 / viewport_flange"
+   ],
+   "closest_clear": [
+    {
+     "part": "door",
+     "mm": 3.5,
+     "at": 0.167
+    },
+    {
+     "part": "chamber",
+     "mm": 4.5,
+     "at": 0.0
+    },
+    {
+     "part": "platform",
+     "mm": 11.0,
+     "at": 0.5
+    }
+   ]
+  },
+  "clamp1": {
+   "parts": [
+    "clamp1"
+   ],
+   "deg_or_mm": 180.0,
+   "interferences": {
+    "clamp1 / chamber": [
+     0.333,
+     1.0
+    ],
+    "clamp1 / chamber_slots": [
+     0.633,
+     1.0
+    ]
+   },
+   "as_built_contacts_held": [
+    "clamp1 / clamp_body1",
+    "clamp1 / door"
+   ],
+   "closest_clear": [
+    {
+     "part": "door",
+     "mm": 3.5,
+     "at": 0.167
+    },
+    {
+     "part": "chamber",
+     "mm": 4.5,
+     "at": 0.0
+    },
+    {
+     "part": "chamber_slots",
+     "mm": 28.7,
+     "at": 0.5
+    }
+   ]
+  },
+  "cone_latch_l": {
+   "parts": [
+    "cone_latch_l",
+    "cone_latch_l_grip"
+   ],
+   "deg_or_mm": 90.0,
+   "interferences": {},
+   "as_built_contacts_held": [
+    "chute / cone_latch_l"
+   ],
+   "closest_clear": [
+    {
+     "part": "chute",
+     "mm": 6.7,
+     "at": 1.0
+    },
+    {
+     "part": "chamber",
+     "mm": 39.5,
+     "at": 0.0
+    },
+    {
+     "part": "chamber_slots",
+     "mm": 95.5,
+     "at": 0.5
+    }
+   ]
+  },
+  "cone_latch_r": {
+   "parts": [
+    "cone_latch_r",
+    "cone_latch_r_grip"
+   ],
+   "deg_or_mm": 90.0,
+   "interferences": {},
+   "as_built_contacts_held": [
+    "chute / cone_latch_r"
+   ],
+   "closest_clear": [
+    {
+     "part": "chute",
+     "mm": 6.7,
+     "at": 1.0
+    },
+    {
+     "part": "chamber",
+     "mm": 77.3,
+     "at": 0.0
+    },
+    {
+     "part": "catch_bowl",
+     "mm": 105.3,
+     "at": 0.0
+    }
+   ]
+  }
+ },
+ "model": "now"
+}

@@ -1,0 +1,253 @@
+{
+ "what": "Each round-19 shot against the same shot in round 16 (`was`), frame against frame, and against the recipe.",
+ "sources": {
+  "r16": "YWbplBXPC84",
+  "r19": "IGm5YZ55c0I"
+ },
+ "recipe": "the timeline offset: each part's start in out/longform.json, round 16's (this branch) against round 19's (0b3a493 on PR #318's branch): 0 before the alloy route, +107.4 s through its chapter 2, +108.03 s after the atomizer's turnaround",
+ "shots": [
+  {
+   "key": "lab",
+   "src": "r19",
+   "t0": 155.6,
+   "t1": 166.4,
+   "still": 165.6,
+   "was": {
+    "src": "r16",
+    "t0": 155.6,
+    "t1": 166.4,
+    "still": 165.6
+   },
+   "recipe": {
+    "t0": 155.6,
+    "t1": 166.4,
+    "still": 165.6
+   },
+   "offset_from_round16_s": 0.0,
+   "recipe_offset_s": 0.0,
+   "still_diff": 13.65,
+   "round16_still_best_at": 167.433,
+   "round16_still_best_diff": 10.84,
+   "round16_still_diff_at_ours": 11.0,
+   "motion_lag_s": 0.0,
+   "motion_corr": 0.961,
+   "picture_diff_lined_up": 8.94
+  },
+  {
+   "key": "charge",
+   "src": "r19",
+   "t0": 1273.2,
+   "t1": 1280.4,
+   "still": 1275.4,
+   "was": {
+    "src": "r16",
+    "t0": 1165.8,
+    "t1": 1173.0,
+    "still": 1168.0
+   },
+   "recipe": {
+    "t0": 1273.2,
+    "t1": 1280.4,
+    "still": 1275.4
+   },
+   "offset_from_round16_s": 107.4,
+   "recipe_offset_s": 107.4,
+   "still_diff": 5.0,
+   "round16_still_best_at": 1275.4,
+   "round16_still_best_diff": 3.53,
+   "round16_still_diff_at_ours": 3.53,
+   "motion_lag_s": 0.0,
+   "motion_corr": 1.0,
+   "picture_diff_lined_up": 1.68
+  },
+  {
+   "key": "atomize",
+   "src": "r19",
+   "t0": 1827.55,
+   "t1": 1833.05,
+   "still": 1831.4,
+   "was": {
+    "src": "r16",
+    "t0": 1720.15,
+    "t1": 1725.65,
+    "still": 1724.0
+   },
+   "recipe": {
+    "t0": 1827.55,
+    "t1": 1833.05,
+    "still": 1831.4
+   },
+   "offset_from_round16_s": 107.4,
+   "recipe_offset_s": 107.4,
+   "still_diff": 6.44,
+   "round16_still_best_at": 1831.433,
+   "round16_still_best_diff": 4.43,
+   "round16_still_diff_at_ours": 4.43,
+   "motion_lag_s": 0.0,
+   "motion_corr": 0.997,
+   "picture_diff_lined_up": 4.28
+  },
+  {
+   "key": "sieve",
+   "src": "r19",
+   "t0": 2969.0333,
+   "t1": 2974.0333,
+   "still": 2973.0333,
+   "was": {
+    "src": "r16",
+    "t0": 2861.0,
+    "t1": 2866.0,
+    "still": 2865.0
+   },
+   "recipe": {
+    "t0": 2969.0333,
+    "t1": 2974.0333,
+    "still": 2973.0333
+   },
+   "offset_from_round16_s": 108.033,
+   "recipe_offset_s": 108.033,
+   "still_diff": 1.52,
+   "round16_still_best_at": 2973.067,
+   "round16_still_best_diff": 0.77,
+   "round16_still_diff_at_ours": 0.77,
+   "motion_lag_s": 0.0,
+   "motion_corr": 1.0,
+   "picture_diff_lined_up": 1.6
+  },
+  {
+   "key": "print",
+   "src": "r19",
+   "t0": 3156.5333,
+   "t1": 3163.5333,
+   "still": 3160.0333,
+   "was": {
+    "src": "r16",
+    "t0": 3048.5,
+    "t1": 3054.5,
+    "still": 3052.0
+   },
+   "recipe": {
+    "t0": 3156.5333,
+    "t1": 3162.5333,
+    "still": 3160.0333
+   },
+   "offset_from_round16_s": 108.033,
+   "recipe_offset_s": 108.033,
+   "still_diff": 3.85,
+   "round16_still_best_at": 3160.033,
+   "round16_still_best_diff": 3.38,
+   "round16_still_diff_at_ours": 3.38,
+   "motion_lag_s": 0.0,
+   "motion_corr": 0.981,
+   "picture_diff_lined_up": 9.39
+  },
+  {
+   "key": "powder",
+   "src": "r19",
+   "t0": 3252.0333,
+   "t1": 3259.0333,
+   "still": 3253.0333,
+   "was": {
+    "src": "r16",
+    "t0": 3144.0,
+    "t1": 3151.0,
+    "still": 3145.0
+   },
+   "recipe": {
+    "t0": 3252.0333,
+    "t1": 3259.0333,
+    "still": 3253.0333
+   },
+   "offset_from_round16_s": 108.033,
+   "recipe_offset_s": 108.033,
+   "still_diff": 1.35,
+   "round16_still_best_at": 3253.0,
+   "round16_still_best_diff": 0.57,
+   "round16_still_diff_at_ours": 0.57,
+   "motion_lag_s": 0.0,
+   "motion_corr": 1.0,
+   "picture_diff_lined_up": 0.61
+  },
+  {
+   "key": "tensile",
+   "src": "r19",
+   "t0": 3713.5333,
+   "t1": 3720.5333,
+   "still": 3714.0333,
+   "was": {
+    "src": "r16",
+    "t0": 3605.5,
+    "t1": 3612.5,
+    "still": 3606.0
+   },
+   "recipe": {
+    "t0": 3713.5333,
+    "t1": 3720.5333,
+    "still": 3714.0333
+   },
+   "offset_from_round16_s": 108.033,
+   "recipe_offset_s": 108.033,
+   "still_diff": 2.6,
+   "round16_still_best_at": 3714.033,
+   "round16_still_best_diff": 1.91,
+   "round16_still_diff_at_ours": 1.91,
+   "motion_lag_s": 0.0,
+   "motion_corr": 0.999,
+   "picture_diff_lined_up": 1.74
+  },
+  {
+   "key": "prep",
+   "src": "r19",
+   "t0": 4002.0333,
+   "t1": 4009.0333,
+   "still": 4005.5333,
+   "was": {
+    "src": "r16",
+    "t0": 3894.0,
+    "t1": 3901.0,
+    "still": 3897.5
+   },
+   "recipe": {
+    "t0": 4002.0333,
+    "t1": 4009.0333,
+    "still": 4005.5333
+   },
+   "offset_from_round16_s": 108.033,
+   "recipe_offset_s": 108.033,
+   "still_diff": 3.4,
+   "round16_still_best_at": 4005.533,
+   "round16_still_best_diff": 2.34,
+   "round16_still_diff_at_ours": 2.34,
+   "motion_lag_s": 0.0,
+   "motion_corr": 1.0,
+   "picture_diff_lined_up": 1.96
+  },
+  {
+   "key": "characterize",
+   "src": "r19",
+   "t0": 4144.0333,
+   "t1": 4151.0333,
+   "still": 4148.0333,
+   "was": {
+    "src": "r16",
+    "t0": 4036.0,
+    "t1": 4043.0,
+    "still": 4040.0
+   },
+   "recipe": {
+    "t0": 4144.0333,
+    "t1": 4151.0333,
+    "still": 4148.0333
+   },
+   "offset_from_round16_s": 108.033,
+   "recipe_offset_s": 108.033,
+   "still_diff": 2.31,
+   "round16_still_best_at": 4148.033,
+   "round16_still_best_diff": 1.39,
+   "round16_still_diff_at_ours": 1.39,
+   "motion_lag_s": 0.0,
+   "motion_corr": 1.0,
+   "picture_diff_lined_up": 1.72
+  }
+ ]
+}

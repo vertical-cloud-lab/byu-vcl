@@ -1,0 +1,191 @@
+{
+ "name": "vertical_lab_overview_2026-11-30",
+ "edition": "2026-11-30-overview",
+ "seconds": 73.7,
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 30,
+ "built": "2026-11-30T15:27:34Z",
+ "source": {
+  "video": "https://www.youtube.com/watch?v=YWbplBXPC84",
+  "itag": "232",
+  "title": "The vertical cloud lab, start to finish (3-D, round 16)",
+  "length": "1:31:05",
+  "pr": 318
+ },
+ "request": "https://github.com/vertical-cloud-lab/byu-vcl/pull/390 (2026-11-30)",
+ "mp4_sha256": "65193e35b9231c12443adfa48054f4c2b605eb22d599b69243fbaedda61f5ed4",
+ "mp4_bytes": 16157827,
+ "parts": [
+  {
+   "part": "lab",
+   "title": "The vertical cloud lab",
+   "caption": "A 3-D design study at BYU: instruments on trays in vertical lift modules, worked by arms on mobile bases",
+   "start_s": 0.0,
+   "seconds": 10.8,
+   "src_s": [
+    155.6,
+    166.4
+   ],
+   "src_link": "https://youtu.be/YWbplBXPC84?t=155",
+   "still": "stills/01_lab.png",
+   "still_src_s": 165.6
+  },
+  {
+   "part": "charge",
+   "title": "Charge",
+   "caption": "powder doser, balance and vacuum press",
+   "start_s": 10.3,
+   "seconds": 7.2,
+   "src_s": [
+    1165.8,
+    1173.0
+   ],
+   "src_link": "https://youtu.be/YWbplBXPC84?t=1165",
+   "still": "stills/02_charge.png",
+   "still_src_s": 1168.0
+  },
+  {
+   "part": "atomize",
+   "title": "Atomize",
+   "caption": "ultrasonic atomizer",
+   "start_s": 17.0,
+   "seconds": 5.5,
+   "src_s": [
+    1720.15,
+    1725.65
+   ],
+   "src_link": "https://youtu.be/YWbplBXPC84?t=1720",
+   "still": "stills/03_atomize.png",
+   "still_src_s": 1724.0
+  },
+  {
+   "part": "sieve",
+   "title": "Sieve and print",
+   "caption": "sieve shaker",
+   "start_s": 22.0,
+   "seconds": 5.0,
+   "src_s": [
+    2861.0,
+    2866.0
+   ],
+   "src_link": "https://youtu.be/YWbplBXPC84?t=2861",
+   "still": "stills/04_sieve.png",
+   "still_src_s": 2865.0
+  },
+  {
+   "part": "print",
+   "title": "Sieve and print",
+   "caption": "laser powder-bed printer",
+   "start_s": 26.5,
+   "seconds": 6.0,
+   "src_s": [
+    3048.5,
+    3054.5
+   ],
+   "src_link": "https://youtu.be/YWbplBXPC84?t=3048",
+   "still": "stills/05_print.png",
+   "still_src_s": 3052.0
+  },
+  {
+   "part": "powder",
+   "title": "Powder checks",
+   "caption": "X-ray diffraction",
+   "start_s": 32.0,
+   "seconds": 7.0,
+   "src_s": [
+    3144.0,
+    3151.0
+   ],
+   "src_link": "https://youtu.be/YWbplBXPC84?t=3144",
+   "still": "stills/06_powder.png",
+   "still_src_s": 3145.0
+  },
+  {
+   "part": "tensile",
+   "title": "Machining and tensile",
+   "caption": "tensile tester and its heated chamber",
+   "start_s": 38.5,
+   "seconds": 7.0,
+   "src_s": [
+    3605.5,
+    3612.5
+   ],
+   "src_link": "https://youtu.be/YWbplBXPC84?t=3605",
+   "still": "stills/07_tensile.png",
+   "still_src_s": 3606.0
+  },
+  {
+   "part": "prep",
+   "title": "Sample prep",
+   "caption": "grinder-polisher",
+   "start_s": 45.0,
+   "seconds": 7.0,
+   "src_s": [
+    3894.0,
+    3901.0
+   ],
+   "src_link": "https://youtu.be/YWbplBXPC84?t=3894",
+   "still": "stills/08_prep.png",
+   "still_src_s": 3897.5
+  },
+  {
+   "part": "characterize",
+   "title": "Characterization",
+   "caption": "tabletop electron microscope",
+   "start_s": 51.5,
+   "seconds": 7.0,
+   "src_s": [
+    4036.0,
+    4043.0
+   ],
+   "src_link": "https://youtu.be/YWbplBXPC84?t=4036",
+   "still": "stills/09_characterize.png",
+   "still_src_s": 4040.0
+  },
+  {
+   "part": "speed",
+   "title": "The whole lab at speed",
+   "caption": "the arms at work between the stations and the lift modules",
+   "start_s": 58.0,
+   "seconds": 11.2,
+   "render": "speed_render.mp4",
+   "render_s": [
+    0.0,
+    11.2
+   ],
+   "script": "overview_speed.py",
+   "still": "stills/10_speed.png",
+   "still_src_s": 3.6
+  },
+  {
+   "part": "end card",
+   "start_s": 68.7,
+   "seconds": 5.0
+  }
+ ],
+ "youtube": [
+  {
+   "id": "-TYKu-9WcVo",
+   "url": "https://www.youtube.com/watch?v=-TYKu-9WcVo",
+   "sha256": "7f12fc440ca92be77e078399a220c30702016aa9e1e9d7888f00abe4ed45e57b",
+   "privacy": "unlisted",
+   "title": "The vertical cloud lab in a minute: an overview (3-D)",
+   "notified_subscribers": false,
+   "description_commit": "5e5030b",
+   "uploaded": "2026-11-30T14:14:56Z"
+  },
+  {
+   "id": "Wv_pjhXhscs",
+   "url": "https://www.youtube.com/watch?v=Wv_pjhXhscs",
+   "sha256": "65193e35b9231c12443adfa48054f4c2b605eb22d599b69243fbaedda61f5ed4",
+   "privacy": "unlisted",
+   "title": "The vertical cloud lab in a minute: an overview (3-D)",
+   "notified_subscribers": false,
+   "description_commit": "024830e",
+   "uploaded": "2026-11-30T15:28:40Z"
+  }
+ ]
+}

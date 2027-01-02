@@ -1,0 +1,309 @@
+{
+ "voice": "Kokoro v1.0 af_heart, speed 0.96",
+ "recognizers": [
+  "faster-whisper base.en",
+  "faster-whisper small.en"
+ ],
+ "note": "Every line is new for this cut (none is in narration.json word for word), so every line is heard back: from its own WAV by both recognizers, and from the finished MP4 over its subtitle time by the larger.",
+ "say": {
+  "MiR250": "MiR two-fifty",
+  "OT-2": "O T two",
+  "UPS": "U P S",
+  "SEM": "S E M",
+  "BYU": "B Y U",
+  "EDM": "E D M",
+  "VLM": "V L M",
+  "ICP-MS": "I C P M S",
+  "ICP-OES": "I C P O E S",
+  "ICP": "I C P",
+  "CubXL": "Cub X L",
+  "MX-Lab": "M X Lab",
+  "UR12e": "U R twelve E",
+  "UR10e": "U R ten E",
+  "HNO3": "nitric acid",
+  "HCl": "hydrochloric acid",
+  "PTFE": "P T F E",
+  "AirGradient": "Air Gradient",
+  "aluminium": "aluminum",
+  "PTZ": "P T Z"
+ },
+ "ipa": {
+  "MiR": "mˈiːɹ",
+  "MiRs": "mˈiːɹz",
+  "potentiostat": "pətˌɛnʃiəstˈæt",
+  "doser": "dˈoʊsɚ",
+  "doser's": "dˈoʊsɚz",
+  "dosers": "dˈoʊsɚz",
+  "Vertiv": "vˈɜːtɪv",
+  "depowdered": "dˌiːpˈaʊdɚd",
+  "Instron": "ˈɪnstɹɑːn",
+  "Stäubli": "ʃtˈɔɪbli",
+  "CombiTac": "kˈɑːmbitˌæk",
+  "Haas": "hˈɑːs",
+  "IPA": "ˌaɪpˌiːˈeɪ"
+ },
+ "lines": [
+  {
+   "i": 0,
+   "part": "lab",
+   "text": "The vertical cloud lab, a design study at BYU: instruments on trays in vertical lift modules, worked by arms on mobile bases.",
+   "spoken": "The vertical cloud lab, a design study at B Y U: instruments on trays in vertical lift modules, worked by arms on mobile bases.",
+   "phonemes": "ðə vˈɜːɾɪkəl klˈaʊd lˈæb, ɐ dɪzˈaɪn stˈʌdi æt bˈiː wˈaɪ jˈuː: ˈɪnstɹəmənts ˌɔn tɹˈeɪz ɪn vˈɜːɾɪkəl lˈɪft mˈɑːdʒuːlz, wˈɜːkt baɪ ˈɑːɹmz ˌɔn mˈoʊbəl bˈeɪsᵻz.",
+   "seconds": 9.0,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    0.6,
+    9.603
+   ],
+   "base.en": {
+    "heard": "The Vertical Cloud Lab, a design study at BYU. Instruments on trays and vertical lift modules worked by arms on mobile bases.",
+    "wer": 0.045,
+    "diffs": [
+     [
+      "substitute",
+      "in",
+      "and"
+     ]
+    ],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "The Vertical Cloud Lab, a design study at BYU. Instruments on trays and vertical lift modules worked by arms on mobile bases.",
+    "wer": 0.045,
+    "diffs": [
+     [
+      "substitute",
+      "in",
+      "and"
+     ]
+    ],
+    "unsure": [
+     [
+      "and",
+      0.37
+     ]
+    ]
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "The Vertical Cloud Lab, a design study at BYU. Instruments on trays in vertical lift modules, worked by arms on mobile bases.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 1,
+   "part": "safety",
+   "text": "Its floor is laid out for safety.",
+   "spoken": "Its floor is laid out for safety.",
+   "phonemes": "ɪts flˈɔːɹ ɪz lˈeɪd ˈaʊt fɔːɹ sˈeɪfti.",
+   "seconds": 2.01,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    10.75,
+    12.755
+   ],
+   "base.en": {
+    "heard": "Its floor is laid out for safety.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Its floor is laid out for safety.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Its floor is laid out for safety.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 2,
+   "part": "charge",
+   "text": "The alloy route begins with a charge weighed out by a powder doser, then the melt is atomized into powder.",
+   "spoken": "The alloy route begins with a charge weighed out by a powder doser, then the melt is atomized into powder.",
+   "phonemes": "ðɪ ˈælɔɪ ɹˈaʊt bɪɡˈɪnz wɪð ɐ tʃˈɑːɹdʒ wˈeɪd ˈaʊt baɪ ɐ pˈaʊdɚ dˈoʊsɚ , ðˈɛn ðə mˈɛlt ɪz ˈæɾəmˌaɪzd ˌɪntʊ pˈaʊdɚ.",
+   "seconds": 6.31,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    16.783,
+    23.098
+   ],
+   "base.en": {
+    "heard": "The alloy route begins with a charge weighed out by a powder doser, then the melt is atomized into powder.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "The alloy route begins with a charge weighed out by a powder doser. Then the melt is atomized into powder.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "The alloy route begins with a charge weighed out by a powder doser. Then the melt is atomized into powder.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 3,
+   "part": "sieve",
+   "text": "The powder is sieved, and the fine cut is printed into tensile bars.",
+   "spoken": "The powder is sieved, and the fine cut is printed into tensile bars.",
+   "phonemes": "ðə pˈaʊdɚɹ ɪz sˈɪvd, ænd ðə fˈaɪn kˈʌt ɪz pɹˈɪntᵻd ˌɪntʊ tˈɛnsəl bˈɑːɹz.",
+   "seconds": 3.9,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    28.45,
+    32.354
+   ],
+   "base.en": {
+    "heard": "The powder is sieved, and the fine cut is printed into tensile bars.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "The powder is sieved, and the fine cut is printed into tensile bars.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "The powder is sieved, and the fine cut is printed into tensile bars.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 4,
+   "part": "powder",
+   "text": "The powder is checked by X-ray diffraction, and the bars are cut off and pulled apart.",
+   "spoken": "The powder is checked by X-ray diffraction, and the bars are cut off and pulled apart.",
+   "phonemes": "ðə pˈaʊdɚɹ ɪz tʃˈɛkt baɪ ˈɛksɹˈeɪ dᵻfɹˈækʃən, ænd ðə bˈɑːɹz ɑːɹ kˈʌt ˈɔf ænd pˈʊld ɐpˈɑːɹt.",
+   "seconds": 5.06,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    39.45,
+    44.506
+   ],
+   "base.en": {
+    "heard": "The powder is checked by X-ray diffraction, and the bars are cut off and pulled apart.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "The powder is checked by x-ray diffraction, and the bars are cut off and pulled apart.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": [
+     [
+      "x",
+      0.45
+     ]
+    ]
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "The powder is checked by x-ray diffraction, and the bars are cut off and pulled apart.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 5,
+   "part": "prep",
+   "text": "Sections are polished, then imaged in a tabletop electron microscope.",
+   "spoken": "Sections are polished, then imaged in a tabletop electron microscope.",
+   "phonemes": "sˈɛkʃənz ɑːɹ pˈɑːlɪʃt, ðˈɛn ˈɪmɪdʒd ɪn ɐ tˈeɪbəltˌɑːp ᵻlˈɛktɹɑːn mˈaɪkɹəskˌoʊp.",
+   "seconds": 4.57,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    52.517,
+    57.082
+   ],
+   "base.en": {
+    "heard": "Sections are polished, then imaged in a tabletop electron microscope.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "Sections are polished, then imaged in a tabletop electron microscope.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "Sections are polished, then imaged in a tabletop electron microscope.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 6,
+   "part": "speed",
+   "text": "And the whole lab at speed: the arms moving between the stations and the lift modules.",
+   "spoken": "And the whole lab at speed: the arms moving between the stations and the lift modules.",
+   "phonemes": "ænd ðə hˈoʊl lˈæb æt spˈiːd: ðɪ ˈɑːɹmz mˈuːvɪŋ bᵻtwˌiːn ðə stˈeɪʃənz ænd ðə lˈɪft mˈɑːdʒuːlz.",
+   "seconds": 5.03,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    65.517,
+    70.552
+   ],
+   "base.en": {
+    "heard": "and the whole lab at speed, the arms moving between the stations and the lift modules.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "and the whole lab at speed, the arms moving between the stations and the lift modules.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "and the whole lab at speed, the arms moving between the stations and the lift modules.",
+    "wer": 0.0
+   }
+  },
+  {
+   "i": 7,
+   "part": "end card",
+   "text": "All of it is a design, drawn in 3-D.",
+   "spoken": "All of it is a design, drawn in 3-D.",
+   "phonemes": "ˈɔːl ʌv ɪɾ ɪz ɐ dɪzˈaɪn, dɹˈɔːn ɪn θɹˈiːdˈiː.",
+   "seconds": 2.56,
+   "verbatim_from_narration_json": false,
+   "in_cut_s": [
+    76.217,
+    78.777
+   ],
+   "base.en": {
+    "heard": "All of it is a design, drawn in 3D.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "small.en": {
+    "heard": "All of it is a design, drawn in 3D.",
+    "wer": 0.0,
+    "diffs": [],
+    "unsure": []
+   },
+   "from_the_mp4": {
+    "model": "small.en",
+    "heard": "All of it is a design, drawn in 3D.",
+    "wer": 0.0
+   }
+  }
+ ]
+}

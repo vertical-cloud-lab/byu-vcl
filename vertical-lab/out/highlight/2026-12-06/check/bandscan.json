@@ -1,0 +1,132 @@
+{
+ "charge": {
+  "rules": [
+   596,
+   620,
+   644
+  ],
+  "frames_sampled": 84,
+  "without_rule": 0,
+  "band_top": 594
+ },
+ "atomize": {
+  "rules": [
+   596,
+   644
+  ],
+  "frames_sampled": 63,
+  "without_rule": 0,
+  "band_top": 594
+ },
+ "sieve": {
+  "rules": [
+   644,
+   668
+  ],
+  "frames_sampled": 60,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "powder": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 68,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "tensile": {
+  "rules": [
+   620,
+   644
+  ],
+  "frames_sampled": 63,
+  "without_rule": 0,
+  "band_top": 618
+ },
+ "prep": {
+  "rules": [
+   644,
+   668
+  ],
+  "frames_sampled": 61,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "characterize": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 60,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "plate": {
+  "rules": [
+   644,
+   668
+  ],
+  "frames_sampled": 57,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "coupling": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 55,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "safety": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 55,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "batch": {
+  "rules": [
+   644
+  ],
+  "frames_sampled": 60,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "floor": {
+  "rules": [
+   644,
+   668
+  ],
+  "frames_sampled": 55,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "waste": {
+  "rules": [
+   644,
+   668
+  ],
+  "frames_sampled": 55,
+  "without_rule": 0,
+  "band_top": 642
+ },
+ "scaleup": {
+  "rules": [
+   620,
+   644
+  ],
+  "frames_sampled": 55,
+  "without_rule": 0,
+  "band_top": 618
+ },
+ "lab": {
+  "rules": [
+   620
+  ],
+  "frames_sampled": 52,
+  "without_rule": 0,
+  "band_top": 618
+ }
+}
