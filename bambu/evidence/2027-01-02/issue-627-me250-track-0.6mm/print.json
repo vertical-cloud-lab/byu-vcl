@@ -1,0 +1,197 @@
+{
+ "what": "The ME 250 bond-energy track and its loose release bar, both in energy_well_track_gate.stl, printed together on one plate in one color",
+ "result": "printed; Studio's Device page showed 'Finished', layer 376/376, 100 % at 2027-01-02T17:30:38Z. No HMS alert or dialog during the print. The parts were left on the plate",
+ "printer": {
+  "model": "Bambu Lab H2D",
+  "name_in_studio": "BYU VCL H2D - Théoden",
+  "nozzles": {
+   "left": "0.6 mm Standard (used)",
+   "right": "0.6 mm TPU High Flow (not used)"
+  },
+  "nozzle_rule": "CLAUDE.md asks for 0.2 or 0.4 mm on every nozzle a print uses. sgbaird asked for the left 0.6 mm nozzle explicitly for this print: 'I explicitly request 0.6 mm for this print, so the 0.2/0.4 mm rule doesn't need to hold it back. No nozzle swap.' The left nozzle read 0.6 mm Standard at the first frame and again right before Send",
+  "ams": "left AMS: A1 empty, A2 PLA, A3 PETG, A4 blue PLA (used); right AMS HT: empty; external spool: TPU. A4's grams left did not read (not a reason to hold, per the request)",
+  "mode": "Bambu cloud; Studio's Sync info put the H2D in single-diameter mode",
+  "lan": "not used: the checks, frames and monitoring came from Studio's Device page"
+ },
+ "route": "route 3 in bambu/README.md: Bambu Studio 02.09.02.65 GUI on the GitHub Actions runner's Xvfb display, logged in to the lab's Bambu account (password plus a bambu-totp authenticator code, in an approved @claude-print run), sent through Bambu's cloud",
+ "studio_setup": "bambu/studio/setup_runner.sh with the 02.09.02.65 pin cherry-picked from claude/issue-627-20270102-1124 (49cdaea): main pins 02.08.02.61, whose AppImage Bambu has taken down. Studio was up 33 s after the script started",
+ "source": {
+  "model": "hardware/me250-bond-energy-track/energy_well_track_gate.stl",
+  "branch": "me250-bond-energy-track",
+  "commit": "6e2b9de1c5024643fbcd08e69c6ab160c4ce18f8",
+  "stl_sha256": "e51401f400a3c74529cb8e18e51b6a875a041a25532254b39349e2cb7319de84",
+  "stl_md5": "f8285cf4ab2d8682b6c57e31a7fea9a0",
+  "triangles": 19598,
+  "size_mm": "250 x 163.1 x 67.86 as laid out: the track and the bar, upside down beside it. Imported as one object; no scaling, no reorientation"
+ },
+ "requested": {
+  "by": "sgbaird",
+  "comment": "https://github.com/vertical-cloud-lab/byu-vcl/issues/627#issuecomment-8308338740",
+  "settings": "left nozzle only, 0.18mm Balanced Quality @BBL H2D 0.6 nozzle, 2 walls, 12% infill, no supports, no scaling, Textured PEI, PLA from A4 (blue), one color throughout; if the spool runs out, leave the print paused rather than switching colors",
+  "requester_test_slice": "2 h 53 min, 174 g, 376 layers, lettering intact",
+  "conditions": "send only if the printer is idle, the plate is clear and the left nozzle still reads 0.6 mm Standard; today (Saturday) only if it finishes today; post a photo and leave the parts on the plate"
+ },
+ "presets": {
+  "machine": "Bambu Lab H2D 0.6 nozzle",
+  "process": "0.18mm Balanced Quality @BBL H2D 0.6 nozzle",
+  "filament": "Bambu PLA Basic @BBL H2D 0.6 nozzle (GFA00), blue #46A8F9",
+  "plate": "Textured PEI Plate"
+ },
+ "gui_changes_from_stock": {
+  "sparse_infill_density": "15% -> 12% (the only setting changed; Studio also lists the derived skeleton_infill_density and skin_infill_density)",
+  "printer_preset": "Sync info set the connected H2D: single-diameter mode, left 0.6 mm Standard, right 0.6 mm TPU High Flow. It also opened a 'Parameter recommendation' popup (clumping detection), closed without changes",
+  "filament": "Nozzle and Filament Sync, Mapping tab: filament 1 mapped to A4 (blue PLA Basic); 'Add unused AMS filaments' unticked",
+  "filament_grouping": "Custom, with filament 1 on the left nozzle",
+  "left_at_preset_values": "2 walls, no supports, 0.18 mm layers (0.3 mm first layer), grid infill, 3 top and 3 bottom shell layers, auto brim. The prime tower box stayed ticked; with one filament the G-code has no tower (enable_prime_tower 0)"
+ },
+ "slice_checks": {
+  "file": "sliced/gcode_check.json",
+  "plate_gcode_md5": "D13DF8DC55BEE425CFC7703515E8E459",
+  "only_left_nozzle": "filament_map 1 (Manual), tool commands T1001 O0 then T0 H-1, heater on only with M104 S220 T1 / M104 S220; Studio's left nozzle is physical extruder 1 under physical_extruder_map 1,0",
+  "fits_left_nozzle": "extrusion X 50.31-299.69 mm, Y 78.76-241.24 mm, inside the left nozzle's X 0-325 mm",
+  "temperatures": "nozzle 220 C, Textured PEI bed 55 C",
+  "layers": "376: 0.3 mm first layer, then 0.18 mm; top at 67.80 mm",
+  "lettering": "the front-face text and the scale ticks are in the toolpath (sliced/studio_preview_lettering.png)"
+ },
+ "send_options": {
+  "printer": "BYU VCL H2D - Théoden, Bambu Lab H2D 0.6/0.6 mm",
+  "plate_type": "Textured PEI",
+  "ams_mapping": "left nozzle: filament 1 (PLA) -> A4; right nozzle: nothing",
+  "shown_by_default": "timelapse On, auto bed leveling Auto, flow dynamics calibration Auto, nozzle offset calibration Off",
+  "timelapse": false,
+  "auto_bed_leveling": "On",
+  "flow_dynamics_calibration": "On",
+  "nozzle_offset_calibration": "Off",
+  "screenshot": "send_dialog.png"
+ },
+ "sent_file": {
+  "path": "sliced/energy_well_track_gate_H2D_left0.6_PLA.gcode.3mf",
+  "provenance": "File > Export > Export plate sliced file at 14:13 UTC, from the slice of 14:12:30 that was sent at 14:16:25 with nothing changed in between. Designer, DesignerCover and DesignerUserId (the lab's Bambu account ID) blanked in 3D/3dmodel.model; nothing else changed",
+  "plate_1_gcode_md5": "D13DF8DC55BEE425CFC7703515E8E459",
+  "sha256_as_exported": "9b76a917f7de927606d82969bf752ae50287c30ecfbd5b44a23441a00f72c6d9 (before the Designer fields were blanked; not committed)",
+  "sha256_committed": "04542ac5a13d63001659374359579a9eeaa75c17c58b5d1ba6d5bf5f80cd0491"
+ },
+ "estimates": {
+  "total_time": "2h55m35s",
+  "model_time": "2h50m19s",
+  "first_layer_s": 483,
+  "filament_g": 173.64,
+  "filament_m": 57.29,
+  "layers": 376,
+  "max_z_mm": 67.8
+ },
+ "actual": {
+  "send_to_finish": "3h14m13s (14:16:25 to 17:30:38)",
+  "start_up": "11m08s, Send to layer 1 (14:27:33): upload, heatbed foreign-object check, hotend type detection, filament change from A4 with a flush, flow calibration, bed leveling (about 14:22-14:26), vibration compensation",
+  "printing": "3h03m05s, layer 1 to 'Finished'; the model-time estimate was 2h50m19s",
+  "first_layer": "about 8 min 15 s (layer 2 first read at 14:35:48); estimate 483 s",
+  "longest_layer": "layer 18, the solid floor across the base: 14:48:05 to 14:56:08, about 8 min"
+ },
+ "go": {
+  "rule": "sgbaird's printing rule of 2026-10-23 (CLAUDE.md on main): nobody replies 'plate clear'; a fresh frame comes first, the run judges the plate itself, then waits at least 90 s while polling the thread",
+  "frame_shown": "20270102T140656Z_h2d_camera_studio.jpg (14:06:56 UTC), at the top of the tracking comment from 14:07:32 UTC",
+  "read_of_the_plate": "empty: nothing but the plate's own printed outline. Mean luma 110/255 with the chamber light on. Plate-region difference 0.026 against the empty plate in the morning run's 11:31 UTC frame",
+  "polled": "the thread's comments, about once a minute from 14:07:53 to Send, then through the print to 17:29:56",
+  "replies": "none",
+  "frame_before_send": "20270102T141542Z_h2d_camera_presend.jpg (14:15:42 UTC): unchanged (difference 0.026), printer idle, nozzles still left 0.6 Std and right 0.6 UHF",
+  "wait": "8 min 53 s, 14:07:32 to 14:16:25 UTC",
+  "wait_ended": "2027-01-02T14:16:25Z, with Send"
+ },
+ "request_comment": "https://github.com/vertical-cloud-lab/byu-vcl/issues/627#issuecomment-8308338740",
+ "thread_comment": "https://github.com/vertical-cloud-lab/byu-vcl/issues/627#issuecomment-8308375148",
+ "timeline_utc": {
+  "request": "2027-01-02T13:50:13Z",
+  "run_created": "2027-01-02T13:50:15Z (then waited for approval in the bambu-print environment)",
+  "session_started": "about 2027-01-02T13:52Z",
+  "recording_started": "2027-01-02T13:53:22Z",
+  "login": "2027-01-02T14:05:00Z to 14:06:01Z (cut from the video); authenticator code accepted at 14:05:37, first try",
+  "h2d_opened": "2027-01-02T14:06:25Z (Studio had opened the A1 mini, which was not touched)",
+  "fresh_frame": "2027-01-02T14:06:56Z",
+  "frame_posted": "2027-01-02T14:07:32Z",
+  "hms_checked": "2027-01-02T14:08:18Z",
+  "sliced": "2027-01-02T14:12:30Z",
+  "exported": "2027-01-02T14:13Z",
+  "frame_before_send": "2027-01-02T14:15:42Z",
+  "send": "2027-01-02T14:16:25Z",
+  "upload_done": "2027-01-02T14:16:38Z",
+  "layer 1": "2027-01-02T14:27:33Z",
+  "layer 2": "2027-01-02T14:35:48Z",
+  "layer 5": "2027-01-02T14:41:45Z",
+  "layer 10": "2027-01-02T14:44:07Z",
+  "layer 18": "2027-01-02T14:48:05Z",
+  "layer 19": "2027-01-02T14:56:08Z",
+  "layer 25": "2027-01-02T15:10:42Z",
+  "layer 50": "2027-01-02T15:27:34Z",
+  "layer 100": "2027-01-02T15:56:54Z",
+  "layer 150": "2027-01-02T16:28:33Z",
+  "layer 200": "2027-01-02T16:49:15Z",
+  "layer 250": "2027-01-02T17:06:29Z",
+  "layer 300": "2027-01-02T17:21:52Z",
+  "layer 350": "2027-01-02T17:28:51Z",
+  "layer 376": "2027-01-02T17:30:06Z",
+  "finished": "2027-01-02T17:30:38Z",
+  "photo": "2027-01-02T17:31:04Z",
+  "hms_after": "2027-01-02T17:31:28Z (the same two lubrication reminders, nothing new)",
+  "recording_stopped": "2027-01-02T17:31:46Z",
+  "signed_out": "2027-01-02T17:33:51Z",
+  "studio_closed_config_deleted": "2027-01-02T17:34:19Z",
+  "video_uploaded": "2027-01-02T17:38:14Z",
+  "raw_recording_deleted": "2027-01-02T17:38:23Z"
+ },
+ "monitor": {
+  "how": "bambu/studio/watch_studio.py from PR 234's branch, H2D layout: an OCR of Studio's Device page every 10 s and a camera frame every 30 s. Run in 25 min chunks, since background commands stop at 30 min",
+  "file": "monitor.jsonl.gz",
+  "samples": 1054,
+  "span": "2027-01-02T14:18:27Z to 17:31:22Z",
+  "while_printing": 995,
+  "left_nozzle_c": [
+   218,
+   222
+  ],
+  "left_nozzle_target_c": 220,
+  "bed_and_chamber": "not read: the OCR returned nothing for them on this layout",
+  "gaps": "35 s from 14:43:22 and 51 s from 16:24:24, between chunks",
+  "dialogs": "none: no new window appeared during the print",
+  "ocr_quirks": "the right nozzle's '/0' target reads as '70', and '100%' reads as '100«', so the watcher's finish check never fired; it was stopped by hand after the finish",
+  "frames_kept": "frames/: 11 of the 217 the watcher took, named by UTC time and layer"
+ },
+ "recording": {
+  "video": "https://www.youtube.com/watch?v=11lrMw5to7s",
+  "privacy": "unlisted",
+  "length": "13 min 39 s",
+  "parts_utc": [
+   {
+    "from": "14:06:02",
+    "to": "14:16:45",
+    "speed": 3,
+    "chapter": "0:00 Device page: plate check, nozzles; slicing; frame before Send; Send"
+   },
+   {
+    "from": "14:16:45",
+    "to": "14:27:30",
+    "speed": 8,
+    "chapter": "3:34 Start: foreign-object check, filament change, calibration, bed leveling"
+   },
+   {
+    "from": "14:27:30",
+    "to": "14:36:00",
+    "speed": 4,
+    "chapter": "4:54 First layer"
+   },
+   {
+    "from": "14:36:00",
+    "to": "17:29:00",
+    "speed": 32,
+    "chapter": "7:02 Printing"
+   },
+   {
+    "from": "17:29:00",
+    "to": "17:31:24",
+    "speed": 2,
+    "chapter": "12:27 Last layers and finish"
+   }
+  ],
+  "privacy_steps": "everything before 14:06:02 is left out, so the login (14:05:00-14:06:01) is not in it, nor is the sign-out. The camera pane's upper corners are blurred from 14:06:20 on. Sampled frames from the whole video were checked before the upload. The raw segments were deleted afterwards",
+  "how": "ffmpeg x11grab of the Xvfb display in 5 min segments, cut with bambu/studio/cut_recording.py from PR 234's branch, then joined with ffmpeg's concat demuxer; uploaded with youtube/yt_service.py (upload-only token)"
+ }
+}
