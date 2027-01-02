@@ -1,0 +1,64 @@
+{
+ "file": "energy_well_track_gate_H2D_left0.4_PLA.gcode.3mf",
+ "source": {
+  "repo": "vertical-cloud-lab/byu-vcl",
+  "branch": "me250-bond-energy-track",
+  "commit": "6e2b9de",
+  "path": "hardware/me250-bond-energy-track/energy_well_track_gate.stl",
+  "stl_sha256": "e51401f400a3c74529cb8e18e51b6a875a041a25532254b39349e2cb7319de84",
+  "stl_bbox_mm": [
+   250.0,
+   163.1,
+   67.86
+  ]
+ },
+ "studio": "Bambu Studio 02.09.02.65 (AppImage, ubuntu24.04, sha256 7a94fed5e851157dd6ec18877a7657dd6d6407284c592736d3144555ed5bc04c)",
+ "sliced_utc": "2027-01-02T11:40:00Z",
+ "printer_preset": "Bambu Lab H2D 0.4 nozzle",
+ "mode": "Single-diameter mode, left nozzle in use (0.4 mm Standard); right nozzle unused",
+ "process_preset": "0.20mm Standard @BBL H2D",
+ "changed_from_preset": {
+  "sparse_infill_density": "15% -> 12%"
+ },
+ "unchanged_checked": {
+  "wall_loops": 2,
+  "enable_support": false,
+  "layer_height_mm": 0.2,
+  "initial_layer_height_mm": 0.2,
+  "xy_hole_compensation": 0,
+  "xy_contour_compensation": 0,
+  "brim_type": "auto_brim",
+  "timelapse_type": 0
+ },
+ "filament": "Bambu PLA Basic @BBL H2D (GFA00), one filament, mapped to the left nozzle (filament_map 1, first_extruder 0)",
+ "plate": "Textured PEI Plate, bed 55 C",
+ "nozzle_temp_C": 220,
+ "extrusion_bbox_mm": {
+  "x": [
+   50.21,
+   299.79
+  ],
+  "y": [
+   78.66,
+   241.34
+  ],
+  "left_nozzle_area_x": [
+   0,
+   325
+  ]
+ },
+ "layers": 339,
+ "max_z_mm": 67.8,
+ "estimate": {
+  "total": "3h 29m 0s",
+  "model_printing": "3h 23m 42s",
+  "prediction_s": 12540,
+  "filament_m": 47.65,
+  "filament_g": 144.41
+ },
+ "features": "walls, infill, bridges, top/bottom surfaces only: no prime tower, no support",
+ "plate_gcode_md5": "414F392A3DF98552C148A76EBF17ACD8",
+ "designer_fields": "Designer, DesignerCover and DesignerUserId blanked in 3D/3dmodel.model before commit; the plate G-code and its MD5 are untouched",
+ "sent": false,
+ "why_not_sent": "Both H2D nozzles read 0.6 mm on Studio's Device page at 11:29-11:31 UTC (left 0.6 Standard, right 0.6 High Flow). CLAUDE.md requires every nozzle a print uses to be 0.2 or 0.4 mm, with the slice made for it. Send this only after a 0.4 mm Standard nozzle is in the left position, checked on the printer."
+}
