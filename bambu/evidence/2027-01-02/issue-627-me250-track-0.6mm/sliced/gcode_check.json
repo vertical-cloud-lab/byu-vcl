@@ -1,0 +1,60 @@
+{
+ "file": "energy_well_track_gate_H2D_left0.6_PLA.gcode.3mf",
+ "source": {
+  "repo": "vertical-cloud-lab/byu-vcl",
+  "branch": "me250-bond-energy-track",
+  "commit": "6e2b9de",
+  "path": "hardware/me250-bond-energy-track/energy_well_track_gate.stl",
+  "stl_sha256": "e51401f400a3c74529cb8e18e51b6a875a041a25532254b39349e2cb7319de84",
+  "stl_bbox_mm": [250.0, 163.1, 67.86]
+ },
+ "studio": "Bambu Studio 02.09.02.65 (AppImage, ubuntu24.04, sha256 7a94fed5e851157dd6ec18877a7657dd6d6407284c592736d3144555ed5bc04c)",
+ "sliced_utc": "2027-01-02T14:12:30Z",
+ "requested_by": "sgbaird, https://github.com/vertical-cloud-lab/byu-vcl/issues/627 (comment 8308338740): left 0.6 mm Standard nozzle, explicitly in place of CLAUDE.md's 0.2/0.4 mm rule for this print",
+ "printer_preset": "Bambu Lab H2D 0.6 nozzle (from Sync info: left 0.6 mm Standard, right 0.6 mm TPU High Flow)",
+ "mode": "Single-diameter mode; filament grouping Custom, filament 1 on the left nozzle (filament_map 1, filament_map_mode Manual, first_extruder 0); right nozzle unused",
+ "process_preset": "0.18mm Balanced Quality @BBL H2D 0.6 nozzle",
+ "changed_from_preset": {
+  "sparse_infill_density": "15% -> 12% (Studio also lists the derived skeleton_infill_density and skin_infill_density)"
+ },
+ "unchanged_checked": {
+  "wall_loops": 2,
+  "enable_support": false,
+  "layer_height_mm": 0.18,
+  "initial_layer_height_mm": 0.3,
+  "top_shell_layers": 3,
+  "bottom_shell_layers": 3,
+  "sparse_infill_pattern": "grid",
+  "brim_type": "auto_brim",
+  "xy_hole_compensation": 0,
+  "xy_contour_compensation": 0,
+  "timelapse_type": 0,
+  "scaling": "none (extrusion extents match the STL's 250 x 163.1 mm less one outer-wall half-width a side)"
+ },
+ "filament": "Bambu PLA Basic @BBL H2D 0.6 nozzle (GFA00), color #46A8F9, mapped to AMS slot A4 (blue PLA) with Nozzle and Filament Sync, unused AMS filaments not added",
+ "plate": "Textured PEI Plate, bed 55 C (M140/M190 S55)",
+ "nozzle_temp_C": 220,
+ "tool_commands": "T1001 O0, then T0 H-1 twice; heater on only with M104 S220 T1 / M104 S220 (Studio's left nozzle is physical extruder 1 under physical_extruder_map 1,0), as in the 0.4 mm left-nozzle slice of 11:40 UTC and the left-nozzle print of 2026-11-19",
+ "enable_prime_tower": 0,
+ "extrusion_bbox_mm": {
+  "x": [50.31, 299.69],
+  "y": [78.76, 241.24],
+  "left_nozzle_area_x": [0, 325],
+  "left_nozzle_area_y": [0, 320]
+ },
+ "layers": 376,
+ "max_z_mm": 67.8,
+ "estimate": {
+  "total": "2h 55m 35s",
+  "model_printing": "2h 50m 19s",
+  "prediction_s": 10535,
+  "first_layer_s": 483,
+  "filament_m": 57.29,
+  "filament_g": 173.64
+ },
+ "requester_test_slice": "Bambu Studio 02.08.02.61: 2 h 53 min, 174 g, 376 layers",
+ "features": "walls, infill, bridges, overhangs, gap fill, top/bottom surfaces: no prime tower, no support",
+ "lettering": "the front-face text (DEEP, NARROW: stiff, small expansion) and the scale ticks are in the toolpath: studio_preview_lettering.png",
+ "plate_gcode_md5": "D13DF8DC55BEE425CFC7703515E8E459",
+ "designer_fields": "Designer, DesignerCover and DesignerUserId blanked in 3D/3dmodel.model before commit; the plate G-code and its MD5 are untouched"
+}
