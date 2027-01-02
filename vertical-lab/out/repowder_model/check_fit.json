@@ -1,8 +1,8 @@
 {
- "before_rev": "0f56c89",
+ "before_rev": "e80a925",
  "videos": {
   "before": {
-   "t1_1813_front_panel": 15.08,
+   "t1_1813_front_panel": 15.13,
    "t2_3060_front_chamber": 11.15,
    "t4_0113_open_wide": 15.88,
    "t4_0308_open_lid": 18.87,
@@ -22,25 +22,28 @@
  },
  "photo_a": {
   "before": {
-   "rms_px": 32.15,
-   "picks": 7,
+   "rms_px": 6.26,
+   "picks": 10,
    "focal_px": 1050.0,
    "residual_px": {
-    "mark a": 30.5,
-    "flange edge front": 21.3,
-    "flange edge back": 60.2,
-    "right front foot": 44.0,
-    "outlet bottom edge (1)": 2.1,
-    "cabinet front bottom edge (1)": 16.3,
-    "cabinet front bottom edge (2)": 5.5
+    "mark a": 4.0,
+    "flange edge front": 4.8,
+    "flange edge back": 4.7,
+    "coupling elbow": 4.2,
+    "coupling bottom": 15.3,
+    "right front foot": 6.2,
+    "outlet bottom edge (1)": 1.0,
+    "cabinet front bottom edge (1)": 1.2,
+    "cabinet front bottom edge (2)": 5.7,
+    "hose far leg (1)": 2.4
    },
    "camera": [
-    2.31727836901637,
-    -0.5665667182157633,
-    0.45407894293847473,
-    -340.79494596554883,
-    237.52159811188568,
-    384.33972001628234,
+    2.313845894757565,
+    -0.12252334162739455,
+    0.1222380314019525,
+    -353.4493692845075,
+    149.79494504951785,
+    399.02039280697187,
     6.956545443151569,
     0.0
    ]
@@ -62,12 +65,12 @@
     "hose far leg (1)": 2.4
    },
    "camera": [
-    2.3138458947294867,
-    -0.12252334131031402,
-    0.12223803109278268,
-    -353.4493692898877,
-    149.79494501540904,
-    399.0203928833631,
+    2.313845894757565,
+    -0.12252334162739455,
+    0.1222380314019525,
+    -353.4493692845075,
+    149.79494504951785,
+    399.02039280697187,
     6.956545443151569,
     0.0
    ]

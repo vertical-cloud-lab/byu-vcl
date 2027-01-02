@@ -40,7 +40,9 @@ def photo_anchors(M) -> dict:
         a["coupling elbow"] = (M.COUPLING_X, 0.0, M.STUB_Z)
         a["coupling bottom"] = (M.COUPLING_X, 0.0, M.COUPLING_Z[0])
         a["right front foot"] = (M.FEET_X[1], M.FEET_Y[0], 0.0)
-        far = ax0 + M.dim("couplings.loop_far_r")
+        # the pick is the 166 mm tape's end, the far leg's near side (Dec 30); before, loop_far_r was that number
+        near = "couplings.loop_far_near_r" if "couplings.loop_far_near_r" in M.DIMS else "couplings.loop_far_r"
+        far = ax0 + M.dim(near)
         a["hose far leg"] = ("line", (far, -80.0, 270.0), (far, 80.0, 270.0))   # the tape's end: y not known
     else:
         # the floor marks are the measured flange's edge (75.89); the videos' outlet ended in the valve (r 56 at 300)

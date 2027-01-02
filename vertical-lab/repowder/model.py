@@ -172,7 +172,9 @@ TC_PLUG_ANGLE, TC_PLUG_R = 52.0, 106.0              # its plug on the deck, behi
 # out (draft 3), the door could not swing open with the stack in it, as it does in T5 25:00 and T7 45:00 (see README).
 # Audrey (Dec 29): the front face 120 ahead of the cone's axis and the underside 425 up (179 above the KF face), both
 # measured; the left face, the rounded end, the top and the 45 deg slope are the videos'.
-CH_X = (ax(dim("chamber.left_x")), ax(dim("chamber.round_c_x")))   # flat part (-115, 230); the half-round end
+# The rounded end is set by its tip (dims.json chamber.round_tip_x, open: 62 from the videos, DAL PR 647's fit to
+# Audrey's photo E about 184): its center is the tip minus the radius (depth / 2).
+CH_X = (ax(dim("chamber.left_x")), ax(dim("chamber.round_tip_x") - dim("chamber.depth") / 2))   # flat part (-115, 230)
 CH_Y = (dim("chamber.front_y"), dim("chamber.front_y") + dim("chamber.depth"))   # (radius CH_Y[1]) centered on CH_X[1]
 CH_TOP, CH_BOTTOM = dim("chamber.top_z"), dim("chamber.underside_z")   # 1130 (videos), 425 (measured; was 420)
 CH_Z = (CH_BOTTOM, CH_TOP)
@@ -347,8 +349,11 @@ DOOR_PARTS = ("door", "door_glass", "door_kf_clamp")
 # ear; open = 180 deg, over the top, pointing right along the face. An earlier version of this file had the pin on the
 # left face and the rod along y: the T5 27:16 fit put that knob 167 px off, this one 8. A third knob is at the door's
 # bottom (T5 24:46) and is not placed: its bracket is not visible.
-DCLAMP_Z = (1035.0, 840.0)                      # DAL: top one about mid-hood (z 1035), lower one ~110 mm under the hood
-DCLAMP_X = -90.0                                # pin: 10 mm inside the hood's left edge (x = -99), frame-fitted
+# The top bolt is open (dims.json door.top_bolt): the frames show its rod passing behind the port cover's left rim,
+# not where its pin is or which way it opens. As drawn, its pin and bracket sit inside viewport_flange (solid to the
+# face here), and check_motion.py lists that contact; DAL PR 189 found the pin's head touching its LED cover. Not moved.
+DCLAMP_Z = (dim("door.top_bolt")[2], 840.0)     # DAL: top one about mid-hood (z 1035), lower one ~110 mm under the hood
+DCLAMP_X = ax(dim("door.top_bolt")[0])          # pin: 10 mm inside the hood's left edge (x = -99), frame-fitted
 CLAMP_REACH = 62.0                              # pin to the knob's centre: the knob sits at x = -152, outside the door's ear
 CLAMP_OPEN_DEG = 180.0
 CLAMP_NAMES = ("clamp0", "clamp1")
@@ -922,13 +927,14 @@ def hose(pts, r: float) -> cq.Shape:
 
 def hose_paths() -> dict:
     """The cone's two cooling-water hoses (model frame): from the coupling down to the floor and up its far leg into
-    the cabinet (Audrey's photos A and B: the Ø18 hose, the loop's far leg 166 mm from the axis), and the second hose
+    the cabinet (Audrey's photos A and B: the Ø18 hose; the loop's far leg spans 166-184 mm from the axis, its center line at 175,
+    Dec 30), and the second hose
     from the barbed fitting behind the elbow. Their routes past what the photos show are assumed."""
     cx, fy = CHUTE_X, FR_Y[0]
     far = dim("couplings.loop_far_r")
     zf = COUPLING_Z[0] - dim("couplings.fitting_d")
     first = [(COUPLING_X, 0, zf), (COUPLING_X, -4, zf - 60), (COUPLING_X + 8, -10, 42), (cx + 118, -14, 15),
-             (cx + 150, -8, 28), (cx + far, 0, 90), (cx + far, 22, 200), (cx + far + 4, 70, 300),
+             (cx + 150, -8, 28), (cx + far - 3, -4, 60), (cx + far, 0, 100), (cx + far, 22, 200), (cx + far + 4, 70, 300),
              (cx + far + 14, fy - 10, 360), (cx + far + 18, fy + 12, 380)]
     second = [(COUPLING_X - 16, 26, STUB_Z - 6), (COUPLING_X - 12, 40, STUB_Z - 60), (cx + 112, 62, 150),
               (cx + 130, 100, 92), (cx + 150, fy - 8, 84), (cx + 158, fy + 12, 90)]
@@ -1150,7 +1156,64 @@ def stack_parts(setup: StackSetup = SETUP) -> list[Part]:
 # label anchors on the frame (used by the animations and the hero stills)
 PANEL_C = np.array([FR_X[1] - 145.0, FR_Y[0] + 20.0, 1350.0])
 SWITCH_C = np.array([FR_X[1] - 110.0, FR_Y[0] - 14.0, 1100.0])
-HMI_C = np.array([FR_X[1] + 170.0, 40.0, 1450.0])
+# The touchscreen (Audrey, Dec 30: installed, photo E6) on a two-link swing arm, a full-motion monitor mount, from a
+# wall plate on the cabinet's front face just above the main switch, beside the chamber's round end (photos G4, G5,
+# 8210, 8214). Taped: the plate's top and height, the links, the pivots, the screen's height and depth, and where it
+# tilts (photo_readings_2026-12-30.md). Estimated: the plate's x, the screen's width and the pose, drawn as in photo
+# E (dims.json touchscreen.*). Heights are above photo H's tape zero, read as the floor (+134 if it is the rail).
+HMI_PLATE_X = ax(dim("touchscreen.plate_x"))
+HMI_PLATE_Z = (dim("touchscreen.plate_top_z") - dim("touchscreen.plate_h"), dim("touchscreen.plate_top_z"))
+_bars = dim("touchscreen.plate_bars")                                                   # mm down from the top
+HMI_BARS_Z = [(HMI_PLATE_Z[1] - _bars[k + 1], HMI_PLATE_Z[1] - _bars[k]) for k in (0, 2)]
+HMI_ARM_Z = (min(min(b) for b in HMI_BARS_Z) + max(max(b) for b in HMI_BARS_Z)) / 2     # 1243.5: the arm's mid-height
+HMI_LINKS = tuple(dim("touchscreen.links"))                                              # (200, 142), pivot to pivot
+HMI_PIVOT_D = tuple(dim("touchscreen.pivot_d"))                                          # wall plate, link, head tilt
+HMI_W, HMI_H, HMI_D = dim("touchscreen.screen")                                          # 400 (assumed) x 300 x 59
+HMI_TURN = dim("touchscreen.pose")[2]                                                    # deg about z: -25 faces front-left
+HMI_C = np.array([ax(dim("touchscreen.pose")[0]), dim("touchscreen.pose")[1],
+                  HMI_ARM_Z + dim("touchscreen.tilt_below_top") - HMI_H / 2])          # the screen's center
+HMI_P0 = np.array([HMI_PLATE_X, FR_Y[0] - 8.0 - HMI_PIVOT_D[0] / 2 - 1.0, HMI_ARM_Z])   # the wall plate's pivot axis
+
+
+def _hmi_turn(v):
+    t = math.radians(HMI_TURN)
+    return np.array([v[0] * math.cos(t) - v[1] * math.sin(t), v[0] * math.sin(t) + v[1] * math.cos(t), v[2]])
+
+
+HMI_P2 = HMI_C + _hmi_turn((0.0, HMI_D / 2 + 16.0, HMI_ARM_Z - HMI_C[2]))   # the head's tilt pivot, behind the screen
+
+
+def _hmi_elbow():
+    """The elbow between the wall plate's pivot and the head's, with the links' measured lengths, on the side away from
+    the screen's face (behind it)."""
+    a_, b_ = HMI_LINKS
+    d = HMI_P2[:2] - HMI_P0[:2]
+    L = float(np.linalg.norm(d))
+    if not abs(a_ - b_) <= L <= a_ + b_:
+        raise ValueError(f"touchscreen.pose: the head is {L:.0f} mm from the wall plate's pivot; the arm reaches "
+                         f"{abs(a_ - b_):.0f}-{a_ + b_:.0f}")
+    e = d / L
+    along_ = (a_ ** 2 - b_ ** 2 + L ** 2) / (2 * L)
+    h = math.sqrt(max(a_ ** 2 - along_ ** 2, 0.0))
+    back = _hmi_turn((0.0, 1.0, 0.0))[:2]
+    best = None
+    for sgn in (1.0, -1.0):
+        p = HMI_P0[:2] + along_ * e + sgn * h * np.array([-e[1], e[0]])
+        score = float(np.dot(p - HMI_C[:2], back))
+        if best is None or score > best[0]:
+            best = (score, p)
+    return np.array([best[1][0], best[1][1], HMI_ARM_Z])
+
+
+HMI_P1 = _hmi_elbow()
+
+
+def _hbar(a, b, t, z0, z1) -> cq.Shape:
+    """A flat bar t thick between two points' (x, y), from z0 to z1."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    L = float(np.linalg.norm(b[:2] - a[:2]))
+    ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+    return box(0.0, L, -t / 2, t / 2, z0, z1).rotate(V(0, 0, 0), V(0, 0, 1), ang).translate(V(a[0], a[1], 0.0))
 
 
 def frame_parts() -> list[Part]:
@@ -1197,16 +1260,28 @@ def frame_parts() -> list[Part]:
     P.append(Part("main_switch_handle", fuse(cyl(22, 14, (sx, fy0 - 10, sz), (0, -1, 0)),
                                             box(sx - 10, sx + 10, fy0 - 40, fy0 - 20, sz - 35, sz + 37)), RED,
                   "switch", tol=0.2, cut=False))
-    # 15.6 in HMI (Weintek cMT2166X, 400 x 263) on an arm from the frame's right front edge
-    arm = fuse(box(fx1, fx1 + 30, fy0 + 10, fy0 + 50, 1380, 1440), along(cyl(14, 170), (fx1 + 20, fy0 + 30, 1410),
-                                                                           (0.55, -0.83, 0)),
-               cyl(20, 50, (fx1 + 115, 50, 1385)))
+    # the touchscreen (15.6 in, Weintek cMT2166X in the videos) on its two-link arm (see HMI_C): the wall plate with its
+    # pivot barrel, the first link's two bars, the elbow, the second link, and the head's tilt joint on a VESA plate
+    p0, p1, p2 = HMI_P0, HMI_P1, HMI_P2
+    r0, r1, r2 = (d / 2 for d in HMI_PIVOT_D)
+    bz0, bz1 = min(min(b) for b in HMI_BARS_Z), max(max(b) for b in HMI_BARS_Z)
+    plate = box(HMI_PLATE_X - 35, HMI_PLATE_X + 35, fy0 - 8, fy0, *HMI_PLATE_Z)
+    plate = plate.fuse(box(HMI_PLATE_X - 8, HMI_PLATE_X + 8, p0[1], fy0 - 8, bz0 - 4, bz1 + 4))
+    link1 = [_hbar(p0, p1, 12, z0, z1) for z0, z1 in HMI_BARS_Z]
+    link2 = _hbar(p1, p2, 14, HMI_ARM_Z - 14, HMI_ARM_Z + 14)
+    wd = _hmi_turn((1.0, 0.0, 0.0))
+    head = fuse(along(cyl(r2, 60), p2 - wd * 30, wd),
+                along(cyl(55, 6), HMI_C + _hmi_turn((0, HMI_D / 2, 0)), _hmi_turn((0, 1, 0))),
+                along(cyl(8, 16), HMI_C + _hmi_turn((0, HMI_D / 2, HMI_ARM_Z - HMI_C[2])), _hmi_turn((0, 1, 0))))
+    arm = fuse(plate, cyl(r0, bz1 - bz0 + 8, (p0[0], p0[1], bz0 - 4)), *link1, cyl(r1, bz1 - bz0 + 8, (p1[0], p1[1], bz0 - 4)),
+               link2, cyl(r1, 36, (p2[0], p2[1], HMI_ARM_Z - 18)), head)
     P.append(Part("hmi_arm", arm, BLACK, "static", tol=0.4, cut=False))
-    hmi = rbox(-200, 200, -14, 14, -131, 131, 8)
-    hmi_screen = box(-186, 186, -18, -13, -112, 112)
-    widgets = [box(-170 + 70 * i, -120 + 70 * i, -20, -17, 40 - 40 * j, 62 - 40 * j)
+    hw, hh, hd = HMI_W / 2, HMI_H / 2, HMI_D / 2
+    hmi = rbox(-hw, hw, -hd, hd, -hh, hh, 8)
+    hmi_screen = box(-hw + 14, hw - 14, -hd - 4, -hd + 1, -112, 112)
+    widgets = [box(-170 + 70 * i, -120 + 70 * i, -hd - 6, -hd - 3, 40 - 40 * j, 62 - 40 * j)
                for i in range(5) for j in range(3) if (i + j) % 2 == 0]
-    rot = lambda s: s.rotate(V(0, 0, 0), V(0, 0, 1), -25).translate(V(*HMI_C))
+    rot = lambda s: s.rotate(V(0, 0, 0), V(0, 0, 1), HMI_TURN).translate(V(*HMI_C))
     P.append(Part("hmi", rot(hmi), BLACK, "static", tol=0.4, cut=False))
     P.append(Part("hmi_screen", rot(hmi_screen), SCREEN, "static", tol=0.3, cut=False))
     P.append(Part("hmi_widgets", rot(compound(*widgets)), (0.55, 0.70, 0.85), "static", tol=0.3, cut=False))
@@ -1322,18 +1397,26 @@ def room_parts() -> list[Part]:
     P.append(Part("room_red_switch", fuse(box(ax(s[0]) - 70, ax(s[0]) + 70, s[1] - 60, s[1], s[2] - 90, s[2] + 90),
                                           cyl(32, 30, (ax(s[0]), s[1] - 60, s[2]), (0, -1, 0))),
                   RED, "room", tol=0.5, cut=False))
+    a = dim("services.compressed_air")   # E3: the copper compressed-air line from the ceiling into the cabinet's top
+    P.append(Part("room_air_drop", cyl(3.0, zc - FR_Z[1], (ax(a[0]), a[1], FR_Z[1])), COPPER, "room", tol=0.3,
+                  cut=False))
     return P
 
 
 def zone_parts() -> list[Part]:
     """Keep-out volumes from the readings (group "zones", see-through): the handles' sweep when a person works them
     (180 mm beyond the underside's 240, to x +-300 about the axis, above the KF face), and the 111 mm circle about
-    Mark A that the cone's swing-out path must keep clear (whether and where it swings is open)."""
+    Mark A that the cone's swing-out path must keep clear (whether and where it swings is open), and Audrey's stay-out
+    zone of Dec 30: everything right of the couplings' closest edge, from the couplings down to the floor (its left edge
+    and the floor measured; its top, front, back and right end assumed: dims.json zones.stay_out_*)."""
     reach = dim("chamber.depth") / 2 + dim("handles.clear_beyond")
     hz = box(CHUTE_X - reach, CHUTE_X + reach, CH_Y[0] - 40.0, CH_Y[0] + 40.0, KF_FACE, CH_BOTTOM)
     sw = cyl(dim("cone.swing_clear_r"), KF_FACE, (CHUTE_X, 0, 0))
+    sx, sy, sz = dim("zones.stay_out_x"), dim("zones.stay_out_y"), dim("zones.stay_out_z")
+    so = box(ax(sx[0]), ax(sx[1]), sy[0], sy[1], sz[0], sz[1])
     return [Part("zone_handles", hz, (0.95, 0.75, 0.10), "zones", opacity=0.25, tol=1.0, cut=False),
-            Part("zone_cone_swing", sw, (0.95, 0.45, 0.10), "zones", opacity=0.25, tol=1.0, cut=False)]
+            Part("zone_cone_swing", sw, (0.95, 0.45, 0.10), "zones", opacity=0.25, tol=1.0, cut=False),
+            Part("zone_stay_out", so, (0.85, 0.15, 0.50), "zones", opacity=0.25, tol=1.0, cut=False)]
 
 
 # How each part's place and size are known (PR 318): "measured" (from the readings at the machine), "partly" (its
@@ -1349,7 +1432,8 @@ PART_STATUS = {
     "air_frl": "assumed", "valve": "video", "valve_handle": "video",
     "room_floor": "measured", "room_mat": "partly", "room_walkway_line": "measured", "room_mark_a": "measured",
     "room_walls": "measured", "room_ceiling": "partly", "room_outlet": "measured", "room_red_switch": "measured",
-    "zone_handles": "measured", "zone_cone_swing": "measured",
+    "zone_handles": "measured", "zone_cone_swing": "measured", "zone_stay_out": "partly",
+    "hmi_arm": "partly", "hmi": "partly", "hmi_screen": "partly", "hmi_widgets": "partly", "room_air_drop": "partly",
 }
 
 

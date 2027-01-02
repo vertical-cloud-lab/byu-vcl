@@ -84,6 +84,7 @@ def measure(M) -> dict:
     put("chamber.underside_z", ch[4], "the chamber's lowest face")
     put("chamber.front_y", ch[2], "the chamber's front face")
     put("chamber.depth", ch[3] - ch[2], "front to back")
+    put("chamber.round_tip_x", ch[1] - ax0, "the chamber's rightmost point (the rounded end's tip)")
     grips = [n for n in P if n.startswith("cone_latch") and n.endswith("_grip")]
     put("handles.drop", (ch[4] - min(bbox(P[n].shape)[4] for n in grips)) if grips else None,
         "the underside to the grips' bottom" if grips else "no handles")
@@ -113,10 +114,11 @@ def measure(M) -> dict:
         put("couplings.bottom_below_face", M.KF_FACE - zc0, "the KF face to the coupling body's bottom")
         b = bbox(P["cone_hoses"].shape, ("z", 100.0, 200.0))
         put("couplings.loop_far_r", b[1] - M.dim("couplings.hose_d") / 2 - ax0, "the hose loop's far leg, center line")
+        put("couplings.loop_far_near_r", b[1] - M.dim("couplings.hose_d") - ax0, "the far leg's near side")
         put("couplings.hose_low_z", bbox(P["cone_hoses"].shape)[4], "the hoses' lowest point (they reach the floor)")
     else:
         for k in ("couplings.edge_r", "couplings.body_d", "couplings.bottom_below_face", "couplings.loop_far_r",
-                  "couplings.hose_low_z"):
+                  "couplings.loop_far_near_r", "couplings.hose_low_z"):
             put(k, None, "no couplings or hoses")
     import pyvista as pv
     routes = M.pipe_routes()
@@ -137,6 +139,23 @@ def measure(M) -> dict:
     put("door.swing_r", np.hypot(dv[:, 0] - hx, dv[:, 1] - hy).max(), "the door's farthest point from its hinge, in plan")
     machine = [p for n, p in P.items() if p.group not in ("utilities",) and n != "floor"]
     put("machine.height", max(bbox(p.shape)[5] for p in machine), "the machine's top (the cabinet's)")
+    # the touchscreen: its height, and its arm's wall plate on the cabinet's front (Dec 30)
+    if "hmi" in P:
+        b = bbox(P["hmi"].shape)
+        put("touchscreen.screen_h", b[5] - b[4], "the screen's height (untilted)")
+    px = getattr(M, "HMI_PLATE_X", None)
+    plate = None if px is None else P["hmi_arm"].shape.intersect(
+        cq.Solid.makeBox(80, 7, 3000, pnt=cq.Vector(px - 40, cab[2] - 7.5, 0)))
+    if plate is not None and plate.Solids():
+        put("touchscreen.plate_top_z", plate.BoundingBox().zmax, "the arm's wall plate on the cabinet's front: its top")
+    else:
+        put("touchscreen.plate_top_z", None, "no wall plate on the cabinet's front (the arm came off its right side)")
+    # Audrey's stay-out zone (Dec 30)
+    zp = {p.name: p for p in M.zone_parts()} if hasattr(M, "zone_parts") else {}
+    b = bbox(zp["zone_stay_out"].shape) if "zone_stay_out" in zp else [None] * 6
+    for k, v in zip(("x0", "x1", "y0", "y1", "z0", "z1"), b):
+        put(f"zones.stay_out_{k}", None if v is None else v - (ax0 if k[0] == "x" else 0.0),
+            f"the stay-out zone's {k}" if v is not None else "no stay-out zone")
     return out
 
 
@@ -149,7 +168,12 @@ READING = {                      # key: (reading in Mark A's frame, what it is) 
     "rails.inside_right_x": ("rails.inside_x", 1), "rails.top_z": ("rails.z", 1), "rails.bottom_z": ("rails.z", 0),
     "rails.front_y": "rails.front_y", "feet.lane": "feet.lane", "couplings.edge_r": "couplings.edge_r",
     "couplings.body_d": "couplings.body_d", "couplings.bottom_below_face": "couplings.bottom_below_face",
-    "couplings.loop_far_r": "couplings.loop_far_r", "couplings.hose_low_z": None,
+    "couplings.loop_far_r": "couplings.loop_far_r", "couplings.loop_far_near_r": "couplings.loop_far_near_r",
+    "couplings.hose_low_z": None, "chamber.round_tip_x": "chamber.round_tip_x",
+    "touchscreen.plate_top_z": "touchscreen.plate_top_z", "touchscreen.screen_h": ("touchscreen.screen", 1),
+    "zones.stay_out_x0": ("zones.stay_out_x", 0), "zones.stay_out_x1": ("zones.stay_out_x", 1),
+    "zones.stay_out_y0": ("zones.stay_out_y", 0), "zones.stay_out_y1": ("zones.stay_out_y", 1),
+    "zones.stay_out_z0": ("zones.stay_out_z", 0), "zones.stay_out_z1": ("zones.stay_out_z", 1),
     "tower.cable_low_z": "tower.cable_low_z", "lid.knob_gap": None, "lid.knob_ball_dz": None,
     "door.swing_r": "door.swing_r", "machine.height": "machine.height",
 }

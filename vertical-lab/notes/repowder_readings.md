@@ -144,3 +144,63 @@ Its README says how to load them at a fixed commit.
   sides (x), how far right the chamber's round end reaches, the handles' x, and whether (and which way) the cone
   swings out.
 - The hoses' route beyond the measured far leg, and the tower cable's route, are assumed.
+
+## Audrey's Dec 30 answers (2027-01-02)
+
+Sterling asked on PR 318 (2027-01-02) to update the model with Audrey's answers of Dec 30
+([DAL PR 647](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/647#issuecomment-8239976405)), as DAL
+records them in `readings.md`, `photo_readings_2026-12-29.md` and `photo_readings_2026-12-30.md` (PR 647's branch at
+`fb3b13e`), and to fix two errors the follow-up runs found. They supersede the lists above where they overlap.
+Positions are in mm from Mark A.
+
+| What | Before (`e80a925`) | Now | Status |
+|---|---|---|---|
+| Hose loop's far leg | Center line at 166 (the tape read as the center) | Spans 166 to 184, center line at 175. The 166 is its near side (`couplings.loop_far_near_r`) | Measured |
+| Stay-out zone | Not in the export | `zone_stay_out` in `zones`: x 65.97 to 205, y −120 to 148, z 0 to 331 | Left edge and floor measured. Top, front, back and right end assumed, as DAL's `scene3d.py` draws them |
+| Left rail's inside face | −460 (which face was open) | −463, the inside face, remeasured. 463 + 205 = 668; the 670 tape includes the soft feet | Measured |
+| The couplings' 33.64, 63 and 20 mm | Open (across or along) | Diameters; 63 is from the KF face to the coupling's bottom. The shapes don't change | Measured |
+| Copper line E3 | Not drawn | Compressed air going into the atomizer, not a ground point: `room_air_drop`, from the ceiling into the cabinet's top | What it is, measured. Where it enters, estimated from photo E |
+| Touchscreen E6 | "Not installed" (open). Drawn on an arm from the cabinet's right side: 400 × 262 × 28, x 327 to 697, z 1319 to 1581 | Installed. Wall plate on the cabinet's front over the main switch (x 197 to 267, z 1160 to 1330); links 200 and 142; screen 400 × 300 × 59 at x 89 to 471, z 1166 to 1466, turned 25° toward the operator, as in photo E | Sizes measured; place and width estimated |
+| Top door swing bolt | Pin at x −378, z 1035, 10 mm inside the port cover's left edge | Not moved; marked open (`door.top_bolt`) | Video, open |
+| Chamber's rounded end | Tip at 62 (`chamber.round_c_x` −58) | Not moved; marked open. `chamber.round_tip_x` is now the one value to change (DAL's fit to photo E: about 184, 95 to 235) | Video, open |
+
+**The top door swing bolt, looked at again.** In the committed frames, T5 27:16 (door open), T2 51:00 (door shut, from
+the front left) and T4 5:41, the top bolt's knob sits about 50 mm left of the port cover's left edge, where the model
+has it, and its rod runs right and passes behind the cover's left rim. So its pin is hidden behind the cover, and the
+real cover stands off the chamber's face there. None of the frames shows where the pin is, how far the cover stands off,
+or which way the bolt opens: in T5 27:16 the door is open and the top bolt still points left. Audrey's photos are of
+the cone, the room and the right side, not the door. So it stays where it is, marked open. As drawn, its pin and
+bracket sit inside `viewport_flange` (solid to the face), which `check_motion.py` lists, and DAL PR 189 found its pin's
+head touching AMAZEMET's LED cover.
+
+**Checks, run again**
+- `check_dims.py --before e80a925`: no measured reading is off by more than its tolerance. New rows: the far leg
+  175 and its near side 166 (were 166.09 and 157.09), the left rail −463 (was −460), the front feet 668 apart against
+  the 670 tape (were 665), the round end's tip 62, the stay-out zone's six edges as in `dims.json`, the wall plate's top
+  1330, and the screen's height 300 (was 262).
+- `check_fit.py --before e80a925`: Audrey's photo A is unchanged at 6.26 px RMS on 10 picks. Its hose pick is the
+  166 tape's end, the far leg's near side, which the check now takes from `couplings.loop_far_near_r`: the same point
+  as before. The seven training-video frames stay at 19.35 px mean, and the elbow's fit stays at z 320.
+- `check_motion.py` (with and without the cup): the same 9 joints and the same 11 interference pairs. Three contacts
+  as built are gone: the old arm with the cabinet, with the right side door and with the screen. None are new. The top
+  bolt's contacts with the port cover (`clamp0` and `clamp_body0` with `viewport_flange`) are still there, as above.
+- `test_loads.py`: all 15 pass.
+- `export.py`: rebuilt. `repowder_dims.json` adds `zone_stay_out`, `room_air_drop` and the touchscreen's pivots
+  (`named_points_mark_a`), and keeps `chamber.round_c_x` as a derived entry for readers that use it.
+- `render_changes.py --before e80a925`: the before and after in 3-D, with the changed parts solid
+  ([front](../out/repowder_model/changes_front.png), [right](../out/repowder_model/changes_right.png),
+  [cone](../out/repowder_model/changes_cone.png)).
+
+**Still needs a person**
+- One tape from Mark A to the right edge of the chamber's rounded end (Audrey has been asked); then change
+  `chamber.round_tip_x`.
+- The top door swing bolt: where its pin is relative to the cover's left edge, how far the cover stands off the face,
+  how far its head and knob stand out, and which way it swings open (DAL PR 189's question 3).
+- The touchscreen: whether photo H's tape starts at the floor or on the rail (+134), where the wall plate is from Mark A
+  (right and back, to the pivot axis), and the screen's width.
+- Whether the Dec 29 sheet's big red switch (1.2 m left, 0.97 back, 0.51 up) and the red rotary switch under the
+  touchscreen are two switches.
+- Where the compressed-air line enters the cabinet's top.
+- From the Dec 31 list: the height (1.603?), the flange's OD, which point of the lid knob was taped, what the door's
+  30 cm was measured to, the mat's edges, the ceiling, the cabinet's sides and its front at the furnace's height, the
+  handles' x, and whether the cone swings out.

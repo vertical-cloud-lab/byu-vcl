@@ -48,10 +48,6 @@
   ],
   [
    "cabinet",
-   "hmi_arm"
-  ],
-  [
-   "cabinet",
    "hood"
   ],
   [
@@ -277,14 +273,6 @@
   [
    "hmi",
    "hmi_screen"
-  ],
-  [
-   "hmi_arm",
-   "hmi_screen"
-  ],
-  [
-   "hmi_arm",
-   "side_door_r"
   ],
   [
    "hmi_screen",

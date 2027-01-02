@@ -102,6 +102,15 @@ def joints_a() -> dict:
     return out
 
 
+def derived_dims(d: dict) -> dict:
+    """Entries older readers of repowder_dims.json look up, worked out from the ones dims.json now keeps."""
+    tip = d["chamber.round_tip_x"]
+    return {"chamber.round_c_x": {
+        "value": round(tip["value"] - d["chamber.depth"]["value"] / 2, 3), "status": tip["status"],
+        "source": "derived: chamber.round_tip_x - chamber.depth / 2 (dims.json keeps the tip since Jan 2 2027)",
+        "open": True, "derived": True}}
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     gs = groups()
@@ -118,7 +127,7 @@ def main():
     dims = json.loads(M.DIMS_PATH.read_text())
     data = {
         "_about": "The AMAZEMET rePowder at BYU as PR 318's model draws it (vertical-lab/repowder/model.py), refined "
-                  "with Audrey Christiansen's Dec 29 2026 readings. Lengths in mm; positions in Mark A's frame: the "
+                  "with Audrey Christiansen's Dec 29 2026 readings and her Dec 30 answers. Lengths in mm; positions in Mark A's frame: the "
                   "floor (bare concrete) under the cone's axis, x to the operator's right, y back into the machine, "
                   "z up. See README.md here.",
         "built_from_commit": rev, "model_sha1": M._source_hash(),
@@ -143,8 +152,12 @@ def main():
             "crucible_datum": [round(-float(M.MARK_A[0]), 3), 0.0, M.Z_CR],
             "lid_knob_ball": [round(float(v), 2) for v in (M.knob_centre() - M.MARK_A)],
             "chamber_underside": [0.0, 0.0, M.CH_BOTTOM],
+            "touchscreen_wall_pivot": [round(float(v), 2) for v in (M.HMI_P0 - M.MARK_A)],
+            "touchscreen_elbow": [round(float(v), 2) for v in (M.HMI_P1 - M.MARK_A)],
+            "touchscreen_head_pivot": [round(float(v), 2) for v in (M.HMI_P2 - M.MARK_A)],
+            "touchscreen_center": [round(float(v), 2) for v in (M.HMI_C - M.MARK_A)],
         },
-        "dims": dims["dims"], "sources": dims["sources"],
+        "dims": {**dims["dims"], **derived_dims(dims["dims"])}, "sources": dims["sources"],
     }
     (OUT / "repowder_dims.json").write_text(json.dumps(data, indent=1) + "\n")
     print("repowder_dims.json:", len(data["parts"]), "parts,", len(data["joints"]), "joints")

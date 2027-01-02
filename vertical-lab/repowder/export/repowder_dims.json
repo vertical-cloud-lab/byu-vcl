@@ -1,7 +1,7 @@
 {
- "_about": "The AMAZEMET rePowder at BYU as PR 318's model draws it (vertical-lab/repowder/model.py), refined with Audrey Christiansen's Dec 29 2026 readings. Lengths in mm; positions in Mark A's frame: the floor (bare concrete) under the cone's axis, x to the operator's right, y back into the machine, z up. See README.md here.",
- "built_from_commit": "33151d5",
- "model_sha1": "4ca79e002043",
+ "_about": "The AMAZEMET rePowder at BYU as PR 318's model draws it (vertical-lab/repowder/model.py), refined with Audrey Christiansen's Dec 29 2026 readings and her Dec 30 answers. Lengths in mm; positions in Mark A's frame: the floor (bare concrete) under the cone's axis, x to the operator's right, y back into the machine, z up. See README.md here.",
+ "built_from_commit": "e80a925",
+ "model_sha1": "67b882df0da5",
  "frames": {
   "mark_a": "origin: the floor under the cone's axis; x right, y back (away from the operator), z up; mm",
   "model": "repowder/model.py's own: origin on the floor under the furnace axis, the same axes; mm",
@@ -204,11 +204,13 @@
    "room_walls",
    "room_ceiling",
    "room_outlet",
-   "room_red_switch"
+   "room_red_switch",
+   "room_air_drop"
   ],
   "zones": [
    "zone_handles",
-   "zone_cone_swing"
+   "zone_cone_swing",
+   "zone_stay_out"
   ]
  },
  "parts": {
@@ -1339,11 +1341,11 @@
    "opacity": 1.0,
    "box_mark_a": [
     56.31,
-    193.77,
-    -23.89,
-    167.21,
-    4.79,
-    387.35
+    203.67,
+    -24.81,
+    168.11,
+    3.96,
+    388.25
    ]
   },
   "plate": {
@@ -1482,7 +1484,7 @@
    ],
    "opacity": 1.0,
    "box_mark_a": [
-    -500.0,
+    -503.0,
     245.0,
     4.0,
     665.0,
@@ -1500,7 +1502,7 @@
    ],
    "opacity": 1.0,
    "box_mark_a": [
-    -500.06,
+    -503.06,
     245.06,
     9.0,
     649.0,
@@ -1654,7 +1656,7 @@
   },
   "hmi_arm": {
    "group": "machine",
-   "status": "video",
+   "status": "partly",
    "color": [
     0.07,
     0.07,
@@ -1662,17 +1664,17 @@
    ],
    "opacity": 1.0,
    "box_mark_a": [
-    342.0,
-    477.13,
-    28.5,
-    198.0,
-    1380.0,
-    1440.0
+    197.0,
+    421.54,
+    -76.66,
+    148.0,
+    1160.0,
+    1370.55
    ]
   },
   "hmi": {
    "group": "machine",
-   "status": "video",
+   "status": "partly",
    "color": [
     0.07,
     0.07,
@@ -1680,17 +1682,17 @@
    ],
    "opacity": 1.0,
    "box_mark_a": [
-    327.43,
-    696.57,
-    -54.6,
-    134.6,
-    1318.98,
-    1581.02
+    88.88,
+    471.12,
+    -188.65,
+    28.65,
+    1165.48,
+    1465.52
    ]
   },
   "hmi_screen": {
    "group": "machine",
-   "status": "video",
+   "status": "partly",
    "color": [
     0.04,
     0.06,
@@ -1698,17 +1700,17 @@
    ],
    "opacity": 1.0,
    "box_mark_a": [
-    335.82,
-    675.08,
-    -54.92,
-    106.82,
-    1338.0,
-    1562.0
+    97.27,
+    436.53,
+    -188.97,
+    -27.22,
+    1203.5,
+    1427.5
    ]
   },
   "hmi_widgets": {
    "group": "machine",
-   "status": "video",
+   "status": "partly",
    "color": [
     0.55,
     0.7,
@@ -1716,12 +1718,12 @@
    ],
    "opacity": 1.0,
    "box_mark_a": [
-    349.48,
-    649.82,
-    -45.75,
-    96.44,
-    1410.0,
-    1512.0
+    110.92,
+    411.27,
+    -179.79,
+    -37.61,
+    1275.5,
+    1377.5
    ]
   },
   "cabinet_ports": {
@@ -2264,6 +2266,24 @@
     600.0
    ]
   },
+  "room_air_drop": {
+   "group": "room",
+   "status": "partly",
+   "color": [
+    0.78,
+    0.45,
+    0.25
+   ],
+   "opacity": 1.0,
+   "box_mark_a": [
+    -63.01,
+    -56.99,
+    557.0,
+    563.0,
+    1599.99,
+    2743.01
+   ]
+  },
   "zone_handles": {
    "group": "zones",
    "status": "measured",
@@ -2298,6 +2318,24 @@
     111.0,
     -0.31,
     246.31
+   ]
+  },
+  "zone_stay_out": {
+   "group": "zones",
+   "status": "partly",
+   "color": [
+    0.85,
+    0.15,
+    0.5
+   ],
+   "opacity": 0.25,
+   "box_mark_a": [
+    65.97,
+    205.0,
+    -120.0,
+    148.0,
+    -0.0,
+    331.0
    ]
   }
  },
@@ -2494,6 +2532,26 @@
    0.0,
    0.0,
    425.0
+  ],
+  "touchscreen_wall_pivot": [
+   232.0,
+   129.07,
+   1243.5
+  ],
+  "touchscreen_elbow": [
+   413.63,
+   45.35,
+   1243.5
+  ],
+  "touchscreen_head_pivot": [
+   299.23,
+   -38.76,
+   1243.5
+  ],
+  "touchscreen_center": [
+   280.0,
+   -80.0,
+   1315.5
   ]
  },
  "dims": {
@@ -2620,20 +2678,18 @@
   "couplings.body_d": {
    "value": 33.64,
    "status": "measured",
-   "source": "audrey_photos B2 (probably the coupling body's diameter)",
-   "open": true
+   "source": "audrey_photos B2; audrey_dec30: the body's diameter"
   },
   "couplings.bottom_below_face": {
    "value": 63.0,
    "status": "measured",
-   "source": "audrey_photos B1 (probably the KF face down to the coupling's metal bottom)",
-   "open": true
+   "source": "audrey_photos B1; audrey_dec30: the KF face down to the bottom of the coupling's metal"
   },
   "couplings.fitting_d": {
    "value": 20.0,
    "status": "measured",
-   "source": "audrey_photos B3 (its length or its diameter: DAL's question 3; drawn as both)",
-   "open": true
+   "source": "audrey_photos B3; audrey_dec30: the fitting's diameter",
+   "note": "its length isn't taped: drawn 20 long"
   },
   "couplings.hose_d": {
    "value": 18.0,
@@ -2641,9 +2697,16 @@
    "source": "audrey_photos B4"
   },
   "couplings.loop_far_r": {
+   "value": 175.0,
+   "status": "measured",
+   "source": "audrey_photos A1 with audrey_dec30: the 166 mm tape is to the near side of the hose loop's far leg, so the leg spans 166-184 (the hose is 18) and its center line is 175",
+   "note": "the far leg's center line, which the hose path follows; was 166 (PR 318, Dec 31), the near side read as the center"
+  },
+  "couplings.loop_far_near_r": {
    "value": 166.0,
    "status": "measured",
-   "source": "audrey_photos A1: the axis to the hose loop's far leg"
+   "source": "audrey_photos A1; audrey_dec30: the axis to the near side of the loop's far leg",
+   "note": "what the tape in photo A reads; check_fit.py's pick is its end mark"
   },
   "couplings.stub_z": {
    "value": 320.0,
@@ -2655,6 +2718,35 @@
    "value": 1,
    "status": "assumed",
    "source": "audrey_photos: a second hose from a barbed fitting behind the elbow"
+  },
+  "zones.stay_out_x": {
+   "value": [
+    65.97,
+    205.0
+   ],
+   "status": "partly",
+   "source": "audrey_dec30: 'stay out of everything right of the couplings, from the couplings down to the floor'",
+   "note": "left edge measured: the coupling's closest edge (couplings.edge_r). Right end assumed: 'everything right' has no end, so it stops at the right rail's inside face (rails.inside_x), as digital-alloy-lab PR 647's scene3d.py draws it",
+   "open": true
+  },
+  "zones.stay_out_y": {
+   "value": [
+    -120.0,
+    148.0
+   ],
+   "status": "assumed",
+   "source": "audrey_dec30 gave no front or back: drawn from the chamber's front face to the cabinet's (chamber.front_y, cabinet.front_y), as digital-alloy-lab PR 647's scene3d.py does",
+   "open": true
+  },
+  "zones.stay_out_z": {
+   "value": [
+    0.0,
+    331.0
+   ],
+   "status": "partly",
+   "source": "audrey_dec30: 'from the couplings down to the floor'",
+   "note": "the floor measured; the top assumed: the couplings' top (the elbow, couplings.stub_z 320, plus its 11 mm radius)",
+   "open": true
   },
   "chamber.front_y": {
    "value": -120.0,
@@ -2677,10 +2769,12 @@
    "status": "video",
    "source": "videos: the left face 115 mm left of the furnace axis"
   },
-  "chamber.round_c_x": {
-   "value": -58.0,
+  "chamber.round_tip_x": {
+   "value": 62.0,
    "status": "video",
-   "source": "videos: the rounded right end's center (radius = depth / 2)"
+   "source": "videos: the rounded right end's rightmost point; model.py puts the end's center at this minus depth / 2 (radius = depth / 2)",
+   "note": "very likely short: dal_fit_e puts the tip near 184 (95 to 235), and no reference in that fit agrees with 62. Audrey is being asked for one tape from Mark A to the end's right edge. When it comes, change this value, the source and the status; nothing else needs to change",
+   "open": true
   },
   "chamber.top_z": {
    "value": 1130.0,
@@ -2738,6 +2832,17 @@
    "note": "the drawn door (236 wide, from the videos) reaches 246 from its hinge, 268 to its ears; what the 30 cm was measured to is open",
    "open": true
   },
+  "door.top_bolt": {
+   "value": [
+    -378.0,
+    -128.0,
+    1035.0
+   ],
+   "status": "video",
+   "source": "videos (T5 27:16, T2 51:00) and DAL PR 189's measurements.md: a swing bolt on the chamber's front face, its knob about 50 mm left of the port cover's left edge; drawn with its pin 10 mm inside that edge, 8 mm in front of the face",
+   "note": "open. Looked at again for dal_pr189 (Jan 2): the frames show the knob about 50 mm left of the cover's left edge and the rod running right behind the cover's left rim, so the pin is hidden behind the cover, which must stand off the face there. They don't show where the pin is, how far the cover stands off, or which way the bolt opens (with the door open in T5 27:16 it still points left). As drawn, the pin and its bracket sit inside the model's solid port cover (viewport_flange), and the pin's head touches digital-alloy-lab's LED cover. Not moved",
+   "open": true
+  },
   "cabinet.front_y": {
    "value": 148.0,
    "status": "measured",
@@ -2771,13 +2876,12 @@
   },
   "rails.inside_x": {
    "value": [
-    -460.0,
+    -463.0,
     205.0
    ],
    "status": "measured",
-   "source": "audrey (item 13): left 460, right 205 from the axis",
-   "note": "which face (inside, outside, center) is open; inside faces agree with the 670 mm 'inside to inside' tape (665)",
-   "open": true
+   "source": "audrey (item 13); audrey_dec30: the rails' inside faces, the left remeasured at 463",
+   "note": "463 + 205 = 668 between the inside faces; the 670 'inside to inside' tape (feet.lane) includes the soft feet"
   },
   "rails.z": {
    "value": [
@@ -2813,13 +2917,24 @@
   "feet.lane": {
    "value": 670.0,
    "status": "measured",
-   "source": "audrey (item 3): 670 mm between the frame's feet, inside to inside"
+   "source": "audrey (item 3): 670 mm between the frame's feet, inside to inside",
+   "note": "audrey_dec30: it includes the soft feet; the rails' inside faces are 668 apart"
   },
   "tower.cable_low_z": {
    "value": 620.0,
    "status": "measured",
    "source": "audrey (item 14): the ultrasonic tower's cable at its lowest",
    "note": "its route is assumed"
+  },
+  "services.compressed_air": {
+   "value": [
+    -60.0,
+    560.0
+   ],
+   "status": "measured",
+   "source": "audrey_photos E3; audrey_dec30 (answer 8): 'E3 is compressed air going into the atomizer'",
+   "note": "a thin copper line from the ceiling into the top of the blue cabinet, so not a ground point (F6). Drawn as room_air_drop, 6 mm across; where it enters the cabinet's top (x, y) is estimated from photo E, right of the two white pipes (E2)",
+   "open": true
   },
   "machine.height": {
    "value": 1603.0,
@@ -2829,10 +2944,84 @@
    "open": true
   },
   "machine.touchscreen": {
-   "value": 0,
+   "value": 1,
    "status": "measured",
-   "source": "audrey (F7): 'not installed yet'; photo E6 shows a screen",
-   "note": "drawn from the videos",
+   "source": "audrey_dec30 (answer 9): E6 is the touchscreen, installed, on a swing arm ('not installed yet' meant some camera screens)",
+   "note": "drawn from audrey_photos_dec30 (touchscreen.*); was drawn from the videos on an arm from the cabinet's right side"
+  },
+  "touchscreen.plate_top_z": {
+   "value": 1330.0,
+   "status": "measured",
+   "source": "audrey_photos_dec30 H3 and 8215: the wall plate's top at 52.3 in on photo H's tape",
+   "note": "above the tape's lower end (H1), read as the floor. If it starts on the base rail's top, everything on the arm is 134 higher (DAL's question 1)",
+   "open": true
+  },
+  "touchscreen.plate_h": {
+   "value": 170.0,
+   "status": "measured",
+   "source": "audrey_photos_dec30 8213"
+  },
+  "touchscreen.plate_bars": {
+   "value": [
+    43.0,
+    72.0,
+    105.0,
+    130.0
+   ],
+   "status": "measured",
+   "source": "audrey_photos_dec30 8213: the first link's two bars, in mm down from the plate's top (upper bar 43-72, lower 105-130)",
+   "note": "1.20-1.29 m up, as photo G's 1.21-1.27"
+  },
+  "touchscreen.plate_x": {
+   "value": 232.0,
+   "status": "estimated",
+   "source": "audrey_photos_dec30 G4, G5, 8210, 8214 and photo E: the wall plate is on the cabinet's front face, beside the chamber's round end, just above the red rotary switch; drawn centered over the model's main switch (x 192-272, from the videos)",
+   "note": "not taped (DAL's question 3, F7). The plate is drawn 70 wide and 8 thick, assumed",
+   "open": true
+  },
+  "touchscreen.links": {
+   "value": [
+    200.0,
+    142.0
+   ],
+   "status": "measured",
+   "source": "audrey_photos_dec30 J1, K1: the two links, pivot to pivot",
+   "note": "the screen's head can be anywhere within 342 mm of the wall plate's pivot"
+  },
+  "touchscreen.pivot_d": {
+   "value": [
+    19.85,
+    15.73,
+    18.84
+   ],
+   "status": "measured",
+   "source": "audrey_photos_dec30 8209 (the wall plate's pivot barrel), 8208 (a link's end), 8207 (across the head's tilt joint)"
+  },
+  "touchscreen.screen": {
+   "value": [
+    400.0,
+    300.0,
+    59.0
+   ],
+   "status": "partly",
+   "source": "audrey_photos_dec30 L2 and 8220: 300 tall and 59 deep",
+   "note": "width, height, depth. The width isn't taped: 400 assumed, the videos' 15.6 in panel and DAL's scene3d",
+   "open": true
+  },
+  "touchscreen.tilt_below_top": {
+   "value": 222.0,
+   "status": "measured",
+   "source": "audrey_photos_dec30 L1: the head's tilt pivot below the screen's top edge"
+  },
+  "touchscreen.pose": {
+   "value": [
+    280.0,
+    -80.0,
+    -25.0
+   ],
+   "status": "estimated",
+   "source": "photo E (Dec 29): the screen in front of the cabinet, right of the chamber, turned toward the operator (25 deg, as the videos have it); its tilt pivot at the arm's height, untilted",
+   "note": "x, y of the screen's center and its turn about z. The arm swings it: photo 8214 (Dec 30) has it left of the wall plate, the videos right of the cabinet",
    "open": true
   },
   "room.mat_t": {
@@ -2897,11 +3086,22 @@
    "source": "audrey (F7): the big red switch, about 0.97 m back, 1.2 m left, 0.51 m up",
    "note": "which side it is on is open: x may be +1200",
    "open": true
+  },
+  "chamber.round_c_x": {
+   "value": -58.0,
+   "status": "video",
+   "source": "derived: chamber.round_tip_x - chamber.depth / 2 (dims.json keeps the tip since Jan 2 2027)",
+   "open": true,
+   "derived": true
   }
  },
  "sources": {
   "audrey": "Audrey Christiansen at the machine, Dec 29 2026: digital-alloy-lab PR 647, atomizer-collection-cup/robot/readings.md and readings.py at 9f93493",
   "audrey_photos": "Audrey's five photos (8176, 8177, 8178, 8180, 8182), read in atomizer-collection-cup/robot/photo_readings_2026-12-29.md at 9f93493; the zip on digital-alloy-lab PR 647 issuecomment-8206314163",
+  "audrey_dec30": "Audrey's answers of Dec 30 2026 (digital-alloy-lab PR 647 issuecomment-8239976405), recorded in atomizer-collection-cup/robot/readings.md and photo_readings_2026-12-29.md at fb3b13e",
+  "audrey_photos_dec30": "Audrey's photo of the hoses from the right and her 13 photos of the touchscreen's arm (8207-8222) posted with those answers, read in atomizer-collection-cup/robot/photo_readings_2026-12-30.md at fb3b13e",
+  "dal_fit_e": "digital-alloy-lab PR 647 issuecomment-8239957561: a camera fit of Audrey's photo E (atomizer-collection-cup/robot/out/refined_compare.md at fb3b13e)",
+  "dal_pr189": "digital-alloy-lab PR 189 issuecomment-8239959660: its camera units checked against this model at e80a925",
   "dec4": "Gage, Dec 4 2026: calipers and a tape on the cone (digital-alloy-lab issue 269; atomizer-collection-cup/dims/dims.json at 9f93493)",
   "dal_design": "digital-alloy-lab atomizer-collection-cup/params.py and cad/parts.py cone_section() at 9f93493: design numbers, not measured",
   "videos": "AMAZEMET's training videos T1-T7 and the lab's own (refs/repowder, fit.json; notes/repowder_refine.md)",
