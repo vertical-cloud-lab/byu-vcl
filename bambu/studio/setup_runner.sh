@@ -17,6 +17,9 @@
 #   Studio launch to its home page, no prompts       ~7 s
 #   End to end: ~100 s fresh, ~25 s with the .debs from actions/cache,
 #   ~13 s with the packages already installed.
+# Studio 2.9.2.65 on ubuntu-24.04 for issue #627 (2027-01-02): apt 20 s,
+# extract 2 s, plug-in 1 s (linux_02.09.02.50.zip), launch to the home page
+# 24 s. Same steps, and the only prompt was the profile update.
 #
 # Why no wizard: Studio runs it only when it has no config or no printers
 # (GUI_App::config_wizard_startup), and asks about the SSL store only when
@@ -37,9 +40,15 @@
 #          ~/bambu/squashfs-root is where the runbook's studio.sh looks.
 set -euo pipefail
 
-STUDIO_TAG="v02.08.02.61"
-STUDIO_ASSET="BambuStudio_ubuntu24.04-v02.08.02.61-20260820225108.AppImage"
-STUDIO_SHA256="d501b103fac5424513ec0e8d6bc145fb30719de2c7d94d7320d723740c81a7fd"
+# Bambu deletes the Linux AppImages of older releases: on 2027-01-02 (issue
+# #627) only v02.09.02.65, the latest, still had any, and the old pin,
+# v02.08.02.61, got a 404. So expect this pin to break at the next release.
+# To update it, take the ubuntu24.04 asset and its sha256 "digest" from
+#   gh api repos/bambulab/BambuStudio/releases/latest
+# The previous pins are in this file's git log.
+STUDIO_TAG="v02.09.02.65"
+STUDIO_ASSET="BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859.AppImage"
+STUDIO_SHA256="7a94fed5e851157dd6ec18877a7657dd6d6407284c592736d3144555ed5bc04c"
 STUDIO_VERSION="${STUDIO_TAG#v}"
 BAMBU_DIR="$HOME/bambu"
 CONF_DIR="$HOME/.config/BambuStudio"
