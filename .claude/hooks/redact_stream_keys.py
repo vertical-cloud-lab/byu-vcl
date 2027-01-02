@@ -21,13 +21,30 @@ KEY = re.compile(rf"(?<![A-Za-z0-9-])(?=[a-z-]*[0-9])(?=[0-9-]*[a-z]){G}(?:-{G})
 URL = re.compile(r"(rtmps?://[^\s\"'<>\\]*?/live2/)(?=[\w-]*[0-9])[\w-]{8,}")
 
 # Runs in Claude's shell before each command. On exit it waits for the filter to finish
-# printing, up to 2 s in case a background program still holds the output open.
+# printing, up to 2 s in case a background program still holds the output open. `trap` is
+# wrapped so that a command's own EXIT trap runs before that wait instead of replacing it.
 SHELL = """
-if [ -n "$BASH_VERSION" ] && [ -z "$_KEY_FILTER" ] && [ -x "{python}" ]; then
+if [ -n "$BASH_VERSION" ] && [ -z "$_KEY_FILTER" ] && [ -x "@PYTHON@" ]; then
   _KEY_FILTER=1
-  exec > >(exec "{python}" -u {script} --filter) 2>&1
+  exec > >(exec "@PYTHON@" -u @SCRIPT@ --filter) 2>&1
   _key_filter_pid=$!
-  trap 'exec >&- 2>&-; for _ in {{1..40}}; do kill -0 $_key_filter_pid 2>/dev/null || break; sleep 0.05; done' EXIT
+  _key_filter_wait() {
+    [ "$BASHPID" = "$$" ] || return 0
+    exec >&- 2>&-
+    for _ in {1..40}; do kill -0 $_key_filter_pid 2>/dev/null || break; sleep 0.05; done
+  }
+  trap() {
+    [ "$1" = "--" ] && shift
+    if [ "$BASHPID" != "$$" ] || [ $# -lt 2 ] || [[ "$1" == -?* ]]; then builtin trap "$@"; return; fi
+    local do=$1 sig
+    for sig in "${@:2}"; do
+      case $sig in
+        0|EXIT|exit) [ "$do" = "-" ] && builtin trap _key_filter_wait EXIT || builtin trap "$do"$'\\n_key_filter_wait' EXIT ;;
+        *) builtin trap -- "$do" "$sig" ;;
+      esac
+    done
+  }
+  builtin trap _key_filter_wait EXIT
 fi
 """
 
@@ -57,8 +74,8 @@ def main():
         if os.environ.get("CLAUDE_ENV_FILE"):
             path = lambda p: p.replace("\\", "/")  # noqa: E731
             with open(os.environ["CLAUDE_ENV_FILE"], "a", newline="\n") as f:
-                f.write(SHELL.format(python=path(sys.executable),
-                                     script=shlex.quote(path(os.path.abspath(__file__)))))
+                f.write(SHELL.replace("@PYTHON@", path(sys.executable)).replace(
+                    "@SCRIPT@", shlex.quote(path(os.path.abspath(__file__)))))
     else:
         before = event.get("tool_response")
         after = clean(before)
